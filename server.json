@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.mocklet/mcp",
+  "title": "Mocklet",
+  "description": "Turn HAR recordings into API mocks and templates, spawn mocks and inspect their traffic.",
+  "websiteUrl": "https://mocklet.io",
+  "repository": {
+    "url": "https://github.com/mocklet/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://app.mocklet.io/img/icon-128.png",
+      "mimeType": "image/png",
+      "sizes": ["128x128"]
+    }
+  ],
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/keystr0ke/mocklet-mcp:0.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MOCKLET_SERVICE_TOKEN",
+          "description": "Mocklet service token, issued with: mocklet auth service-token issue",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "MOCKLET_API_URL",
+          "description": "Mocklet API base URL; change only for a self-hosted Mocklet",
+          "default": "https://mocklet.io"
+        }
+      ]
+    }
+  ]
+}

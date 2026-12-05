@@ -6,7 +6,7 @@
 #   ./install.sh <claude|codex|agy> [--api-url URL] [--token TOKEN]
 #
 # Environment variables (used when the matching flag is omitted):
-#   MOCKLET_API_URL       Mocklet API base URL (default: http://localhost:8080)
+#   MOCKLET_API_URL       Mocklet API base URL (default: https://mocklet.io)
 #   MOCKLET_SERVICE_TOKEN Mocklet service token
 #   MOCKLET_MCP_INSTALL_DIR  Where to place the binary (default: ~/.local/share/mocklet-mcp)
 
@@ -25,7 +25,7 @@ registers it as an MCP server with the chosen client:
   agy     Google Antigravity (writes ~/.gemini/config/mcp_config.json)
 
 Options:
-  --api-url URL   Mocklet API base URL (default: $MOCKLET_API_URL or http://localhost:8080)
+  --api-url URL   Mocklet API base URL (default: $MOCKLET_API_URL or https://mocklet.io)
   --token TOKEN   Mocklet service token (default: $MOCKLET_SERVICE_TOKEN)
 EOF
 }
@@ -37,7 +37,7 @@ case "$CLIENT" in
   *) echo "Unknown client: $CLIENT" >&2; usage; exit 1 ;;
 esac
 
-API_URL="${MOCKLET_API_URL:-http://localhost:8080}"
+API_URL="${MOCKLET_API_URL:-https://mocklet.io}"
 TOKEN="${MOCKLET_SERVICE_TOKEN:-}"
 
 while [ $# -gt 0 ]; do
