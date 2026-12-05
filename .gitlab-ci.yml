@@ -89,6 +89,7 @@ docker_image:
   image: docker:27
   services:
     - docker:27-dind
+  dependencies: []
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
     IMAGE: docker.io/keystr0ke/mocklet-mcp
@@ -97,7 +98,9 @@ docker_image:
   script:
     - test -n "${DOCKERHUB_USERNAME:-}" && test -n "${DOCKERHUB_TOKEN:-}"
     - echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
-    - docker buildx create --use
+    # buildx refuses the TLS settings from DOCKER_HOST, so give it a context.
+    - docker context create dind
+    - docker buildx create --use dind
     - >
       docker buildx build --push
       --platform linux/amd64,linux/arm64
