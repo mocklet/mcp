@@ -36,6 +36,27 @@ curl -fsSL https://gitlab.com/keystr0ke/mocklet-mcp/-/raw/main/scripts/install.s
 
 Supports Linux and macOS (amd64/arm64). It picks up `MOCKLET_API_URL`/`MOCKLET_SERVICE_TOKEN` from the environment too, and falls back to printing the manual config snippet if the target client's CLI isn't found on `PATH`. See the client-specific sections below if you'd rather configure things by hand, or need Windows/Cursor/Zed.
 
+### MCP Registry and Docker
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as **`io.mocklet/mcp`**, so clients that install servers from the registry can add it by name. It ships as a multi-architecture image (linux/amd64, linux/arm64):
+
+```bash
+docker run -i --rm -e MOCKLET_SERVICE_TOKEN="your_service_token_here" keystr0ke/mocklet-mcp
+```
+
+For clients configured with JSON:
+
+```json
+{
+  "mcpServers": {
+    "mocklet": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "MOCKLET_SERVICE_TOKEN", "keystr0ke/mocklet-mcp"],
+      "env": { "MOCKLET_SERVICE_TOKEN": "your_service_token_here" }
+    }
+  }
+}
+```
+
 ### Requirements (build from source)
 - [Go](https://go.dev/) version 1.22 or newer.
 
@@ -59,7 +80,7 @@ The server requires the following environment variables to function properly:
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| `MOCKLET_API_URL` | The base URL of your Mocklet API. If omitted, defaults to `http://localhost:8080`. | `https://api.mocklet.dev` |
+| `MOCKLET_API_URL` | The base URL of your Mocklet API. If omitted, defaults to `https://mocklet.io`; set it only for a self-hosted Mocklet. | `https://mocklet.example.com` |
 | `MOCKLET_SERVICE_TOKEN` | Service token (Bearer Token) for Mocklet API authentication. | `mckt_123456789...` |
 
 ---
@@ -76,7 +97,7 @@ Open your Claude Desktop configuration file (usually located at `~/Library/Appli
       "command": "/absolute/path/to/mocklet-mcp",
       "args": [],
       "env": {
-        "MOCKLET_API_URL": "http://localhost:8080",
+        "MOCKLET_API_URL": "https://mocklet.io",
         "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
       }
     }
@@ -87,7 +108,7 @@ Open your Claude Desktop configuration file (usually located at `~/Library/Appli
 
 ### Claude Code (CLI)
 ```bash
-claude mcp add mocklet -s user -e MOCKLET_API_URL="http://localhost:8080" -e MOCKLET_SERVICE_TOKEN="your_service_token_here" -- /absolute/path/to/mocklet-mcp
+claude mcp add mocklet -s user -e MOCKLET_API_URL="https://mocklet.io" -e MOCKLET_SERVICE_TOKEN="your_service_token_here" -- /absolute/path/to/mocklet-mcp
 ```
 `scripts/install.sh claude` does this for you.
 
@@ -96,7 +117,7 @@ claude mcp add mocklet -s user -e MOCKLET_API_URL="http://localhost:8080" -e MOC
 2. Click **+ Add New MCP Server**.
 3. Type: `command`
 4. Name: `mocklet`
-5. Command: `MOCKLET_API_URL="http://localhost:8080" MOCKLET_SERVICE_TOKEN="your_token" /absolute/path/to/mocklet-mcp`
+5. Command: `MOCKLET_API_URL="https://mocklet.io" MOCKLET_SERVICE_TOKEN="your_token" /absolute/path/to/mocklet-mcp`
 
 ### Google Antigravity (AGY)
 Add the server to your MCP configuration file at `~/.gemini/config/mcp_config.json` (older installs may still use the legacy path `~/.gemini/antigravity-cli/mcp_config.json`):
@@ -108,7 +129,7 @@ Add the server to your MCP configuration file at `~/.gemini/config/mcp_config.js
       "command": "/absolute/path/to/mocklet-mcp",
       "args": [],
       "env": {
-        "MOCKLET_API_URL": "http://localhost:8080",
+        "MOCKLET_API_URL": "https://mocklet.io",
         "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
       }
     }
@@ -121,7 +142,7 @@ Add the server to your MCP configuration file at `~/.gemini/config/mcp_config.js
 Codex's config is TOML, not JSON. Either run:
 
 ```bash
-codex mcp add mocklet --env MOCKLET_API_URL="http://localhost:8080" --env MOCKLET_SERVICE_TOKEN="your_service_token_here" -- /absolute/path/to/mocklet-mcp
+codex mcp add mocklet --env MOCKLET_API_URL="https://mocklet.io" --env MOCKLET_SERVICE_TOKEN="your_service_token_here" -- /absolute/path/to/mocklet-mcp
 ```
 
 or edit `~/.codex/config.toml` directly:
@@ -129,7 +150,7 @@ or edit `~/.codex/config.toml` directly:
 ```toml
 [mcp_servers.mocklet]
 command = "/absolute/path/to/mocklet-mcp"
-env = { MOCKLET_API_URL = "http://localhost:8080", MOCKLET_SERVICE_TOKEN = "your_service_token_here" }
+env = { MOCKLET_API_URL = "https://mocklet.io", MOCKLET_SERVICE_TOKEN = "your_service_token_here" }
 ```
 
 ### Cline / VS Code
@@ -142,7 +163,7 @@ If you are using the Cline (formerly Claude Dev) extension in VS Code, edit its 
       "command": "/absolute/path/to/mocklet-mcp",
       "args": [],
       "env": {
-        "MOCKLET_API_URL": "http://localhost:8080",
+        "MOCKLET_API_URL": "https://mocklet.io",
         "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
       }
     }
@@ -162,7 +183,7 @@ Alternatively, to configure the MCP server manually without the extension, open 
       "command": "/absolute/path/to/mocklet-mcp",
       "args": [],
       "env": {
-        "MOCKLET_API_URL": "http://localhost:8080",
+        "MOCKLET_API_URL": "https://mocklet.io",
         "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
       }
     }
