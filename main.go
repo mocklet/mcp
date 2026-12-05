@@ -11,15 +11,21 @@ import (
 	"mocklet-mcp/client"
 )
 
+// defaultAPIURL is the hosted Mocklet API, used when MOCKLET_API_URL is unset.
+const defaultAPIURL = "https://mocklet.io"
+
 var (
 	apiClient *client.ClientWithResponses
 	mcpServer *server.MCPServer
+
+	// version is set at build time with -ldflags "-X main.version=...".
+	version = "dev"
 )
 
 func main() {
 	apiUrl := os.Getenv("MOCKLET_API_URL")
 	if apiUrl == "" {
-		apiUrl = "http://localhost:8080"
+		apiUrl = defaultAPIURL
 	}
 	token := os.Getenv("MOCKLET_SERVICE_TOKEN")
 	if token == "" {
@@ -39,7 +45,7 @@ func main() {
 
 	mcpServer = server.NewMCPServer(
 		"mocklet-mcp",
-		"1.0.0",
+		version,
 		server.WithToolCapabilities(true),
 		server.WithPromptCapabilities(true),
 	)
