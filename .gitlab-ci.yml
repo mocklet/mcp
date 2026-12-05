@@ -68,7 +68,16 @@ release:
     - npm install -g semantic-release @semantic-release/gitlab @semantic-release/commit-analyzer @semantic-release/release-notes-generator
   script:
     - npx semantic-release
-    - export VERSION=$(git describe --tags --abbrev=0)
+    # semantic-release tags HEAD only when it cuts a release; without a new
+    # tag there is nothing to mirror, and re-creating the last GitHub release
+    # would fail the job.
+    - git fetch --tags --quiet
+    - export VERSION=$(git tag --points-at HEAD --list 'v*' | sort -V | tail -n 1)
+    - |
+      if [ -z "$VERSION" ]; then
+        echo "No new release on this commit; skipping the GitHub mirror."
+        exit 0
+      fi
     - echo "Pushing tag $VERSION to GitHub..."
     - git remote add github https://x-access-token:${GITHUB_TOKEN}@github.com/mocklet/mcp.git
     - git push github $VERSION
