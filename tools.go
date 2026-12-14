@@ -9,6 +9,10 @@ import (
 )
 
 func registerTools() {
+	mcpServer.AddTool(mcp.NewTool("mocklet_list_workspaces",
+		mcp.WithDescription("List the shared workspaces you belong to and your role in each (owner, editor or viewer). Pass a workspace id as workspace_id to other tools to work in that workspace."),
+	), listWorkspacesHandler)
+
 	mcpServer.AddTool(mcp.NewTool("mocklet_validate_har",
 		mcp.WithDescription("Pre-flight validation of a generated HAR file before attempting to deploy it."),
 		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
@@ -18,12 +22,14 @@ func registerTools() {
 		mcp.WithDescription("Create a one-off ephemeral mock server directly from a HAR file."),
 		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
 		mcp.WithNumber("ttl_seconds", mcp.Description("Time-to-live in seconds")),
+		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
 	), createMockHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_list_mocks",
 		mcp.WithDescription("Retrieve a paginated list of currently active ephemeral mocks."),
 		mcp.WithString("search_query", mcp.Description("Search query")),
 		mcp.WithNumber("limit", mcp.Description("Max results (default 5)")),
+		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
 	), listMocksHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_get_mock_stats",
@@ -42,12 +48,14 @@ func registerTools() {
 		mcp.WithString("description", mcp.Description("Description")),
 		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
 		mcp.WithNumber("default_ttl_seconds", mcp.Description("Default TTL")),
+		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
 	), createTemplateHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_list_templates",
 		mcp.WithDescription("Find existing templates available for reuse."),
 		mcp.WithString("search_query", mcp.Description("Search query")),
 		mcp.WithNumber("limit", mcp.Description("Max results (default 5)")),
+		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
 	), listTemplatesHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_spawn_mock",
