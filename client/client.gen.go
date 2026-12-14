@@ -22,13 +22,154 @@ import (
 
 // Defines values for CliGoogleExchangePendingResponseStatus.
 const (
-	Pending CliGoogleExchangePendingResponseStatus = "pending"
+	CliGoogleExchangePendingResponseStatusPending CliGoogleExchangePendingResponseStatus = "pending"
 )
 
 // Valid indicates whether the value is a known member of the CliGoogleExchangePendingResponseStatus enum.
 func (e CliGoogleExchangePendingResponseStatus) Valid() bool {
 	switch e {
-	case Pending:
+	case CliGoogleExchangePendingResponseStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractBreakingStatus.
+const (
+	Breaking    ContractBreakingStatus = "breaking"
+	NonBreaking ContractBreakingStatus = "non_breaking"
+)
+
+// Valid indicates whether the value is a known member of the ContractBreakingStatus enum.
+func (e ContractBreakingStatus) Valid() bool {
+	switch e {
+	case Breaking:
+		return true
+	case NonBreaking:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractImportFormat.
+const (
+	OpenapiJson       ContractImportFormat = "openapi_json"
+	OpenapiYaml       ContractImportFormat = "openapi_yaml"
+	PostmanCollection ContractImportFormat = "postman_collection"
+)
+
+// Valid indicates whether the value is a known member of the ContractImportFormat enum.
+func (e ContractImportFormat) Valid() bool {
+	switch e {
+	case OpenapiJson:
+		return true
+	case OpenapiYaml:
+		return true
+	case PostmanCollection:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractPatchChangeOperation.
+const (
+	Add     ContractPatchChangeOperation = "add"
+	Remove  ContractPatchChangeOperation = "remove"
+	Replace ContractPatchChangeOperation = "replace"
+)
+
+// Valid indicates whether the value is a known member of the ContractPatchChangeOperation enum.
+func (e ContractPatchChangeOperation) Valid() bool {
+	switch e {
+	case Add:
+		return true
+	case Remove:
+		return true
+	case Replace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractPatchDecision.
+const (
+	ContractPatchDecisionAccepted ContractPatchDecision = "accepted"
+	ContractPatchDecisionPending  ContractPatchDecision = "pending"
+	ContractPatchDecisionRejected ContractPatchDecision = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the ContractPatchDecision enum.
+func (e ContractPatchDecision) Valid() bool {
+	switch e {
+	case ContractPatchDecisionAccepted:
+		return true
+	case ContractPatchDecisionPending:
+		return true
+	case ContractPatchDecisionRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractPatchReviewDecisionDecision.
+const (
+	ContractPatchReviewDecisionDecisionAccepted ContractPatchReviewDecisionDecision = "accepted"
+	ContractPatchReviewDecisionDecisionRejected ContractPatchReviewDecisionDecision = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the ContractPatchReviewDecisionDecision enum.
+func (e ContractPatchReviewDecisionDecision) Valid() bool {
+	switch e {
+	case ContractPatchReviewDecisionDecisionAccepted:
+		return true
+	case ContractPatchReviewDecisionDecisionRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractPatchStatus.
+const (
+	Applied  ContractPatchStatus = "applied"
+	Draft    ContractPatchStatus = "draft"
+	Reviewed ContractPatchStatus = "reviewed"
+	Stale    ContractPatchStatus = "stale"
+)
+
+// Valid indicates whether the value is a known member of the ContractPatchStatus enum.
+func (e ContractPatchStatus) Valid() bool {
+	switch e {
+	case Applied:
+		return true
+	case Draft:
+		return true
+	case Reviewed:
+		return true
+	case Stale:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReplayManifestSequenceMode.
+const (
+	ReplayManifestSequenceModeCycle     ReplayManifestSequenceMode = "cycle"
+	ReplayManifestSequenceModeStickLast ReplayManifestSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the ReplayManifestSequenceMode enum.
+func (e ReplayManifestSequenceMode) Valid() bool {
+	switch e {
+	case ReplayManifestSequenceModeCycle:
+		return true
+	case ReplayManifestSequenceModeStickLast:
 		return true
 	default:
 		return false
@@ -37,19 +178,163 @@ func (e CliGoogleExchangePendingResponseStatus) Valid() bool {
 
 // Defines values for ServiceTokenStatus.
 const (
-	Active  ServiceTokenStatus = "active"
-	Expired ServiceTokenStatus = "expired"
-	Revoked ServiceTokenStatus = "revoked"
+	ServiceTokenStatusActive  ServiceTokenStatus = "active"
+	ServiceTokenStatusExpired ServiceTokenStatus = "expired"
+	ServiceTokenStatusRevoked ServiceTokenStatus = "revoked"
 )
 
 // Valid indicates whether the value is a known member of the ServiceTokenStatus enum.
 func (e ServiceTokenStatus) Valid() bool {
 	switch e {
-	case Active:
+	case ServiceTokenStatusActive:
 		return true
-	case Expired:
+	case ServiceTokenStatusExpired:
 		return true
-	case Revoked:
+	case ServiceTokenStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateSpawnRequestMode.
+const (
+	BrowserReplay TemplateSpawnRequestMode = "browser_replay"
+	Standard      TemplateSpawnRequestMode = "standard"
+)
+
+// Valid indicates whether the value is a known member of the TemplateSpawnRequestMode enum.
+func (e TemplateSpawnRequestMode) Valid() bool {
+	switch e {
+	case BrowserReplay:
+		return true
+	case Standard:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateSpawnRequestSequenceMode.
+const (
+	TemplateSpawnRequestSequenceModeCycle     TemplateSpawnRequestSequenceMode = "cycle"
+	TemplateSpawnRequestSequenceModeStickLast TemplateSpawnRequestSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the TemplateSpawnRequestSequenceMode enum.
+func (e TemplateSpawnRequestSequenceMode) Valid() bool {
+	switch e {
+	case TemplateSpawnRequestSequenceModeCycle:
+		return true
+	case TemplateSpawnRequestSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnmatchedDiffItemLocation.
+const (
+	Auth   UnmatchedDiffItemLocation = "auth"
+	Body   UnmatchedDiffItemLocation = "body"
+	Method UnmatchedDiffItemLocation = "method"
+	Query  UnmatchedDiffItemLocation = "query"
+)
+
+// Valid indicates whether the value is a known member of the UnmatchedDiffItemLocation enum.
+func (e UnmatchedDiffItemLocation) Valid() bool {
+	switch e {
+	case Auth:
+		return true
+	case Body:
+		return true
+	case Method:
+		return true
+	case Query:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceInvitationCreateRequestRole.
+const (
+	WorkspaceInvitationCreateRequestRoleEditor WorkspaceInvitationCreateRequestRole = "editor"
+	WorkspaceInvitationCreateRequestRoleViewer WorkspaceInvitationCreateRequestRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceInvitationCreateRequestRole enum.
+func (e WorkspaceInvitationCreateRequestRole) Valid() bool {
+	switch e {
+	case WorkspaceInvitationCreateRequestRoleEditor:
+		return true
+	case WorkspaceInvitationCreateRequestRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceInvitationStatus.
+const (
+	WorkspaceInvitationStatusAccepted WorkspaceInvitationStatus = "accepted"
+	WorkspaceInvitationStatusDeclined WorkspaceInvitationStatus = "declined"
+	WorkspaceInvitationStatusExpired  WorkspaceInvitationStatus = "expired"
+	WorkspaceInvitationStatusPending  WorkspaceInvitationStatus = "pending"
+	WorkspaceInvitationStatusRevoked  WorkspaceInvitationStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceInvitationStatus enum.
+func (e WorkspaceInvitationStatus) Valid() bool {
+	switch e {
+	case WorkspaceInvitationStatusAccepted:
+		return true
+	case WorkspaceInvitationStatusDeclined:
+		return true
+	case WorkspaceInvitationStatusExpired:
+		return true
+	case WorkspaceInvitationStatusPending:
+		return true
+	case WorkspaceInvitationStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceMemberRoleUpdateRequestRole.
+const (
+	WorkspaceMemberRoleUpdateRequestRoleEditor WorkspaceMemberRoleUpdateRequestRole = "editor"
+	WorkspaceMemberRoleUpdateRequestRoleViewer WorkspaceMemberRoleUpdateRequestRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceMemberRoleUpdateRequestRole enum.
+func (e WorkspaceMemberRoleUpdateRequestRole) Valid() bool {
+	switch e {
+	case WorkspaceMemberRoleUpdateRequestRoleEditor:
+		return true
+	case WorkspaceMemberRoleUpdateRequestRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceRole.
+const (
+	WorkspaceRoleEditor WorkspaceRole = "editor"
+	WorkspaceRoleOwner  WorkspaceRole = "owner"
+	WorkspaceRoleViewer WorkspaceRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceRole enum.
+func (e WorkspaceRole) Valid() bool {
+	switch e {
+	case WorkspaceRoleEditor:
+		return true
+	case WorkspaceRoleOwner:
+		return true
+	case WorkspaceRoleViewer:
 		return true
 	default:
 		return false
@@ -111,16 +396,172 @@ type CliGoogleStartResponse struct {
 	OneTimeCode string `json:"one_time_code"`
 }
 
+// Contract defines model for Contract.
+type Contract struct {
+	CreatedAt time.Time     `json:"created_at"`
+	CreatedBy WorkspaceUser `json:"created_by"`
+
+	// Document Current normalized OpenAPI 3.x document serialized as YAML.
+	Document string `json:"document"`
+
+	// Id Example: 01hcontractid
+	Id string `json:"id"`
+
+	// Name Example: Payments API
+	Name string `json:"name"`
+
+	// SourceFormat Source format detected and normalized during import.
+	SourceFormat ContractImportFormat `json:"source_format"`
+	UpdatedAt    time.Time            `json:"updated_at"`
+
+	// Version Current immutable version number used for optimistic concurrency.
+	//
+	// Example: 3
+	Version int `json:"version"`
+
+	// WorkspaceId Example: 01hworkspaceid
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// ContractBreakingStatus Product-facing result of comparing the proposed document with its base version.
+type ContractBreakingStatus string
+
+// ContractBreakingViolation defines model for ContractBreakingViolation.
+type ContractBreakingViolation struct {
+	// Id Stable oasdiff-compatible rule identifier.
+	//
+	// Example: request-parameter-became-required
+	Id string `json:"id"`
+
+	// Level Severity level (e.g. 2 for WARN, 3 for ERR)
+	Level int `json:"level"`
+
+	// Message Example: Added required request parameter `expand`.
+	Message string `json:"message"`
+
+	// Method Example: GET
+	Method *string `json:"method,omitempty"`
+
+	// Path Example: /payments/{payment_id}
+	Path *string `json:"path,omitempty"`
+}
+
+// ContractImportFormat Source format detected and normalized during import.
+type ContractImportFormat string
+
+// ContractListResponse defines model for ContractListResponse.
+type ContractListResponse struct {
+	Items []Contract `json:"items"`
+}
+
+// ContractPatch defines model for ContractPatch.
+type ContractPatch struct {
+	AppliedAt *time.Time `json:"applied_at,omitempty"`
+
+	// BaseVersion Example: 3
+	BaseVersion int `json:"base_version"`
+
+	// BreakingStatus Product-facing result of comparing the proposed document with its base version.
+	BreakingStatus ContractBreakingStatus `json:"breaking_status"`
+	Changes        []ContractPatchChange  `json:"changes"`
+
+	// ContractId Example: 01hcontractid
+	ContractId string    `json:"contract_id"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// Id Example: 01hcontractpatchid
+	Id         string              `json:"id"`
+	ProposedBy WorkspaceUser       `json:"proposed_by"`
+	ReviewedAt *time.Time          `json:"reviewed_at,omitempty"`
+	Status     ContractPatchStatus `json:"status"`
+
+	// UnifiedDiff Human-readable YAML diff for the editor preview.
+	UnifiedDiff string                      `json:"unified_diff"`
+	Violations  []ContractBreakingViolation `json:"violations"`
+}
+
+// ContractPatchApplyRequest defines model for ContractPatchApplyRequest.
+type ContractPatchApplyRequest struct {
+	// BaseVersion Must equal both the patch base version and current contract version.
+	//
+	// Example: 3
+	BaseVersion int `json:"base_version"`
+}
+
+// ContractPatchChange defines model for ContractPatchChange.
+type ContractPatchChange struct {
+	// After Proposed OpenAPI fragment after this change.
+	After *map[string]interface{} `json:"after,omitempty"`
+
+	// Before Existing OpenAPI fragment before this change.
+	Before   *map[string]interface{} `json:"before,omitempty"`
+	Decision ContractPatchDecision   `json:"decision"`
+
+	// Id Stable identifier used by review decisions.
+	//
+	// Example: change-01
+	Id string `json:"id"`
+
+	// JsonPointer RFC 6901 pointer into the normalized OpenAPI document.
+	//
+	// Example: /paths/~1payments/get
+	JsonPointer string                       `json:"json_pointer"`
+	Operation   ContractPatchChangeOperation `json:"operation"`
+
+	// Summary Example: Add GET /payments operation inferred from recorded traffic.
+	Summary string `json:"summary"`
+}
+
+// ContractPatchChangeOperation defines model for ContractPatchChange.Operation.
+type ContractPatchChangeOperation string
+
+// ContractPatchCreateRequest Either har (containing exactly one entry) or document (raw OpenAPI YAML/JSON text) must be provided.
+type ContractPatchCreateRequest struct {
+	// BaseVersion Contract version against which the proposal must be generated.
+	//
+	// Example: 3
+	BaseVersion int `json:"base_version"`
+
+	// Document Direct OpenAPI specification text to use as the patch target instead of generating from HAR.
+	Document *string `json:"document,omitempty"`
+
+	// Har HAR payload as defined by the HTTP Archive format.
+	//
+	// Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
+	Har *HarDocument `json:"har,omitempty"`
+}
+
+// ContractPatchDecision defines model for ContractPatchDecision.
+type ContractPatchDecision string
+
+// ContractPatchReviewDecision defines model for ContractPatchReviewDecision.
+type ContractPatchReviewDecision struct {
+	// ChangeId Example: change-01
+	ChangeId string                              `json:"change_id"`
+	Decision ContractPatchReviewDecisionDecision `json:"decision"`
+}
+
+// ContractPatchReviewDecisionDecision defines model for ContractPatchReviewDecision.Decision.
+type ContractPatchReviewDecisionDecision string
+
+// ContractPatchReviewRequest defines model for ContractPatchReviewRequest.
+type ContractPatchReviewRequest struct {
+	Decisions []ContractPatchReviewDecision `json:"decisions"`
+}
+
+// ContractPatchStatus defines model for ContractPatchStatus.
+type ContractPatchStatus string
+
 // CreateMockResponse Response returned after creating a mock.
 //
-// Example: {"base_url":"https://abc123.mocklet.io","domain_map":[{"base_url":"https://abc123.mocklet.io","is_main":true,"mock_id":"abc123","original_domain":"https://api.example.com"},{"base_url":"https://def456.mocklet.io","is_main":false,"mock_id":"def456","original_domain":"https://cdn.example.com"}],"expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"latency_emulation":false,"mock_id":"abc123","ssl_enabled":true,"ttl_seconds":86400}
+// Example: {"base_url":"https://abc123.mocklet.io","domain_map":[{"base_url":"https://abc123.mocklet.io","is_main":true,"mock_id":"abc123","original_domain":"https://api.example.com"},{"base_url":"https://def456.mocklet.io","is_main":false,"mock_id":"def456","original_domain":"https://cdn.example.com"}],"expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"latency_emulation":false,"mock_id":"abc123","secrets_redacted":true,"ssl_enabled":true,"ttl_seconds":86400}
 type CreateMockResponse struct {
 	// BaseUrl Full URL where mock is accessible (for example https://abc123.mocklet.io).
 	//
 	// Example: https://abc123.mocklet.io
 	BaseUrl *string `json:"base_url,omitempty"`
 
-	// DomainMap Per-domain mock mapping returned in cross-domain mode.
+	// DomainMap Per-domain mock mapping returned in cross-domain and browser_replay modes.
 	DomainMap *[]DomainMockInfo `json:"domain_map,omitempty"`
 
 	// ExpiresAt RFC3339 UTC timestamp when the mock automatically expires.
@@ -143,6 +584,16 @@ type CreateMockResponse struct {
 	// Example: abc123
 	MockId *string `json:"mock_id,omitempty"`
 
+	// SecretsRedacted True when secrets in the stored HAR were replaced with `[REDACTED]`
+	// at creation (`redact_secrets` defaults to true). For such mocks, the
+	// server redacts the live request query and body with the same profile
+	// before building the match key, so redacted fields do not distinguish
+	// requests. Mocks spawned from a template copy the revision's value.
+	//
+	//
+	// Example: true
+	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
+
 	// SslEnabled Whether HTTPS is enabled for generated mock URL.
 	//
 	// Example: true
@@ -152,6 +603,9 @@ type CreateMockResponse struct {
 	//
 	// Example: 86400
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
+
+	// WorkspaceId Workspace that owns the mock; null for a personal mock.
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
 // CreateMockWrapped Wrapper payload that combines HAR data with matching rules.
@@ -376,8 +830,13 @@ type HarValidationResult struct {
 
 // HistoryItem Single runtime request outcome in chronological history.
 //
-// Example: {"latency_ms":12,"matched":false,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0,"unmatched_reason":{"count":1,"fields":["Authorization"],"kind":"header_mismatch","message":"Request headers mismatch"}}
+// Example: {"closest_request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","latency_ms":12,"matched":false,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0,"unmatched_reason":{"count":1,"fields":["Authorization"],"kind":"header_mismatch","message":"Request headers mismatch"},"unmatched_request_id":42}
 type HistoryItem struct {
+	// ClosestRequestKeyHash The `request_key_hash` of the closest recorded endpoint.
+	//
+	// Example: 9f86d081884c7d659a2feaa0c55ad015
+	ClosestRequestKeyHash *string `json:"closest_request_key_hash,omitempty"`
+
 	// LatencyMs Measured response latency in milliseconds.
 	//
 	// Example: 12
@@ -413,15 +872,51 @@ type HistoryItem struct {
 	// Example: 0
 	SeqIndex *int `json:"seq_index,omitempty"`
 
-	// UnmatchedReason Aggregated reason for unmatched runtime requests.
+	// UnmatchedReason Reason for one or more unmatched runtime requests.
 	//
 	// Example: {"count":7,"fields":["Authorization"],"kind":"header_mismatch","message":"Request headers mismatch"}
 	UnmatchedReason *UnmatchedReason `json:"unmatched_reason,omitempty"`
+
+	// UnmatchedRequestId ID of the stored unmatched request, present when `matched` is false
+	// and the request was stored. Use it with
+	// `GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id}`.
+	//
+	//
+	// Example: 42
+	UnmatchedRequestId *int64 `json:"unmatched_request_id,omitempty"`
+}
+
+// IncomingWorkspaceInvitation defines model for IncomingWorkspaceInvitation.
+type IncomingWorkspaceInvitation struct {
+	CreatedAt time.Time `json:"created_at"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Id Example: 01hinvitationid
+	Id        string        `json:"id"`
+	InvitedBy WorkspaceUser `json:"invited_by"`
+
+	// Role Workspace permission level. Owners manage invitations and membership;
+	// editors can read and change workspace resources; viewers have read-only
+	// access, except that they can spawn mocks from workspace templates and
+	// restart or delete the mocks they spawned themselves.
+	Role      WorkspaceRole `json:"role"`
+	Workspace struct {
+		// Id Example: 01hworkspaceid
+		Id string `json:"id"`
+
+		// Name Example: Payments API
+		Name string `json:"name"`
+	} `json:"workspace"`
+}
+
+// IncomingWorkspaceInvitationListResponse defines model for IncomingWorkspaceInvitationListResponse.
+type IncomingWorkspaceInvitationListResponse struct {
+	Items []IncomingWorkspaceInvitation `json:"items"`
 }
 
 // ListMocksResponse Paginated list of mocks with aggregate user totals.
 //
-// Example: {"items":[{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":110,"requests_miss":10,"requests_total":120,"ssl_enabled":true,"status":"active","ttl_seconds":86400}],"next_cursor":"","totals":{"har_bytes_total":12455321,"har_over_100mb":0,"har_over_1mb":1,"har_over_500kb":2,"mocks_total":12,"requests_hit":4300,"requests_miss":200,"requests_total":4500}}
+// Example: {"items":[{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":110,"requests_miss":10,"requests_total":120,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400}],"next_cursor":"","totals":{"har_bytes_total":12455321,"har_over_100mb":0,"har_over_1mb":1,"har_over_500kb":2,"mocks_total":12,"requests_hit":4300,"requests_miss":200,"requests_total":4500}}
 type ListMocksResponse struct {
 	// Items Returned mock summaries.
 	Items *[]MockSummary `json:"items,omitempty"`
@@ -558,7 +1053,7 @@ type MeResponse struct {
 
 // MockStatsResponse Full statistics payload for one mock.
 //
-// Example: {"endpoints":[{"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":110,"requests_miss":10,"requests_total":120,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":7,"fields":["Authorization"],"kind":"header_mismatch","message":"Request headers mismatch"}]}
+// Example: {"endpoints":[{"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
 type MockStatsResponse struct {
 	// Endpoints Per-endpoint runtime statistics.
 	Endpoints *[]EndpointStats `json:"endpoints,omitempty"`
@@ -568,16 +1063,20 @@ type MockStatsResponse struct {
 
 	// Mock Summary details for a single mock.
 	//
-	// Example: {"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","parent_mock_id":"parent123","requests_hit":110,"requests_miss":10,"requests_total":120,"ssl_enabled":true,"status":"active","ttl_seconds":86400}
+	// Example: {"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","parent_mock_id":"parent123","requests_hit":110,"requests_miss":10,"requests_total":120,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400}
 	Mock *MockSummary `json:"mock,omitempty"`
 
-	// UnmatchedTop Top unmatched reasons ordered by frequency.
+	// UnmatchedTop Top unmatched reasons grouped by `kind` and `fields` and ordered by
+	// frequency, for example `17 × query_value_mismatch · _ts`.
+	//
+	//
+	// Example: [{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]
 	UnmatchedTop *[]UnmatchedReason `json:"unmatched_top,omitempty"`
 }
 
 // MockSummary Summary details for a single mock.
 //
-// Example: {"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","parent_mock_id":"parent123","requests_hit":110,"requests_miss":10,"requests_total":120,"ssl_enabled":true,"status":"active","ttl_seconds":86400}
+// Example: {"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","parent_mock_id":"parent123","requests_hit":110,"requests_miss":10,"requests_total":120,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400}
 type MockSummary struct {
 	// BaseUrl Full URL where mock is accessible (for example https://abc123.mocklet.io).
 	//
@@ -634,6 +1133,16 @@ type MockSummary struct {
 	// Example: 120
 	RequestsTotal *int `json:"requests_total,omitempty"`
 
+	// SecretsRedacted True when secrets in the stored HAR were replaced with `[REDACTED]`
+	// at creation (`redact_secrets` defaults to true). For such mocks, the
+	// server redacts the live request query and body with the same profile
+	// before building the match key, so redacted fields do not distinguish
+	// requests. Mocks spawned from a template copy the revision's value.
+	//
+	//
+	// Example: true
+	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
+
 	// SslEnabled Whether HTTPS is enabled for generated mock URL.
 	//
 	// Example: true
@@ -648,6 +1157,22 @@ type MockSummary struct {
 	//
 	// Example: 86400
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
+
+	// WorkspaceId Workspace that owns the mock; null for a personal mock.
+	WorkspaceId *string `json:"workspace_id,omitempty"`
+}
+
+// OriginBinding defines model for OriginBinding.
+type OriginBinding struct {
+	// LiveOrigin Origin the scenario is replayed on (`http` or `https`, no path).
+	//
+	// Example: https://api.stage-2.example.test
+	LiveOrigin string `json:"live_origin"`
+
+	// RecordedOrigin Origin present in the template revision.
+	//
+	// Example: https://api.stage-1.example.test
+	RecordedOrigin string `json:"recorded_origin"`
 }
 
 // RegisterRequest Payload to register a new user account.
@@ -753,6 +1278,71 @@ type RegistrationStartRequest struct {
 	//
 	// Example: user@example.com
 	Email openapi_types.Email `json:"email"`
+}
+
+// ReplayManifest defines model for ReplayManifest.
+type ReplayManifest struct {
+	ExpiresAt  time.Time `json:"expires_at"`
+	Generation int       `json:"generation"`
+
+	// MockId Root mock of the replay group.
+	MockId  string                 `json:"mock_id"`
+	Origins []ReplayManifestOrigin `json:"origins"`
+
+	// ProtocolVersion Example: 1.0
+	ProtocolVersion string `json:"protocol_version"`
+
+	// Routes Every (live origin, method, canonical path) the revision recorded.
+	Routes       []ReplayRoute              `json:"routes"`
+	SequenceMode ReplayManifestSequenceMode `json:"sequence_mode"`
+	Settings     struct {
+		CleanStart bool `json:"clean_start"`
+	} `json:"settings"`
+	Template struct {
+		Id              string `json:"id"`
+		RevisionId      string `json:"revision_id"`
+		RevisionVersion int    `json:"revision_version"`
+
+		// SecretsRedacted Whether the revision was stored with secrets redacted. When false the extension sends the live query and JSON body as is, because the recording kept them. Authorization stays redacted: the runtime only checks that it is present.
+		SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
+	} `json:"template"`
+}
+
+// ReplayManifestSequenceMode defines model for ReplayManifest.SequenceMode.
+type ReplayManifestSequenceMode string
+
+// ReplayManifestOrigin defines model for ReplayManifestOrigin.
+type ReplayManifestOrigin struct {
+	MockId string `json:"mock_id"`
+
+	// Origin Live origin the extension intercepts.
+	//
+	// Example: https://api.stage-2.example.test
+	Origin string `json:"origin"`
+
+	// RecordedOrigin Example: https://api.stage-1.example.test
+	RecordedOrigin string `json:"recorded_origin"`
+
+	// RuntimeUrl Example: https://def456.mocklet.io
+	RuntimeUrl string `json:"runtime_url"`
+}
+
+// ReplayRoute defines model for ReplayRoute.
+type ReplayRoute struct {
+	// Method Example: POST
+	Method string `json:"method"`
+
+	// Origin Live origin.
+	Origin string `json:"origin"`
+
+	// Path Exactly one of `exact`, `prefix`, `any`. Paths are in canonical form (RFC 3986, upper-case percent-encoding).
+	Path struct {
+		Any *bool `json:"any,omitempty"`
+
+		// Exact Example: /v1/payments
+		Exact  *string `json:"exact,omitempty"`
+		Prefix *string `json:"prefix,omitempty"`
+	} `json:"path"`
 }
 
 // ServiceTokenCreateRequest Request payload used to create a service token.
@@ -951,11 +1541,17 @@ type Template struct {
 	// Name Example: My API
 	Name *string `json:"name,omitempty"`
 
+	// Replay Browser replay behavior chosen by the scenario author.
+	Replay *TemplateReplaySettings `json:"replay,omitempty"`
+
 	// UpdatedAt Example: 2026-03-29T12:00:00Z
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+
+	// WorkspaceId Workspace that owns the template; null for a personal template.
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
-// TemplateCreateRequest defines model for TemplateCreateRequest.
+// TemplateCreateRequest Example: {"har":{"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42\u0026timestamp=1735689600"},"response":{"status":200}}],"version":"1.2"}},"matching_rules":{"ignore":{"0":{"query_parameters":["timestamp"]}}},"name":"My API"}
 type TemplateCreateRequest struct {
 	DefaultLatencyEmulation *bool `json:"default_latency_emulation,omitempty"`
 	DefaultSslEnabled       *bool `json:"default_ssl_enabled,omitempty"`
@@ -969,12 +1565,30 @@ type TemplateCreateRequest struct {
 	// Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
 	Har HarDocument `json:"har"`
 
+	// MatchingRules Rules applied during normalization and stored with the template
+	// revision. Mocks spawned from the revision use these rules.
+	// Entry indexes refer to the HAR entries. An index that does not exist
+	// in the HAR returns `400 bad_request`. Each new revision starts
+	// without rules unless `matching_rules` is supplied.
+	//
+	//
+	// Example: {"ignore":{"0":{"query_parameters":["timestamp"]}}}
+	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+
 	// Name Example: My API
 	Name string `json:"name"`
+
+	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before it is stored. Set to false to store the HAR as uploaded; the revision then reports secrets_redacted=false and its HAR, mocks and browser replay keep the real values.
+	RedactSecrets *bool `json:"redact_secrets,omitempty"`
+
+	// WorkspaceId Workspace receiving the template; omit for a personal template.
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
 // TemplateCurrentRevision Current template revision metadata.
 type TemplateCurrentRevision struct {
+	Author *WorkspaceUser `json:"author,omitempty"`
+
 	// CreatedAt Example: 2026-03-29T12:00:00Z
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
@@ -988,6 +1602,11 @@ type TemplateCurrentRevision struct {
 	//
 	// Example: 01habc...
 	Id *string `json:"id,omitempty"`
+
+	// SecretsRedacted Whether credentials, cookies and PII were replaced with "[REDACTED]" when this revision was stored.
+	//
+	// Example: true
+	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
 
 	// Version Example: 1
 	Version *int `json:"version,omitempty"`
@@ -998,8 +1617,21 @@ type TemplateListResponse struct {
 	Items *[]Template `json:"items,omitempty"`
 }
 
+// TemplateReplaySettings Browser replay behavior chosen by the scenario author.
+type TemplateReplaySettings struct {
+	// CleanStart The extension clears site data of the scenario origins before start, reset and scenario switch.
+	CleanStart bool `json:"clean_start"`
+}
+
+// TemplateReplaySettingsUpdate Partial update of template replay settings.
+type TemplateReplaySettingsUpdate struct {
+	CleanStart *bool `json:"clean_start,omitempty"`
+}
+
 // TemplateRevision Template revision metadata.
 type TemplateRevision struct {
+	Author *WorkspaceUser `json:"author,omitempty"`
+
 	// CreatedAt Example: 2026-03-29T12:00:00Z
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
@@ -1013,6 +1645,11 @@ type TemplateRevision struct {
 	//
 	// Example: 01habc...
 	Id *string `json:"id,omitempty"`
+
+	// SecretsRedacted Whether credentials, cookies and PII were replaced with "[REDACTED]" when this revision was stored.
+	//
+	// Example: true
+	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
 
 	// Version Example: 1
 	Version *int `json:"version,omitempty"`
@@ -1028,12 +1665,42 @@ type TemplateSpawnRequest struct {
 	// LatencyEmulation Example: false
 	LatencyEmulation *bool `json:"latency_emulation,omitempty"`
 
+	// Mode `browser_replay` creates one mock per origin of the revision, as cross-domain
+	// mock creation does; the returned `mock_id` is the group root. It stores the origin
+	// bindings; the extension reads them from `/api/v1/mocks/{mock_id}/replay-manifest`.
+	Mode *TemplateSpawnRequestMode `json:"mode,omitempty"`
+
+	// OriginBindings `browser_replay` only. Where recorded origins of the revision are replayed.
+	// An origin without a binding is replayed at its recorded address.
+	OriginBindings *[]OriginBinding `json:"origin_bindings,omitempty"`
+
+	// ReplaceLinks `browser_replay` only. Also replace bound recorded origins inside text response
+	// bodies, as `replace_links` does on mock creation. `Location`, `Link`, CORS and
+	// cookie domains are rewritten regardless.
+	ReplaceLinks *bool `json:"replace_links,omitempty"`
+
+	// RevisionVersion `browser_replay` only. Pin a template revision. Defaults to the current revision.
+	RevisionVersion *int `json:"revision_version,omitempty"`
+
+	// SequenceMode `browser_replay` only. `cycle` wraps around after the last recorded response;
+	// `stick_last` (default) keeps returning the last one.
+	SequenceMode *TemplateSpawnRequestSequenceMode `json:"sequence_mode,omitempty"`
+
 	// SslEnabled Example: false
 	SslEnabled *bool `json:"ssl_enabled,omitempty"`
 
 	// TtlSeconds Example: 3600
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
 }
+
+// TemplateSpawnRequestMode `browser_replay` creates one mock per origin of the revision, as cross-domain
+// mock creation does; the returned `mock_id` is the group root. It stores the origin
+// bindings; the extension reads them from `/api/v1/mocks/{mock_id}/replay-manifest`.
+type TemplateSpawnRequestMode string
+
+// TemplateSpawnRequestSequenceMode `browser_replay` only. `cycle` wraps around after the last recorded response;
+// `stick_last` (default) keeps returning the last one.
+type TemplateSpawnRequestSequenceMode string
 
 // TemplateUpdateRequest Partial template update payload.
 type TemplateUpdateRequest struct {
@@ -1056,9 +1723,47 @@ type TemplateUpdateRequest struct {
 
 	// Name Example: New name
 	Name *string `json:"name,omitempty"`
+
+	// Replay Partial update of template replay settings.
+	Replay *TemplateReplaySettingsUpdate `json:"replay,omitempty"`
 }
 
-// UnmatchedReason Aggregated reason for unmatched runtime requests.
+// UnmatchedDiffItem Difference between a stored unmatched request and the closest recorded endpoint.
+//
+// Example: {"actual":"5","expected":"2","field":"page","location":"query"}
+type UnmatchedDiffItem struct {
+	// Actual Value from the unmatched request, with the same redaction and
+	// truncation as `expected`.
+	//
+	//
+	// Example: 5
+	Actual string `json:"actual"`
+
+	// Expected Recorded value. Values are truncated to 1 KB with `…`. For mocks
+	// with `secrets_redacted=true`, both sides are compared after redaction
+	// and may show `[REDACTED]`.
+	//
+	//
+	// Example: 2
+	Expected string `json:"expected"`
+
+	// Field Name of the differing field within that part of the request.
+	//
+	// Example: page
+	Field string `json:"field"`
+
+	// Location Part of the request where the difference occurred.
+	//
+	// Example: query
+	Location UnmatchedDiffItemLocation `json:"location"`
+}
+
+// UnmatchedDiffItemLocation Part of the request where the difference occurred.
+//
+// Example: query
+type UnmatchedDiffItemLocation string
+
+// UnmatchedReason Reason for one or more unmatched runtime requests.
 //
 // Example: {"count":7,"fields":["Authorization"],"kind":"header_mismatch","message":"Request headers mismatch"}
 type UnmatchedReason struct {
@@ -1067,10 +1772,23 @@ type UnmatchedReason struct {
 	// Example: 7
 	Count *int `json:"count,omitempty"`
 
-	// Fields Fields associated with the unmatched reason.
+	// Fields Names of differing fields, such as query parameter names, `Authorization`, or top-level body keys.
+	//
+	// Example: ["Authorization"]
 	Fields *[]string `json:"fields,omitempty"`
 
 	// Kind Stable machine-readable unmatched reason.
+	//
+	// - `endpoint_not_found` — no endpoint for this path.
+	// - `method_mismatch` — the path exists, but the method does not.
+	// - `query_missing_params` — the request lacks recorded query parameter names.
+	// - `query_extra_params` — the request has additional query parameter names.
+	// - `query_value_mismatch` — the query parameter names are the same, but values differ.
+	// - `header_mismatch` — `Authorization` presence differs.
+	// - `body_json_diff` — top-level JSON body fields differ.
+	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has no body rules, so raw bytes are hashed).
+	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
+	//
 	//
 	// Example: header_mismatch
 	Kind *string `json:"kind,omitempty"`
@@ -1079,6 +1797,84 @@ type UnmatchedReason struct {
 	//
 	// Example: Request headers mismatch
 	Message *string `json:"message,omitempty"`
+}
+
+// UnmatchedRequest Stored unmatched runtime request with diagnostics against the closest
+// endpoint. Each mock keeps up to 500 rows and trims the oldest first.
+// Remaining rows are kept until the mock is deleted.
+//
+// Example: {"body":"e30=","body_size":2,"body_truncated":false,"closest_request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","content_type":"application/json","diff":[{"actual":"5","expected":"2","field":"page","location":"query"}],"headers":{"Authorization":"Bearer eyJh…Q2s","Cookie":"session=eyJh…Q2s; theme=•••"},"id":42,"method":"POST","occurred_at":"2025-01-01T12:00:00Z","path":"/users","raw_query":"page=5","unmatched_reason":{"count":1,"fields":["page"],"kind":"query_value_mismatch","message":"Query parameter values differ"}}
+type UnmatchedRequest struct {
+	// Body Base64-encoded body containing up to the first 64 KB of the original request body.
+	//
+	// Example: e30=
+	Body *[]byte `json:"body,omitempty"`
+
+	// BodySize Size of the original request body in bytes before truncation.
+	//
+	// Example: 2
+	BodySize int `json:"body_size"`
+
+	// BodyTruncated Whether the stored body was truncated.
+	//
+	// Example: false
+	BodyTruncated bool `json:"body_truncated"`
+
+	// ClosestRequestKeyHash The `request_key_hash` of the closest recorded endpoint.
+	//
+	// Example: 9f86d081884c7d659a2feaa0c55ad015
+	ClosestRequestKeyHash *string `json:"closest_request_key_hash,omitempty"`
+
+	// ContentType Content type of the runtime request, if supplied.
+	//
+	// Example: application/json
+	ContentType *string `json:"content_type,omitempty"`
+
+	// Diff Field-level differences from the closest recorded endpoint.
+	//
+	// Example: [{"actual":"5","expected":"2","field":"page","location":"query"}]
+	Diff []UnmatchedDiffItem `json:"diff"`
+
+	// Headers Request headers with sensitive values masked. `Authorization` and
+	// `Proxy-Authorization` keep the scheme and the first 4 and last 3
+	// characters of the credential, for example `Bearer eyJh…Q2s`.
+	// Credentials shorter than 12 characters are masked in full, for
+	// example `Bearer •••`. `Cookie` keeps cookie names and masks each
+	// cookie value using the same character rule.
+	//
+	//
+	// Example: {"Authorization":"Bearer eyJh…Q2s","Cookie":"session=eyJh…Q2s; theme=•••"}
+	Headers *map[string]string `json:"headers,omitempty"`
+
+	// Id ID of the stored unmatched request.
+	//
+	// Example: 42
+	Id int64 `json:"id"`
+
+	// Method HTTP method of the runtime request.
+	//
+	// Example: POST
+	Method string `json:"method"`
+
+	// OccurredAt RFC3339 UTC timestamp when the runtime request occurred.
+	//
+	// Example: 2025-01-01T12:00:00Z
+	OccurredAt time.Time `json:"occurred_at"`
+
+	// Path URL path of the runtime request.
+	//
+	// Example: /users
+	Path string `json:"path"`
+
+	// RawQuery Query string as received.
+	//
+	// Example: page=5
+	RawQuery *string `json:"raw_query,omitempty"`
+
+	// UnmatchedReason Reason this runtime request did not match.
+	//
+	// Example: {"count":1,"fields":["page"],"kind":"query_value_mismatch","message":"Query parameter values differ"}
+	UnmatchedReason UnmatchedReason `json:"unmatched_reason"`
 }
 
 // UserTotals Aggregate usage counters for a user account.
@@ -1126,6 +1922,183 @@ type UserTotals struct {
 	RequestsTotal *int `json:"requests_total,omitempty"`
 }
 
+// Workspace defines model for Workspace.
+type Workspace struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// CurrentUserRole Workspace permission level. Owners manage invitations and membership;
+	// editors can read and change workspace resources; viewers have read-only
+	// access, except that they can spawn mocks from workspace templates and
+	// restart or delete the mocks they spawned themselves.
+	CurrentUserRole WorkspaceRole `json:"current_user_role"`
+
+	// Id Example: 01hworkspaceid
+	Id string `json:"id"`
+
+	// Name Example: Payments API
+	Name      string    `json:"name"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// WorkspaceCreateRequest defines model for WorkspaceCreateRequest.
+type WorkspaceCreateRequest struct {
+	// Name Example: Payments API
+	Name string `json:"name"`
+}
+
+// WorkspaceInvitation defines model for WorkspaceInvitation.
+type WorkspaceInvitation struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// EmailSent Whether this operation emailed the link. False for the link operation.
+	EmailSent *bool     `json:"email_sent,omitempty"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Id Example: 01hinvitationid
+	Id string `json:"id"`
+
+	// InviteUrl Join link built from `token`. Returned only together with `token`.
+	//
+	// Example: https://mocklet.io/invite/abc
+	InviteUrl *string       `json:"invite_url,omitempty"`
+	InvitedBy WorkspaceUser `json:"invited_by"`
+
+	// LastSentAt When Mocklet last emailed this invitation.
+	LastSentAt *time.Time `json:"last_sent_at,omitempty"`
+
+	// Role Workspace permission level. Owners manage invitations and membership;
+	// editors can read and change workspace resources; viewers have read-only
+	// access, except that they can spawn mocks from workspace templates and
+	// restart or delete the mocks they spawned themselves.
+	Role WorkspaceRole `json:"role"`
+
+	// Status `pending` can be accepted; `expired` passed `expires_at` and can be
+	// resent; `accepted`, `declined` and `revoked` are final.
+	Status WorkspaceInvitationStatus `json:"status"`
+
+	// Token Opaque single-use token. Returned only by create, resend and link
+	// operations; Mocklet keeps only its hash.
+	Token *string `json:"token,omitempty"`
+
+	// WorkspaceId Example: 01hworkspaceid
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// WorkspaceInvitationCreateRequest defines model for WorkspaceInvitationCreateRequest.
+type WorkspaceInvitationCreateRequest struct {
+	// Email Example: teammate@example.com
+	Email openapi_types.Email                  `json:"email"`
+	Role  WorkspaceInvitationCreateRequestRole `json:"role"`
+}
+
+// WorkspaceInvitationCreateRequestRole defines model for WorkspaceInvitationCreateRequest.Role.
+type WorkspaceInvitationCreateRequestRole string
+
+// WorkspaceInvitationListResponse defines model for WorkspaceInvitationListResponse.
+type WorkspaceInvitationListResponse struct {
+	Items []WorkspaceInvitation `json:"items"`
+}
+
+// WorkspaceInvitationPreview defines model for WorkspaceInvitationPreview.
+type WorkspaceInvitationPreview struct {
+	// EmailMasked Invited address with most of the local part hidden.
+	//
+	// Example: t******e@example.com
+	EmailMasked string    `json:"email_masked"`
+	ExpiresAt   time.Time `json:"expires_at"`
+	InvitedBy   struct {
+		// DisplayName Inviter's display name, or the local part of their email when unset.
+		//
+		// Example: Ada Lovelace
+		DisplayName string `json:"display_name"`
+	} `json:"invited_by"`
+
+	// Role Workspace permission level. Owners manage invitations and membership;
+	// editors can read and change workspace resources; viewers have read-only
+	// access, except that they can spawn mocks from workspace templates and
+	// restart or delete the mocks they spawned themselves.
+	Role WorkspaceRole `json:"role"`
+
+	// Status `pending` can be accepted; `expired` passed `expires_at` and can be
+	// resent; `accepted`, `declined` and `revoked` are final.
+	Status    WorkspaceInvitationStatus `json:"status"`
+	Workspace struct {
+		// Id Example: 01hworkspaceid
+		Id string `json:"id"`
+
+		// MemberCount Example: 5
+		MemberCount int `json:"member_count"`
+
+		// Name Example: Payments API
+		Name string `json:"name"`
+	} `json:"workspace"`
+}
+
+// WorkspaceInvitationStatus `pending` can be accepted; `expired` passed `expires_at` and can be
+// resent; `accepted`, `declined` and `revoked` are final.
+type WorkspaceInvitationStatus string
+
+// WorkspaceListResponse defines model for WorkspaceListResponse.
+type WorkspaceListResponse struct {
+	Items []Workspace `json:"items"`
+}
+
+// WorkspaceMember defines model for WorkspaceMember.
+type WorkspaceMember struct {
+	JoinedAt time.Time `json:"joined_at"`
+
+	// Role Workspace permission level. Owners manage invitations and membership;
+	// editors can read and change workspace resources; viewers have read-only
+	// access, except that they can spawn mocks from workspace templates and
+	// restart or delete the mocks they spawned themselves.
+	Role WorkspaceRole `json:"role"`
+	User WorkspaceUser `json:"user"`
+
+	// WorkspaceId Example: 01hworkspaceid
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// WorkspaceMemberListResponse defines model for WorkspaceMemberListResponse.
+type WorkspaceMemberListResponse struct {
+	Items []WorkspaceMember `json:"items"`
+}
+
+// WorkspaceMemberRoleUpdateRequest defines model for WorkspaceMemberRoleUpdateRequest.
+type WorkspaceMemberRoleUpdateRequest struct {
+	// Role Owners remain owners; this operation assigns editor or viewer access.
+	Role WorkspaceMemberRoleUpdateRequestRole `json:"role"`
+}
+
+// WorkspaceMemberRoleUpdateRequestRole Owners remain owners; this operation assigns editor or viewer access.
+type WorkspaceMemberRoleUpdateRequestRole string
+
+// WorkspaceRole Workspace permission level. Owners manage invitations and membership;
+// editors can read and change workspace resources; viewers have read-only
+// access, except that they can spawn mocks from workspace templates and
+// restart or delete the mocks they spawned themselves.
+type WorkspaceRole string
+
+// WorkspaceUser defines model for WorkspaceUser.
+type WorkspaceUser struct {
+	// DisplayName Example: Ada Lovelace
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// Id Example: 42
+	Id int64 `json:"id"`
+}
+
+// ContractIdPath Example: 01hcontractid
+type ContractIdPath = string
+
+// ContractPatchIdPath Example: 01hcontractpatchid
+type ContractPatchIdPath = string
+
 // CrossDomainMainDomain Example: api.example.com
 type CrossDomainMainDomain = string
 
@@ -1137,6 +2110,9 @@ type MockId = string
 
 // OpenAPIFormat Example: json
 type OpenAPIFormat = string
+
+// RedactSecrets Example: true
+type RedactSecrets = bool
 
 // ReplaceLinks Example: false
 type ReplaceLinks = bool
@@ -1159,6 +2135,21 @@ type TemplateRevisionVersion = int
 // TtlSeconds Example: 86400
 type TtlSeconds = int
 
+// WorkspaceIdPath Example: 01hworkspaceid
+type WorkspaceIdPath = string
+
+// WorkspaceIdQuery Example: 01hworkspaceid
+type WorkspaceIdQuery = string
+
+// WorkspaceInvitationIdPath Example: 01hinvitationid
+type WorkspaceInvitationIdPath = string
+
+// WorkspaceInvitationTokenPath defines model for WorkspaceInvitationTokenPath.
+type WorkspaceInvitationTokenPath = string
+
+// WorkspaceUserIdPath Example: 42
+type WorkspaceUserIdPath = int64
+
 // BadRequest Standard API error envelope.
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
@@ -1179,6 +2170,11 @@ type Forbidden = ErrorResponse
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type InternalError = ErrorResponse
 
+// InvitationGone Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type InvitationGone = ErrorResponse
+
 // NotFound Standard API error envelope.
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
@@ -1188,6 +2184,11 @@ type NotFound = ErrorResponse
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type PayloadTooLarge = ErrorResponse
+
+// TooManyRequests Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type TooManyRequests = ErrorResponse
 
 // Unauthorized Standard API error envelope.
 //
@@ -1213,6 +2214,9 @@ type ValidateHarFileMultipartBody struct {
 
 // ListMocksParams defines parameters for ListMocks.
 type ListMocksParams struct {
+	// WorkspaceId Workspace scope. Omit to create or list personal resources.
+	WorkspaceId *WorkspaceIdQuery `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// Limit Maximum number of mocks to return.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -1227,6 +2231,9 @@ type CreateMockRawJSONBody struct {
 
 // CreateMockRawParams defines parameters for CreateMockRaw.
 type CreateMockRawParams struct {
+	// WorkspaceId Workspace scope. Omit to create or list personal resources.
+	WorkspaceId *WorkspaceIdQuery `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// TtlSeconds Time-to-live in seconds before the mock expires.
 	TtlSeconds TtlSeconds `form:"ttl_seconds" json:"ttl_seconds"`
 
@@ -1241,6 +2248,9 @@ type CreateMockRawParams struct {
 
 	// CrossDomainMainDomain Enable cross-domain mode and choose which HAR host becomes the parent mock.
 	CrossDomainMainDomain *CrossDomainMainDomain `form:"cross_domain_main_domain,omitempty" json:"cross_domain_main_domain,omitempty"`
+
+	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
+	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
 }
 
 // CreateMockFileMultipartBody defines parameters for CreateMockFile.
@@ -1256,6 +2266,9 @@ type CreateMockFileMultipartBody struct {
 
 // CreateMockFileParams defines parameters for CreateMockFile.
 type CreateMockFileParams struct {
+	// WorkspaceId Workspace scope. Omit to create or list personal resources.
+	WorkspaceId *WorkspaceIdQuery `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// TtlSeconds Time-to-live in seconds before the mock expires.
 	TtlSeconds TtlSeconds `form:"ttl_seconds" json:"ttl_seconds"`
 
@@ -1270,6 +2283,9 @@ type CreateMockFileParams struct {
 
 	// CrossDomainMainDomain Enable cross-domain mode and choose which HAR host becomes the parent mock.
 	CrossDomainMainDomain *CrossDomainMainDomain `form:"cross_domain_main_domain,omitempty" json:"cross_domain_main_domain,omitempty"`
+
+	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
+	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
 }
 
 // GetMockStatsParams defines parameters for GetMockStats.
@@ -1292,7 +2308,9 @@ type ListServiceTokensParams struct {
 
 // ListTemplatesParams defines parameters for ListTemplates.
 type ListTemplatesParams struct {
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+	// WorkspaceId Workspace scope. Omit to create or list personal resources.
+	WorkspaceId *WorkspaceIdQuery `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+	Limit       *int              `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // CreateTemplateFileMultipartBody defines parameters for CreateTemplateFile.
@@ -1302,7 +2320,18 @@ type CreateTemplateFileMultipartBody struct {
 	DefaultTtlSeconds       *int               `json:"default_ttl_seconds,omitempty"`
 	Description             *string            `json:"description,omitempty"`
 	File                    openapi_types.File `json:"file"`
-	Name                    string             `json:"name"`
+
+	// MatchingRules Optional per-entry request matching customization.
+	//
+	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
+	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+	Name          string         `json:"name"`
+
+	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
+	RedactSecrets *bool `json:"redact_secrets,omitempty"`
+
+	// WorkspaceId Workspace receiving the template; omit for a personal template.
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
 // GetTemplateOpenAPIParams defines parameters for GetTemplateOpenAPI.
@@ -1317,11 +2346,33 @@ type UploadTemplateRevisionJSONBody struct {
 	//
 	// Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
 	Har HarDocument `json:"har"`
+
+	// MatchingRules Rules applied during normalization and stored with this
+	// revision. Mocks spawned from this revision use these rules.
+	// Entry indexes refer to the HAR entries. An index that does not
+	// exist in the HAR returns `400 bad_request`. Omitting
+	// `matching_rules` creates a revision with no rules, even if the
+	// previous revision had rules.
+	//
+	//
+	// Example: {"ignore":{"0":{"query_parameters":["timestamp"]}}}
+	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+
+	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
+	RedactSecrets *bool `json:"redact_secrets,omitempty"`
 }
 
 // UploadTemplateRevisionFileMultipartBody defines parameters for UploadTemplateRevisionFile.
 type UploadTemplateRevisionFileMultipartBody struct {
 	File openapi_types.File `json:"file"`
+
+	// MatchingRules Optional per-entry request matching customization.
+	//
+	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
+	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+
+	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
+	RedactSecrets *bool `json:"redact_secrets,omitempty"`
 }
 
 // GetTemplateRevisionOpenAPIParams defines parameters for GetTemplateRevisionOpenAPI.
@@ -1343,6 +2394,18 @@ type CreateManagementUserJSONBody struct {
 	Email openapi_types.Email `json:"email"`
 }
 
+// ImportWorkspaceContractMultipartBody defines parameters for ImportWorkspaceContract.
+type ImportWorkspaceContractMultipartBody struct {
+	// File OpenAPI YAML/JSON document or Postman collection JSON.
+	File openapi_types.File `json:"file"`
+
+	// Format Source format detected and normalized during import.
+	Format ContractImportFormat `json:"format"`
+
+	// Name Example: Payments API
+	Name string `json:"name"`
+}
+
 // AuthCliGoogleExchangeJSONRequestBody defines body for AuthCliGoogleExchange for application/json ContentType.
 type AuthCliGoogleExchangeJSONRequestBody = CliGoogleExchangeRequest
 
@@ -1362,6 +2425,15 @@ type AuthRegistrationResendJSONRequestBody = RegistrationResendRequest
 
 // AuthRegistrationStartJSONRequestBody defines body for AuthRegistrationStart for application/json ContentType.
 type AuthRegistrationStartJSONRequestBody = RegistrationStartRequest
+
+// ProposeContractPatchJSONRequestBody defines body for ProposeContractPatch for application/json ContentType.
+type ProposeContractPatchJSONRequestBody = ContractPatchCreateRequest
+
+// ReviewContractPatchJSONRequestBody defines body for ReviewContractPatch for application/json ContentType.
+type ReviewContractPatchJSONRequestBody = ContractPatchReviewRequest
+
+// ApplyContractPatchJSONRequestBody defines body for ApplyContractPatch for application/json ContentType.
+type ApplyContractPatchJSONRequestBody = ContractPatchApplyRequest
 
 // ValidateHarRawJSONRequestBody defines body for ValidateHarRaw for application/json ContentType.
 type ValidateHarRawJSONRequestBody = HarDocument
@@ -1401,6 +2473,18 @@ type UploadTemplateRevisionFileMultipartRequestBody UploadTemplateRevisionFileMu
 
 // CreateManagementUserJSONRequestBody defines body for CreateManagementUser for application/json ContentType.
 type CreateManagementUserJSONRequestBody CreateManagementUserJSONBody
+
+// CreateWorkspaceJSONRequestBody defines body for CreateWorkspace for application/json ContentType.
+type CreateWorkspaceJSONRequestBody = WorkspaceCreateRequest
+
+// ImportWorkspaceContractMultipartRequestBody defines body for ImportWorkspaceContract for multipart/form-data ContentType.
+type ImportWorkspaceContractMultipartRequestBody ImportWorkspaceContractMultipartBody
+
+// CreateWorkspaceInvitationJSONRequestBody defines body for CreateWorkspaceInvitation for application/json ContentType.
+type CreateWorkspaceInvitationJSONRequestBody = WorkspaceInvitationCreateRequest
+
+// UpdateWorkspaceMemberRoleJSONRequestBody defines body for UpdateWorkspaceMemberRole for application/json ContentType.
+type UpdateWorkspaceMemberRoleJSONRequestBody = WorkspaceMemberRoleUpdateRequest
 
 // Getter for additional properties for HarDocument. Returns the specified
 // element and whether it was found
@@ -1780,6 +2864,82 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/auth/registration/start (the `AuthRegistrationStart` operationId).
 	AuthRegistrationStart(ctx context.Context, body AuthRegistrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetContract Get the current contract
+	//
+	// Returns the normalized current OpenAPI document and version metadata.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
+	GetContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposeContractPatchWithBody Propose a contract patch from one HAR entry
+	//
+	// Infers a path, parameters, request schema, and response schema from a HAR
+	// document containing exactly one entry. The proposal is compared with the
+	// current contract and classified with the same oasdiff-compatible breaking
+	// rules used by Mocklet CI. No contract content changes until it is applied.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+	ProposeContractPatchWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposeContractPatch Propose a contract patch from one HAR entry
+	//
+	// Infers a path, parameters, request schema, and response schema from a HAR
+	// document containing exactly one entry. The proposal is compared with the
+	// current contract and classified with the same oasdiff-compatible breaking
+	// rules used by Mocklet CI. No contract content changes until it is applied.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+	ProposeContractPatch(ctx context.Context, contractId ContractIdPath, body ProposeContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetContractPatch Get a contract patch proposal
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
+	GetContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReviewContractPatchWithBody Review individual contract patch changes
+	//
+	// Owners and editors can accept or reject each proposed change independently.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+	ReviewContractPatchWithBody(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReviewContractPatch Review individual contract patch changes
+	//
+	// Owners and editors can accept or reject each proposed change independently.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+	ReviewContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ReviewContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApplyContractPatchWithBody Apply accepted contract patch changes
+	//
+	// Applies accepted changes as one new immutable contract version. At least
+	// one change must be accepted and every change must have a review decision.
+	// The base-version precondition prevents overwriting concurrent edits.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+	ApplyContractPatchWithBody(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApplyContractPatch Apply accepted contract patch changes
+	//
+	// Applies accepted changes as one new immutable contract version. At least
+	// one change must be accepted and every change must have a review decision.
+	// The base-version precondition prevents overwriting concurrent edits.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+	ApplyContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ValidateHarRawWithBody Validate a HAR payload (raw JSON)
 	//
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -1813,9 +2973,34 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/har/validate-file (the `ValidateHarFile` operationId).
 	ValidateHarFileWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListMocks List mocks for the authenticated user
+	// ListMyWorkspaceInvitations List invitations addressed to the current user
 	//
-	// Returns active and expired mocks owned by the authenticated user.
+	// Returns pending, unexpired invitations whose email matches the
+	// authenticated user's email, newest first. This lets a person join
+	// without the emailed link.
+	//
+	// Corresponds with GET /api/v1/me/workspace-invitations (the `ListMyWorkspaceInvitations` operationId).
+	ListMyWorkspaceInvitations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptMyWorkspaceInvitation Accept an incoming workspace invitation
+	//
+	// Accepts a pending invitation listed by `listMyWorkspaceInvitations`.
+	// Error codes match the token-based accept operation.
+	//
+	// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/accept (the `AcceptMyWorkspaceInvitation` operationId).
+	AcceptMyWorkspaceInvitation(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeclineMyWorkspaceInvitation Decline an incoming workspace invitation
+	//
+	// Declines a pending invitation listed by `listMyWorkspaceInvitations`.
+	//
+	// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/decline (the `DeclineMyWorkspaceInvitation` operationId).
+	DeclineMyWorkspaceInvitation(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListMocks List accessible mocks
+	//
+	// Returns active and expired personal mocks or, when `workspace_id` is
+	// provided, mocks visible through workspace membership.
 	// Results include per-user aggregate counters for mock and request usage.
 	// Use `limit` to cap returned items for dashboard pagination.
 	//
@@ -1827,7 +3012,8 @@ type ClientInterface interface {
 	// Creates a new mock from a HAR document.
 	// The HAR can be sent as raw JSON or wrapped with matching rules for
 	// advanced filtering. The mock is immediately available at the returned
-	// `base_url` and supports TTL and optional link replacement.
+	// `base_url` and supports TTL and optional link replacement. Creating a
+	// workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -1839,7 +3025,8 @@ type ClientInterface interface {
 	// Creates a new mock from a HAR document.
 	// The HAR can be sent as raw JSON or wrapped with matching rules for
 	// advanced filtering. The mock is immediately available at the returned
-	// `base_url` and supports TTL and optional link replacement.
+	// `base_url` and supports TTL and optional link replacement. Creating a
+	// workspace mock requires the owner or editor role.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -1852,6 +3039,7 @@ type ClientInterface interface {
 	// This endpoint is useful when large payloads are easier to send as files,
 	// and it supports optional per-entry matching rules in the same form body.
 	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// Creating a workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -1860,7 +3048,9 @@ type ClientInterface interface {
 
 	// DeleteMock Delete a mock
 	//
-	// Soft-deletes a mock owned by the authenticated user.
+	// Soft-deletes a personal mock owned by the authenticated user. Workspace
+	// mocks can be deleted by workspace owners and editors; viewers can delete
+	// only the mocks they created.
 	// When the target mock is a parent in a cross-domain group, its child
 	// mocks are soft-deleted as part of the same operation.
 	// Deleted mocks stop serving runtime traffic and no longer appear in active
@@ -1871,14 +3061,29 @@ type ClientInterface interface {
 
 	// GetMock Get one mock by id
 	//
-	// Returns full `MockSummary` for a single mock owned by the authenticated user.
+	// Returns full `MockSummary` for a personal mock owned by the authenticated
+	// user or a workspace mock visible to any workspace member.
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMock(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetReplayManifest Get the browser replay manifest of a mock group
+	//
+	// Returns the routing map the browser extension uses to decide which page
+	// requests go to the replay runtime. Available only for mocks spawned in
+	// `browser_replay` mode; any mock of the group may be addressed, the
+	// manifest always describes the whole group. The response does not change
+	// for a group except `generation`. Replay requests themselves follow the
+	// wire protocol in `docs/browser-replay-wire-protocol.md`.
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/replay-manifest (the `GetReplayManifest` operationId).
+	GetReplayManifest(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RestartMock Restart a mock (reset sequences)
 	//
-	// Resets runtime sequence state for the specified mock.
+	// Resets runtime sequence state for the specified mock. Workspace mocks can
+	// be restarted by owners and editors; viewers can restart only the mocks
+	// they created.
 	// Use this endpoint when deterministic replay is needed from the first
 	// recorded response variant after test setup or environment reset.
 	//
@@ -1893,6 +3098,15 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id}/stats (the `GetMockStats` operationId).
 	GetMockStats(ctx context.Context, mockId MockId, params *GetMockStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMockUnmatchedRequest Get a stored unmatched request
+	//
+	// Returns the stored runtime request and field-level differences from the
+	// closest endpoint. Returns `404` if the request is missing, was trimmed,
+	// belongs to another mock, or the mock was deleted.
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
+	GetMockUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceUsers List service users
 	//
@@ -1962,12 +3176,16 @@ type ClientInterface interface {
 	// Corresponds with DELETE /api/v1/service-users/{service_user_id}/tokens/{token_id} (the `RevokeServiceToken` operationId).
 	RevokeServiceToken(ctx context.Context, serviceUserId ServiceUserId, tokenId ServiceTokenId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListTemplates List templates
+	// ListTemplates List accessible templates
+	//
+	// Returns personal templates or templates visible through the selected workspace membership.
 	//
 	// Corresponds with GET /api/v1/templates (the `ListTemplates` operationId).
 	ListTemplates(ctx context.Context, params *ListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateTemplateWithBody Create template from HAR JSON
+	//
+	// Creating a workspace template requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -1976,12 +3194,18 @@ type ClientInterface interface {
 
 	// CreateTemplate Create template from HAR JSON
 	//
+	// Creating a workspace template requires the owner or editor role.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
 	CreateTemplate(ctx context.Context, body CreateTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateTemplateFileWithBody Create template from HAR file
+	//
+	// Creating a workspace template requires the owner or editor role.
+	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// The rules have the same semantics as `matching_rules` in `TemplateCreateRequest`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2022,7 +3246,19 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/templates/{template_id}/har (the `DownloadTemplateHar` operationId).
 	DownloadTemplateHar(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetTemplateMatchingRules Get matching rules for the current template revision
+	//
+	// Returns the matching rules stored with the current revision. A revision
+	// with no rules returns `{"ignore": {}}`.
+	//
+	// Corresponds with GET /api/v1/templates/{template_id}/matching-rules (the `GetTemplateMatchingRules` operationId).
+	GetTemplateMatchingRules(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SpawnMockFromTemplateWithBody Spawn mock from template
+	//
+	// Creates a mock from the template's current revision. For a workspace
+	// template every member can spawn, viewers included; the mock belongs to
+	// the workspace and records the caller as its creator.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2030,6 +3266,10 @@ type ClientInterface interface {
 	SpawnMockFromTemplateWithBody(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SpawnMockFromTemplate Spawn mock from template
+	//
+	// Creates a mock from the template's current revision. For a workspace
+	// template every member can spawn, viewers included; the mock belongs to
+	// the workspace and records the caller as its creator.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2067,6 +3307,11 @@ type ClientInterface interface {
 
 	// UploadTemplateRevisionFileWithBody Upload a new template revision from HAR file
 	//
+	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// The rules have the same semantics as the JSON revision upload. Omitting
+	// `matching_rules` creates a revision with no rules, even if the previous
+	// revision had rules.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/templates/{template_id}/revisions/file (the `UploadTemplateRevisionFile` operationId).
@@ -2098,6 +3343,178 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/v1/users (the `CreateManagementUser` operationId).
 	CreateManagementUser(ctx context.Context, body CreateManagementUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewWorkspaceInvitation Preview a workspace invitation
+	//
+	// Anonymous preview for the join page behind an invitation link. The
+	// token is the credential, so no authentication is needed. The invited
+	// address is returned masked. Unknown tokens, including tokens replaced
+	// by resend or a new link, return not found.
+	//
+	// Corresponds with GET /api/v1/workspace-invitations/{invitation_token} (the `PreviewWorkspaceInvitation` operationId).
+	PreviewWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptWorkspaceInvitation Accept a workspace invitation
+	//
+	// Accepts a pending invitation only when it targets the authenticated
+	// user's email. Error codes: `invitation_wrong_account` (403, signed in
+	// with another email), `already_member` (409), `invitation_already_used`
+	// (409, accepted or declined before), `invitation_expired` and
+	// `invitation_revoked` (410).
+	//
+	// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/accept (the `AcceptWorkspaceInvitation` operationId).
+	AcceptWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeclineWorkspaceInvitation Decline a workspace invitation by link
+	//
+	// Declines a pending invitation that targets the authenticated user's
+	// email. Error codes match the accept operation.
+	//
+	// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/decline (the `DeclineWorkspaceInvitation` operationId).
+	DeclineWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorkspaces List workspaces available to the current user
+	//
+	// Returns every workspace where the authenticated human user is a member.
+	//
+	// Corresponds with GET /api/v1/workspaces (the `ListWorkspaces` operationId).
+	ListWorkspaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWorkspaceWithBody Create a workspace
+	//
+	// Creates a workspace and assigns the authenticated human user the owner role.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+	CreateWorkspaceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWorkspace Create a workspace
+	//
+	// Creates a workspace and assigns the authenticated human user the owner role.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+	CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorkspaceContracts List workspace contracts
+	//
+	// Every workspace member can inspect contracts and their current versions.
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/contracts (the `ListWorkspaceContracts` operationId).
+	ListWorkspaceContracts(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ImportWorkspaceContractWithBody Import a contract into a workspace
+	//
+	// Imports an OpenAPI document or Postman collection as the first immutable
+	// contract version. The workspace owner and editors can import contracts.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/contracts (the `ImportWorkspaceContract` operationId).
+	ImportWorkspaceContractWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorkspaceInvitations List pending workspace invitations
+	//
+	// Owners can inspect invitations that were neither accepted, declined nor
+	// revoked. Expired invitations stay listed with `status: expired` so the
+	// owner can resend or revoke them.
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/invitations (the `ListWorkspaceInvitations` operationId).
+	ListWorkspaceInvitations(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWorkspaceInvitationWithBody Invite a person to a workspace
+	//
+	// Owners can invite any email address as an editor or viewer. The address
+	// does not need a Mocklet account: the invitee can sign up with it and
+	// accept afterwards. Mocklet emails a join link to the address; the
+	// response also carries the raw `token` and `invite_url` once.
+	// The response does not reveal whether the address is registered.
+	// Returns conflict when the address belongs to a workspace member or
+	// already has a pending invitation.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+	CreateWorkspaceInvitationWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWorkspaceInvitation Invite a person to a workspace
+	//
+	// Owners can invite any email address as an editor or viewer. The address
+	// does not need a Mocklet account: the invitee can sign up with it and
+	// accept afterwards. Mocklet emails a join link to the address; the
+	// response also carries the raw `token` and `invite_url` once.
+	// The response does not reveal whether the address is registered.
+	// Returns conflict when the address belongs to a workspace member or
+	// already has a pending invitation.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+	CreateWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, body CreateWorkspaceInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeWorkspaceInvitation Revoke a workspace invitation
+	//
+	// Owners can revoke a pending or expired invitation. Its link stops
+	// working at once. Revoking an invitation that was already accepted,
+	// declined or revoked returns conflict.
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/invitations/{invitation_id} (the `RevokeWorkspaceInvitation` operationId).
+	RevokeWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IssueWorkspaceInvitationLink Issue a new invitation link without email
+	//
+	// Owners can get a join link to share themselves. Mocklet stores only a
+	// hash of each token, so this issues a new token and restarts the expiry
+	// period without sending email; the previous link, including the one in
+	// the email, stops working. The response carries the new `token` and
+	// `invite_url` once.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/link (the `IssueWorkspaceInvitationLink` operationId).
+	IssueWorkspaceInvitationLink(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResendWorkspaceInvitation Resend a workspace invitation
+	//
+	// Owners can resend a pending or expired invitation. Mocklet issues a new
+	// token, restarts the expiry period and emails the new link; the previous
+	// link stops working. The response carries the new `token` and
+	// `invite_url` once. Resending too often returns 429.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend (the `ResendWorkspaceInvitation` operationId).
+	ResendWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorkspaceMembers List workspace members
+	//
+	// Available to every member of the workspace, including viewers.
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
+	ListWorkspaceMembers(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveWorkspaceMember Remove a workspace member
+	//
+	// Owners can remove editors or viewers; the owner cannot be removed.
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
+	RemoveWorkspaceMember(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceMemberRoleWithBody Change a workspace member role
+	//
+	// Owners can assign editor or viewer access to another workspace member.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+	UpdateWorkspaceMemberRoleWithBody(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceMemberRole Change a workspace member role
+	//
+	// Owners can assign editor or viewer access to another workspace member.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+	UpdateWorkspaceMemberRole(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HealthCheck Health check
 	//
@@ -2441,6 +3858,162 @@ func (c *Client) AuthRegistrationStart(ctx context.Context, body AuthRegistratio
 	return c.Client.Do(req)
 }
 
+// GetContract Get the current contract
+//
+// Returns the normalized current OpenAPI document and version metadata.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
+func (c *Client) GetContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposeContractPatchWithBody Propose a contract patch from one HAR entry
+//
+// Infers a path, parameters, request schema, and response schema from a HAR
+// document containing exactly one entry. The proposal is compared with the
+// current contract and classified with the same oasdiff-compatible breaking
+// rules used by Mocklet CI. No contract content changes until it is applied.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+func (c *Client) ProposeContractPatchWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposeContractPatchRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposeContractPatch Propose a contract patch from one HAR entry
+//
+// Infers a path, parameters, request schema, and response schema from a HAR
+// document containing exactly one entry. The proposal is compared with the
+// current contract and classified with the same oasdiff-compatible breaking
+// rules used by Mocklet CI. No contract content changes until it is applied.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+func (c *Client) ProposeContractPatch(ctx context.Context, contractId ContractIdPath, body ProposeContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposeContractPatchRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetContractPatch Get a contract patch proposal
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
+func (c *Client) GetContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractPatchRequest(c.Server, contractId, patchId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReviewContractPatchWithBody Review individual contract patch changes
+//
+// Owners and editors can accept or reject each proposed change independently.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+func (c *Client) ReviewContractPatchWithBody(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReviewContractPatchRequestWithBody(c.Server, contractId, patchId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReviewContractPatch Review individual contract patch changes
+//
+// Owners and editors can accept or reject each proposed change independently.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+func (c *Client) ReviewContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ReviewContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReviewContractPatchRequest(c.Server, contractId, patchId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApplyContractPatchWithBody Apply accepted contract patch changes
+//
+// Applies accepted changes as one new immutable contract version. At least
+// one change must be accepted and every change must have a review decision.
+// The base-version precondition prevents overwriting concurrent edits.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+func (c *Client) ApplyContractPatchWithBody(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyContractPatchRequestWithBody(c.Server, contractId, patchId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApplyContractPatch Apply accepted contract patch changes
+//
+// Applies accepted changes as one new immutable contract version. At least
+// one change must be accepted and every change must have a review decision.
+// The base-version precondition prevents overwriting concurrent edits.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+func (c *Client) ApplyContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyContractPatchRequest(c.Server, contractId, patchId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ValidateHarRawWithBody Validate a HAR payload (raw JSON)
 //
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -2504,9 +4077,64 @@ func (c *Client) ValidateHarFileWithBody(ctx context.Context, contentType string
 	return c.Client.Do(req)
 }
 
-// ListMocks List mocks for the authenticated user
+// ListMyWorkspaceInvitations List invitations addressed to the current user
 //
-// Returns active and expired mocks owned by the authenticated user.
+// Returns pending, unexpired invitations whose email matches the
+// authenticated user's email, newest first. This lets a person join
+// without the emailed link.
+//
+// Corresponds with GET /api/v1/me/workspace-invitations (the `ListMyWorkspaceInvitations` operationId).
+func (c *Client) ListMyWorkspaceInvitations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyWorkspaceInvitationsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptMyWorkspaceInvitation Accept an incoming workspace invitation
+//
+// Accepts a pending invitation listed by `listMyWorkspaceInvitations`.
+// Error codes match the token-based accept operation.
+//
+// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/accept (the `AcceptMyWorkspaceInvitation` operationId).
+func (c *Client) AcceptMyWorkspaceInvitation(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptMyWorkspaceInvitationRequest(c.Server, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeclineMyWorkspaceInvitation Decline an incoming workspace invitation
+//
+// Declines a pending invitation listed by `listMyWorkspaceInvitations`.
+//
+// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/decline (the `DeclineMyWorkspaceInvitation` operationId).
+func (c *Client) DeclineMyWorkspaceInvitation(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeclineMyWorkspaceInvitationRequest(c.Server, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListMocks List accessible mocks
+//
+// Returns active and expired personal mocks or, when `workspace_id` is
+// provided, mocks visible through workspace membership.
 // Results include per-user aggregate counters for mock and request usage.
 // Use `limit` to cap returned items for dashboard pagination.
 //
@@ -2528,7 +4156,8 @@ func (c *Client) ListMocks(ctx context.Context, params *ListMocksParams, reqEdit
 // Creates a new mock from a HAR document.
 // The HAR can be sent as raw JSON or wrapped with matching rules for
 // advanced filtering. The mock is immediately available at the returned
-// `base_url` and supports TTL and optional link replacement.
+// `base_url` and supports TTL and optional link replacement. Creating a
+// workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2550,7 +4179,8 @@ func (c *Client) CreateMockRawWithBody(ctx context.Context, params *CreateMockRa
 // Creates a new mock from a HAR document.
 // The HAR can be sent as raw JSON or wrapped with matching rules for
 // advanced filtering. The mock is immediately available at the returned
-// `base_url` and supports TTL and optional link replacement.
+// `base_url` and supports TTL and optional link replacement. Creating a
+// workspace mock requires the owner or editor role.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2573,6 +4203,7 @@ func (c *Client) CreateMockRaw(ctx context.Context, params *CreateMockRawParams,
 // This endpoint is useful when large payloads are easier to send as files,
 // and it supports optional per-entry matching rules in the same form body.
 // When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// Creating a workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2591,7 +4222,9 @@ func (c *Client) CreateMockFileWithBody(ctx context.Context, params *CreateMockF
 
 // DeleteMock Delete a mock
 //
-// Soft-deletes a mock owned by the authenticated user.
+// Soft-deletes a personal mock owned by the authenticated user. Workspace
+// mocks can be deleted by workspace owners and editors; viewers can delete
+// only the mocks they created.
 // When the target mock is a parent in a cross-domain group, its child
 // mocks are soft-deleted as part of the same operation.
 // Deleted mocks stop serving runtime traffic and no longer appear in active
@@ -2612,7 +4245,8 @@ func (c *Client) DeleteMock(ctx context.Context, mockId MockId, reqEditors ...Re
 
 // GetMock Get one mock by id
 //
-// Returns full `MockSummary` for a single mock owned by the authenticated user.
+// Returns full `MockSummary` for a personal mock owned by the authenticated
+// user or a workspace mock visible to any workspace member.
 //
 // Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 func (c *Client) GetMock(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2627,9 +4261,33 @@ func (c *Client) GetMock(ctx context.Context, mockId MockId, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
+// GetReplayManifest Get the browser replay manifest of a mock group
+//
+// Returns the routing map the browser extension uses to decide which page
+// requests go to the replay runtime. Available only for mocks spawned in
+// `browser_replay` mode; any mock of the group may be addressed, the
+// manifest always describes the whole group. The response does not change
+// for a group except `generation`. Replay requests themselves follow the
+// wire protocol in `docs/browser-replay-wire-protocol.md`.
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/replay-manifest (the `GetReplayManifest` operationId).
+func (c *Client) GetReplayManifest(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReplayManifestRequest(c.Server, mockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RestartMock Restart a mock (reset sequences)
 //
-// Resets runtime sequence state for the specified mock.
+// Resets runtime sequence state for the specified mock. Workspace mocks can
+// be restarted by owners and editors; viewers can restart only the mocks
+// they created.
 // Use this endpoint when deterministic replay is needed from the first
 // recorded response variant after test setup or environment reset.
 //
@@ -2655,6 +4313,25 @@ func (c *Client) RestartMock(ctx context.Context, mockId MockId, reqEditors ...R
 // Corresponds with GET /api/v1/mocks/{mock_id}/stats (the `GetMockStats` operationId).
 func (c *Client) GetMockStats(ctx context.Context, mockId MockId, params *GetMockStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMockStatsRequest(c.Server, mockId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMockUnmatchedRequest Get a stored unmatched request
+//
+// Returns the stored runtime request and field-level differences from the
+// closest endpoint. Returns `404` if the request is missing, was trimmed,
+// belongs to another mock, or the mock was deleted.
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
+func (c *Client) GetMockUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMockUnmatchedRequestRequest(c.Server, mockId, unmatchedId)
 	if err != nil {
 		return nil, err
 	}
@@ -2803,7 +4480,9 @@ func (c *Client) RevokeServiceToken(ctx context.Context, serviceUserId ServiceUs
 	return c.Client.Do(req)
 }
 
-// ListTemplates List templates
+// ListTemplates List accessible templates
+//
+// Returns personal templates or templates visible through the selected workspace membership.
 //
 // Corresponds with GET /api/v1/templates (the `ListTemplates` operationId).
 func (c *Client) ListTemplates(ctx context.Context, params *ListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2819,6 +4498,8 @@ func (c *Client) ListTemplates(ctx context.Context, params *ListTemplatesParams,
 }
 
 // CreateTemplateWithBody Create template from HAR JSON
+//
+// Creating a workspace template requires the owner or editor role.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2837,6 +4518,8 @@ func (c *Client) CreateTemplateWithBody(ctx context.Context, contentType string,
 
 // CreateTemplate Create template from HAR JSON
 //
+// Creating a workspace template requires the owner or editor role.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
@@ -2853,6 +4536,10 @@ func (c *Client) CreateTemplate(ctx context.Context, body CreateTemplateJSONRequ
 }
 
 // CreateTemplateFileWithBody Create template from HAR file
+//
+// Creating a workspace template requires the owner or editor role.
+// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// The rules have the same semantics as `matching_rules` in `TemplateCreateRequest`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2963,7 +4650,29 @@ func (c *Client) DownloadTemplateHar(ctx context.Context, templateId TemplateId,
 	return c.Client.Do(req)
 }
 
+// GetTemplateMatchingRules Get matching rules for the current template revision
+//
+// Returns the matching rules stored with the current revision. A revision
+// with no rules returns `{"ignore": {}}`.
+//
+// Corresponds with GET /api/v1/templates/{template_id}/matching-rules (the `GetTemplateMatchingRules` operationId).
+func (c *Client) GetTemplateMatchingRules(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTemplateMatchingRulesRequest(c.Server, templateId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SpawnMockFromTemplateWithBody Spawn mock from template
+//
+// Creates a mock from the template's current revision. For a workspace
+// template every member can spawn, viewers included; the mock belongs to
+// the workspace and records the caller as its creator.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2981,6 +4690,10 @@ func (c *Client) SpawnMockFromTemplateWithBody(ctx context.Context, templateId T
 }
 
 // SpawnMockFromTemplate Spawn mock from template
+//
+// Creates a mock from the template's current revision. For a workspace
+// template every member can spawn, viewers included; the mock belongs to
+// the workspace and records the caller as its creator.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3078,6 +4791,11 @@ func (c *Client) UploadTemplateRevision(ctx context.Context, templateId Template
 
 // UploadTemplateRevisionFileWithBody Upload a new template revision from HAR file
 //
+// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// The rules have the same semantics as the JSON revision upload. Omitting
+// `matching_rules` creates a revision with no rules, even if the previous
+// revision had rules.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/templates/{template_id}/revisions/file (the `UploadTemplateRevisionFile` operationId).
@@ -3140,6 +4858,358 @@ func (c *Client) CreateManagementUserWithBody(ctx context.Context, contentType s
 // Corresponds with POST /api/v1/users (the `CreateManagementUser` operationId).
 func (c *Client) CreateManagementUser(ctx context.Context, body CreateManagementUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateManagementUserRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewWorkspaceInvitation Preview a workspace invitation
+//
+// Anonymous preview for the join page behind an invitation link. The
+// token is the credential, so no authentication is needed. The invited
+// address is returned masked. Unknown tokens, including tokens replaced
+// by resend or a new link, return not found.
+//
+// Corresponds with GET /api/v1/workspace-invitations/{invitation_token} (the `PreviewWorkspaceInvitation` operationId).
+func (c *Client) PreviewWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewWorkspaceInvitationRequest(c.Server, invitationToken)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptWorkspaceInvitation Accept a workspace invitation
+//
+// Accepts a pending invitation only when it targets the authenticated
+// user's email. Error codes: `invitation_wrong_account` (403, signed in
+// with another email), `already_member` (409), `invitation_already_used`
+// (409, accepted or declined before), `invitation_expired` and
+// `invitation_revoked` (410).
+//
+// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/accept (the `AcceptWorkspaceInvitation` operationId).
+func (c *Client) AcceptWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptWorkspaceInvitationRequest(c.Server, invitationToken)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeclineWorkspaceInvitation Decline a workspace invitation by link
+//
+// Declines a pending invitation that targets the authenticated user's
+// email. Error codes match the accept operation.
+//
+// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/decline (the `DeclineWorkspaceInvitation` operationId).
+func (c *Client) DeclineWorkspaceInvitation(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeclineWorkspaceInvitationRequest(c.Server, invitationToken)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorkspaces List workspaces available to the current user
+//
+// Returns every workspace where the authenticated human user is a member.
+//
+// Corresponds with GET /api/v1/workspaces (the `ListWorkspaces` operationId).
+func (c *Client) ListWorkspaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkspacesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWorkspaceWithBody Create a workspace
+//
+// Creates a workspace and assigns the authenticated human user the owner role.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+func (c *Client) CreateWorkspaceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkspaceRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWorkspace Create a workspace
+//
+// Creates a workspace and assigns the authenticated human user the owner role.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+func (c *Client) CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkspaceRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorkspaceContracts List workspace contracts
+//
+// Every workspace member can inspect contracts and their current versions.
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/contracts (the `ListWorkspaceContracts` operationId).
+func (c *Client) ListWorkspaceContracts(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkspaceContractsRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ImportWorkspaceContractWithBody Import a contract into a workspace
+//
+// Imports an OpenAPI document or Postman collection as the first immutable
+// contract version. The workspace owner and editors can import contracts.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/contracts (the `ImportWorkspaceContract` operationId).
+func (c *Client) ImportWorkspaceContractWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportWorkspaceContractRequestWithBody(c.Server, workspaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorkspaceInvitations List pending workspace invitations
+//
+// Owners can inspect invitations that were neither accepted, declined nor
+// revoked. Expired invitations stay listed with `status: expired` so the
+// owner can resend or revoke them.
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/invitations (the `ListWorkspaceInvitations` operationId).
+func (c *Client) ListWorkspaceInvitations(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkspaceInvitationsRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWorkspaceInvitationWithBody Invite a person to a workspace
+//
+// Owners can invite any email address as an editor or viewer. The address
+// does not need a Mocklet account: the invitee can sign up with it and
+// accept afterwards. Mocklet emails a join link to the address; the
+// response also carries the raw `token` and `invite_url` once.
+// The response does not reveal whether the address is registered.
+// Returns conflict when the address belongs to a workspace member or
+// already has a pending invitation.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+func (c *Client) CreateWorkspaceInvitationWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkspaceInvitationRequestWithBody(c.Server, workspaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWorkspaceInvitation Invite a person to a workspace
+//
+// Owners can invite any email address as an editor or viewer. The address
+// does not need a Mocklet account: the invitee can sign up with it and
+// accept afterwards. Mocklet emails a join link to the address; the
+// response also carries the raw `token` and `invite_url` once.
+// The response does not reveal whether the address is registered.
+// Returns conflict when the address belongs to a workspace member or
+// already has a pending invitation.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+func (c *Client) CreateWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, body CreateWorkspaceInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkspaceInvitationRequest(c.Server, workspaceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeWorkspaceInvitation Revoke a workspace invitation
+//
+// Owners can revoke a pending or expired invitation. Its link stops
+// working at once. Revoking an invitation that was already accepted,
+// declined or revoked returns conflict.
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/invitations/{invitation_id} (the `RevokeWorkspaceInvitation` operationId).
+func (c *Client) RevokeWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeWorkspaceInvitationRequest(c.Server, workspaceId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IssueWorkspaceInvitationLink Issue a new invitation link without email
+//
+// Owners can get a join link to share themselves. Mocklet stores only a
+// hash of each token, so this issues a new token and restarts the expiry
+// period without sending email; the previous link, including the one in
+// the email, stops working. The response carries the new `token` and
+// `invite_url` once.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/link (the `IssueWorkspaceInvitationLink` operationId).
+func (c *Client) IssueWorkspaceInvitationLink(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueWorkspaceInvitationLinkRequest(c.Server, workspaceId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResendWorkspaceInvitation Resend a workspace invitation
+//
+// Owners can resend a pending or expired invitation. Mocklet issues a new
+// token, restarts the expiry period and emails the new link; the previous
+// link stops working. The response carries the new `token` and
+// `invite_url` once. Resending too often returns 429.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend (the `ResendWorkspaceInvitation` operationId).
+func (c *Client) ResendWorkspaceInvitation(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResendWorkspaceInvitationRequest(c.Server, workspaceId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorkspaceMembers List workspace members
+//
+// Available to every member of the workspace, including viewers.
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
+func (c *Client) ListWorkspaceMembers(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkspaceMembersRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveWorkspaceMember Remove a workspace member
+//
+// Owners can remove editors or viewers; the owner cannot be removed.
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
+func (c *Client) RemoveWorkspaceMember(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveWorkspaceMemberRequest(c.Server, workspaceId, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceMemberRoleWithBody Change a workspace member role
+//
+// Owners can assign editor or viewer access to another workspace member.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+func (c *Client) UpdateWorkspaceMemberRoleWithBody(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceMemberRoleRequestWithBody(c.Server, workspaceId, userId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceMemberRole Change a workspace member role
+//
+// Owners can assign editor or viewer access to another workspace member.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+func (c *Client) UpdateWorkspaceMemberRole(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceMemberRoleRequest(c.Server, workspaceId, userId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3548,6 +5618,236 @@ func NewAuthRegistrationStartRequestWithBody(server string, contentType string, 
 	return req, nil
 }
 
+// NewGetContractRequest constructs an http.Request for the GetContract method
+func NewGetContractRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/contracts/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposeContractPatchRequest calls the generic ProposeContractPatch builder with application/json body
+func NewProposeContractPatchRequest(server string, contractId ContractIdPath, body ProposeContractPatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposeContractPatchRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewProposeContractPatchRequestWithBody constructs an http.Request for the ProposeContractPatch method, with any body, and a specified content type
+func NewProposeContractPatchRequestWithBody(server string, contractId ContractIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/contracts/%s/patches", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetContractPatchRequest constructs an http.Request for the GetContractPatch method
+func NewGetContractPatchRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/contracts/%s/patches/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReviewContractPatchRequest calls the generic ReviewContractPatch builder with application/json body
+func NewReviewContractPatchRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath, body ReviewContractPatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReviewContractPatchRequestWithBody(server, contractId, patchId, "application/json", bodyReader)
+}
+
+// NewReviewContractPatchRequestWithBody constructs an http.Request for the ReviewContractPatch method, with any body, and a specified content type
+func NewReviewContractPatchRequestWithBody(server string, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/contracts/%s/patches/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApplyContractPatchRequest calls the generic ApplyContractPatch builder with application/json body
+func NewApplyContractPatchRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApplyContractPatchRequestWithBody(server, contractId, patchId, "application/json", bodyReader)
+}
+
+// NewApplyContractPatchRequestWithBody constructs an http.Request for the ApplyContractPatch method, with any body, and a specified content type
+func NewApplyContractPatchRequestWithBody(server string, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/contracts/%s/patches/%s/apply", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewValidateHarRawRequest calls the generic ValidateHarRaw builder with application/json body
 func NewValidateHarRawRequest(server string, body ValidateHarRawJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -3617,6 +5917,101 @@ func NewValidateHarFileRequestWithBody(server string, contentType string, body i
 	return req, nil
 }
 
+// NewListMyWorkspaceInvitationsRequest constructs an http.Request for the ListMyWorkspaceInvitations method
+func NewListMyWorkspaceInvitationsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/me/workspace-invitations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptMyWorkspaceInvitationRequest constructs an http.Request for the AcceptMyWorkspaceInvitation method
+func NewAcceptMyWorkspaceInvitationRequest(server string, invitationId WorkspaceInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/me/workspace-invitations/%s/accept", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeclineMyWorkspaceInvitationRequest constructs an http.Request for the DeclineMyWorkspaceInvitation method
+func NewDeclineMyWorkspaceInvitationRequest(server string, invitationId WorkspaceInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/me/workspace-invitations/%s/decline", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListMocksRequest constructs an http.Request for the ListMocks method
 func NewListMocksRequest(server string, params *ListMocksParams) (*http.Request, error) {
 	var err error
@@ -3644,6 +6039,18 @@ func NewListMocksRequest(server string, params *ListMocksParams) (*http.Request,
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Limit != nil {
 
@@ -3722,6 +6129,18 @@ func NewCreateMockRawRequestWithBody(server string, params *CreateMockRawParams,
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ttl_seconds", params.TtlSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -3769,6 +6188,18 @@ func NewCreateMockRawRequestWithBody(server string, params *CreateMockRawParams,
 		if params.CrossDomainMainDomain != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cross_domain_main_domain", *params.CrossDomainMainDomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RedactSecrets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redact_secrets", *params.RedactSecrets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -3822,6 +6253,18 @@ func NewCreateMockFileRequestWithBody(server string, params *CreateMockFileParam
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ttl_seconds", params.TtlSeconds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -3869,6 +6312,18 @@ func NewCreateMockFileRequestWithBody(server string, params *CreateMockFileParam
 		if params.CrossDomainMainDomain != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cross_domain_main_domain", *params.CrossDomainMainDomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RedactSecrets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redact_secrets", *params.RedactSecrets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -3945,6 +6400,40 @@ func NewGetMockRequest(server string, mockId MockId) (*http.Request, error) {
 	}
 
 	operationPath := fmt.Sprintf("/api/v1/mocks/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReplayManifestRequest constructs an http.Request for the GetReplayManifest method
+func NewGetReplayManifestRequest(server string, mockId MockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mocks/%s/replay-manifest", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -4047,6 +6536,47 @@ func NewGetMockStatsRequest(server string, mockId MockId, params *GetMockStatsPa
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMockUnmatchedRequestRequest constructs an http.Request for the GetMockUnmatchedRequest method
+func NewGetMockUnmatchedRequestRequest(server string, mockId MockId, unmatchedId int64) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "unmatched_id", unmatchedId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mocks/%s/unmatched/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -4328,6 +6858,18 @@ func NewListTemplatesRequest(server string, params *ListTemplatesParams) (*http.
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -4589,6 +7131,40 @@ func NewDownloadTemplateHarRequest(server string, templateId TemplateId) (*http.
 	}
 
 	operationPath := fmt.Sprintf("/api/v1/templates/%s/har", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTemplateMatchingRulesRequest constructs an http.Request for the GetTemplateMatchingRules method
+func NewGetTemplateMatchingRulesRequest(server string, templateId TemplateId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/templates/%s/matching-rules", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -4973,6 +7549,578 @@ func NewCreateManagementUserRequestWithBody(server string, contentType string, b
 	return req, nil
 }
 
+// NewPreviewWorkspaceInvitationRequest constructs an http.Request for the PreviewWorkspaceInvitation method
+func NewPreviewWorkspaceInvitationRequest(server string, invitationToken WorkspaceInvitationTokenPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_token", invitationToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspace-invitations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptWorkspaceInvitationRequest constructs an http.Request for the AcceptWorkspaceInvitation method
+func NewAcceptWorkspaceInvitationRequest(server string, invitationToken WorkspaceInvitationTokenPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_token", invitationToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspace-invitations/%s/accept", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeclineWorkspaceInvitationRequest constructs an http.Request for the DeclineWorkspaceInvitation method
+func NewDeclineWorkspaceInvitationRequest(server string, invitationToken WorkspaceInvitationTokenPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_token", invitationToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspace-invitations/%s/decline", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListWorkspacesRequest constructs an http.Request for the ListWorkspaces method
+func NewListWorkspacesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateWorkspaceRequest calls the generic CreateWorkspace builder with application/json body
+func NewCreateWorkspaceRequest(server string, body CreateWorkspaceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWorkspaceRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateWorkspaceRequestWithBody constructs an http.Request for the CreateWorkspace method, with any body, and a specified content type
+func NewCreateWorkspaceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListWorkspaceContractsRequest constructs an http.Request for the ListWorkspaceContracts method
+func NewListWorkspaceContractsRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/contracts", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewImportWorkspaceContractRequestWithBody constructs an http.Request for the ImportWorkspaceContract method, with any body, and a specified content type
+func NewImportWorkspaceContractRequestWithBody(server string, workspaceId WorkspaceIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/contracts", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListWorkspaceInvitationsRequest constructs an http.Request for the ListWorkspaceInvitations method
+func NewListWorkspaceInvitationsRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/invitations", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateWorkspaceInvitationRequest calls the generic CreateWorkspaceInvitation builder with application/json body
+func NewCreateWorkspaceInvitationRequest(server string, workspaceId WorkspaceIdPath, body CreateWorkspaceInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWorkspaceInvitationRequestWithBody(server, workspaceId, "application/json", bodyReader)
+}
+
+// NewCreateWorkspaceInvitationRequestWithBody constructs an http.Request for the CreateWorkspaceInvitation method, with any body, and a specified content type
+func NewCreateWorkspaceInvitationRequestWithBody(server string, workspaceId WorkspaceIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/invitations", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeWorkspaceInvitationRequest constructs an http.Request for the RevokeWorkspaceInvitation method
+func NewRevokeWorkspaceInvitationRequest(server string, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/invitations/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewIssueWorkspaceInvitationLinkRequest constructs an http.Request for the IssueWorkspaceInvitationLink method
+func NewIssueWorkspaceInvitationLinkRequest(server string, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/invitations/%s/link", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResendWorkspaceInvitationRequest constructs an http.Request for the ResendWorkspaceInvitation method
+func NewResendWorkspaceInvitationRequest(server string, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/invitations/%s/resend", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListWorkspaceMembersRequest constructs an http.Request for the ListWorkspaceMembers method
+func NewListWorkspaceMembersRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/members", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRemoveWorkspaceMemberRequest constructs an http.Request for the RemoveWorkspaceMember method
+func NewRemoveWorkspaceMemberRequest(server string, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/members/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWorkspaceMemberRoleRequest calls the generic UpdateWorkspaceMemberRole builder with application/json body
+func NewUpdateWorkspaceMemberRoleRequest(server string, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkspaceMemberRoleRequestWithBody(server, workspaceId, userId, "application/json", bodyReader)
+}
+
+// NewUpdateWorkspaceMemberRoleRequestWithBody constructs an http.Request for the UpdateWorkspaceMemberRole method, with any body, and a specified content type
+func NewUpdateWorkspaceMemberRoleRequestWithBody(server string, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/members/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewHealthCheckRequest constructs an http.Request for the HealthCheck method
 func NewHealthCheckRequest(server string) (*http.Request, error) {
 	var err error
@@ -5226,6 +8374,86 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/auth/registration/start (the `AuthRegistrationStart` operationId).
 	AuthRegistrationStartWithResponse(ctx context.Context, body AuthRegistrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthRegistrationStartWrapper, error)
 
+	// GetContractWithResponse Get the current contract
+	//
+	// Returns the normalized current OpenAPI document and version metadata.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
+	GetContractWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*GetContractWrapper, error)
+
+	// ProposeContractPatchWithBodyWithResponse Propose a contract patch from one HAR entry
+	//
+	// Infers a path, parameters, request schema, and response schema from a HAR
+	// document containing exactly one entry. The proposal is compared with the
+	// current contract and classified with the same oasdiff-compatible breaking
+	// rules used by Mocklet CI. No contract content changes until it is applied.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+	ProposeContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposeContractPatchWrapper, error)
+
+	// ProposeContractPatchWithResponse Propose a contract patch from one HAR entry
+	//
+	// Infers a path, parameters, request schema, and response schema from a HAR
+	// document containing exactly one entry. The proposal is compared with the
+	// current contract and classified with the same oasdiff-compatible breaking
+	// rules used by Mocklet CI. No contract content changes until it is applied.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+	ProposeContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, body ProposeContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposeContractPatchWrapper, error)
+
+	// GetContractPatchWithResponse Get a contract patch proposal
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
+	GetContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*GetContractPatchWrapper, error)
+
+	// ReviewContractPatchWithBodyWithResponse Review individual contract patch changes
+	//
+	// Owners and editors can accept or reject each proposed change independently.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+	ReviewContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReviewContractPatchWrapper, error)
+
+	// ReviewContractPatchWithResponse Review individual contract patch changes
+	//
+	// Owners and editors can accept or reject each proposed change independently.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+	ReviewContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ReviewContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ReviewContractPatchWrapper, error)
+
+	// ApplyContractPatchWithBodyWithResponse Apply accepted contract patch changes
+	//
+	// Applies accepted changes as one new immutable contract version. At least
+	// one change must be accepted and every change must have a review decision.
+	// The base-version precondition prevents overwriting concurrent edits.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+	ApplyContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyContractPatchWrapper, error)
+
+	// ApplyContractPatchWithResponse Apply accepted contract patch changes
+	//
+	// Applies accepted changes as one new immutable contract version. At least
+	// one change must be accepted and every change must have a review decision.
+	// The base-version precondition prevents overwriting concurrent edits.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+	ApplyContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyContractPatchWrapper, error)
+
 	// ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
 	//
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -5259,9 +8487,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/har/validate-file (the `ValidateHarFile` operationId).
 	ValidateHarFileWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateHarFileWrapper, error)
 
-	// ListMocksWithResponse List mocks for the authenticated user
+	// ListMyWorkspaceInvitationsWithResponse List invitations addressed to the current user
 	//
-	// Returns active and expired mocks owned by the authenticated user.
+	// Returns pending, unexpired invitations whose email matches the
+	// authenticated user's email, newest first. This lets a person join
+	// without the emailed link.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/me/workspace-invitations (the `ListMyWorkspaceInvitations` operationId).
+	ListMyWorkspaceInvitationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyWorkspaceInvitationsWrapper, error)
+
+	// AcceptMyWorkspaceInvitationWithResponse Accept an incoming workspace invitation
+	//
+	// Accepts a pending invitation listed by `listMyWorkspaceInvitations`.
+	// Error codes match the token-based accept operation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/accept (the `AcceptMyWorkspaceInvitation` operationId).
+	AcceptMyWorkspaceInvitationWithResponse(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*AcceptMyWorkspaceInvitationWrapper, error)
+
+	// DeclineMyWorkspaceInvitationWithResponse Decline an incoming workspace invitation
+	//
+	// Declines a pending invitation listed by `listMyWorkspaceInvitations`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/decline (the `DeclineMyWorkspaceInvitation` operationId).
+	DeclineMyWorkspaceInvitationWithResponse(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*DeclineMyWorkspaceInvitationWrapper, error)
+
+	// ListMocksWithResponse List accessible mocks
+	//
+	// Returns active and expired personal mocks or, when `workspace_id` is
+	// provided, mocks visible through workspace membership.
 	// Results include per-user aggregate counters for mock and request usage.
 	// Use `limit` to cap returned items for dashboard pagination.
 	//
@@ -5275,7 +8534,8 @@ type ClientWithResponsesInterface interface {
 	// Creates a new mock from a HAR document.
 	// The HAR can be sent as raw JSON or wrapped with matching rules for
 	// advanced filtering. The mock is immediately available at the returned
-	// `base_url` and supports TTL and optional link replacement.
+	// `base_url` and supports TTL and optional link replacement. Creating a
+	// workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5287,7 +8547,8 @@ type ClientWithResponsesInterface interface {
 	// Creates a new mock from a HAR document.
 	// The HAR can be sent as raw JSON or wrapped with matching rules for
 	// advanced filtering. The mock is immediately available at the returned
-	// `base_url` and supports TTL and optional link replacement.
+	// `base_url` and supports TTL and optional link replacement. Creating a
+	// workspace mock requires the owner or editor role.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5300,6 +8561,7 @@ type ClientWithResponsesInterface interface {
 	// This endpoint is useful when large payloads are easier to send as files,
 	// and it supports optional per-entry matching rules in the same form body.
 	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// Creating a workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5308,7 +8570,9 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMockWithResponse Delete a mock
 	//
-	// Soft-deletes a mock owned by the authenticated user.
+	// Soft-deletes a personal mock owned by the authenticated user. Workspace
+	// mocks can be deleted by workspace owners and editors; viewers can delete
+	// only the mocks they created.
 	// When the target mock is a parent in a cross-domain group, its child
 	// mocks are soft-deleted as part of the same operation.
 	// Deleted mocks stop serving runtime traffic and no longer appear in active
@@ -5321,16 +8585,33 @@ type ClientWithResponsesInterface interface {
 
 	// GetMockWithResponse Get one mock by id
 	//
-	// Returns full `MockSummary` for a single mock owned by the authenticated user.
+	// Returns full `MockSummary` for a personal mock owned by the authenticated
+	// user or a workspace mock visible to any workspace member.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMockWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetMockWrapper, error)
 
+	// GetReplayManifestWithResponse Get the browser replay manifest of a mock group
+	//
+	// Returns the routing map the browser extension uses to decide which page
+	// requests go to the replay runtime. Available only for mocks spawned in
+	// `browser_replay` mode; any mock of the group may be addressed, the
+	// manifest always describes the whole group. The response does not change
+	// for a group except `generation`. Replay requests themselves follow the
+	// wire protocol in `docs/browser-replay-wire-protocol.md`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/replay-manifest (the `GetReplayManifest` operationId).
+	GetReplayManifestWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetReplayManifestWrapper, error)
+
 	// RestartMockWithResponse Restart a mock (reset sequences)
 	//
-	// Resets runtime sequence state for the specified mock.
+	// Resets runtime sequence state for the specified mock. Workspace mocks can
+	// be restarted by owners and editors; viewers can restart only the mocks
+	// they created.
 	// Use this endpoint when deterministic replay is needed from the first
 	// recorded response variant after test setup or environment reset.
 	//
@@ -5349,6 +8630,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id}/stats (the `GetMockStats` operationId).
 	GetMockStatsWithResponse(ctx context.Context, mockId MockId, params *GetMockStatsParams, reqEditors ...RequestEditorFn) (*GetMockStatsWrapper, error)
+
+	// GetMockUnmatchedRequestWithResponse Get a stored unmatched request
+	//
+	// Returns the stored runtime request and field-level differences from the
+	// closest endpoint. Returns `404` if the request is missing, was trimmed,
+	// belongs to another mock, or the mock was deleted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
+	GetMockUnmatchedRequestWithResponse(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*GetMockUnmatchedRequestWrapper, error)
 
 	// ListServiceUsersWithResponse List service users
 	//
@@ -5424,7 +8716,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /api/v1/service-users/{service_user_id}/tokens/{token_id} (the `RevokeServiceToken` operationId).
 	RevokeServiceTokenWithResponse(ctx context.Context, serviceUserId ServiceUserId, tokenId ServiceTokenId, reqEditors ...RequestEditorFn) (*RevokeServiceTokenWrapper, error)
 
-	// ListTemplatesWithResponse List templates
+	// ListTemplatesWithResponse List accessible templates
+	//
+	// Returns personal templates or templates visible through the selected workspace membership.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5433,6 +8727,8 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateWithBodyWithResponse Create template from HAR JSON
 	//
+	// Creating a workspace template requires the owner or editor role.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
@@ -5440,12 +8736,18 @@ type ClientWithResponsesInterface interface {
 
 	// CreateTemplateWithResponse Create template from HAR JSON
 	//
+	// Creating a workspace template requires the owner or editor role.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
 	CreateTemplateWithResponse(ctx context.Context, body CreateTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTemplateWrapper, error)
 
 	// CreateTemplateFileWithBodyWithResponse Create template from HAR file
+	//
+	// Creating a workspace template requires the owner or editor role.
+	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// The rules have the same semantics as `matching_rules` in `TemplateCreateRequest`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5494,7 +8796,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/templates/{template_id}/har (the `DownloadTemplateHar` operationId).
 	DownloadTemplateHarWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*DownloadTemplateHarWrapper, error)
 
+	// GetTemplateMatchingRulesWithResponse Get matching rules for the current template revision
+	//
+	// Returns the matching rules stored with the current revision. A revision
+	// with no rules returns `{"ignore": {}}`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/templates/{template_id}/matching-rules (the `GetTemplateMatchingRules` operationId).
+	GetTemplateMatchingRulesWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*GetTemplateMatchingRulesWrapper, error)
+
 	// SpawnMockFromTemplateWithBodyWithResponse Spawn mock from template
+	//
+	// Creates a mock from the template's current revision. For a workspace
+	// template every member can spawn, viewers included; the mock belongs to
+	// the workspace and records the caller as its creator.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5502,6 +8818,10 @@ type ClientWithResponsesInterface interface {
 	SpawnMockFromTemplateWithBodyWithResponse(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SpawnMockFromTemplateWrapper, error)
 
 	// SpawnMockFromTemplateWithResponse Spawn mock from template
+	//
+	// Creates a mock from the template's current revision. For a workspace
+	// template every member can spawn, viewers included; the mock belongs to
+	// the workspace and records the caller as its creator.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5545,6 +8865,11 @@ type ClientWithResponsesInterface interface {
 
 	// UploadTemplateRevisionFileWithBodyWithResponse Upload a new template revision from HAR file
 	//
+	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// The rules have the same semantics as the JSON revision upload. Omitting
+	// `matching_rules` creates a revision with no rules, even if the previous
+	// revision had rules.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/templates/{template_id}/revisions/file (the `UploadTemplateRevisionFile` operationId).
@@ -5578,6 +8903,200 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/v1/users (the `CreateManagementUser` operationId).
 	CreateManagementUserWithResponse(ctx context.Context, body CreateManagementUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManagementUserWrapper, error)
+
+	// PreviewWorkspaceInvitationWithResponse Preview a workspace invitation
+	//
+	// Anonymous preview for the join page behind an invitation link. The
+	// token is the credential, so no authentication is needed. The invited
+	// address is returned masked. Unknown tokens, including tokens replaced
+	// by resend or a new link, return not found.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspace-invitations/{invitation_token} (the `PreviewWorkspaceInvitation` operationId).
+	PreviewWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*PreviewWorkspaceInvitationWrapper, error)
+
+	// AcceptWorkspaceInvitationWithResponse Accept a workspace invitation
+	//
+	// Accepts a pending invitation only when it targets the authenticated
+	// user's email. Error codes: `invitation_wrong_account` (403, signed in
+	// with another email), `already_member` (409), `invitation_already_used`
+	// (409, accepted or declined before), `invitation_expired` and
+	// `invitation_revoked` (410).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/accept (the `AcceptWorkspaceInvitation` operationId).
+	AcceptWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*AcceptWorkspaceInvitationWrapper, error)
+
+	// DeclineWorkspaceInvitationWithResponse Decline a workspace invitation by link
+	//
+	// Declines a pending invitation that targets the authenticated user's
+	// email. Error codes match the accept operation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/decline (the `DeclineWorkspaceInvitation` operationId).
+	DeclineWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*DeclineWorkspaceInvitationWrapper, error)
+
+	// ListWorkspacesWithResponse List workspaces available to the current user
+	//
+	// Returns every workspace where the authenticated human user is a member.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces (the `ListWorkspaces` operationId).
+	ListWorkspacesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWorkspacesWrapper, error)
+
+	// CreateWorkspaceWithBodyWithResponse Create a workspace
+	//
+	// Creates a workspace and assigns the authenticated human user the owner role.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+	CreateWorkspaceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkspaceWrapper, error)
+
+	// CreateWorkspaceWithResponse Create a workspace
+	//
+	// Creates a workspace and assigns the authenticated human user the owner role.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+	CreateWorkspaceWithResponse(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceWrapper, error)
+
+	// ListWorkspaceContractsWithResponse List workspace contracts
+	//
+	// Every workspace member can inspect contracts and their current versions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/contracts (the `ListWorkspaceContracts` operationId).
+	ListWorkspaceContractsWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceContractsWrapper, error)
+
+	// ImportWorkspaceContractWithBodyWithResponse Import a contract into a workspace
+	//
+	// Imports an OpenAPI document or Postman collection as the first immutable
+	// contract version. The workspace owner and editors can import contracts.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/contracts (the `ImportWorkspaceContract` operationId).
+	ImportWorkspaceContractWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportWorkspaceContractWrapper, error)
+
+	// ListWorkspaceInvitationsWithResponse List pending workspace invitations
+	//
+	// Owners can inspect invitations that were neither accepted, declined nor
+	// revoked. Expired invitations stay listed with `status: expired` so the
+	// owner can resend or revoke them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/invitations (the `ListWorkspaceInvitations` operationId).
+	ListWorkspaceInvitationsWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceInvitationsWrapper, error)
+
+	// CreateWorkspaceInvitationWithBodyWithResponse Invite a person to a workspace
+	//
+	// Owners can invite any email address as an editor or viewer. The address
+	// does not need a Mocklet account: the invitee can sign up with it and
+	// accept afterwards. Mocklet emails a join link to the address; the
+	// response also carries the raw `token` and `invite_url` once.
+	// The response does not reveal whether the address is registered.
+	// Returns conflict when the address belongs to a workspace member or
+	// already has a pending invitation.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+	CreateWorkspaceInvitationWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkspaceInvitationWrapper, error)
+
+	// CreateWorkspaceInvitationWithResponse Invite a person to a workspace
+	//
+	// Owners can invite any email address as an editor or viewer. The address
+	// does not need a Mocklet account: the invitee can sign up with it and
+	// accept afterwards. Mocklet emails a join link to the address; the
+	// response also carries the raw `token` and `invite_url` once.
+	// The response does not reveal whether the address is registered.
+	// Returns conflict when the address belongs to a workspace member or
+	// already has a pending invitation.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+	CreateWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body CreateWorkspaceInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceInvitationWrapper, error)
+
+	// RevokeWorkspaceInvitationWithResponse Revoke a workspace invitation
+	//
+	// Owners can revoke a pending or expired invitation. Its link stops
+	// working at once. Revoking an invitation that was already accepted,
+	// declined or revoked returns conflict.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/invitations/{invitation_id} (the `RevokeWorkspaceInvitation` operationId).
+	RevokeWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeWorkspaceInvitationWrapper, error)
+
+	// IssueWorkspaceInvitationLinkWithResponse Issue a new invitation link without email
+	//
+	// Owners can get a join link to share themselves. Mocklet stores only a
+	// hash of each token, so this issues a new token and restarts the expiry
+	// period without sending email; the previous link, including the one in
+	// the email, stops working. The response carries the new `token` and
+	// `invite_url` once.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/link (the `IssueWorkspaceInvitationLink` operationId).
+	IssueWorkspaceInvitationLinkWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*IssueWorkspaceInvitationLinkWrapper, error)
+
+	// ResendWorkspaceInvitationWithResponse Resend a workspace invitation
+	//
+	// Owners can resend a pending or expired invitation. Mocklet issues a new
+	// token, restarts the expiry period and emails the new link; the previous
+	// link stops working. The response carries the new `token` and
+	// `invite_url` once. Resending too often returns 429.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend (the `ResendWorkspaceInvitation` operationId).
+	ResendWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*ResendWorkspaceInvitationWrapper, error)
+
+	// ListWorkspaceMembersWithResponse List workspace members
+	//
+	// Available to every member of the workspace, including viewers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
+	ListWorkspaceMembersWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceMembersWrapper, error)
+
+	// RemoveWorkspaceMemberWithResponse Remove a workspace member
+	//
+	// Owners can remove editors or viewers; the owner cannot be removed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
+	RemoveWorkspaceMemberWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*RemoveWorkspaceMemberWrapper, error)
+
+	// UpdateWorkspaceMemberRoleWithBodyWithResponse Change a workspace member role
+	//
+	// Owners can assign editor or viewer access to another workspace member.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+	UpdateWorkspaceMemberRoleWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberRoleWrapper, error)
+
+	// UpdateWorkspaceMemberRoleWithResponse Change a workspace member role
+	//
+	// Owners can assign editor or viewer access to another workspace member.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+	UpdateWorkspaceMemberRoleWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberRoleWrapper, error)
 
 	// HealthCheckWithResponse Health check
 	//
@@ -6183,6 +9702,414 @@ func (r AuthRegistrationStartWrapper) ContentType() string {
 	return ""
 }
 
+type GetContractWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Contract
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetContractWrapper) GetJSON200() *Contract {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetContractWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetContractWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetContractWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetContractWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetContractWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposeContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContractPatch
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *PayloadTooLarge
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON201() *ContractPatch {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON413() *PayloadTooLarge {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ProposeContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposeContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposeContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposeContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposeContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatch
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetContractPatchWrapper) GetJSON200() *ContractPatch {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReviewContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatch
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON200() *ContractPatch {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReviewContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReviewContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReviewContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReviewContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReviewContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApplyContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Contract
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON200() *Contract {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ApplyContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ApplyContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApplyContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApplyContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApplyContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ValidateHarRawWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6328,6 +10255,220 @@ func (r ValidateHarFileWrapper) ContentType() string {
 	return ""
 }
 
+type ListMyWorkspaceInvitationsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *IncomingWorkspaceInvitationListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyWorkspaceInvitationsWrapper) GetJSON200() *IncomingWorkspaceInvitationListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListMyWorkspaceInvitationsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListMyWorkspaceInvitationsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyWorkspaceInvitationsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyWorkspaceInvitationsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyWorkspaceInvitationsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyWorkspaceInvitationsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptMyWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceMember
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON200() *WorkspaceMember {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AcceptMyWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptMyWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptMyWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptMyWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptMyWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeclineMyWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeclineMyWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeclineMyWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeclineMyWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeclineMyWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeclineMyWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListMocksWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6337,6 +10478,8 @@ type ListMocksWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -6354,6 +10497,11 @@ func (r ListMocksWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListMocksWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListMocksWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -6399,6 +10547,8 @@ type CreateMockRawWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Conflict
 	// JSON413 the response for an HTTP 413 `application/json` response
@@ -6420,6 +10570,11 @@ func (r CreateMockRawWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateMockRawWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateMockRawWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -6475,6 +10630,8 @@ type CreateMockFileWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Conflict
 	// JSON413 the response for an HTTP 413 `application/json` response
@@ -6496,6 +10653,11 @@ func (r CreateMockFileWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateMockFileWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateMockFileWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -6673,11 +10835,96 @@ func (r GetMockWrapper) ContentType() string {
 	return ""
 }
 
+type GetReplayManifestWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReplayManifest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON200() *ReplayManifest {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON410() *ErrorResponse {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetReplayManifestWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReplayManifestWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReplayManifestWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReplayManifestWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReplayManifestWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RestartMockWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		// Generation Replay generation after the restart. Present only for mocks spawned
+		// in `browser_replay` mode: restarting any mock of a replay group resets
+		// sequences of the whole group and increments its generation, so requests
+		// started before the restart get `stale_generation`.
+		//
+		//
+		// Example: 2
+		Generation *int `json:"generation,omitempty"`
+
 		// MockId Unique identifier of the restarted mock.
 		MockId *string `json:"mock_id,omitempty"`
 
@@ -6698,6 +10945,15 @@ type RestartMockWrapper struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r RestartMockWrapper) GetJSON200() *struct {
+	// Generation Replay generation after the restart. Present only for mocks spawned
+	// in `browser_replay` mode: restarting any mock of a replay group resets
+	// sequences of the whole group and increments its generation, so requests
+	// started before the restart get `stale_generation`.
+	//
+	//
+	// Example: 2
+	Generation *int `json:"generation,omitempty"`
+
 	// MockId Unique identifier of the restarted mock.
 	MockId *string `json:"mock_id,omitempty"`
 
@@ -6821,6 +11077,75 @@ func (r GetMockStatsWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMockStatsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMockUnmatchedRequestWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UnmatchedRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMockUnmatchedRequestWrapper) GetJSON200() *UnmatchedRequest {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMockUnmatchedRequestWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMockUnmatchedRequestWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMockUnmatchedRequestWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMockUnmatchedRequestWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMockUnmatchedRequestWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMockUnmatchedRequestWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMockUnmatchedRequestWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMockUnmatchedRequestWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -7167,6 +11492,8 @@ type ListTemplatesWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -7184,6 +11511,11 @@ func (r ListTemplatesWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListTemplatesWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTemplatesWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -7229,6 +11561,8 @@ type CreateTemplateWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -7246,6 +11580,11 @@ func (r CreateTemplateWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateTemplateWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateTemplateWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -7291,6 +11630,8 @@ type CreateTemplateFileWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -7308,6 +11649,11 @@ func (r CreateTemplateFileWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r CreateTemplateFileWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateTemplateFileWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -7647,6 +11993,68 @@ func (r DownloadTemplateHarWrapper) ContentType() string {
 	return ""
 }
 
+type GetTemplateMatchingRulesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MatchingRules
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTemplateMatchingRulesWrapper) GetJSON200() *MatchingRules {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTemplateMatchingRulesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTemplateMatchingRulesWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTemplateMatchingRulesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTemplateMatchingRulesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTemplateMatchingRulesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTemplateMatchingRulesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTemplateMatchingRulesWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SpawnMockFromTemplateWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -7656,6 +12064,8 @@ type SpawnMockFromTemplateWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -7675,6 +12085,11 @@ func (r SpawnMockFromTemplateWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r SpawnMockFromTemplateWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SpawnMockFromTemplateWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -8203,6 +12618,1097 @@ func (r CreateManagementUserWrapper) ContentType() string {
 	return ""
 }
 
+type PreviewWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceInvitationPreview
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewWorkspaceInvitationWrapper) GetJSON200() *WorkspaceInvitationPreview {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PreviewWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PreviewWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceMember
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON200() *WorkspaceMember {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AcceptWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeclineWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeclineWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeclineWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeclineWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeclineWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeclineWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorkspacesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorkspacesWrapper) GetJSON200() *WorkspaceListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListWorkspacesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListWorkspacesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorkspacesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorkspacesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorkspacesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorkspacesWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateWorkspaceWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Workspace
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateWorkspaceWrapper) GetJSON201() *Workspace {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateWorkspaceWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateWorkspaceWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateWorkspaceWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateWorkspaceWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWorkspaceWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWorkspaceWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWorkspaceWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorkspaceContractsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorkspaceContractsWrapper) GetJSON200() *ContractListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListWorkspaceContractsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWorkspaceContractsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListWorkspaceContractsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListWorkspaceContractsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorkspaceContractsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorkspaceContractsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorkspaceContractsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorkspaceContractsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ImportWorkspaceContractWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Contract
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *PayloadTooLarge
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON201() *Contract {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON413() *PayloadTooLarge {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ImportWorkspaceContractWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ImportWorkspaceContractWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ImportWorkspaceContractWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ImportWorkspaceContractWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ImportWorkspaceContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorkspaceInvitationsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceInvitationListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorkspaceInvitationsWrapper) GetJSON200() *WorkspaceInvitationListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListWorkspaceInvitationsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWorkspaceInvitationsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListWorkspaceInvitationsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListWorkspaceInvitationsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorkspaceInvitationsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorkspaceInvitationsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorkspaceInvitationsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorkspaceInvitationsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *WorkspaceInvitation
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON201() *WorkspaceInvitation {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RevokeWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RevokeWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueWorkspaceInvitationLinkWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceInvitation
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON200() *WorkspaceInvitation {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r IssueWorkspaceInvitationLinkWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r IssueWorkspaceInvitationLinkWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueWorkspaceInvitationLinkWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueWorkspaceInvitationLinkWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueWorkspaceInvitationLinkWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResendWorkspaceInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceInvitation
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON200() *WorkspaceInvitation {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResendWorkspaceInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResendWorkspaceInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResendWorkspaceInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResendWorkspaceInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResendWorkspaceInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorkspaceMembersWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceMemberListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorkspaceMembersWrapper) GetJSON200() *WorkspaceMemberListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListWorkspaceMembersWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWorkspaceMembersWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListWorkspaceMembersWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListWorkspaceMembersWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorkspaceMembersWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorkspaceMembersWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorkspaceMembersWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorkspaceMembersWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveWorkspaceMemberWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RemoveWorkspaceMemberWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RemoveWorkspaceMemberWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RemoveWorkspaceMemberWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RemoveWorkspaceMemberWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RemoveWorkspaceMemberWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveWorkspaceMemberWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveWorkspaceMemberWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveWorkspaceMemberWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveWorkspaceMemberWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWorkspaceMemberRoleWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceMember
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON200() *WorkspaceMember {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateWorkspaceMemberRoleWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWorkspaceMemberRoleWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkspaceMemberRoleWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkspaceMemberRoleWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkspaceMemberRoleWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HealthCheckWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -8558,6 +14064,134 @@ func (c *ClientWithResponses) AuthRegistrationStartWithResponse(ctx context.Cont
 	return ParseAuthRegistrationStartWrapper(rsp)
 }
 
+// GetContractWithResponse Get the current contract
+//
+// Returns the normalized current OpenAPI document and version metadata.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
+func (c *ClientWithResponses) GetContractWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*GetContractWrapper, error) {
+	rsp, err := c.GetContract(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractWrapper(rsp)
+}
+
+// ProposeContractPatchWithBodyWithResponse Propose a contract patch from one HAR entry
+//
+// Infers a path, parameters, request schema, and response schema from a HAR
+// document containing exactly one entry. The proposal is compared with the
+// current contract and classified with the same oasdiff-compatible breaking
+// rules used by Mocklet CI. No contract content changes until it is applied.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+func (c *ClientWithResponses) ProposeContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposeContractPatchWrapper, error) {
+	rsp, err := c.ProposeContractPatchWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposeContractPatchWrapper(rsp)
+}
+
+// ProposeContractPatchWithResponse Propose a contract patch from one HAR entry
+//
+// Infers a path, parameters, request schema, and response schema from a HAR
+// document containing exactly one entry. The proposal is compared with the
+// current contract and classified with the same oasdiff-compatible breaking
+// rules used by Mocklet CI. No contract content changes until it is applied.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
+func (c *ClientWithResponses) ProposeContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, body ProposeContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposeContractPatchWrapper, error) {
+	rsp, err := c.ProposeContractPatch(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposeContractPatchWrapper(rsp)
+}
+
+// GetContractPatchWithResponse Get a contract patch proposal
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
+func (c *ClientWithResponses) GetContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*GetContractPatchWrapper, error) {
+	rsp, err := c.GetContractPatch(ctx, contractId, patchId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractPatchWrapper(rsp)
+}
+
+// ReviewContractPatchWithBodyWithResponse Review individual contract patch changes
+//
+// Owners and editors can accept or reject each proposed change independently.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+func (c *ClientWithResponses) ReviewContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReviewContractPatchWrapper, error) {
+	rsp, err := c.ReviewContractPatchWithBody(ctx, contractId, patchId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReviewContractPatchWrapper(rsp)
+}
+
+// ReviewContractPatchWithResponse Review individual contract patch changes
+//
+// Owners and editors can accept or reject each proposed change independently.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/patches/{patch_id} (the `ReviewContractPatch` operationId).
+func (c *ClientWithResponses) ReviewContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ReviewContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ReviewContractPatchWrapper, error) {
+	rsp, err := c.ReviewContractPatch(ctx, contractId, patchId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReviewContractPatchWrapper(rsp)
+}
+
+// ApplyContractPatchWithBodyWithResponse Apply accepted contract patch changes
+//
+// Applies accepted changes as one new immutable contract version. At least
+// one change must be accepted and every change must have a review decision.
+// The base-version precondition prevents overwriting concurrent edits.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+func (c *ClientWithResponses) ApplyContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyContractPatchWrapper, error) {
+	rsp, err := c.ApplyContractPatchWithBody(ctx, contractId, patchId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApplyContractPatchWrapper(rsp)
+}
+
+// ApplyContractPatchWithResponse Apply accepted contract patch changes
+//
+// Applies accepted changes as one new immutable contract version. At least
+// one change must be accepted and every change must have a review decision.
+// The base-version precondition prevents overwriting concurrent edits.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
+func (c *ClientWithResponses) ApplyContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyContractPatchWrapper, error) {
+	rsp, err := c.ApplyContractPatch(ctx, contractId, patchId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApplyContractPatchWrapper(rsp)
+}
+
 // ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
 //
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -8609,9 +14243,58 @@ func (c *ClientWithResponses) ValidateHarFileWithBodyWithResponse(ctx context.Co
 	return ParseValidateHarFileWrapper(rsp)
 }
 
-// ListMocksWithResponse List mocks for the authenticated user
+// ListMyWorkspaceInvitationsWithResponse List invitations addressed to the current user
 //
-// Returns active and expired mocks owned by the authenticated user.
+// Returns pending, unexpired invitations whose email matches the
+// authenticated user's email, newest first. This lets a person join
+// without the emailed link.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/me/workspace-invitations (the `ListMyWorkspaceInvitations` operationId).
+func (c *ClientWithResponses) ListMyWorkspaceInvitationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyWorkspaceInvitationsWrapper, error) {
+	rsp, err := c.ListMyWorkspaceInvitations(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyWorkspaceInvitationsWrapper(rsp)
+}
+
+// AcceptMyWorkspaceInvitationWithResponse Accept an incoming workspace invitation
+//
+// Accepts a pending invitation listed by `listMyWorkspaceInvitations`.
+// Error codes match the token-based accept operation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/accept (the `AcceptMyWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) AcceptMyWorkspaceInvitationWithResponse(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*AcceptMyWorkspaceInvitationWrapper, error) {
+	rsp, err := c.AcceptMyWorkspaceInvitation(ctx, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptMyWorkspaceInvitationWrapper(rsp)
+}
+
+// DeclineMyWorkspaceInvitationWithResponse Decline an incoming workspace invitation
+//
+// Declines a pending invitation listed by `listMyWorkspaceInvitations`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/me/workspace-invitations/{invitation_id}/decline (the `DeclineMyWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) DeclineMyWorkspaceInvitationWithResponse(ctx context.Context, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*DeclineMyWorkspaceInvitationWrapper, error) {
+	rsp, err := c.DeclineMyWorkspaceInvitation(ctx, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeclineMyWorkspaceInvitationWrapper(rsp)
+}
+
+// ListMocksWithResponse List accessible mocks
+//
+// Returns active and expired personal mocks or, when `workspace_id` is
+// provided, mocks visible through workspace membership.
 // Results include per-user aggregate counters for mock and request usage.
 // Use `limit` to cap returned items for dashboard pagination.
 //
@@ -8631,7 +14314,8 @@ func (c *ClientWithResponses) ListMocksWithResponse(ctx context.Context, params 
 // Creates a new mock from a HAR document.
 // The HAR can be sent as raw JSON or wrapped with matching rules for
 // advanced filtering. The mock is immediately available at the returned
-// `base_url` and supports TTL and optional link replacement.
+// `base_url` and supports TTL and optional link replacement. Creating a
+// workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8649,7 +14333,8 @@ func (c *ClientWithResponses) CreateMockRawWithBodyWithResponse(ctx context.Cont
 // Creates a new mock from a HAR document.
 // The HAR can be sent as raw JSON or wrapped with matching rules for
 // advanced filtering. The mock is immediately available at the returned
-// `base_url` and supports TTL and optional link replacement.
+// `base_url` and supports TTL and optional link replacement. Creating a
+// workspace mock requires the owner or editor role.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8668,6 +14353,7 @@ func (c *ClientWithResponses) CreateMockRawWithResponse(ctx context.Context, par
 // This endpoint is useful when large payloads are easier to send as files,
 // and it supports optional per-entry matching rules in the same form body.
 // When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// Creating a workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8682,7 +14368,9 @@ func (c *ClientWithResponses) CreateMockFileWithBodyWithResponse(ctx context.Con
 
 // DeleteMockWithResponse Delete a mock
 //
-// Soft-deletes a mock owned by the authenticated user.
+// Soft-deletes a personal mock owned by the authenticated user. Workspace
+// mocks can be deleted by workspace owners and editors; viewers can delete
+// only the mocks they created.
 // When the target mock is a parent in a cross-domain group, its child
 // mocks are soft-deleted as part of the same operation.
 // Deleted mocks stop serving runtime traffic and no longer appear in active
@@ -8701,7 +14389,8 @@ func (c *ClientWithResponses) DeleteMockWithResponse(ctx context.Context, mockId
 
 // GetMockWithResponse Get one mock by id
 //
-// Returns full `MockSummary` for a single mock owned by the authenticated user.
+// Returns full `MockSummary` for a personal mock owned by the authenticated
+// user or a workspace mock visible to any workspace member.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -8714,9 +14403,31 @@ func (c *ClientWithResponses) GetMockWithResponse(ctx context.Context, mockId Mo
 	return ParseGetMockWrapper(rsp)
 }
 
+// GetReplayManifestWithResponse Get the browser replay manifest of a mock group
+//
+// Returns the routing map the browser extension uses to decide which page
+// requests go to the replay runtime. Available only for mocks spawned in
+// `browser_replay` mode; any mock of the group may be addressed, the
+// manifest always describes the whole group. The response does not change
+// for a group except `generation`. Replay requests themselves follow the
+// wire protocol in `docs/browser-replay-wire-protocol.md`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/replay-manifest (the `GetReplayManifest` operationId).
+func (c *ClientWithResponses) GetReplayManifestWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetReplayManifestWrapper, error) {
+	rsp, err := c.GetReplayManifest(ctx, mockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReplayManifestWrapper(rsp)
+}
+
 // RestartMockWithResponse Restart a mock (reset sequences)
 //
-// Resets runtime sequence state for the specified mock.
+// Resets runtime sequence state for the specified mock. Workspace mocks can
+// be restarted by owners and editors; viewers can restart only the mocks
+// they created.
 // Use this endpoint when deterministic replay is needed from the first
 // recorded response variant after test setup or environment reset.
 //
@@ -8746,6 +14457,23 @@ func (c *ClientWithResponses) GetMockStatsWithResponse(ctx context.Context, mock
 		return nil, err
 	}
 	return ParseGetMockStatsWrapper(rsp)
+}
+
+// GetMockUnmatchedRequestWithResponse Get a stored unmatched request
+//
+// Returns the stored runtime request and field-level differences from the
+// closest endpoint. Returns `404` if the request is missing, was trimmed,
+// belongs to another mock, or the mock was deleted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
+func (c *ClientWithResponses) GetMockUnmatchedRequestWithResponse(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*GetMockUnmatchedRequestWrapper, error) {
+	rsp, err := c.GetMockUnmatchedRequest(ctx, mockId, unmatchedId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMockUnmatchedRequestWrapper(rsp)
 }
 
 // ListServiceUsersWithResponse List service users
@@ -8864,7 +14592,9 @@ func (c *ClientWithResponses) RevokeServiceTokenWithResponse(ctx context.Context
 	return ParseRevokeServiceTokenWrapper(rsp)
 }
 
-// ListTemplatesWithResponse List templates
+// ListTemplatesWithResponse List accessible templates
+//
+// Returns personal templates or templates visible through the selected workspace membership.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -8879,6 +14609,8 @@ func (c *ClientWithResponses) ListTemplatesWithResponse(ctx context.Context, par
 
 // CreateTemplateWithBodyWithResponse Create template from HAR JSON
 //
+// Creating a workspace template requires the owner or editor role.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
@@ -8892,6 +14624,8 @@ func (c *ClientWithResponses) CreateTemplateWithBodyWithResponse(ctx context.Con
 
 // CreateTemplateWithResponse Create template from HAR JSON
 //
+// Creating a workspace template requires the owner or editor role.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/templates (the `CreateTemplate` operationId).
@@ -8904,6 +14638,10 @@ func (c *ClientWithResponses) CreateTemplateWithResponse(ctx context.Context, bo
 }
 
 // CreateTemplateFileWithBodyWithResponse Create template from HAR file
+//
+// Creating a workspace template requires the owner or editor role.
+// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// The rules have the same semantics as `matching_rules` in `TemplateCreateRequest`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8994,7 +14732,27 @@ func (c *ClientWithResponses) DownloadTemplateHarWithResponse(ctx context.Contex
 	return ParseDownloadTemplateHarWrapper(rsp)
 }
 
+// GetTemplateMatchingRulesWithResponse Get matching rules for the current template revision
+//
+// Returns the matching rules stored with the current revision. A revision
+// with no rules returns `{"ignore": {}}`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/templates/{template_id}/matching-rules (the `GetTemplateMatchingRules` operationId).
+func (c *ClientWithResponses) GetTemplateMatchingRulesWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*GetTemplateMatchingRulesWrapper, error) {
+	rsp, err := c.GetTemplateMatchingRules(ctx, templateId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTemplateMatchingRulesWrapper(rsp)
+}
+
 // SpawnMockFromTemplateWithBodyWithResponse Spawn mock from template
+//
+// Creates a mock from the template's current revision. For a workspace
+// template every member can spawn, viewers included; the mock belongs to
+// the workspace and records the caller as its creator.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9008,6 +14766,10 @@ func (c *ClientWithResponses) SpawnMockFromTemplateWithBodyWithResponse(ctx cont
 }
 
 // SpawnMockFromTemplateWithResponse Spawn mock from template
+//
+// Creates a mock from the template's current revision. For a workspace
+// template every member can spawn, viewers included; the mock belongs to
+// the workspace and records the caller as its creator.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9087,6 +14849,11 @@ func (c *ClientWithResponses) UploadTemplateRevisionWithResponse(ctx context.Con
 
 // UploadTemplateRevisionFileWithBodyWithResponse Upload a new template revision from HAR file
 //
+// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// The rules have the same semantics as the JSON revision upload. Omitting
+// `matching_rules` creates a revision with no rules, even if the previous
+// revision had rules.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/templates/{template_id}/revisions/file (the `UploadTemplateRevisionFile` operationId).
@@ -9143,6 +14910,308 @@ func (c *ClientWithResponses) CreateManagementUserWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseCreateManagementUserWrapper(rsp)
+}
+
+// PreviewWorkspaceInvitationWithResponse Preview a workspace invitation
+//
+// Anonymous preview for the join page behind an invitation link. The
+// token is the credential, so no authentication is needed. The invited
+// address is returned masked. Unknown tokens, including tokens replaced
+// by resend or a new link, return not found.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspace-invitations/{invitation_token} (the `PreviewWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) PreviewWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*PreviewWorkspaceInvitationWrapper, error) {
+	rsp, err := c.PreviewWorkspaceInvitation(ctx, invitationToken, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewWorkspaceInvitationWrapper(rsp)
+}
+
+// AcceptWorkspaceInvitationWithResponse Accept a workspace invitation
+//
+// Accepts a pending invitation only when it targets the authenticated
+// user's email. Error codes: `invitation_wrong_account` (403, signed in
+// with another email), `already_member` (409), `invitation_already_used`
+// (409, accepted or declined before), `invitation_expired` and
+// `invitation_revoked` (410).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/accept (the `AcceptWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) AcceptWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*AcceptWorkspaceInvitationWrapper, error) {
+	rsp, err := c.AcceptWorkspaceInvitation(ctx, invitationToken, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptWorkspaceInvitationWrapper(rsp)
+}
+
+// DeclineWorkspaceInvitationWithResponse Decline a workspace invitation by link
+//
+// Declines a pending invitation that targets the authenticated user's
+// email. Error codes match the accept operation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspace-invitations/{invitation_token}/decline (the `DeclineWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) DeclineWorkspaceInvitationWithResponse(ctx context.Context, invitationToken WorkspaceInvitationTokenPath, reqEditors ...RequestEditorFn) (*DeclineWorkspaceInvitationWrapper, error) {
+	rsp, err := c.DeclineWorkspaceInvitation(ctx, invitationToken, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeclineWorkspaceInvitationWrapper(rsp)
+}
+
+// ListWorkspacesWithResponse List workspaces available to the current user
+//
+// Returns every workspace where the authenticated human user is a member.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces (the `ListWorkspaces` operationId).
+func (c *ClientWithResponses) ListWorkspacesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWorkspacesWrapper, error) {
+	rsp, err := c.ListWorkspaces(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorkspacesWrapper(rsp)
+}
+
+// CreateWorkspaceWithBodyWithResponse Create a workspace
+//
+// Creates a workspace and assigns the authenticated human user the owner role.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+func (c *ClientWithResponses) CreateWorkspaceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkspaceWrapper, error) {
+	rsp, err := c.CreateWorkspaceWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkspaceWrapper(rsp)
+}
+
+// CreateWorkspaceWithResponse Create a workspace
+//
+// Creates a workspace and assigns the authenticated human user the owner role.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
+func (c *ClientWithResponses) CreateWorkspaceWithResponse(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceWrapper, error) {
+	rsp, err := c.CreateWorkspace(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkspaceWrapper(rsp)
+}
+
+// ListWorkspaceContractsWithResponse List workspace contracts
+//
+// Every workspace member can inspect contracts and their current versions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/contracts (the `ListWorkspaceContracts` operationId).
+func (c *ClientWithResponses) ListWorkspaceContractsWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceContractsWrapper, error) {
+	rsp, err := c.ListWorkspaceContracts(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorkspaceContractsWrapper(rsp)
+}
+
+// ImportWorkspaceContractWithBodyWithResponse Import a contract into a workspace
+//
+// Imports an OpenAPI document or Postman collection as the first immutable
+// contract version. The workspace owner and editors can import contracts.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/contracts (the `ImportWorkspaceContract` operationId).
+func (c *ClientWithResponses) ImportWorkspaceContractWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportWorkspaceContractWrapper, error) {
+	rsp, err := c.ImportWorkspaceContractWithBody(ctx, workspaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportWorkspaceContractWrapper(rsp)
+}
+
+// ListWorkspaceInvitationsWithResponse List pending workspace invitations
+//
+// Owners can inspect invitations that were neither accepted, declined nor
+// revoked. Expired invitations stay listed with `status: expired` so the
+// owner can resend or revoke them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/invitations (the `ListWorkspaceInvitations` operationId).
+func (c *ClientWithResponses) ListWorkspaceInvitationsWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceInvitationsWrapper, error) {
+	rsp, err := c.ListWorkspaceInvitations(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorkspaceInvitationsWrapper(rsp)
+}
+
+// CreateWorkspaceInvitationWithBodyWithResponse Invite a person to a workspace
+//
+// Owners can invite any email address as an editor or viewer. The address
+// does not need a Mocklet account: the invitee can sign up with it and
+// accept afterwards. Mocklet emails a join link to the address; the
+// response also carries the raw `token` and `invite_url` once.
+// The response does not reveal whether the address is registered.
+// Returns conflict when the address belongs to a workspace member or
+// already has a pending invitation.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) CreateWorkspaceInvitationWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkspaceInvitationWrapper, error) {
+	rsp, err := c.CreateWorkspaceInvitationWithBody(ctx, workspaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkspaceInvitationWrapper(rsp)
+}
+
+// CreateWorkspaceInvitationWithResponse Invite a person to a workspace
+//
+// Owners can invite any email address as an editor or viewer. The address
+// does not need a Mocklet account: the invitee can sign up with it and
+// accept afterwards. Mocklet emails a join link to the address; the
+// response also carries the raw `token` and `invite_url` once.
+// The response does not reveal whether the address is registered.
+// Returns conflict when the address belongs to a workspace member or
+// already has a pending invitation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations (the `CreateWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) CreateWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body CreateWorkspaceInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceInvitationWrapper, error) {
+	rsp, err := c.CreateWorkspaceInvitation(ctx, workspaceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkspaceInvitationWrapper(rsp)
+}
+
+// RevokeWorkspaceInvitationWithResponse Revoke a workspace invitation
+//
+// Owners can revoke a pending or expired invitation. Its link stops
+// working at once. Revoking an invitation that was already accepted,
+// declined or revoked returns conflict.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/invitations/{invitation_id} (the `RevokeWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) RevokeWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeWorkspaceInvitationWrapper, error) {
+	rsp, err := c.RevokeWorkspaceInvitation(ctx, workspaceId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeWorkspaceInvitationWrapper(rsp)
+}
+
+// IssueWorkspaceInvitationLinkWithResponse Issue a new invitation link without email
+//
+// Owners can get a join link to share themselves. Mocklet stores only a
+// hash of each token, so this issues a new token and restarts the expiry
+// period without sending email; the previous link, including the one in
+// the email, stops working. The response carries the new `token` and
+// `invite_url` once.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/link (the `IssueWorkspaceInvitationLink` operationId).
+func (c *ClientWithResponses) IssueWorkspaceInvitationLinkWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*IssueWorkspaceInvitationLinkWrapper, error) {
+	rsp, err := c.IssueWorkspaceInvitationLink(ctx, workspaceId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueWorkspaceInvitationLinkWrapper(rsp)
+}
+
+// ResendWorkspaceInvitationWithResponse Resend a workspace invitation
+//
+// Owners can resend a pending or expired invitation. Mocklet issues a new
+// token, restarts the expiry period and emails the new link; the previous
+// link stops working. The response carries the new `token` and
+// `invite_url` once. Resending too often returns 429.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend (the `ResendWorkspaceInvitation` operationId).
+func (c *ClientWithResponses) ResendWorkspaceInvitationWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, invitationId WorkspaceInvitationIdPath, reqEditors ...RequestEditorFn) (*ResendWorkspaceInvitationWrapper, error) {
+	rsp, err := c.ResendWorkspaceInvitation(ctx, workspaceId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResendWorkspaceInvitationWrapper(rsp)
+}
+
+// ListWorkspaceMembersWithResponse List workspace members
+//
+// Available to every member of the workspace, including viewers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
+func (c *ClientWithResponses) ListWorkspaceMembersWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceMembersWrapper, error) {
+	rsp, err := c.ListWorkspaceMembers(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorkspaceMembersWrapper(rsp)
+}
+
+// RemoveWorkspaceMemberWithResponse Remove a workspace member
+//
+// Owners can remove editors or viewers; the owner cannot be removed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
+func (c *ClientWithResponses) RemoveWorkspaceMemberWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*RemoveWorkspaceMemberWrapper, error) {
+	rsp, err := c.RemoveWorkspaceMember(ctx, workspaceId, userId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveWorkspaceMemberWrapper(rsp)
+}
+
+// UpdateWorkspaceMemberRoleWithBodyWithResponse Change a workspace member role
+//
+// Owners can assign editor or viewer access to another workspace member.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceMemberRoleWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberRoleWrapper, error) {
+	rsp, err := c.UpdateWorkspaceMemberRoleWithBody(ctx, workspaceId, userId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceMemberRoleWrapper(rsp)
+}
+
+// UpdateWorkspaceMemberRoleWithResponse Change a workspace member role
+//
+// Owners can assign editor or viewer access to another workspace member.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceMemberRoleWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberRoleWrapper, error) {
+	rsp, err := c.UpdateWorkspaceMemberRole(ctx, workspaceId, userId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceMemberRoleWrapper(rsp)
 }
 
 // HealthCheckWithResponse Health check
@@ -9607,6 +15676,339 @@ func ParseAuthRegistrationStartWrapper(rsp *http.Response) (*AuthRegistrationSta
 	return response, nil
 }
 
+// ParseGetContractWrapper parses an HTTP response from a GetContractWithResponse call
+func ParseGetContractWrapper(rsp *http.Response) (*GetContractWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposeContractPatchWrapper parses an HTTP response from a ProposeContractPatchWithResponse call
+func ParseProposeContractPatchWrapper(rsp *http.Response) (*ProposeContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposeContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractPatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest PayloadTooLarge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContractPatchWrapper parses an HTTP response from a GetContractPatchWithResponse call
+func ParseGetContractPatchWrapper(rsp *http.Response) (*GetContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReviewContractPatchWrapper parses an HTTP response from a ReviewContractPatchWithResponse call
+func ParseReviewContractPatchWrapper(rsp *http.Response) (*ReviewContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReviewContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApplyContractPatchWrapper parses an HTTP response from a ApplyContractPatchWithResponse call
+func ParseApplyContractPatchWrapper(rsp *http.Response) (*ApplyContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApplyContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseValidateHarRawWrapper parses an HTTP response from a ValidateHarRawWithResponse call
 func ParseValidateHarRawWrapper(rsp *http.Response) (*ValidateHarRawWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -9722,6 +16124,178 @@ func ParseValidateHarFileWrapper(rsp *http.Response) (*ValidateHarFileWrapper, e
 	return response, nil
 }
 
+// ParseListMyWorkspaceInvitationsWrapper parses an HTTP response from a ListMyWorkspaceInvitationsWithResponse call
+func ParseListMyWorkspaceInvitationsWrapper(rsp *http.Response) (*ListMyWorkspaceInvitationsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyWorkspaceInvitationsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IncomingWorkspaceInvitationListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptMyWorkspaceInvitationWrapper parses an HTTP response from a AcceptMyWorkspaceInvitationWithResponse call
+func ParseAcceptMyWorkspaceInvitationWrapper(rsp *http.Response) (*AcceptMyWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptMyWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceMember
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeclineMyWorkspaceInvitationWrapper parses an HTTP response from a DeclineMyWorkspaceInvitationWithResponse call
+func ParseDeclineMyWorkspaceInvitationWrapper(rsp *http.Response) (*DeclineMyWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeclineMyWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListMocksWrapper parses an HTTP response from a ListMocksWithResponse call
 func ParseListMocksWrapper(rsp *http.Response) (*ListMocksWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -9756,6 +16330,13 @@ func ParseListMocksWrapper(rsp *http.Response) (*ListMocksWrapper, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -9803,6 +16384,13 @@ func ParseCreateMockRawWrapper(rsp *http.Response) (*CreateMockRawWrapper, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
@@ -9864,6 +16452,13 @@ func ParseCreateMockFileWrapper(rsp *http.Response) (*CreateMockFileWrapper, err
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
@@ -9995,6 +16590,67 @@ func ParseGetMockWrapper(rsp *http.Response) (*GetMockWrapper, error) {
 	return response, nil
 }
 
+// ParseGetReplayManifestWrapper parses an HTTP response from a GetReplayManifestWithResponse call
+func ParseGetReplayManifestWrapper(rsp *http.Response) (*GetReplayManifestWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReplayManifestWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReplayManifest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRestartMockWrapper parses an HTTP response from a RestartMockWithResponse call
 func ParseRestartMockWrapper(rsp *http.Response) (*RestartMockWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10011,6 +16667,15 @@ func ParseRestartMockWrapper(rsp *http.Response) (*RestartMockWrapper, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			// Generation Replay generation after the restart. Present only for mocks spawned
+			// in `browser_replay` mode: restarting any mock of a replay group resets
+			// sequences of the whole group and increments its generation, so requests
+			// started before the restart get `stale_generation`.
+			//
+			//
+			// Example: 2
+			Generation *int `json:"generation,omitempty"`
+
 			// MockId Unique identifier of the restarted mock.
 			MockId *string `json:"mock_id,omitempty"`
 
@@ -10073,6 +16738,60 @@ func ParseGetMockStatsWrapper(rsp *http.Response) (*GetMockStatsWrapper, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest MockStatsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMockUnmatchedRequestWrapper parses an HTTP response from a GetMockUnmatchedRequestWithResponse call
+func ParseGetMockUnmatchedRequestWrapper(rsp *http.Response) (*GetMockUnmatchedRequestWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMockUnmatchedRequestWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnmatchedRequest
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -10405,6 +17124,13 @@ func ParseListTemplatesWrapper(rsp *http.Response) (*ListTemplatesWrapper, error
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -10452,6 +17178,13 @@ func ParseCreateTemplateWrapper(rsp *http.Response) (*CreateTemplateWrapper, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -10498,6 +17231,13 @@ func ParseCreateTemplateFileWrapper(rsp *http.Response) (*CreateTemplateFileWrap
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -10742,6 +17482,53 @@ func ParseDownloadTemplateHarWrapper(rsp *http.Response) (*DownloadTemplateHarWr
 	return response, nil
 }
 
+// ParseGetTemplateMatchingRulesWrapper parses an HTTP response from a GetTemplateMatchingRulesWithResponse call
+func ParseGetTemplateMatchingRulesWrapper(rsp *http.Response) (*GetTemplateMatchingRulesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTemplateMatchingRulesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MatchingRules
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSpawnMockFromTemplateWrapper parses an HTTP response from a SpawnMockFromTemplateWithResponse call
 func ParseSpawnMockFromTemplateWrapper(rsp *http.Response) (*SpawnMockFromTemplateWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10776,6 +17563,13 @@ func ParseSpawnMockFromTemplateWrapper(rsp *http.Response) (*SpawnMockFromTempla
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -11200,6 +17994,881 @@ func ParseCreateManagementUserWrapper(rsp *http.Response) (*CreateManagementUser
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewWorkspaceInvitationWrapper parses an HTTP response from a PreviewWorkspaceInvitationWithResponse call
+func ParsePreviewWorkspaceInvitationWrapper(rsp *http.Response) (*PreviewWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceInvitationPreview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptWorkspaceInvitationWrapper parses an HTTP response from a AcceptWorkspaceInvitationWithResponse call
+func ParseAcceptWorkspaceInvitationWrapper(rsp *http.Response) (*AcceptWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceMember
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeclineWorkspaceInvitationWrapper parses an HTTP response from a DeclineWorkspaceInvitationWithResponse call
+func ParseDeclineWorkspaceInvitationWrapper(rsp *http.Response) (*DeclineWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeclineWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorkspacesWrapper parses an HTTP response from a ListWorkspacesWithResponse call
+func ParseListWorkspacesWrapper(rsp *http.Response) (*ListWorkspacesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorkspacesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateWorkspaceWrapper parses an HTTP response from a CreateWorkspaceWithResponse call
+func ParseCreateWorkspaceWrapper(rsp *http.Response) (*CreateWorkspaceWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWorkspaceWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Workspace
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorkspaceContractsWrapper parses an HTTP response from a ListWorkspaceContractsWithResponse call
+func ParseListWorkspaceContractsWrapper(rsp *http.Response) (*ListWorkspaceContractsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorkspaceContractsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseImportWorkspaceContractWrapper parses an HTTP response from a ImportWorkspaceContractWithResponse call
+func ParseImportWorkspaceContractWrapper(rsp *http.Response) (*ImportWorkspaceContractWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportWorkspaceContractWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest PayloadTooLarge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorkspaceInvitationsWrapper parses an HTTP response from a ListWorkspaceInvitationsWithResponse call
+func ParseListWorkspaceInvitationsWrapper(rsp *http.Response) (*ListWorkspaceInvitationsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorkspaceInvitationsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceInvitationListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateWorkspaceInvitationWrapper parses an HTTP response from a CreateWorkspaceInvitationWithResponse call
+func ParseCreateWorkspaceInvitationWrapper(rsp *http.Response) (*CreateWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest WorkspaceInvitation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeWorkspaceInvitationWrapper parses an HTTP response from a RevokeWorkspaceInvitationWithResponse call
+func ParseRevokeWorkspaceInvitationWrapper(rsp *http.Response) (*RevokeWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIssueWorkspaceInvitationLinkWrapper parses an HTTP response from a IssueWorkspaceInvitationLinkWithResponse call
+func ParseIssueWorkspaceInvitationLinkWrapper(rsp *http.Response) (*IssueWorkspaceInvitationLinkWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IssueWorkspaceInvitationLinkWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceInvitation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResendWorkspaceInvitationWrapper parses an HTTP response from a ResendWorkspaceInvitationWithResponse call
+func ParseResendWorkspaceInvitationWrapper(rsp *http.Response) (*ResendWorkspaceInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResendWorkspaceInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceInvitation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorkspaceMembersWrapper parses an HTTP response from a ListWorkspaceMembersWithResponse call
+func ParseListWorkspaceMembersWrapper(rsp *http.Response) (*ListWorkspaceMembersWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorkspaceMembersWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceMemberListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveWorkspaceMemberWrapper parses an HTTP response from a RemoveWorkspaceMemberWithResponse call
+func ParseRemoveWorkspaceMemberWrapper(rsp *http.Response) (*RemoveWorkspaceMemberWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveWorkspaceMemberWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWorkspaceMemberRoleWrapper parses an HTTP response from a UpdateWorkspaceMemberRoleWithResponse call
+func ParseUpdateWorkspaceMemberRoleWrapper(rsp *http.Response) (*UpdateWorkspaceMemberRoleWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkspaceMemberRoleWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceMember
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
