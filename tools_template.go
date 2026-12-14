@@ -25,6 +25,9 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 	if description != "" {
 		fields["description"] = description
 	}
+	if workspaceID := workspaceIDArg(request); workspaceID != nil {
+		fields["workspace_id"] = *workspaceID
+	}
 	ttlVal := request.GetFloat("default_ttl_seconds", 0)
 	if ttlVal > 0 {
 		fields["default_ttl_seconds"] = strconv.Itoa(int(ttlVal))
@@ -52,7 +55,8 @@ func listTemplatesHandler(ctx context.Context, request mcp.CallToolRequest) (*mc
 	limit := int(request.GetFloat("limit", 5))
 
 	params := &client.ListTemplatesParams{
-		Limit: &limit,
+		Limit:       &limit,
+		WorkspaceId: workspaceIDArg(request),
 	}
 
 	resp, err := apiClient.ListTemplatesWithResponse(ctx, params)

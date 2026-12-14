@@ -23,7 +23,8 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	}
 
 	params := &client.CreateMockFileParams{
-		TtlSeconds: ttlSeconds,
+		TtlSeconds:  ttlSeconds,
+		WorkspaceId: workspaceIDArg(request),
 	}
 
 	resp, err := apiClient.CreateMockFileWithBodyWithResponse(ctx, params, contentType, body)
@@ -43,7 +44,8 @@ func listMocksHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.Ca
 	limit := int(request.GetFloat("limit", 5))
 
 	params := &client.ListMocksParams{
-		Limit: &limit,
+		Limit:       &limit,
+		WorkspaceId: workspaceIDArg(request),
 	}
 
 	resp, err := apiClient.ListMocksWithResponse(ctx, params)
