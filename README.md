@@ -212,6 +212,9 @@ Once connected, the AI assistant will have access to the following operations:
 - `mocklet_update_template` — Updates template metadata (name, description, visibility).
 - `mocklet_download_template_har` — Downloads the original HAR document of a template.
 - `mocklet_restart_mock` — Restarts an active mock to reset its sequence states.
+- `mocklet_list_workspaces` — Lists the shared workspaces you belong to and your role in each.
+
+`mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 
 ## 💬 Built-in Prompts
 
