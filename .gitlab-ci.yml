@@ -95,6 +95,8 @@ release:
 # registers that version in the official MCP Registry.
 docker_image:
   stage: publish
+  # Docker-in-Docker needs a privileged runner: only the self-hosted mocklet-x86-build runner is.
+  tags: [docker-build]
   image: docker:27
   services:
     - docker:27-dind
