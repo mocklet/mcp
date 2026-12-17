@@ -1,0 +1,18 @@
+# gitleaks configuration shared by Mocklet repositories.
+# Default rules stay on; the allowlists below only drop known false positives.
+title = "Mocklet secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "request_key_hash values are SHA-256 digests of requests, not secrets"
+regexTarget = "match"
+regexes = ['''(?i)request_key_hash"?\s*[:=]''']
+
+[[allowlists]]
+description = "Truncated placeholder examples (value ends with ...) in OpenAPI specs and generated code"
+condition = "AND"
+paths = ['''(^|/)openapi\.ya?ml$''', '''\.gen\.go$''']
+regexTarget = "secret"
+regexes = ['''\.\.\.$''']
