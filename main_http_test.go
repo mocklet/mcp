@@ -34,6 +34,11 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 	apiClient = c
 	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
 	metrics := remote.NewMetrics()
+	harUploads, err = newUploadService(cfg, nil, metrics, logger)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { harUploads = nil })
 	srv := remote.New(cfg, remote.Deps{
 		MCP:       newMCPServer(remote.MCPServerOptions(cfg, metrics)...),
 		Auth:      &remote.Authenticator{ServiceTokens: remote.NewServiceTokenVerifier(api.URL, api.Client())},
@@ -42,8 +47,10 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 		IPLimiter: remote.NewLimiter(nil, "ip", 100, 100, logger),
 		Logger:    logger,
 	})
+	srv.Handle("PUT /uploads/{id}", http.HandlerFunc(harUploads.HandlePut), false)
 	ts := httptest.NewServer(srv.Handler())
 	t.Cleanup(ts.Close)
+	harUploads.BaseURL = ts.URL
 
 	post := func(token, body string) string {
 		req, _ := http.NewRequest(http.MethodPost, ts.URL+"/mcp", strings.NewReader(body))
@@ -65,7 +72,7 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 			Tools []json.RawMessage `json:"tools"`
 		} `json:"result"`
 	}
-	if err := json.Unmarshal([]byte(list), &resp); err != nil || len(resp.Result.Tools) != 17 {
+	if err := json.Unmarshal([]byte(list), &resp); err != nil || len(resp.Result.Tools) != 18 {
 		t.Fatalf("tools/list: %v %s", err, list)
 	}
 	out := post(fakeapi.Token, `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"mocklet_get_mock","arguments":{"mock_id":"m_fake"}}}`)
@@ -75,5 +82,31 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"mocklet_whoami","arguments":{}}}`)
 	if !strings.Contains(out, `\"token_id\": \"fake\"`) {
 		t.Fatalf("whoami: %s", out)
+	}
+
+	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"mocklet_create_upload_url","arguments":{}}}`)
+	var call struct {
+		Result struct {
+			StructuredContent struct {
+				UploadID  string `json:"upload_id"`
+				UploadURL string `json:"upload_url"`
+			} `json:"structuredContent"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal([]byte(out), &call); err != nil || call.Result.StructuredContent.UploadURL == "" {
+		t.Fatalf("create_upload_url: %v %s", err, out)
+	}
+	req, _ := http.NewRequest(http.MethodPut, call.Result.StructuredContent.UploadURL, strings.NewReader(`{"log":{"entries":[]}}`))
+	put, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = put.Body.Close()
+	if put.StatusCode != http.StatusCreated {
+		t.Fatalf("PUT upload: %d", put.StatusCode)
+	}
+	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"mocklet_create_mock","arguments":{"upload_id":"`+call.Result.StructuredContent.UploadID+`"}}}`)
+	if !strings.Contains(out, "m-fake.mocklet.test") || strings.Contains(out, `"isError":true`) {
+		t.Fatalf("create_mock from upload: %s", out)
 	}
 }

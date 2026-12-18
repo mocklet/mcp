@@ -72,9 +72,13 @@ func (h *harSource) multipart(fields map[string]string) (string, io.Reader, erro
 	return writer.FormDataContentType(), body, nil
 }
 
-// harSourceArg resolves the HAR arguments of a tool call.
-func harSourceArg(_ context.Context, request mcp.CallToolRequest) (*harSource, *mcp.CallToolResult) {
+// harSourceArg resolves the HAR arguments of a tool call: a local path in
+// stdio mode; inline content or an upload in HTTP mode.
+func harSourceArg(ctx context.Context, request mcp.CallToolRequest) (*harSource, *mcp.CallToolResult) {
 	if remoteMode {
+		if harUploads != nil {
+			return remoteHARSource(ctx, request)
+		}
 		return nil, mcp.NewToolResultError("This remote server cannot read files from disk, and har_file_path is not supported. " +
 			"Use the local Mocklet MCP server (stdio) for HAR files on your machine.")
 	}

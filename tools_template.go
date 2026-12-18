@@ -228,6 +228,9 @@ func downloadTemplateHarHandler(ctx context.Context, request mcp.CallToolRequest
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
+	if harUploads != nil && len(resp.Body) > inlineDownloadLimit {
+		return largeDownloadResult(ctx, templateID, resp.Body), nil
+	}
 	return jsonResult("Template HAR", resp.JSON200), nil
 }
 
