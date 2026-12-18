@@ -213,6 +213,7 @@ mocklet-mcp --transport http --listen :8087
 - Without valid credentials the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`; the protected resource metadata (RFC 9728) is served at that path and at `/.well-known/oauth-protected-resource`.
 - `GET /healthz` is the health check; `GET /metrics` serves Prometheus metrics (only for direct peers on loopback or private addresses, never through a trusted proxy or with forwarding headers; use `MCP_METRICS_LISTEN` for a separate listener).
 - Logs are JSON lines on stderr. Tokens, HAR content and signed URLs are never logged.
+- HAR input: the remote server cannot read local files, so `har_file_path` exists only in stdio mode. HAR tools take exactly one of `har_content` (the HAR as a JSON string, up to `MCP_MAX_HAR_BYTES`) or `upload_id`. `mocklet_create_upload_url` returns a single-use link valid for 15 minutes (`curl -sS -T ./file.har "<upload_url>"`), bound to the credentials that created it; the upload is deleted once a tool hands it to Mocklet, and anything left is swept after `MCP_UPLOAD_TTL`. `mocklet_download_template_har` returns HAR files over 1 MB as a signed `/downloads/…` link.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -233,6 +234,12 @@ mocklet-mcp --transport http --listen :8087
 | `MCP_SSE_KEEPALIVE` | `25s` | Interval of `: ping` comments on streamed responses |
 | `MCP_METRICS_LISTEN` | — | Separate listener for `/metrics` |
 | `MCP_DOMAIN_VERIFICATION_PATH`, `MCP_DOMAIN_VERIFICATION_TOKEN` | — | Serve a plain-text domain verification token (ChatGPT) |
+| `MCP_UPLOAD_STORAGE` | `memory` | Where uploaded and large downloaded HAR files live: `s3`, `filesystem` or `memory` (single process, testing) |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | — | S3-compatible bucket for `MCP_UPLOAD_STORAGE=s3` (same names as the Mocklet server) |
+| `MCP_UPLOAD_PREFIX` | `mcp-uploads/` | Key prefix in the bucket; the sweeper only deletes under it, so it must not be empty |
+| `MCP_UPLOAD_DIR` | `/data/uploads` | Directory for `MCP_UPLOAD_STORAGE=filesystem` (one replica) |
+| `MCP_UPLOAD_TTL` | `24h` | Uploads and downloads older than this are deleted (sweep every 15 minutes) |
+| `MCP_UPLOAD_HMAC_KEY` | random | At least 32 bytes; signs upload/download links. Set it when running more than one replica |
 | `MCP_DEV_ANONYMOUS_SERVICE_TOKEN` | — | Testing only: token used for requests without credentials. Refused with `MCP_PUBLIC=true` |
 
 ## 🧰 Available Tools

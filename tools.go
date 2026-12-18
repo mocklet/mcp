@@ -152,6 +152,14 @@ func registerTools() {
 		mcp.WithString("description", mcp.Description("New description")),
 	), updateTemplateHandler)
 
+	if harUploads != nil {
+		mcpServer.AddTool(tool("mocklet_create_upload_url", "Create HAR upload link", mutating, false,
+			mcp.WithDescription(fmt.Sprintf("Create a single-use link for uploading a HAR file (at most %d bytes) with an HTTP PUT, for example with curl. "+
+				"The link expires in 15 minutes. Pass the returned upload_id to a tool that takes a HAR.", harUploads.MaxBytes)),
+			mcp.WithRawOutputSchema(json.RawMessage(`{"type":"object","properties":{"upload_id":{"type":"string"},"upload_url":{"type":"string"},"method":{"type":"string"},"max_bytes":{"type":"integer"},"expires_at":{"type":"string"},"command":{"type":"string"}},"required":["upload_id","upload_url","method","max_bytes","expires_at"]}`)),
+		), createUploadURLHandler)
+	}
+
 	mcpServer.AddTool(tool("mocklet_download_template_har", "Download template HAR", readOnly, true,
 		mcp.WithDescription("Download the HAR document of a template's current revision."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
@@ -162,6 +170,9 @@ func registerTools() {
 func harSourceOptions() []mcp.ToolOption {
 	if remoteMode {
 		// The remote server never reads its own file system.
+		if harUploads != nil {
+			return remoteHAROptions()
+		}
 		return nil
 	}
 	return []mcp.ToolOption{
