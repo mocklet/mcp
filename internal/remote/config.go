@@ -212,6 +212,14 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	if cfg.DomainVerificationPath != "" && !strings.HasPrefix(cfg.DomainVerificationPath, "/") {
 		cfg.DomainVerificationPath = "/" + cfg.DomainVerificationPath
 	}
+	if cfg.OAuthIssuer != "" {
+		if !strings.HasPrefix(cfg.OAuthIssuer, "https://") && !strings.HasPrefix(cfg.OAuthIssuer, "http://localhost") && !strings.HasPrefix(cfg.OAuthIssuer, "http://127.0.0.1") {
+			errs = append(errs, errors.New("OAUTH_ISSUER must be an https URL"))
+		}
+		if cfg.AuthInternalURL == "" || cfg.InternalToken == "" {
+			errs = append(errs, errors.New("OAUTH_ISSUER needs MOCKLET_AUTH_INTERNAL_URL and MOCKLET_MCP_INTERNAL_TOKEN for the token exchange"))
+		}
+	}
 	if cfg.DevAnonymousToken != "" && cfg.Public {
 		errs = append(errs, errors.New("MCP_DEV_ANONYMOUS_SERVICE_TOKEN must not be set with MCP_PUBLIC=true"))
 	}

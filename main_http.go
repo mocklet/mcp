@@ -66,6 +66,10 @@ func runHTTP(listen string) error {
 	serviceTokens := remote.NewServiceTokenVerifier(cfg.APIURL, &http.Client{Timeout: 10 * time.Second})
 	serviceTokens.Host = apiHost()
 	auth := &remote.Authenticator{ServiceTokens: serviceTokens}
+	if cfg.OAuthIssuer != "" {
+		auth.OAuth = remote.NewOAuthVerifier(cfg.OAuthIssuer, cfg.PublicURL.String(), cfg.OAuthJWKSURL,
+			cfg.AuthInternalURL, cfg.InternalToken, &http.Client{Timeout: 5 * time.Second})
+	}
 	srv := remote.New(cfg, remote.Deps{
 		MCP:       mcp,
 		Auth:      auth,
@@ -73,6 +77,10 @@ func runHTTP(listen string) error {
 		Limiter:   remote.NewLimiter(rdb, "principal", float64(cfg.RateLimitRPS), 2*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
 		IPLimiter: remote.NewLimiter(rdb, "ip", float64(5*cfg.RateLimitRPS), 10*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
 		Logger:    logger,
+		IsWriteTool: func(name string) bool {
+			t := mcp.GetTool(name)
+			return t != nil && (t.Tool.Annotations.ReadOnlyHint == nil || !*t.Tool.Annotations.ReadOnlyHint)
+		},
 	})
 
 	if cfg.DevAnonymousToken != "" {

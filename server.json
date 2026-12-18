@@ -12,14 +12,16 @@
     {
       "src": "https://app.mocklet.io/img/icon-128.png",
       "mimeType": "image/png",
-      "sizes": ["128x128"]
+      "sizes": [
+        "128x128"
+      ]
     }
   ],
   "version": "0.0.0",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "docker.io/keystr0ke/mocklet-mcp:0.0.0",
+      "identifier": "docker.io/mocklet/mcp:0.0.0",
       "transport": {
         "type": "stdio"
       },
@@ -34,6 +36,20 @@
           "name": "MOCKLET_API_URL",
           "description": "Mocklet API base URL; change only for a self-hosted Mocklet",
           "default": "https://mocklet.io"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mocklet.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer <Mocklet service token>. Leave empty to sign in with OAuth.",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }
