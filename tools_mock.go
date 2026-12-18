@@ -32,6 +32,7 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	if errResult != nil {
 		return errResult, nil
 	}
+	defer har.release()
 
 	contentType, body, err := har.multipart(nil)
 	if err != nil {

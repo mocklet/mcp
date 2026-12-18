@@ -94,6 +94,10 @@ func runHTTP(listen string) error {
 // newUploadService builds the HAR upload storage selected by
 // MCP_UPLOAD_STORAGE.
 func newUploadService(cfg remote.Config, rdb redis.UniversalClient, metrics *remote.Metrics, logger *slog.Logger) (*uploads.Service, error) {
+	if cfg.UploadTTL < uploads.DefaultLinkTTL {
+		// The sweeper must not delete "used" markers while their links still work.
+		return nil, fmt.Errorf("MCP_UPLOAD_TTL must be at least the upload link lifetime (%s)", uploads.DefaultLinkTTL)
+	}
 	var store uploads.Store
 	switch cfg.UploadStorage {
 	case "s3":

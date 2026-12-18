@@ -243,7 +243,8 @@ func limitArg(request mcp.CallToolRequest) int {
 }
 
 func validateHarHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	har, errResult := harSourceArg(ctx, request)
+	// Validation is read-only: an upload stays available for create calls.
+	har, errResult := harSourcePeek(ctx, request)
 	if errResult != nil {
 		return errResult, nil
 	}
@@ -260,6 +261,5 @@ func validateHarHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.
 	if resp.StatusCode() != 200 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
-	har.consumed()
 	return jsonResult("HAR validation result", resp.JSON200), nil
 }

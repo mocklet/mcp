@@ -38,7 +38,8 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { harUploads = nil })
+	remoteMode = true
+	t.Cleanup(func() { harUploads = nil; remoteMode = false })
 	srv := remote.New(cfg, remote.Deps{
 		MCP:       newMCPServer(remote.MCPServerOptions(cfg, metrics)...),
 		Auth:      &remote.Authenticator{ServiceTokens: remote.NewServiceTokenVerifier(api.URL, api.Client())},
@@ -105,8 +106,28 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 	if put.StatusCode != http.StatusCreated {
 		t.Fatalf("PUT upload: %d", put.StatusCode)
 	}
-	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"mocklet_create_mock","arguments":{"upload_id":"`+call.Result.StructuredContent.UploadID+`"}}}`)
+	uploadID := call.Result.StructuredContent.UploadID
+	// Validation does not use the upload up.
+	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"mocklet_validate_har","arguments":{"upload_id":"`+uploadID+`"}}}`)
+	if strings.Contains(out, `"isError":true`) {
+		t.Fatalf("validate_har from upload: %s", out)
+	}
+	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"mocklet_create_mock","arguments":{"upload_id":" `+uploadID+` "}}}`)
 	if !strings.Contains(out, "m-fake.mocklet.test") || strings.Contains(out, `"isError":true`) {
 		t.Fatalf("create_mock from upload: %s", out)
+	}
+	// The upload is used up, and its link cannot be replayed.
+	out = post(fakeapi.Token, `{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"mocklet_create_mock","arguments":{"upload_id":"`+uploadID+`"}}}`)
+	if !strings.Contains(out, `"isError":true`) {
+		t.Fatalf("second create_mock from the same upload: %s", out)
+	}
+	req, _ = http.NewRequest(http.MethodPut, call.Result.StructuredContent.UploadURL, strings.NewReader(`{"log":{"entries":[]}}`))
+	replay, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = replay.Body.Close()
+	if replay.StatusCode != http.StatusConflict {
+		t.Fatalf("replayed PUT: %d", replay.StatusCode)
 	}
 }
