@@ -65,8 +65,10 @@ func (a *Authenticator) Authenticate(ctx context.Context, token, clientIP string
 // round trip per MCP request.
 type ServiceTokenVerifier struct {
 	APIURL string
-	HTTP   *http.Client
-	TTL    time.Duration
+	// Host overrides the Host header (MOCKLET_API_HOST).
+	Host string
+	HTTP *http.Client
+	TTL  time.Duration
 
 	mu    sync.Mutex
 	cache map[[32]byte]time.Time
@@ -99,6 +101,9 @@ func (v *ServiceTokenVerifier) Verify(ctx context.Context, token, clientIP strin
 	// GET /api/v1/workspaces works for every principal and is cheap. The
 	// auth role's /api/v1/auth/me accepts only user JWTs.
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, v.APIURL+"/api/v1/workspaces", nil)
+	if err == nil && v.Host != "" {
+		req.Host = v.Host
+	}
 	if err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrUpstream, err)
 	}

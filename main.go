@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"github.com/mark3labs/mcp-go/server"
 	"mocklet-mcp/client"
@@ -101,10 +102,23 @@ func apiURL() string {
 // as the principal in its context, or with the static stdio token.
 func newAPIClient(baseURL string, httpClient *http.Client) (*client.ClientWithResponses, error) {
 	opts := []client.ClientOption{client.WithRequestEditorFn(authorizeRequest)}
+	if host := apiHost(); host != "" {
+		opts = append(opts, client.WithRequestEditorFn(func(_ context.Context, req *http.Request) error {
+			req.Host = host
+			return nil
+		}))
+	}
 	if httpClient != nil {
 		opts = append(opts, client.WithHTTPClient(httpClient))
 	}
 	return client.NewClientWithResponses(baseURL, opts...)
+}
+
+// apiHost is MOCKLET_API_HOST: the Host header for API requests when
+// MOCKLET_API_URL is an internal address (self-hosted all-in-one serves the
+// API only for its public domain).
+func apiHost() string {
+	return strings.TrimSpace(os.Getenv("MOCKLET_API_HOST"))
 }
 
 func authorizeRequest(ctx context.Context, req *http.Request) error {

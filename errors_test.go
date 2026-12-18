@@ -5,6 +5,8 @@ import (
 	"errors"
 	"io"
 	"net"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -72,5 +74,26 @@ func TestRemoteModeRefusesFilePaths(t *testing.T) {
 	har, res := harSourceArg(context.Background(), req)
 	if har != nil || res == nil || !res.IsError {
 		t.Fatalf("har_file_path accepted in remote mode")
+	}
+}
+
+func TestAPIHostOverride(t *testing.T) {
+	var gotHost string
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotHost = r.Host
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"items":[]}`))
+	}))
+	defer ts.Close()
+	t.Setenv("MOCKLET_API_HOST", "mocklet.example.com")
+	c, err := newAPIClient(ts.URL, ts.Client())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.ListWorkspacesWithResponse(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if gotHost != "mocklet.example.com" {
+		t.Fatalf("Host = %q", gotHost)
 	}
 }
