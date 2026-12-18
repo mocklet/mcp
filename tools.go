@@ -180,8 +180,8 @@ func sequenceModeOption() mcp.ToolOption {
 // rely on and leave the API objects open, so a new API field never makes a
 // result fail validation.
 var (
-	objectOutputSchema = json.RawMessage(`{"type":"object"}`)
-	itemsOutputSchema  = json.RawMessage(`{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]}`)
+	objectOutputSchema    = json.RawMessage(`{"type":"object"}`)
+	itemsOutputSchema     = json.RawMessage(`{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]}`)
 	listMocksOutputSchema = json.RawMessage(`{"type":"object","properties":{` +
 		`"items":{"type":"array","items":{"type":"object"}},` +
 		`"next_cursor":{"type":"string"},` +
