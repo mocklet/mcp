@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/url"
 	"strings"
@@ -86,6 +87,10 @@ func errorHint(status int, code string) string {
 }
 
 // requestError describes a transport failure without leaking internal URLs.
+// hideTransportErrors replaces transport error details with a generic message.
+// The remote (HTTP) server sets it: its errors would reveal internal addresses.
+var hideTransportErrors bool
+
 func requestError(err error) *mcp.CallToolResult {
 	if errors.Is(err, context.DeadlineExceeded) {
 		return mcp.NewToolResultError("The Mocklet API did not answer in time. Try again; large HAR files take longer to process.")
@@ -96,6 +101,12 @@ func requestError(err error) *mcp.CallToolResult {
 	var urlErr *url.Error
 	if errors.As(err, &urlErr) {
 		err = urlErr.Err
+	}
+	if hideTransportErrors {
+		// Transport errors name internal addresses (dial tcp 10.x.x.x:8080 ...);
+		// remote clients get a generic message, the details go to the log.
+		slog.Warn("mocklet api request failed", "error", err)
+		return mcp.NewToolResultError("The Mocklet API is unreachable right now. Try again later.")
 	}
 	return mcp.NewToolResultError(fmt.Sprintf("Could not reach the Mocklet API: %v", err))
 }
