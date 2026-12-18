@@ -39,10 +39,10 @@ curl -fsSL https://gitlab.com/keystr0ke/mocklet-mcp/-/raw/main/scripts/install.s
 Supports Linux and macOS (amd64/arm64). It picks up `MOCKLET_API_URL`/`MOCKLET_SERVICE_TOKEN` from the environment too, and falls back to printing the manual config snippet if the target client's CLI isn't found on `PATH`. See the client-specific sections below if you'd rather configure things by hand, or need Windows/Cursor/Zed.
 
 ### MCP Registry and Docker
-The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as **`io.mocklet/mcp`**, so clients that install servers from the registry can add it by name. It ships as a multi-architecture image (linux/amd64, linux/arm64):
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as **`io.mocklet/mcp`**, so clients that install servers from the registry can add it by name. It ships as a multi-architecture image (linux/amd64, linux/arm64) on Docker Hub as `mocklet/mcp`, mirrored to `ghcr.io/mocklet/mcp` and signed with [cosign](https://github.com/sigstore/cosign) (`cosign verify --key cosign.pub mocklet/mcp:<version>`, with [`cosign.pub`](cosign.pub) from this repository):
 
 ```bash
-docker run -i --rm -e MOCKLET_SERVICE_TOKEN="your_service_token_here" keystr0ke/mocklet-mcp
+docker run -i --rm -e MOCKLET_SERVICE_TOKEN="your_service_token_here" mocklet/mcp
 ```
 
 For clients configured with JSON:
@@ -52,7 +52,7 @@ For clients configured with JSON:
   "mcpServers": {
     "mocklet": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "MOCKLET_SERVICE_TOKEN", "keystr0ke/mocklet-mcp"],
+      "args": ["run", "-i", "--rm", "-e", "MOCKLET_SERVICE_TOKEN", "mocklet/mcp"],
       "env": { "MOCKLET_SERVICE_TOKEN": "your_service_token_here" }
     }
   }
