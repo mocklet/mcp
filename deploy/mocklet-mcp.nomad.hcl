@@ -5,6 +5,8 @@
 # Vault (KV v2, read through the nomad-workloads role):
 #   secret/harmockery/mcp             internal_token, upload_hmac_key
 #   secret/harmockery/object_storage  object_storage_{endpoint,bucket,region,access_key,secret_key}
+# JWKS is read from the auth internal listener (it serves /.well-known/jwks.json
+# next to the token exchange), so key rotation does not depend on the gateway.
 # Uploads share the HAR bucket under the mcp-uploads/ prefix; the server's sweeper
 # deletes them after MCP_UPLOAD_TTL.
 job "mocklet-mcp" {
@@ -91,7 +93,7 @@ job "mocklet-mcp" {
       }
 
       template {
-        data        = <<-EOT
+        data                 = <<-EOT
           {{- $api := nomadService "harmockery-management" }}
           {{- if gt (len $api) 0 }}
           MOCKLET_API_URL=http://{{ (index $api 0).Address }}:{{ (index $api 0).Port }}
@@ -100,9 +102,12 @@ job "mocklet-mcp" {
           {{- end }}
           {{- $auth := nomadService "harmockery-auth-internal" }}
           {{- if gt (len $auth) 0 }}
-          MOCKLET_AUTH_INTERNAL_URL=http://{{ (index $auth 0).Address }}:{{ (index $auth 0).Port }}
+          {{- $authURL := printf "http://%s:%d" (index $auth 0).Address (index $auth 0).Port }}
+          MOCKLET_AUTH_INTERNAL_URL={{ $authURL }}
+          OAUTH_JWKS_URL={{ $authURL }}/.well-known/jwks.json
           {{- else }}
           MOCKLET_AUTH_INTERNAL_URL=${var.auth_internal_url}
+          OAUTH_JWKS_URL=${var.auth_internal_url}/.well-known/jwks.json
           {{- end }}
           {{- $redis := nomadService "harmockery-redis" }}
           {{- if gt (len $redis) 0 }}
@@ -120,14 +125,16 @@ job "mocklet-mcp" {
           S3_SECRET_ACCESS_KEY={{ .Data.data.object_storage_secret_key }}
           {{ end }}
         EOT
-        destination = "secrets/mcp.env"
-        env         = true
-        change_mode = "restart"
+        destination          = "secrets/mcp.env"
+        env                  = true
+        change_mode          = "restart"
+        error_on_missing_key = true
       }
 
       resources {
-        cpu    = 200
-        memory = 128
+        cpu        = 200
+        memory     = 256
+        memory_max = 512
       }
     }
   }
