@@ -9,6 +9,7 @@ import (
 
 	"github.com/mark3labs/mcp-go/server"
 	"mocklet-mcp/client"
+	"mocklet-mcp/internal/principal"
 )
 
 // defaultAPIURL is the hosted Mocklet API, used when MOCKLET_API_URL is unset.
@@ -18,41 +19,25 @@ var (
 	apiClient *client.ClientWithResponses
 	mcpServer *server.MCPServer
 
+	// staticToken is MOCKLET_SERVICE_TOKEN, used in stdio mode.
+	staticToken string
+
 	// version is set at build time with -ldflags "-X main.version=...".
 	version = "dev"
 )
 
 func main() {
-	apiUrl := os.Getenv("MOCKLET_API_URL")
-	if apiUrl == "" {
-		apiUrl = defaultAPIURL
-	}
-	token := os.Getenv("MOCKLET_SERVICE_TOKEN")
-	if token == "" {
+	staticToken = os.Getenv("MOCKLET_SERVICE_TOKEN")
+	if staticToken == "" {
 		fmt.Fprintf(os.Stderr, "Warning: MOCKLET_SERVICE_TOKEN is not set\n")
 	}
 
-	c, err := client.NewClientWithResponses(apiUrl, client.WithRequestEditorFn(func(ctx context.Context, req *http.Request) error {
-		if token != "" {
-			req.Header.Set("Authorization", "Bearer "+token)
-		}
-		return nil
-	}))
+	c, err := newAPIClient(apiURL(), nil)
 	if err != nil {
 		log.Fatalf("Failed to create API client: %v", err)
 	}
 	apiClient = c
-
-	mcpServer = server.NewMCPServer(
-		"mocklet-mcp",
-		version,
-		server.WithToolCapabilities(true),
-		server.WithPromptCapabilities(true),
-		server.WithInstructions(serverInstructions),
-	)
-
-	registerTools()
-	registerPrompts()
+	mcpServer = newMCPServer()
 
 	fmt.Fprintf(os.Stderr, "Starting Mocklet MCP Server...\n")
 	if err := server.ServeStdio(mcpServer); err != nil {
@@ -60,9 +45,58 @@ func main() {
 	}
 }
 
-// serverInstructions is sent to clients on initialize; it tells the assistant
-// what the tools are for and where the documentation lives.
-const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into live API mocks. " +
-	"Use these tools to create mocks and templates from HAR, spawn mocks from templates, extend their " +
-	"lifetime and inspect the requests they received. Documentation: https://docs.mocklet.io/integrations/mcp; " +
-	"tool reference: https://docs.mocklet.io/reference/mcp; troubleshooting: https://docs.mocklet.io/help/troubleshooting."
+func apiURL() string {
+	if u := os.Getenv("MOCKLET_API_URL"); u != "" {
+		return u
+	}
+	return defaultAPIURL
+}
+
+// newAPIClient returns a Mocklet API client that authenticates each request
+// as the principal in its context, or with the static stdio token.
+func newAPIClient(baseURL string, httpClient *http.Client) (*client.ClientWithResponses, error) {
+	opts := []client.ClientOption{client.WithRequestEditorFn(authorizeRequest)}
+	if httpClient != nil {
+		opts = append(opts, client.WithHTTPClient(httpClient))
+	}
+	return client.NewClientWithResponses(baseURL, opts...)
+}
+
+func authorizeRequest(ctx context.Context, req *http.Request) error {
+	token := staticToken
+	if p := principal.From(ctx); p != nil {
+		token = p.UpstreamToken
+		if p.ClientIP != "" {
+			req.Header.Set("X-Real-IP", p.ClientIP)
+		}
+	}
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	return nil
+}
+
+// newMCPServer builds the MCP server with all tools and prompts.
+func newMCPServer(opts ...server.ServerOption) *server.MCPServer {
+	base := []server.ServerOption{
+		server.WithTitle("Mocklet"),
+		server.WithWebsiteURL("https://docs.mocklet.io/integrations/mcp"),
+		server.WithToolCapabilities(false),
+		server.WithPromptCapabilities(false),
+		server.WithInstructions(serverInstructions),
+		server.WithRecovery(),
+	}
+	s := server.NewMCPServer("mocklet-mcp", version, append(base, opts...)...)
+	mcpServer = s
+	registerTools()
+	registerPrompts()
+	return s
+}
+
+// serverInstructions is sent to clients on initialize and server/discover.
+// It states facts about Mocklet only; it gives the model no commands.
+const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into hosted API mocks. " +
+	"A mock is a temporary HTTPS server with its own base URL that replays the recorded responses; it expires after its TTL (default 1 hour, at most 365 days) unless extended. " +
+	"A template is a stored HAR from which new mocks can be spawned; templates keep revisions. " +
+	"Mocks and templates belong to your personal scope or to a shared workspace, where your role (owner, editor or viewer) limits what you can change. " +
+	"Documentation: https://docs.mocklet.io/integrations/mcp"

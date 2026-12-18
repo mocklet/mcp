@@ -8,100 +8,161 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
+// List size bounds shared by the list tools.
+const (
+	defaultListLimit = 20
+	maxListLimit     = 100
+)
+
+// toolKind sets the annotations the Claude and ChatGPT directories check:
+// every tool has a title and is either read-only or destructive.
+type toolKind int
+
+const (
+	readOnly toolKind = iota
+	// mutating tools create, change or delete Mocklet data.
+	mutating
+)
+
+func annotations(title string, kind toolKind, idempotent bool) []mcp.ToolOption {
+	return []mcp.ToolOption{
+		mcp.WithTitleAnnotation(title),
+		mcp.WithReadOnlyHintAnnotation(kind == readOnly),
+		mcp.WithDestructiveHintAnnotation(kind == mutating),
+		mcp.WithIdempotentHintAnnotation(idempotent),
+		mcp.WithOpenWorldHintAnnotation(false),
+	}
+}
+
+func tool(name, title string, kind toolKind, idempotent bool, opts ...mcp.ToolOption) mcp.Tool {
+	return mcp.NewTool(name, append(annotations(title, kind, idempotent), opts...)...)
+}
+
+func workspaceOption() mcp.ToolOption {
+	return mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope."))
+}
+
+func limitOption() mcp.ToolOption {
+	return mcp.WithInteger("limit", mcp.Min(1), mcp.Max(maxListLimit),
+		mcp.Description(fmt.Sprintf("Maximum number of results (default %d, maximum %d)", defaultListLimit, maxListLimit)))
+}
+
 func registerTools() {
-	mcpServer.AddTool(mcp.NewTool("mocklet_list_workspaces",
-		mcp.WithDescription("List the shared workspaces you belong to and your role in each (owner, editor or viewer). Pass a workspace id as workspace_id to other tools to work in that workspace."),
+	mcpServer.AddTool(tool("mocklet_whoami", "Show current identity", readOnly, true,
+		mcp.WithDescription("Show which Mocklet credentials this server uses and the workspaces they can access."),
+		mcp.WithRawOutputSchema(whoamiOutputSchema),
+	), whoamiHandler)
+
+	mcpServer.AddTool(tool("mocklet_list_workspaces", "List workspaces", readOnly, true,
+		mcp.WithDescription("List the shared workspaces you belong to and your role in each (owner, editor or viewer). Workspace IDs are accepted as workspace_id by other tools."),
+		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listWorkspacesHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_validate_har",
-		mcp.WithDescription("Pre-flight validation of a generated HAR file before attempting to deploy it."),
-		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
+	mcpServer.AddTool(tool("mocklet_validate_har", "Validate HAR", readOnly, true,
+		append([]mcp.ToolOption{mcp.WithDescription("Check that a HAR file can be turned into a mock and report problems. Creates nothing.")}, harSourceOptions()...)...,
 	), validateHarHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_create_mock",
-		mcp.WithDescription("Create a one-off ephemeral mock server directly from a HAR file."),
-		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
-		mcp.WithNumber("ttl_seconds", mcp.Description("Time-to-live in seconds")),
-		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
-		sequenceModeOption(),
+	mcpServer.AddTool(tool("mocklet_create_mock", "Create mock from HAR", mutating, false,
+		append([]mcp.ToolOption{
+			mcp.WithDescription("Create a temporary mock server from a HAR file. Returns the mock ID and its base URL."),
+			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600)")),
+			workspaceOption(),
+			sequenceModeOption(),
+		}, harSourceOptions()...)...,
 	), createMockHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_list_mocks",
-		mcp.WithDescription("Retrieve a paginated list of currently active ephemeral mocks."),
-		mcp.WithString("search_query", mcp.Description("Search query")),
-		mcp.WithNumber("limit", mcp.Description("Max results (default 5)")),
-		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
+	mcpServer.AddTool(tool("mocklet_list_mocks", "List mocks", readOnly, true,
+		mcp.WithDescription("List active mocks, newest first."),
+		limitOption(),
+		mcp.WithString("cursor", mcp.Description("next_cursor from a previous call, to get the next page")),
+		workspaceOption(),
+		mcp.WithRawOutputSchema(listMocksOutputSchema),
 	), listMocksHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_get_mock_stats",
-		mcp.WithDescription("Retrieve hit/miss statistics for a specific mock."),
+	mcpServer.AddTool(tool("mocklet_get_mock", "Get mock", readOnly, true,
+		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+		mcp.WithRawOutputSchema(objectOutputSchema),
+	), getMockHandler)
+
+	mcpServer.AddTool(tool("mocklet_get_mock_stats", "Get mock statistics", readOnly, true,
+		mcp.WithDescription("Get request statistics for a mock: hits and misses per endpoint, recent requests and the most common reasons for unmatched requests."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockStatsHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_delete_mock",
-		mcp.WithDescription("Stop and delete an active mock server."),
+	mcpServer.AddTool(tool("mocklet_delete_mock", "Delete mock", mutating, true,
+		mcp.WithDescription("Stop and delete a mock. Its URL stops working immediately; this cannot be undone."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), deleteMockHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_extend_mock",
-		mcp.WithDescription("Extend (or shorten) the lifetime of an active mock without changing its URL or behavior. "+
-			"The new expiry is now + ttl_seconds: the value replaces the remaining lifetime and is NOT added to it, so repeated calls do not accumulate time. "+
-			"Use this to keep a mock alive instead of recreating it. Expired or deleted mocks cannot be revived; create a new mock instead. "+
-			"For cross-domain or browser-replay groups the whole group gets the new expiry. Returns the mock summary including mock_id and the new expires_at."),
-		mcp.WithString("mock_id", mcp.Required(), mcp.Description("ID of the active mock to extend")),
+	mcpServer.AddTool(tool("mocklet_extend_mock", "Change mock lifetime", mutating, false,
+		mcp.WithDescription("Set the remaining lifetime of an active mock to ttl_seconds from now, keeping its URL and behavior. "+
+			"The value replaces the remaining lifetime; it is not added to it. Expired or deleted mocks cannot be extended. "+
+			"For cross-domain and browser-replay groups the whole group gets the new expiry."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("ID of the active mock")),
 		mcp.WithInteger("ttl_seconds", mcp.Required(), mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("New lifetime in whole seconds counted from now (1 to 31536000 = 365 days)")),
 	), extendMockHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_create_template",
-		mcp.WithDescription("Upload a HAR file once to create a reusable persistent template."),
-		mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
-		mcp.WithString("description", mcp.Description("Description")),
-		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
-		mcp.WithNumber("default_ttl_seconds", mcp.Description("Default TTL")),
-		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
+	mcpServer.AddTool(tool("mocklet_restart_mock", "Restart mock", mutating, true,
+		mcp.WithDescription("Restart a mock: reset its response sequences to the first recorded variant."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+	), restartMockHandler)
+
+	mcpServer.AddTool(tool("mocklet_create_template", "Create template from HAR", mutating, false,
+		append([]mcp.ToolOption{
+			mcp.WithDescription("Create a reusable template from a HAR file. Mocks can then be spawned from it with mocklet_spawn_mock."),
+			mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
+			mcp.WithString("description", mcp.Description("Template description")),
+			mcp.WithInteger("default_ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Default lifetime in seconds of mocks spawned from the template")),
+			workspaceOption(),
+		}, harSourceOptions()...)...,
 	), createTemplateHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_list_templates",
-		mcp.WithDescription("Find existing templates available for reuse."),
-		mcp.WithString("search_query", mcp.Description("Search query")),
-		mcp.WithNumber("limit", mcp.Description("Max results (default 5)")),
-		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
+	mcpServer.AddTool(tool("mocklet_list_templates", "List templates", readOnly, true,
+		mcp.WithDescription("List templates you can spawn mocks from."),
+		limitOption(),
+		workspaceOption(),
+		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listTemplatesHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_spawn_mock",
-		mcp.WithDescription("Rapidly spin up an ephemeral mock from an existing template."),
-		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
+	mcpServer.AddTool(tool("mocklet_spawn_mock", "Spawn mock from template", mutating, false,
+		mcp.WithDescription("Create a temporary mock from an existing template. Returns the mock ID and its base URL."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
 	), spawnMockHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_upload_template_revision",
-		mcp.WithDescription("Update an existing template's behavior with a new HAR file."),
-		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
-		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
+	mcpServer.AddTool(tool("mocklet_upload_template_revision", "Upload template revision", mutating, false,
+		append([]mcp.ToolOption{
+			mcp.WithDescription("Replace the recorded behavior of a template with a new HAR file, as a new revision. Existing mocks keep the revision they were created from."),
+			mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+		}, harSourceOptions()...)...,
 	), uploadTemplateRevisionHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_get_template_openapi",
-		mcp.WithDescription("Generate and download an OpenAPI 3.0 document for a template."),
-		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
-		mcp.WithString("format", mcp.Description("Format: yaml (default) or json")),
+	mcpServer.AddTool(tool("mocklet_get_template_openapi", "Get template OpenAPI", readOnly, true,
+		mcp.WithDescription("Generate an OpenAPI 3.0 document describing the endpoints recorded in a template."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+		mcp.WithString("format", mcp.Enum("yaml", "json"), mcp.Description("Document format (default yaml)")),
 	), getTemplateOpenApiHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_update_template",
-		mcp.WithDescription("Update template metadata (name, description, etc)."),
-		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
+	mcpServer.AddTool(tool("mocklet_update_template", "Update template details", mutating, true,
+		mcp.WithDescription("Change the name or description of a template. Its recorded behavior is not changed."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		mcp.WithString("name", mcp.Description("New name")),
 		mcp.WithString("description", mcp.Description("New description")),
 	), updateTemplateHandler)
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_download_template_har",
-		mcp.WithDescription("Download the original HAR document of a template."),
-		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
+	mcpServer.AddTool(tool("mocklet_download_template_har", "Download template HAR", readOnly, true,
+		mcp.WithDescription("Download the HAR document of a template's current revision."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 	), downloadTemplateHarHandler)
+}
 
-	mcpServer.AddTool(mcp.NewTool("mocklet_restart_mock",
-		mcp.WithDescription("Restart a mock to reset its sequence states."),
-		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
-	), restartMockHandler)
+// harSourceOptions declares where HAR-consuming tools read the HAR from.
+func harSourceOptions() []mcp.ToolOption {
+	return []mcp.ToolOption{
+		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Path to the HAR file on the machine running this MCP server")),
+	}
 }
 
 // sequenceModeOption declares the optional sequence_mode argument shared by
@@ -115,30 +176,75 @@ func sequenceModeOption() mcp.ToolOption {
 	)
 }
 
-func formatError(status int, body []byte) *mcp.CallToolResult {
-	return mcp.NewToolResultError(fmt.Sprintf("API Error %d: %s", status, string(body)))
+// Output schemas are deliberately loose: they promise the envelope clients
+// rely on and leave the API objects open, so a new API field never makes a
+// result fail validation.
+var (
+	objectOutputSchema = json.RawMessage(`{"type":"object"}`)
+	itemsOutputSchema  = json.RawMessage(`{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]}`)
+	listMocksOutputSchema = json.RawMessage(`{"type":"object","properties":{` +
+		`"items":{"type":"array","items":{"type":"object"}},` +
+		`"next_cursor":{"type":"string"},` +
+		`"totals":{"type":"object"}},"required":["items"]}`)
+	whoamiOutputSchema = json.RawMessage(`{"type":"object","properties":{` +
+		`"auth":{"type":"string","enum":["service_token","oauth","none"]},` +
+		`"token_id":{"type":"string"},` +
+		`"user_id":{"type":"string"},` +
+		`"client_id":{"type":"string"},` +
+		`"scopes":{"type":"array","items":{"type":"string"}},` +
+		`"can_write":{"type":"boolean"},` +
+		`"workspaces":{"type":"array","items":{"type":"object"}}},"required":["auth","can_write","workspaces"]}`)
+)
+
+// structuredResult returns v as structured content plus the same JSON as
+// text for clients that do not read structured content.
+func structuredResult(v any) *mcp.CallToolResult {
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Could not encode the result: %v", err))
+	}
+	return mcp.NewToolResultStructured(v, string(b))
+}
+
+// jsonResult returns v as a JSON code block after a short heading.
+func jsonResult(heading string, v any) *mcp.CallToolResult {
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Could not encode the result: %v", err))
+	}
+	return mcp.NewToolResultText(fmt.Sprintf("%s:\n```json\n%s\n```", heading, string(b)))
+}
+
+// limitArg reads the optional limit argument, clamped to 1..maxListLimit.
+func limitArg(request mcp.CallToolRequest) int {
+	limit := int(request.GetFloat("limit", defaultListLimit))
+	if limit < 1 {
+		return defaultListLimit
+	}
+	if limit > maxListLimit {
+		return maxListLimit
+	}
+	return limit
 }
 
 func validateHarHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	harPath, err := request.RequireString("har_file_path")
-	if err != nil {
-		return mcp.NewToolResultError("har_file_path must be a string"), nil
+	har, errResult := harSourceArg(ctx, request)
+	if errResult != nil {
+		return errResult, nil
 	}
 
-	contentType, body, err := createMultipartFileWithFields(harPath, nil)
+	contentType, body, err := har.multipart(nil)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Failed to read file: %v", err)), nil
+		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
 
 	resp, err := apiClient.ValidateHarFileWithBodyWithResponse(ctx, contentType, body)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
-
 	if resp.StatusCode() != 200 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
-
-	b, _ := json.MarshalIndent(resp.JSON200, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("HAR Validation Success:\n```json\n%s\n```", string(b))), nil
+	har.consumed()
+	return jsonResult("HAR validation result", resp.JSON200), nil
 }
