@@ -4,8 +4,10 @@ stages:
   - test
   - security
   - build
+  - conformance
   - release
   - publish
+  - deploy
 
 variables:
   GOPATH: $CI_PROJECT_DIR/.go
@@ -52,14 +54,61 @@ build:
     - GOOS=windows GOARCH=amd64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-windows-amd64.exe .
     - GOOS=darwin GOARCH=amd64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-darwin-amd64 .
     - GOOS=darwin GOARCH=arm64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-darwin-arm64 .
+    # Fake Mocklet API for the conformance job (not released).
+    - GOOS=linux GOARCH=amd64 go build -o fakeapi-linux-amd64 ./internal/fakeapi/cmd/fakeapi
   artifacts:
     paths:
+      - fakeapi-linux-amd64
       - mocklet-mcp-linux-amd64
       - mocklet-mcp-linux-arm64
       - mocklet-mcp-windows-amd64.exe
       - mocklet-mcp-darwin-amd64
       - mocklet-mcp-darwin-arm64
     expire_in: 1 month
+
+# Known Go vulnerabilities in the module and the code paths it calls.
+govulncheck:
+  stage: security
+  script:
+    - go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+# Official MCP conformance suite against the HTTP server backed by a fake
+# Mocklet API, for both protocol versions. Expected failures that depend on
+# the suite's reference fixtures (resources, prompts, sampling, ...) are listed
+# in conformance/baseline.yml; anything else fails the job.
+conformance:
+  stage: conformance
+  image: node:26
+  needs: [build]
+  cache: []
+  variables:
+    MOCKLET_API_URL: http://127.0.0.1:18080
+    MCP_PUBLIC_URL: http://localhost:8087/mcp
+    MCP_UPLOAD_STORAGE: memory
+    MCP_DEV_ANONYMOUS_SERVICE_TOKEN: mst_fake_conformance
+    MCP_RATE_LIMIT_RPS: "1000"
+    CONFORMANCE_VERSION: "0.2.0"
+  script:
+    - chmod +x fakeapi-linux-amd64 mocklet-mcp-linux-amd64
+    - ./fakeapi-linux-amd64 > fakeapi.log 2>&1 &
+    - ./mocklet-mcp-linux-amd64 --transport http > mcp.log 2>&1 &
+    - |
+      for i in $(seq 1 30); do
+        curl -fsS http://127.0.0.1:8087/healthz >/dev/null 2>&1 && break
+        [ "$i" -lt 30 ] || { cat mcp.log; exit 1; }
+        sleep 1
+      done
+    - |
+      status=0
+      for version in 2026-07-28 2025-11-25; do
+        echo "== spec $version"
+        npx --yes "@modelcontextprotocol/conformance@${CONFORMANCE_VERSION}" server \
+          --url http://localhost:8087/mcp --spec-version "$version" \
+          --expected-failures conformance/baseline.yml || status=1
+      done
+      exit $status
+  after_script:
+    - tail -n 50 mcp.log fakeapi.log || true
 
 release:
   stage: release
@@ -93,38 +142,100 @@ release:
 
 # semantic-release tags each release; the tag pipeline publishes the image and
 # registers that version in the official MCP Registry.
-docker_image:
+#
+# The image goes to Docker Hub (docker.io/mocklet/mcp, the package in
+# server.json), GHCR (ghcr.io/mocklet/mcp, skipped while GHCR_TOKEN is empty)
+# and this project's registry (production pulls from there). Each copy is
+# signed with cosign; users verify with cosign.pub in this repository.
+publish_image:
   stage: publish
   # Docker-in-Docker needs a privileged runner: only the self-hosted mocklet-x86-build runner is.
   tags: [docker-build]
   image: docker:27
   services:
-    - docker:27-dind
+    - name: docker:27-dind
+      alias: docker
+      variables:
+        HEALTHCHECK_TCP_PORT: "2376"
   dependencies: []
+  cache: []
+  timeout: 30m
   variables:
+    DOCKER_HOST: tcp://docker:2376
     DOCKER_TLS_CERTDIR: "/certs"
-    IMAGE: docker.io/keystr0ke/mocklet-mcp
+    DOCKER_CERT_PATH: "/certs/client"
+    DOCKER_TLS_VERIFY: "1"
+    COSIGN_VERSION: v2.4.1
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
   script:
-    - test -n "${DOCKERHUB_USERNAME:-}" && test -n "${DOCKERHUB_TOKEN:-}"
-    - echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
-    # buildx refuses the TLS settings from DOCKER_HOST, so give it a context.
-    - docker context create dind
-    - docker buildx create --use dind
-    - >
-      docker buildx build --push
-      --platform linux/amd64,linux/arm64
-      --build-arg VERSION="${CI_COMMIT_TAG}"
-      --tag "${IMAGE}:${CI_COMMIT_TAG#v}"
-      --tag "${IMAGE}:latest"
-      .
+    - |
+      set -eu
+      : "${COSIGN_PRIVATE_KEY:?COSIGN_PRIVATE_KEY is required to sign release images}"
+      : "${DOCKERHUB_USERNAME:?DOCKERHUB_USERNAME is required}"
+      : "${DOCKERHUB_TOKEN:?DOCKERHUB_TOKEN is required}"
+    # Fail before anything is published if cosign or the signing key is unusable,
+    # or if the key does not match the cosign.pub users verify with.
+    - |
+      base="https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}"
+      wget -qO /tmp/cosign "${base}/cosign-linux-amd64"
+      wget -qO /tmp/cosign_checksums.txt "${base}/cosign_checksums.txt"
+      expected="$(awk '$2 == "cosign-linux-amd64" {print $1}' /tmp/cosign_checksums.txt)"
+      [ -n "$expected" ] || { echo "cosign checksum not found" >&2; exit 1; }
+      echo "${expected}  /tmp/cosign" | sha256sum -c -
+      install -m 0755 /tmp/cosign /usr/local/bin/cosign
+      COSIGN_PASSWORD="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+      export COSIGN_PASSWORD
+      cosign import-key-pair --key "$COSIGN_PRIVATE_KEY" --output-key-prefix /tmp/mocklet-signing >/dev/null
+      [ "$(tr -d ' \r\n' < /tmp/mocklet-signing.pub)" = "$(tr -d ' \r\n' < cosign.pub)" ] ||
+        { echo "COSIGN_PRIVATE_KEY does not match cosign.pub" >&2; exit 1; }
+    - |
+      VERSION="${CI_COMMIT_TAG#v}"
+      images="docker.io/mocklet/mcp $CI_REGISTRY_IMAGE"
+      printf %s "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin docker.io
+      printf %s "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      if [ -n "${GHCR_TOKEN:-}" ]; then
+        : "${GHCR_USERNAME:?Set GHCR_USERNAME when GHCR_TOKEN is set}"
+        printf %s "$GHCR_TOKEN" | docker login -u "$GHCR_USERNAME" --password-stdin ghcr.io
+        images="$images ghcr.io/mocklet/mcp"
+      else
+        echo "Skipping GHCR because GHCR_TOKEN is empty"
+      fi
+      set --
+      for image in $images; do
+        set -- "$@" -t "$image:$VERSION" -t "$image:${VERSION%.*}"
+        # Hotfixes for an older release line: push with -o ci.variable=PUBLISH_LATEST=false.
+        if [ "${PUBLISH_LATEST:-true}" = "true" ]; then
+          set -- "$@" -t "$image:latest"
+        fi
+      done
+      # buildx refuses the TLS settings from DOCKER_HOST, so give it a context.
+      docker context create dind \
+        --docker "host=${DOCKER_HOST},ca=${DOCKER_CERT_PATH}/ca.pem,cert=${DOCKER_CERT_PATH}/cert.pem,key=${DOCKER_CERT_PATH}/key.pem"
+      docker buildx create --driver docker-container --use --bootstrap dind
+      # Go cross-compiles for the target platform, so no emulation is needed.
+      docker buildx build --push \
+        --platform linux/amd64,linux/arm64 \
+        --build-arg VERSION="$CI_COMMIT_TAG" \
+        --sbom=true --provenance=mode=min \
+        --label org.opencontainers.image.version="$VERSION" \
+        --label org.opencontainers.image.revision="$CI_COMMIT_SHA" \
+        --annotation "index:org.opencontainers.image.source=https://github.com/mocklet/mcp" \
+        --annotation "index:org.opencontainers.image.licenses=MIT" \
+        --annotation "index:org.opencontainers.image.description=Mocklet MCP server: create mocks and templates from HAR recordings" \
+        "$@" .
+      # Each registry may hold its own index digest; sign every copy by digest.
+      for image in $images; do
+        digest="$(docker buildx imagetools inspect "$image:$VERSION" | awk '/^Digest:/ {print $2; exit}')"
+        printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "cannot read digest of $image:$VERSION" >&2; exit 1; }
+        cosign sign --yes --key /tmp/mocklet-signing.key "$image@$digest"
+      done
 
 mcp_registry:
   stage: publish
   image: python:3.13-slim
   needs:
-    - docker_image
+    - publish_image
   variables:
     MCP_PUBLISHER_VERSION: "v1.8.37"
   rules:
@@ -136,6 +247,58 @@ mcp_registry:
     - python3 scripts/stamp-server-json.py "${CI_COMMIT_TAG#v}"
     - ./mcp-publisher login dns --domain mocklet.io --private-key "${MCP_REGISTRY_PRIVATE_KEY}"
     - ./mcp-publisher publish server.json
+
+# Production deploy of a released version (manual, tag pipelines only; the
+# NOMAD_* and APP_NODE_ID variables are protected and scoped to production).
+# Prerequisites: the gateway route for mcp.<domain>, the firewall rule for
+# port 8087 on the app node and the Vault secrets in deploy/mocklet-mcp.nomad.hcl.
+deploy_mcp_production:
+  stage: deploy
+  image:
+    name: hashicorp/nomad:2.1.1
+    entrypoint: [""]
+  tags:
+    - nomad-deploy-x86
+  interruptible: false
+  needs: [publish_image]
+  dependencies: []
+  cache: []
+  variables:
+    GIT_DEPTH: "1"
+  environment:
+    name: production
+    url: https://mcp.mocklet.io/mcp
+  resource_group: production
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+      when: manual
+  script:
+    - 'case "${NOMAD_ADDR:-}" in https://*) ;; *) echo "NOMAD_ADDR must be the private HTTPS Nomad endpoint"; exit 1 ;; esac'
+    - '[ -n "${NOMAD_TOKEN:-}" ] || (echo "NOMAD_TOKEN is required" && exit 1)'
+    - >-
+      nomad job run -namespace=production
+      -var "image=${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}"
+      -var "app_node_id=${APP_NODE_ID:?Configure APP_NODE_ID for this environment}"
+      deploy/mocklet-mcp.nomad.hcl
+
+# Checks the public endpoint after a deploy (scripts/smoke.sh). Set the
+# MOCKLET_DEMO_SERVICE_TOKEN project variable to also check server/discover
+# and tools/list.
+smoke:
+  stage: deploy
+  image: alpine:3.22
+  interruptible: false
+  needs: [deploy_mcp_production]
+  dependencies: []
+  cache: []
+  variables:
+    MCP_URL: https://mcp.mocklet.io/mcp
+    AUTH_URL: https://auth.mocklet.io
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    - apk add --no-cache curl jq >/dev/null
+    - sh scripts/smoke.sh
 
 # Blocks commits that contain secrets (gitleaks, pinned). MR pipelines scan the
 # MR commits, branch pushes scan the pushed commits, new branches and tags scan
