@@ -351,7 +351,9 @@ func (s *Server) challenge(authErr *AuthError) string {
 	scope := principal.ScopeRead + " " + principal.ScopeWrite
 	if authErr != nil {
 		parts = append(parts, fmt.Sprintf(`error=%q`, authErr.Code))
-		if authErr.Code == "insufficient_scope" {
+		// Step-up asks for mocklet:write; a token without any Mocklet scope
+		// needs both.
+		if authErr.Code == "insufficient_scope" && authErr.Reason != "scope_missing" {
 			scope = principal.ScopeWrite
 		}
 		parts = append(parts, fmt.Sprintf(`error_description=%q`, strings.ReplaceAll(authErr.Description, `"`, `'`)))

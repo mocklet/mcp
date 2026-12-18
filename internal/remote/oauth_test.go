@@ -118,6 +118,9 @@ func (as *fakeAS) token(t *testing.T, o tokenOpts) string {
 	if o.typ == "" {
 		o.typ = "at+jwt"
 	}
+	if o.typ == "-" {
+		o.typ = ""
+	}
 	if o.grant == "" {
 		o.grant = "7"
 	}
@@ -137,7 +140,11 @@ func (as *fakeAS) token(t *testing.T, o tokenOpts) string {
 	}
 	tok := jwt.NewWithClaims(jwt.SigningMethodES256, claims)
 	tok.Header["kid"] = o.kid
-	tok.Header["typ"] = o.typ
+	if o.typ == "" {
+		delete(tok.Header, "typ")
+	} else {
+		tok.Header["typ"] = o.typ
+	}
 	as.mu.Lock()
 	key := as.keys[o.kid]
 	as.mu.Unlock()
@@ -181,6 +188,7 @@ func TestOAuthAccessTokens(t *testing.T) {
 		"unknown key":   f.as.token(t, tokenOpts{kid: "nope"}),
 		"hs256":         f.as.token(t, tokenOpts{alg: jwt.SigningMethodHS256}),
 		"wrong typ":     f.as.token(t, tokenOpts{typ: "JWT+id"}),
+		"no typ":        f.as.token(t, tokenOpts{typ: "-"}),
 		"tampered":      good[:len(good)-4] + "AAAA",
 		"no mcp scopes": f.as.token(t, tokenOpts{scope: "openid"}),
 	}
@@ -192,6 +200,9 @@ func TestOAuthAccessTokens(t *testing.T) {
 		}
 		if resp.StatusCode != want || !strings.Contains(resp.Header.Get("WWW-Authenticate"), "resource_metadata=") {
 			t.Errorf("%s: %d %q", name, resp.StatusCode, resp.Header.Get("WWW-Authenticate"))
+		}
+		if name == "no mcp scopes" && !strings.Contains(resp.Header.Get("WWW-Authenticate"), `scope="mocklet:read mocklet:write"`) {
+			t.Errorf("no mcp scopes challenge: %q", resp.Header.Get("WWW-Authenticate"))
 		}
 	}
 }
@@ -245,5 +256,30 @@ func TestOAuthRevokedGrantAndRotation(t *testing.T) {
 	// Known keys keep working during the outage.
 	if resp := f.post(t, f.as.token(t, tokenOpts{kid: "k1", grant: "8"}), callBody("whoami"), nil); resp.StatusCode != 200 {
 		t.Fatalf("cached key during outage: %d", resp.StatusCode)
+	}
+}
+
+func TestOAuthConcurrentRequestsShareFetches(t *testing.T) {
+	f := newFixture(t, nil)
+	tok := f.as.token(t, tokenOpts{grant: "11"})
+	before := f.as.jwksCalls.Load()
+	var wg sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			resp := f.post(t, tok, callBody("whoami"), nil)
+			resp.Body.Close() //nolint:errcheck,gosec
+			if resp.StatusCode != http.StatusOK {
+				t.Errorf("status %d", resp.StatusCode)
+			}
+		}()
+	}
+	wg.Wait()
+	if n := f.as.jwksCalls.Load() - before; n > 1 {
+		t.Errorf("JWKS fetched %d times, want at most 1", n)
+	}
+	if n := f.as.exchanges.Load(); n != 1 {
+		t.Errorf("token exchanged %d times, want 1", n)
 	}
 }
