@@ -23,6 +23,7 @@ func registerTools() {
 		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Absolute path to the local HAR file")),
 		mcp.WithNumber("ttl_seconds", mcp.Description("Time-to-live in seconds")),
 		mcp.WithString("workspace_id", mcp.Description("Workspace ID from mocklet_list_workspaces. Omit for your personal scope.")),
+		sequenceModeOption(),
 	), createMockHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_list_mocks",
@@ -41,6 +42,15 @@ func registerTools() {
 		mcp.WithDescription("Stop and delete an active mock server."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), deleteMockHandler)
+
+	mcpServer.AddTool(mcp.NewTool("mocklet_extend_mock",
+		mcp.WithDescription("Extend (or shorten) the lifetime of an active mock without changing its URL or behavior. "+
+			"The new expiry is now + ttl_seconds: the value replaces the remaining lifetime and is NOT added to it, so repeated calls do not accumulate time. "+
+			"Use this to keep a mock alive instead of recreating it. Expired or deleted mocks cannot be revived; create a new mock instead. "+
+			"For cross-domain or browser-replay groups the whole group gets the new expiry. Returns the mock summary including mock_id and the new expires_at."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("ID of the active mock to extend")),
+		mcp.WithInteger("ttl_seconds", mcp.Required(), mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("New lifetime in whole seconds counted from now (1 to 31536000 = 365 days)")),
+	), extendMockHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_create_template",
 		mcp.WithDescription("Upload a HAR file once to create a reusable persistent template."),
@@ -61,6 +71,7 @@ func registerTools() {
 	mcpServer.AddTool(mcp.NewTool("mocklet_spawn_mock",
 		mcp.WithDescription("Rapidly spin up an ephemeral mock from an existing template."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template Public ID")),
+		sequenceModeOption(),
 	), spawnMockHandler)
 
 	mcpServer.AddTool(mcp.NewTool("mocklet_upload_template_revision",
@@ -91,6 +102,17 @@ func registerTools() {
 		mcp.WithDescription("Restart a mock to reset its sequence states."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), restartMockHandler)
+}
+
+// sequenceModeOption declares the optional sequence_mode argument shared by
+// mock-creating tools.
+func sequenceModeOption() mcp.ToolOption {
+	return mcp.WithString("sequence_mode",
+		mcp.Enum("cycle", "stick_last"),
+		mcp.Description("How repeated identical requests walk through recorded response variants: "+
+			"'cycle' starts again from the first variant after the last one; 'stick_last' keeps returning the last variant once reached. "+
+			"Omit to use the server default."),
+	)
 }
 
 func formatError(status int, body []byte) *mcp.CallToolResult {

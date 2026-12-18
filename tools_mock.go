@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
+	"net/http"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"mocklet-mcp/client"
@@ -22,9 +24,18 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 		return mcp.NewToolResultError(fmt.Sprintf("Failed to prepare request: %v", err)), nil
 	}
 
+	sequenceMode, errResult := sequenceModeArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+
 	params := &client.CreateMockFileParams{
 		TtlSeconds:  ttlSeconds,
 		WorkspaceId: workspaceIDArg(request),
+	}
+	if sequenceMode != "" {
+		mode := client.CreateMockFileParamsSequenceMode(sequenceMode)
+		params.SequenceMode = &mode
 	}
 
 	resp, err := apiClient.CreateMockFileWithBodyWithResponse(ctx, params, contentType, body)
@@ -96,6 +107,65 @@ func deleteMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	}
 
 	return mcp.NewToolResultText("Mock deleted successfully"), nil
+}
+
+// TTL bounds for mocklet_extend_mock, from MockUpdateRequest.ttl_seconds in
+// the OpenAPI contract.
+const (
+	minMockTTLSeconds = 1
+	maxMockTTLSeconds = 31536000
+)
+
+func extendMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	mockId, err := request.RequireString("mock_id")
+	if err != nil || mockId == "" {
+		return mcp.NewToolResultError("mock_id must be a non-empty string"), nil
+	}
+
+	ttl, err := request.RequireFloat("ttl_seconds")
+	if err != nil {
+		return mcp.NewToolResultError("ttl_seconds must be a number"), nil
+	}
+	if ttl < minMockTTLSeconds || ttl > maxMockTTLSeconds || ttl != math.Trunc(ttl) {
+		return mcp.NewToolResultError(fmt.Sprintf("ttl_seconds must be a whole number of seconds between %d and %d", minMockTTLSeconds, maxMockTTLSeconds)), nil
+	}
+
+	resp, err := apiClient.UpdateMockWithResponse(ctx, mockId, client.UpdateMockJSONRequestBody{TtlSeconds: int(ttl)})
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+	}
+
+	if resp.StatusCode() == http.StatusConflict {
+		var apiErr client.ErrorResponse
+		if json.Unmarshal(resp.Body, &apiErr) == nil && apiErr.Code == "mock_not_active" {
+			return mcp.NewToolResultError(fmt.Sprintf("mock %s is expired or deleted; create a new one", mockId)), nil
+		}
+	}
+
+	if resp.StatusCode() != http.StatusOK {
+		return formatError(resp.StatusCode(), resp.Body), nil
+	}
+
+	if resp.JSON200 == nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Unexpected API response (status 200, Content-Type %q): %s", resp.HTTPResponse.Header.Get("Content-Type"), string(resp.Body))), nil
+	}
+
+	b, _ := json.MarshalIndent(resp.JSON200, "", "  ")
+	return mcp.NewToolResultText(fmt.Sprintf("Mock lifetime updated:\n```json\n%s\n```", string(b))), nil
+}
+
+// sequenceModeArg reads the optional sequence_mode argument. It returns ""
+// only when the argument is absent; any supplied value other than the allowed
+// strings (including non-strings, null and "") yields a tool error result.
+func sequenceModeArg(request mcp.CallToolRequest) (string, *mcp.CallToolResult) {
+	raw, ok := request.GetArguments()["sequence_mode"]
+	if !ok {
+		return "", nil
+	}
+	if mode, isString := raw.(string); isString && (mode == "cycle" || mode == "stick_last") {
+		return mode, nil
+	}
+	return "", mcp.NewToolResultError(fmt.Sprintf("sequence_mode must be one of: cycle, stick_last (got %#v)", raw))
 }
 
 func restartMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
