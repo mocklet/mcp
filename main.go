@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"log"
 	"net/http"
@@ -27,6 +28,37 @@ var (
 )
 
 func main() {
+	transport := flag.String("transport", envOr("MCP_TRANSPORT", "stdio"), "transport: stdio or http")
+	listen := flag.String("listen", "", "HTTP listen address (http transport; default MCP_LISTEN or :8087)")
+	showVersion := flag.Bool("version", false, "print the version and exit")
+	flag.Parse()
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
+
+	switch *transport {
+	case "stdio":
+		runStdio()
+	case "http":
+		if err := runHTTP(*listen); err != nil {
+			fmt.Fprintf(os.Stderr, "mocklet-mcp: %v\n", err)
+			os.Exit(1)
+		}
+	default:
+		fmt.Fprintf(os.Stderr, "mocklet-mcp: unknown transport %q (use stdio or http)\n", *transport)
+		os.Exit(2)
+	}
+}
+
+func envOr(name, def string) string {
+	if v := os.Getenv(name); v != "" {
+		return v
+	}
+	return def
+}
+
+func runStdio() {
 	staticToken = os.Getenv("MOCKLET_SERVICE_TOKEN")
 	if staticToken == "" {
 		fmt.Fprintf(os.Stderr, "Warning: MOCKLET_SERVICE_TOKEN is not set\n")

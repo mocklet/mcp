@@ -197,6 +197,42 @@ Alternatively, to configure the MCP server manually without the extension, open 
 
 ---
 
+## 🌐 Remote server (streamable HTTP)
+
+The same binary serves MCP over streamable HTTP with `--transport http` (stdio stays the default). The hosted endpoint will be `https://mcp.mocklet.io/mcp`; you can also run it next to a self-hosted Mocklet.
+
+```bash
+MOCKLET_API_URL=http://mocklet:8080 \
+MCP_PUBLIC_URL=https://mocklet.example.com/mcp \
+mocklet-mcp --transport http --listen :8087
+```
+
+- The server is stateless: protocol `2026-07-28` (no sessions) and `2025-11-25` clients are served on the same endpoint.
+- Every request carries its own credentials in `Authorization: Bearer …`: a Mocklet service token (`mst_…`) or, once OAuth is configured, an OAuth access token. `MOCKLET_SERVICE_TOKEN` is ignored in HTTP mode. A token in the URL query is rejected with `400`.
+- Without valid credentials the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`; the protected resource metadata (RFC 9728) is served at that path and at `/.well-known/oauth-protected-resource`.
+- `GET /healthz` is the health check; `GET /metrics` serves Prometheus metrics (hidden from requests that came through a proxy setting `X-Real-IP`/`X-Forwarded-For`; use `MCP_METRICS_LISTEN` for a separate listener).
+- Logs are JSON lines on stderr. Tokens, HAR content and signed URLs are never logged.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `MOCKLET_API_URL` | `https://mocklet.io` | Mocklet API the tools call |
+| `MCP_LISTEN` | `:8087` | Listen address (`--listen` overrides) |
+| `MCP_PUBLIC_URL` | `http://localhost:8087/mcp` | Public URL of the MCP endpoint; the OAuth resource identifier |
+| `MCP_PUBLIC` | `false` | When `false`, responses carry `X-Robots-Tag: noindex` and `robots.txt` disallows everything |
+| `OAUTH_ISSUER` | — | Authorization server announced in the resource metadata |
+| `MCP_ALLOWED_HOSTS` | host of `MCP_PUBLIC_URL` | Accepted `Host` headers (loopback is always accepted); others get `403` |
+| `MCP_ALLOWED_ORIGINS` | `https://claude.ai,https://claude.com,https://chatgpt.com` | Browser origins allowed to call the server; others get `403` |
+| `MCP_TRUSTED_PROXIES` | — | Comma-separated CIDRs whose `X-Real-IP` is trusted as the client IP (forwarded to the API) |
+| `MCP_RATE_LIMIT_RPS` | `20` | Requests per second per caller (burst ×2); `429` with `Retry-After` above it |
+| `REDIS_ADDR`, `REDIS_PASSWORD` | — | Share rate limits between replicas; in-memory limits otherwise |
+| `MCP_MAX_BODY_BYTES` | `8388608` | Largest request body (`413` above it) |
+| `MCP_MAX_HAR_BYTES` | `5242880` | Largest HAR accepted through the remote server |
+| `MCP_TOOL_TIMEOUT` | `55s` | Tool call timeout |
+| `MCP_SSE_KEEPALIVE` | `25s` | Interval of `: ping` comments on streamed responses |
+| `MCP_METRICS_LISTEN` | — | Separate listener for `/metrics` |
+| `MCP_DOMAIN_VERIFICATION_PATH`, `MCP_DOMAIN_VERIFICATION_TOKEN` | — | Serve a plain-text domain verification token (ChatGPT) |
+| `MCP_DEV_ANONYMOUS_SERVICE_TOKEN` | — | Testing only: token used for requests without credentials. Refused with `MCP_PUBLIC=true` |
+
 ## 🧰 Available Tools
 
 Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`; tools that change data are annotated `destructiveHint: true`.
