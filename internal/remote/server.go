@@ -38,7 +38,7 @@ type Deps struct {
 	Metrics *Metrics
 	// Limiter limits authenticated callers by principal key.
 	Limiter Limiter
-	// IPLimiter limits every request by client IP before authentication.
+	// IPLimiter limits requests without valid credentials by client IP.
 	IPLimiter Limiter
 	Logger    *slog.Logger
 }
@@ -51,6 +51,8 @@ func New(cfg Config, d Deps) *Server {
 	}
 	s.mcp = server.NewStreamableHTTPServer(d.MCP,
 		server.WithStateLess(true),
+		// Stateless: no standalone GET stream, which would stay open forever.
+		server.WithDisableStreaming(true),
 		server.WithEndpointPath(cfg.PublicURL.Path),
 		server.WithMaxRequestBodyBytes(cfg.MaxBodyBytes),
 		// Host validation is done by hostAndOrigin for every route.
@@ -75,7 +77,7 @@ func New(cfg Config, d Deps) *Server {
 	})
 	s.mux.HandleFunc("GET /robots.txt", s.serveRobots)
 	if cfg.MetricsListen == "" {
-		s.mux.Handle("GET /metrics", internalOnly(s.metricsHandler()))
+		s.mux.Handle("GET /metrics", s.internalOnly(s.metricsHandler()))
 	}
 	if cfg.DomainVerificationPath != "" {
 		token := cfg.DomainVerificationToken
@@ -107,8 +109,13 @@ func (s *Server) metricsHandler() http.Handler {
 
 // Run serves until ctx is cancelled, then shuts down gracefully.
 func (s *Server) Run(ctx context.Context) error {
+	// Requests derive from baseCtx, so in-flight tool calls are cancelled when
+	// the shutdown grace period runs out.
+	baseCtx, cancelBase := context.WithCancel(context.Background())
+	defer cancelBase()
 	srv := &http.Server{
 		Addr:              s.cfg.Listen,
+		BaseContext:       func(net.Listener) context.Context { return baseCtx },
 		Handler:           s.Handler(),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       2 * time.Minute,
@@ -143,7 +150,14 @@ func (s *Server) Run(ctx context.Context) error {
 	defer cancel()
 	var errs []error
 	for _, hs := range servers {
-		errs = append(errs, hs.Shutdown(shutdownCtx))
+		err := hs.Shutdown(shutdownCtx)
+		if errors.Is(err, context.DeadlineExceeded) {
+			// Grace period over: cancel what is still running and close.
+			s.logger.Warn("shutdown grace period over, closing remaining connections")
+			cancelBase()
+			err = hs.Close()
+		}
+		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
 }
@@ -223,9 +237,15 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			writeJSONError(w, http.StatusBadRequest, "invalid_request", "Send the access token in the Authorization header, not in the URL.")
 			return
 		}
-		if ok, wait := s.ipLimiter.Allow(r.Context(), "ip:"+ip); !ok {
-			s.tooManyRequests(w, wait)
-			return
+		// Callers without valid credentials are limited by client IP. Valid
+		// callers are limited by principal only: many users share the egress
+		// IPs of hosted clients (claude.ai, ChatGPT).
+		ipLimited := func() bool {
+			if ok, wait := s.ipLimiter.Allow(r.Context(), "ip:"+ip); !ok {
+				s.tooManyRequests(w, wait)
+				return true
+			}
+			return false
 		}
 		token, ok := bearerToken(r.Header.Get("Authorization"))
 		if !ok && r.Header.Get("Authorization") == "" && s.cfg.DevAnonymousToken != "" {
@@ -233,6 +253,9 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 		}
 		if !ok {
 			s.metrics.AuthFailures.WithLabelValues("missing").Inc()
+			if ipLimited() {
+				return
+			}
 			s.unauthorized(w, nil)
 			return
 		}
@@ -241,6 +264,9 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			var authErr *AuthError
 			if errors.As(err, &authErr) {
 				s.metrics.AuthFailures.WithLabelValues(authErr.Reason).Inc()
+				if ipLimited() {
+					return
+				}
 				s.unauthorized(w, authErr)
 				return
 			}
@@ -266,14 +292,18 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 }
 
 // unauthorized answers 401 with the RFC 9728 challenge the MCP
-// authorization spec requires.
+// authorization spec requires, or 403 for insufficient_scope (RFC 6750 §3.1).
 func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 	w.Header().Set("WWW-Authenticate", s.challenge(authErr))
 	if authErr == nil {
 		writeJSONError(w, http.StatusUnauthorized, "invalid_token", "Authorization required. Sign in with OAuth or send a Mocklet service token as a Bearer token.")
 		return
 	}
-	writeJSONError(w, http.StatusUnauthorized, authErr.Code, authErr.Description)
+	status := http.StatusUnauthorized
+	if authErr.Code == "insufficient_scope" {
+		status = http.StatusForbidden
+	}
+	writeJSONError(w, status, authErr.Code, authErr.Description)
 }
 
 func (s *Server) challenge(authErr *AuthError) string {
@@ -431,16 +461,41 @@ func hasQueryToken(r *http.Request) bool {
 	return false
 }
 
-// internalOnly hides a handler from requests that came through the public
-// gateway, which always sets X-Real-IP / X-Forwarded-For.
-func internalOnly(h http.Handler) http.Handler {
+// internalOnly serves a handler only to direct peers on loopback or private
+// addresses. Requests through a trusted proxy (the public gateway) or with
+// forwarding headers are refused.
+func (s *Server) internalOnly(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("X-Real-IP") != "" || r.Header.Get("X-Forwarded-For") != "" {
+		if !s.internalPeer(r) {
 			http.NotFound(w, r)
 			return
 		}
 		h.ServeHTTP(w, r)
 	})
+}
+
+func (s *Server) internalPeer(r *http.Request) bool {
+	if r.Header.Get("X-Real-IP") != "" || r.Header.Get("X-Forwarded-For") != "" || r.Header.Get("Forwarded") != "" {
+		return false
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	addr, err := netip.ParseAddr(host)
+	if err != nil {
+		return false
+	}
+	addr = addr.Unmap()
+	if !addr.IsLoopback() && !addr.IsPrivate() {
+		return false
+	}
+	for _, prefix := range s.cfg.TrustedProxies {
+		if prefix.Contains(addr) {
+			return false
+		}
+	}
+	return true
 }
 
 func writeJSONError(w http.ResponseWriter, status int, code, message string) {

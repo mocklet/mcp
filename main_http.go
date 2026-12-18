@@ -20,14 +20,22 @@ func runHTTP(listen string) error {
 	logger := slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
 	slog.SetDefault(logger)
 
-	cfg, err := remote.LoadConfig(os.Getenv)
+	// --listen overrides MCP_LISTEN before the defaults derived from it
+	// (public URL, allowed hosts) are computed.
+	getenv := func(name string) string {
+		if name == "MCP_LISTEN" && listen != "" {
+			return listen
+		}
+		return os.Getenv(name)
+	}
+	cfg, err := remote.LoadConfig(getenv)
 	if err != nil {
 		return fmt.Errorf("configuration: %w", err)
 	}
-	if listen != "" {
-		cfg.Listen = listen
-	}
 	staticToken = ""
+	remoteMode = true
+	hideTransportErrors = true
+	maxHARBytes = cfg.MaxHARBytes
 
 	metrics := remote.NewMetrics()
 	httpClient := &http.Client{
@@ -52,8 +60,8 @@ func runHTTP(listen string) error {
 		MCP:       mcp,
 		Auth:      auth,
 		Metrics:   metrics,
-		Limiter:   remote.NewLimiter(rdb, "principal", float64(cfg.RateLimitRPS), 2*cfg.RateLimitRPS, logger),
-		IPLimiter: remote.NewLimiter(rdb, "ip", float64(5*cfg.RateLimitRPS), 10*cfg.RateLimitRPS, logger),
+		Limiter:   remote.NewLimiter(rdb, "principal", float64(cfg.RateLimitRPS), 2*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
+		IPLimiter: remote.NewLimiter(rdb, "ip", float64(5*cfg.RateLimitRPS), 10*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
 		Logger:    logger,
 	})
 

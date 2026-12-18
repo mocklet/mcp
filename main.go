@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
@@ -28,10 +30,21 @@ var (
 )
 
 func main() {
-	transport := flag.String("transport", envOr("MCP_TRANSPORT", "stdio"), "transport: stdio or http")
-	listen := flag.String("listen", "", "HTTP listen address (http transport; default MCP_LISTEN or :8087)")
-	showVersion := flag.Bool("version", false, "print the version and exit")
-	flag.Parse()
+	flags := flag.NewFlagSet("mocklet-mcp", flag.ContinueOnError)
+	flags.SetOutput(io.Discard)
+	transport := flags.String("transport", envOr("MCP_TRANSPORT", "stdio"), "transport: stdio or http")
+	listen := flags.String("listen", "", "HTTP listen address (http transport; default MCP_LISTEN or :8087)")
+	showVersion := flags.Bool("version", false, "print the version and exit")
+	if err := flags.Parse(os.Args[1:]); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			flags.SetOutput(os.Stderr)
+			flags.Usage()
+			return
+		}
+		// Earlier versions took no arguments, and some client configs pass
+		// extra ones: keep ignoring what is not understood.
+		fmt.Fprintf(os.Stderr, "mocklet-mcp: ignoring arguments: %v\n", err)
+	}
 	if *showVersion {
 		fmt.Println(version)
 		return
