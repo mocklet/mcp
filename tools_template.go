@@ -20,6 +20,7 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 	if errResult != nil {
 		return errResult, nil
 	}
+	defer har.release()
 
 	fields := map[string]string{}
 	if name != "" {
@@ -165,6 +166,7 @@ func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequ
 	if errResult != nil {
 		return errResult, nil
 	}
+	defer har.release()
 
 	contentType, body, err := har.multipart(nil)
 	if err != nil {

@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -31,6 +32,7 @@ var idRe = regexp.MustCompile(`^[0-9a-f]{32}$`)
 // Errors of Take.
 var (
 	ErrUnknownUpload = errors.New("unknown, expired or already used upload_id")
+	ErrUploadInUse   = errors.New("upload_id is being used by another call")
 	ErrTooLarge      = errors.New("HAR is larger than the limit")
 )
 
@@ -171,9 +173,25 @@ func (s *Service) HandlePut(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "invalid_har", "The body is not a JSON HAR document.")
 		return
 	}
+	// A used (or claimed) upload leaves a marker until the sweeper removes
+	// it, after the link expired: a link cannot be replayed after its upload
+	// was imported.
+	for _, marker := range []string{usedKey(id), claimKey(id)} {
+		_, _, err := s.Store.Get(r.Context(), marker)
+		if err == nil {
+			s.observe("upload_url", "reused", 0)
+			writeError(w, http.StatusConflict, "already_used", "This upload link was already used. Create a new one.")
+			return
+		}
+		if !errors.Is(err, ErrNotFound) {
+			s.Logger.Error("upload store failed", "error", err)
+			writeError(w, http.StatusServiceUnavailable, "storage_unavailable", "Could not store the upload. Try again.")
+			return
+		}
+	}
 	sum := sha256.Sum256(data)
 	meta := Meta{Owner: owner, SHA256: hex.EncodeToString(sum[:]), Size: int64(len(data))}
-	switch err := s.Store.Create(r.Context(), "u/"+id+".har", data, meta); {
+	switch err := s.Store.Create(r.Context(), harKey(id), data, meta); {
 	case errors.Is(err, ErrExists):
 		s.observe("upload_url", "reused", 0)
 		writeError(w, http.StatusConflict, "already_used", "This upload link was already used. Create a new one.")
@@ -189,14 +207,18 @@ func (s *Service) HandlePut(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(map[string]any{"upload_id": uploadIDPrefix + id, "size": meta.Size, "sha256": meta.SHA256})
 }
 
-// Take returns the HAR of an upload owned by principalKey. Call Consume
-// after the Mocklet API accepted it.
+func harKey(id string) string   { return "u/" + id + ".har" }
+func claimKey(id string) string { return "u/" + id + ".claim" }
+func usedKey(id string) string  { return "u/" + id + ".used" }
+
+// Take returns the HAR of an upload owned by principalKey without using it
+// up (read-only tools such as validation).
 func (s *Service) Take(ctx context.Context, uploadID, principalKey string) ([]byte, error) {
-	id, ok := trimID(uploadID, uploadIDPrefix)
+	id, ok := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
 	if !ok {
 		return nil, ErrUnknownUpload
 	}
-	data, meta, err := s.Store.Get(ctx, "u/"+id+".har")
+	data, meta, err := s.Store.Get(ctx, harKey(id))
 	if errors.Is(err, ErrNotFound) {
 		return nil, ErrUnknownUpload
 	}
@@ -212,14 +234,59 @@ func (s *Service) Take(ctx context.Context, uploadID, principalKey string) ([]by
 	return data, nil
 }
 
-// Consume deletes an upload after a successful hand-off.
-func (s *Service) Consume(ctx context.Context, uploadID string) {
-	id, ok := trimID(uploadID, uploadIDPrefix)
+// Claim reserves an upload for one tool call and returns its HAR. Exactly
+// one concurrent caller wins; the others get ErrUploadInUse. Call Consume
+// after the Mocklet API accepted the HAR, Release otherwise.
+func (s *Service) Claim(ctx context.Context, uploadID, principalKey string) ([]byte, error) {
+	data, err := s.Take(ctx, uploadID, principalKey)
+	if err != nil {
+		return nil, err
+	}
+	id, _ := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
+	switch err := s.Store.Create(ctx, claimKey(id), []byte("claim"), Meta{Owner: s.OwnerTag(principalKey)}); {
+	case errors.Is(err, ErrExists):
+		return nil, ErrUploadInUse
+	case err != nil:
+		return nil, err
+	}
+	// The upload may have been consumed between Take and the claim.
+	if _, _, err := s.Store.Get(ctx, harKey(id)); err != nil {
+		s.Release(ctx, uploadID)
+		if errors.Is(err, ErrNotFound) {
+			return nil, ErrUnknownUpload
+		}
+		return nil, err
+	}
+	return data, nil
+}
+
+// Release gives a claimed upload back after a failed hand-off.
+func (s *Service) Release(ctx context.Context, uploadID string) {
+	id, ok := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
 	if !ok {
 		return
 	}
-	if err := s.Store.Delete(context.WithoutCancel(ctx), "u/"+id+".har"); err != nil {
+	if err := s.Store.Delete(context.WithoutCancel(ctx), claimKey(id)); err != nil {
+		s.Logger.Warn("upload release failed", "error", err)
+	}
+}
+
+// Consume uses up a claimed upload after a successful hand-off: it leaves
+// a "used" marker (so the link cannot be replayed) and deletes the HAR.
+func (s *Service) Consume(ctx context.Context, uploadID string) {
+	id, ok := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
+	if !ok {
+		return
+	}
+	ctx = context.WithoutCancel(ctx)
+	if err := s.Store.Create(ctx, usedKey(id), []byte("used"), Meta{}); err != nil && !errors.Is(err, ErrExists) {
+		s.Logger.Warn("upload marker failed", "error", err)
+	}
+	if err := s.Store.Delete(ctx, harKey(id)); err != nil {
 		s.Logger.Warn("upload delete failed", "error", err)
+	}
+	if err := s.Store.Delete(ctx, claimKey(id)); err != nil {
+		s.Logger.Warn("upload claim delete failed", "error", err)
 	}
 }
 

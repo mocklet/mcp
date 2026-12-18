@@ -20,12 +20,30 @@ type harSource struct {
 	open     func() (io.ReadCloser, error)
 	// onConsumed runs after the API accepted the HAR.
 	onConsumed func()
+	// onRelease runs when the call ends without consumed().
+	onRelease func()
+	done      bool
 }
 
 // consumed reports that the API accepted the HAR.
 func (h *harSource) consumed() {
+	if h.done {
+		return
+	}
+	h.done = true
 	if h.onConsumed != nil {
 		h.onConsumed()
+	}
+}
+
+// release gives the HAR back unless it was consumed. Handlers defer it.
+func (h *harSource) release() {
+	if h.done {
+		return
+	}
+	h.done = true
+	if h.onRelease != nil {
+		h.onRelease()
 	}
 }
 
@@ -75,9 +93,19 @@ func (h *harSource) multipart(fields map[string]string) (string, io.Reader, erro
 // harSourceArg resolves the HAR arguments of a tool call: a local path in
 // stdio mode; inline content or an upload in HTTP mode.
 func harSourceArg(ctx context.Context, request mcp.CallToolRequest) (*harSource, *mcp.CallToolResult) {
+	return resolveHARSource(ctx, request, true)
+}
+
+// harSourcePeek is harSourceArg for read-only tools: an upload is read but
+// stays available for a later call.
+func harSourcePeek(ctx context.Context, request mcp.CallToolRequest) (*harSource, *mcp.CallToolResult) {
+	return resolveHARSource(ctx, request, false)
+}
+
+func resolveHARSource(ctx context.Context, request mcp.CallToolRequest, use bool) (*harSource, *mcp.CallToolResult) {
 	if remoteMode {
 		if harUploads != nil {
-			return remoteHARSource(ctx, request)
+			return remoteHARSource(ctx, request, use)
 		}
 		return nil, mcp.NewToolResultError("This remote server cannot read files from disk, and har_file_path is not supported. " +
 			"Use the local Mocklet MCP server (stdio) for HAR files on your machine.")

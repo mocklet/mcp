@@ -188,30 +188,37 @@ func (s *FileStore) Delete(_ context.Context, key string) error {
 	return nil
 }
 
+// Sweep deletes old objects. Only the u/ and d/ subdirectories are walked,
+// so other files under MCP_UPLOAD_DIR are never touched.
 func (s *FileStore) Sweep(_ context.Context, cutoff time.Time) (int, error) {
 	n := 0
-	err := filepath.WalkDir(s.dir, func(p string, d fs.DirEntry, err error) error {
-		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
+	for _, sub := range []string{"u", "d"} {
+		err := filepath.WalkDir(filepath.Join(s.dir, sub), func(p string, d fs.DirEntry, err error) error {
+			if err != nil {
+				if errors.Is(err, fs.ErrNotExist) {
+					return nil
+				}
+				return err
+			}
+			if d.IsDir() {
 				return nil
 			}
-			return err
-		}
-		if d.IsDir() {
-			return nil
-		}
-		info, err := d.Info()
-		if err != nil {
-			return nil
-		}
-		if info.ModTime().Before(cutoff) {
-			if err := os.Remove(p); err == nil && !strings.HasSuffix(p, ".meta") {
-				n++
+			info, err := d.Info()
+			if err != nil {
+				return nil
 			}
+			if info.ModTime().Before(cutoff) {
+				if err := os.Remove(p); err == nil && !strings.HasSuffix(p, ".meta") {
+					n++
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return n, err
 		}
-		return nil
-	})
-	return n, err
+	}
+	return n, nil
 }
 
 // S3Config uses the variable names of the Mocklet server (S3_*).
@@ -241,9 +248,12 @@ func NewS3Store(cfg S3Config) (*S3Store, error) {
 		slices.Sort(missing)
 		return nil, fmt.Errorf("MCP_UPLOAD_STORAGE=s3 needs %s", strings.Join(missing, ", "))
 	}
-	if strings.Trim(cfg.Prefix, "/") == "" {
+	prefix := strings.Trim(strings.TrimSpace(cfg.Prefix), "/")
+	if prefix == "" {
 		return nil, errors.New("MCP_UPLOAD_PREFIX must not be empty with S3 storage: the sweeper deletes old objects under it")
 	}
+	// The sweeper lists by prefix: "mcp-uploads" must not match "mcp-uploads-old/".
+	cfg.Prefix = prefix + "/"
 	endpoint := strings.TrimSpace(cfg.Endpoint)
 	secure := true
 	switch {

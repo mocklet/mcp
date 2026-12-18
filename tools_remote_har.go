@@ -26,7 +26,9 @@ func remoteHAROptions() []mcp.ToolOption {
 	}
 }
 
-func remoteHARSource(ctx context.Context, request mcp.CallToolRequest) (*harSource, *mcp.CallToolResult) {
+// remoteHARSource resolves har_content or upload_id. With use, an upload is
+// claimed for this call and used up once the API accepted it.
+func remoteHARSource(ctx context.Context, request mcp.CallToolRequest, use bool) (*harSource, *mcp.CallToolResult) {
 	args := request.GetArguments()
 	content, hasContent := args["har_content"]
 	uploadID, hasUpload := args["upload_id"]
@@ -58,8 +60,17 @@ func remoteHARSource(ctx context.Context, request mcp.CallToolRequest) (*harSour
 	if !ok || id == "" {
 		return nil, mcp.NewToolResultError("upload_id must be a non-empty string.")
 	}
-	data, err := harUploads.Take(ctx, strings.TrimSpace(id), p.Key)
+	id = strings.TrimSpace(id)
+	var data []byte
+	var err error
+	if use {
+		data, err = harUploads.Claim(ctx, id, p.Key)
+	} else {
+		data, err = harUploads.Take(ctx, id, p.Key)
+	}
 	switch {
+	case errors.Is(err, uploads.ErrUploadInUse):
+		return nil, mcp.NewToolResultError("This upload_id is being used by another tool call right now. Wait for it to finish; an upload can be imported only once.")
 	case errors.Is(err, uploads.ErrUnknownUpload):
 		return nil, mcp.NewToolResultError("Unknown upload_id: it does not exist, expired, was already used, or belongs to other credentials. Create a new link with mocklet_create_upload_url.")
 	case errors.Is(err, uploads.ErrTooLarge):
@@ -67,11 +78,15 @@ func remoteHARSource(ctx context.Context, request mcp.CallToolRequest) (*harSour
 	case err != nil:
 		return nil, mcp.NewToolResultError("Could not read the upload; try again.")
 	}
-	return &harSource{
-		filename:   "recording.har",
-		open:       func() (io.ReadCloser, error) { return io.NopCloser(strings.NewReader(string(data))), nil },
-		onConsumed: func() { harUploads.Consume(ctx, id) },
-	}, nil
+	src := &harSource{
+		filename: "recording.har",
+		open:     func() (io.ReadCloser, error) { return io.NopCloser(strings.NewReader(string(data))), nil },
+	}
+	if use {
+		src.onConsumed = func() { harUploads.Consume(ctx, id) }
+		src.onRelease = func() { harUploads.Release(ctx, id) }
+	}
+	return src, nil
 }
 
 func observeUpload(source, result string, n int) {

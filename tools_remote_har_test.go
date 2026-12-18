@@ -20,7 +20,8 @@ func useRemoteHAR(t *testing.T) *uploads.Service {
 		MaxBytes: 1 << 20, Logger: slog.New(slog.NewJSONHandler(io.Discard, nil)),
 	}
 	harUploads = svc
-	t.Cleanup(func() { harUploads = nil; newMCPServer() })
+	remoteMode = true
+	t.Cleanup(func() { harUploads = nil; remoteMode = false; newMCPServer() })
 	newMCPServer()
 	return svc
 }

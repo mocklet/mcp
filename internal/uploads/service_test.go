@@ -2,12 +2,17 @@ package uploads
 
 import (
 	"context"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -176,8 +181,92 @@ func TestS3ConfigValidation(t *testing.T) {
 	if _, err := NewS3Store(full); err == nil {
 		t.Fatal("empty prefix accepted")
 	}
-	full.Prefix = "mcp-uploads/"
-	if _, err := NewS3Store(full); err != nil {
+	full.Prefix = "/"
+	if _, err := NewS3Store(full); err == nil {
+		t.Fatal("prefix / accepted")
+	}
+	full.Prefix = "mcp-uploads"
+	st, err := NewS3Store(full)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if st.prefix != "mcp-uploads/" {
+		t.Fatalf("prefix %q, want a trailing slash", st.prefix)
+	}
+}
+
+func TestUploadClaim(t *testing.T) {
+	for name, store := range stores(t) {
+		t.Run(name, func(t *testing.T) {
+			s, _ := newService(t, store)
+			ctx := context.Background()
+			up := s.NewUpload("user:1")
+			if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+				t.Fatalf("put: %d", code)
+			}
+
+			// Concurrent claims: exactly one wins.
+			var wins, inUse atomic.Int32
+			var wg sync.WaitGroup
+			for i := 0; i < 8; i++ {
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					switch _, err := s.Claim(ctx, up.UploadID, "user:1"); {
+					case err == nil:
+						wins.Add(1)
+					case errors.Is(err, ErrUploadInUse):
+						inUse.Add(1)
+					default:
+						t.Errorf("claim: %v", err)
+					}
+				}()
+			}
+			wg.Wait()
+			if wins.Load() != 1 || inUse.Load() != 7 {
+				t.Fatalf("wins=%d inUse=%d", wins.Load(), inUse.Load())
+			}
+
+			// A failed hand-off releases the claim; the upload stays usable.
+			s.Release(ctx, " "+up.UploadID+" ")
+			if _, err := s.Claim(ctx, " "+up.UploadID, "user:1"); err != nil {
+				t.Fatalf("claim after release: %v", err)
+			}
+			// Peeking does not use the upload up.
+			if _, err := s.Take(ctx, up.UploadID, "user:1"); err != nil {
+				t.Fatalf("take while claimed: %v", err)
+			}
+
+			s.Consume(ctx, up.UploadID+" ")
+			if _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUnknownUpload) {
+				t.Fatalf("claim after consume: %v", err)
+			}
+			// The link cannot be replayed after the upload was used.
+			if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusConflict {
+				t.Fatalf("replayed put: %d", code)
+			}
+		})
+	}
+}
+
+func TestFileStoreSweepStaysInItsDirectories(t *testing.T) {
+	dir := t.TempDir()
+	store, err := NewFileStore(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := filepath.Join(dir, "keep.txt")
+	if err := os.WriteFile(other, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	old := time.Now().Add(-48 * time.Hour)
+	if err := os.Chtimes(other, old, old); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.Sweep(context.Background(), time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(other); err != nil {
+		t.Fatalf("sweep removed a foreign file: %v", err)
 	}
 }
