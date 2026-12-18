@@ -16,3 +16,10 @@ condition = "AND"
 paths = ['''(^|/)openapi\.ya?ml$''', '''\.gen\.go$''']
 regexTarget = "secret"
 regexes = ['''\.\.\.$''']
+
+[[allowlists]]
+description = "Example values copied from the OpenAPI contract into doc comments of generated code"
+condition = "AND"
+paths = ['''\.gen\.go$''']
+regexTarget = "line"
+regexes = ['''^\s*// Example: ''']

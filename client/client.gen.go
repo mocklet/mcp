@@ -20,6 +20,48 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for AuditActorType.
+const (
+	Cli          AuditActorType = "cli"
+	ServiceToken AuditActorType = "service_token"
+	System       AuditActorType = "system"
+	User         AuditActorType = "user"
+)
+
+// Valid indicates whether the value is a known member of the AuditActorType enum.
+func (e AuditActorType) Valid() bool {
+	switch e {
+	case Cli:
+		return true
+	case ServiceToken:
+		return true
+	case System:
+		return true
+	case User:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AuditOutcome.
+const (
+	Failure AuditOutcome = "failure"
+	Success AuditOutcome = "success"
+)
+
+// Valid indicates whether the value is a known member of the AuditOutcome enum.
+func (e AuditOutcome) Valid() bool {
+	switch e {
+	case Failure:
+		return true
+	case Success:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CliGoogleExchangePendingResponseStatus.
 const (
 	CliGoogleExchangePendingResponseStatusPending CliGoogleExchangePendingResponseStatus = "pending"
@@ -158,6 +200,63 @@ func (e ContractPatchStatus) Valid() bool {
 	}
 }
 
+// Defines values for CreateMockResponseSequenceMode.
+const (
+	CreateMockResponseSequenceModeCycle     CreateMockResponseSequenceMode = "cycle"
+	CreateMockResponseSequenceModeStickLast CreateMockResponseSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the CreateMockResponseSequenceMode enum.
+func (e CreateMockResponseSequenceMode) Valid() bool {
+	switch e {
+	case CreateMockResponseSequenceModeCycle:
+		return true
+	case CreateMockResponseSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstanceSettingSource.
+const (
+	InstanceSettingSourceDefault     InstanceSettingSource = "default"
+	InstanceSettingSourceEnvironment InstanceSettingSource = "environment"
+	InstanceSettingSourceSettings    InstanceSettingSource = "settings"
+)
+
+// Valid indicates whether the value is a known member of the InstanceSettingSource enum.
+func (e InstanceSettingSource) Valid() bool {
+	switch e {
+	case InstanceSettingSourceDefault:
+		return true
+	case InstanceSettingSourceEnvironment:
+		return true
+	case InstanceSettingSourceSettings:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MockSummarySequenceMode.
+const (
+	MockSummarySequenceModeCycle     MockSummarySequenceMode = "cycle"
+	MockSummarySequenceModeStickLast MockSummarySequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the MockSummarySequenceMode enum.
+func (e MockSummarySequenceMode) Valid() bool {
+	switch e {
+	case MockSummarySequenceModeCycle:
+		return true
+	case MockSummarySequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReplayManifestSequenceMode.
 const (
 	ReplayManifestSequenceModeCycle     ReplayManifestSequenceMode = "cycle"
@@ -170,6 +269,60 @@ func (e ReplayManifestSequenceMode) Valid() bool {
 	case ReplayManifestSequenceModeCycle:
 		return true
 	case ReplayManifestSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunnerMockSequenceMode.
+const (
+	RunnerMockSequenceModeCycle     RunnerMockSequenceMode = "cycle"
+	RunnerMockSequenceModeStickLast RunnerMockSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the RunnerMockSequenceMode enum.
+func (e RunnerMockSequenceMode) Valid() bool {
+	switch e {
+	case RunnerMockSequenceModeCycle:
+		return true
+	case RunnerMockSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunnerMockSnapshotFormat.
+const (
+	MockletRunnerSnapshotv1 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v1"
+)
+
+// Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
+func (e RunnerMockSnapshotFormat) Valid() bool {
+	switch e {
+	case MockletRunnerSnapshotv1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunnerTokenStatus.
+const (
+	RunnerTokenStatusActive  RunnerTokenStatus = "active"
+	RunnerTokenStatusExpired RunnerTokenStatus = "expired"
+	RunnerTokenStatusRevoked RunnerTokenStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the RunnerTokenStatus enum.
+func (e RunnerTokenStatus) Valid() bool {
+	switch e {
+	case RunnerTokenStatusActive:
+		return true
+	case RunnerTokenStatusExpired:
+		return true
+	case RunnerTokenStatusRevoked:
 		return true
 	default:
 		return false
@@ -191,6 +344,69 @@ func (e ServiceTokenStatus) Valid() bool {
 	case ServiceTokenStatusExpired:
 		return true
 	case ServiceTokenStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TelemetryPromptRequestAction.
+const (
+	Later TelemetryPromptRequestAction = "later"
+	Never TelemetryPromptRequestAction = "never"
+)
+
+// Valid indicates whether the value is a known member of the TelemetryPromptRequestAction enum.
+func (e TelemetryPromptRequestAction) Valid() bool {
+	switch e {
+	case Later:
+		return true
+	case Never:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TelemetryStatusResponseMode.
+const (
+	Extended TelemetryStatusResponseMode = "extended"
+	Minimal  TelemetryStatusResponseMode = "minimal"
+	Off      TelemetryStatusResponseMode = "off"
+)
+
+// Valid indicates whether the value is a known member of the TelemetryStatusResponseMode enum.
+func (e TelemetryStatusResponseMode) Valid() bool {
+	switch e {
+	case Extended:
+		return true
+	case Minimal:
+		return true
+	case Off:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TelemetryStatusResponseModeSource.
+const (
+	TelemetryStatusResponseModeSourceDefault     TelemetryStatusResponseModeSource = "default"
+	TelemetryStatusResponseModeSourceDoNotTrack  TelemetryStatusResponseModeSource = "do_not_track"
+	TelemetryStatusResponseModeSourceEnvironment TelemetryStatusResponseModeSource = "environment"
+	TelemetryStatusResponseModeSourceSettings    TelemetryStatusResponseModeSource = "settings"
+)
+
+// Valid indicates whether the value is a known member of the TelemetryStatusResponseModeSource enum.
+func (e TelemetryStatusResponseModeSource) Valid() bool {
+	switch e {
+	case TelemetryStatusResponseModeSourceDefault:
+		return true
+	case TelemetryStatusResponseModeSourceDoNotTrack:
+		return true
+	case TelemetryStatusResponseModeSourceEnvironment:
+		return true
+	case TelemetryStatusResponseModeSourceSettings:
 		return true
 	default:
 		return false
@@ -233,6 +449,48 @@ func (e TemplateSpawnRequestSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for TestEmailResponseCode.
+const (
+	AuthFailed        TestEmailResponseCode = "auth_failed"
+	ConnectFailed     TestEmailResponseCode = "connect_failed"
+	DnsFailed         TestEmailResponseCode = "dns_failed"
+	NotConfigured     TestEmailResponseCode = "not_configured"
+	ProviderError     TestEmailResponseCode = "provider_error"
+	RecipientRejected TestEmailResponseCode = "recipient_rejected"
+	SenderRejected    TestEmailResponseCode = "sender_rejected"
+	Sent              TestEmailResponseCode = "sent"
+	Timeout           TestEmailResponseCode = "timeout"
+	TlsFailed         TestEmailResponseCode = "tls_failed"
+)
+
+// Valid indicates whether the value is a known member of the TestEmailResponseCode enum.
+func (e TestEmailResponseCode) Valid() bool {
+	switch e {
+	case AuthFailed:
+		return true
+	case ConnectFailed:
+		return true
+	case DnsFailed:
+		return true
+	case NotConfigured:
+		return true
+	case ProviderError:
+		return true
+	case RecipientRejected:
+		return true
+	case SenderRejected:
+		return true
+	case Sent:
+		return true
+	case Timeout:
+		return true
+	case TlsFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UnmatchedDiffItemLocation.
 const (
 	Auth   UnmatchedDiffItemLocation = "auth"
@@ -260,6 +518,7 @@ func (e UnmatchedDiffItemLocation) Valid() bool {
 // Defines values for WorkspaceInvitationCreateRequestRole.
 const (
 	WorkspaceInvitationCreateRequestRoleEditor WorkspaceInvitationCreateRequestRole = "editor"
+	WorkspaceInvitationCreateRequestRoleOwner  WorkspaceInvitationCreateRequestRole = "owner"
 	WorkspaceInvitationCreateRequestRoleViewer WorkspaceInvitationCreateRequestRole = "viewer"
 )
 
@@ -267,6 +526,8 @@ const (
 func (e WorkspaceInvitationCreateRequestRole) Valid() bool {
 	switch e {
 	case WorkspaceInvitationCreateRequestRoleEditor:
+		return true
+	case WorkspaceInvitationCreateRequestRoleOwner:
 		return true
 	case WorkspaceInvitationCreateRequestRoleViewer:
 		return true
@@ -305,6 +566,7 @@ func (e WorkspaceInvitationStatus) Valid() bool {
 // Defines values for WorkspaceMemberRoleUpdateRequestRole.
 const (
 	WorkspaceMemberRoleUpdateRequestRoleEditor WorkspaceMemberRoleUpdateRequestRole = "editor"
+	WorkspaceMemberRoleUpdateRequestRoleOwner  WorkspaceMemberRoleUpdateRequestRole = "owner"
 	WorkspaceMemberRoleUpdateRequestRoleViewer WorkspaceMemberRoleUpdateRequestRole = "viewer"
 )
 
@@ -312,6 +574,8 @@ const (
 func (e WorkspaceMemberRoleUpdateRequestRole) Valid() bool {
 	switch e {
 	case WorkspaceMemberRoleUpdateRequestRoleEditor:
+		return true
+	case WorkspaceMemberRoleUpdateRequestRoleOwner:
 		return true
 	case WorkspaceMemberRoleUpdateRequestRoleViewer:
 		return true
@@ -339,6 +603,198 @@ func (e WorkspaceRole) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// Defines values for SequenceMode.
+const (
+	SequenceModeCycle     SequenceMode = "cycle"
+	SequenceModeStickLast SequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the SequenceMode enum.
+func (e SequenceMode) Valid() bool {
+	switch e {
+	case SequenceModeCycle:
+		return true
+	case SequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateMockRawParamsSequenceMode.
+const (
+	CreateMockRawParamsSequenceModeCycle     CreateMockRawParamsSequenceMode = "cycle"
+	CreateMockRawParamsSequenceModeStickLast CreateMockRawParamsSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the CreateMockRawParamsSequenceMode enum.
+func (e CreateMockRawParamsSequenceMode) Valid() bool {
+	switch e {
+	case CreateMockRawParamsSequenceModeCycle:
+		return true
+	case CreateMockRawParamsSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateMockFileParamsSequenceMode.
+const (
+	CreateMockFileParamsSequenceModeCycle     CreateMockFileParamsSequenceMode = "cycle"
+	CreateMockFileParamsSequenceModeStickLast CreateMockFileParamsSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the CreateMockFileParamsSequenceMode enum.
+func (e CreateMockFileParamsSequenceMode) Valid() bool {
+	switch e {
+	case CreateMockFileParamsSequenceModeCycle:
+		return true
+	case CreateMockFileParamsSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// AuditActor Who performed the action. Fields that do not apply are omitted.
+//
+// Example: {"email":"admin@example.com","type":"user","user_id":42}
+type AuditActor struct {
+	// Email Email at the time of the event, when known. For a failed
+	// sign-in, the email that was tried.
+	Email          *string `json:"email,omitempty"`
+	ServiceTokenId *int64  `json:"service_token_id,omitempty"`
+
+	// ServiceUserId Service user that owns the token (`service_token` actors).
+	ServiceUserId *int64 `json:"service_user_id,omitempty"`
+
+	// Type `user` (a person), `service_token` (API access with a service
+	// token), `system` (startup or background work) or `cli` (an
+	// operator running `mocklet-server` on the host; no further
+	// identity is known). Clients must accept values added later.
+	Type AuditActorType `json:"type"`
+
+	// UserId The user, or the owner of the service token.
+	UserId *int64 `json:"user_id,omitempty"`
+}
+
+// AuditActorType `user` (a person), `service_token` (API access with a service
+// token), `system` (startup or background work) or `cli` (an
+// operator running `mocklet-server` on the host; no further
+// identity is known). Clients must accept values added later.
+type AuditActorType string
+
+// AuditEvent Example: {"action":"workspace.member.role_update","actor":{"type":"user","user_id":42},"client_ip":"10.0.0.15","details":{"new_role":"editor","old_role":"viewer"},"id":1042,"occurred_at":"2026-12-16T12:00:00Z","outcome":"success","request_id":"3f2c1a","schema_version":1,"target":{"id":"77","type":"workspace_member"},"workspace_id":"01hworkspaceid"}
+type AuditEvent struct {
+	// Action Dot-separated action name. Open-ended; current values include
+	// `auth.login`, `auth.password_reset.request`,
+	// `auth.password_reset.complete`, `auth.registration.complete`,
+	// `admin.setup`, `admin.bootstrap`, `admin.grant`, `admin.revoke`,
+	// `admin.settings.update`, `admin.telemetry.delete_data`,
+	// `admin.telemetry.reset_id`, `admin.telemetry.prompt`,
+	// `workspace.create`, `workspace.rename`, `workspace.delete`,
+	// `workspace.leave`, `workspace.member.role_update`,
+	// `workspace.member.remove`, `workspace.invitation.create`,
+	// `workspace.invitation.revoke`, `workspace.invitation.reissue`,
+	// `workspace.invitation.accept`, `workspace.invitation.decline`,
+	// `service_user.create`, `service_token.create`,
+	// `service_token.revoke`, `template.delete` and `mock.delete`.
+	//
+	//
+	// Example: auth.login
+	Action string `json:"action"`
+
+	// Actor Who performed the action. Fields that do not apply are omitted.
+	//
+	// Example: {"email":"admin@example.com","type":"user","user_id":42}
+	Actor AuditActor `json:"actor"`
+
+	// ClientIp Client IPv4 or IPv6 address after trusted-proxy handling (`MOCKLET_TRUSTED_PROXIES`). Omitted for `system` and `cli` actors.
+	ClientIp *string `json:"client_ip,omitempty"`
+
+	// Details Action-specific fields without secrets, for example `keys`
+	// (changed setting keys, never values), `old_role` and `new_role`,
+	// or `reason` for a failure. Keys are not renamed within a
+	// `schema_version`; new keys may be added. Empty object when
+	// there are none.
+	Details    map[string]interface{} `json:"details"`
+	Id         int64                  `json:"id"`
+	OccurredAt time.Time              `json:"occurred_at"`
+
+	// Outcome `success`, or `failure` for a rejected attempt (wrong password,
+	// expired reset link, missing permission). Clients must accept values
+	// added later.
+	Outcome   AuditOutcome `json:"outcome"`
+	RequestId *string      `json:"request_id,omitempty"`
+
+	// SchemaVersion Version of the event format. Currently 1.
+	//
+	// Example: 1
+	SchemaVersion int `json:"schema_version"`
+
+	// Target What the action was applied to. `type` is open-ended; current values
+	// are `user`, `workspace`, `workspace_member`, `workspace_invitation`,
+	// `service_user`, `service_token`, `template`, `mock` and `setting`.
+	Target *AuditTarget `json:"target,omitempty"`
+
+	// UserAgent Client User-Agent, cut to 256 characters.
+	UserAgent *string `json:"user_agent,omitempty"`
+
+	// WorkspaceId Workspace the action happened in, when any (also set when the target is the workspace itself).
+	WorkspaceId *string `json:"workspace_id,omitempty"`
+}
+
+// AuditEventListResponse defines model for AuditEventListResponse.
+type AuditEventListResponse struct {
+	Items []AuditEvent `json:"items"`
+
+	// NextCursor Opaque cursor for fetching the next page. Omitted when there are no more results.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AuditOutcome `success`, or `failure` for a rejected attempt (wrong password,
+// expired reset link, missing permission). Clients must accept values
+// added later.
+type AuditOutcome string
+
+// AuditTarget What the action was applied to. `type` is open-ended; current values
+// are `user`, `workspace`, `workspace_member`, `workspace_invitation`,
+// `service_user`, `service_token`, `template`, `mock` and `setting`.
+type AuditTarget struct {
+	// Id Example: 01hworkspaceid
+	Id string `json:"id"`
+
+	// Name Display name at the time of the event, so deleted objects stay recognizable.
+	//
+	// Example: Payments API
+	Name *string `json:"name,omitempty"`
+
+	// Type Example: workspace
+	Type string `json:"type"`
+}
+
+// AuthConfigResponse Sign-in features enabled on this installation.
+//
+// Example: {"google_login_enabled":true,"password_login_enabled":true,"password_reset_enabled":true,"signup_enabled":false}
+type AuthConfigResponse struct {
+	// GoogleLoginEnabled Google sign-in is configured.
+	GoogleLoginEnabled bool `json:"google_login_enabled"`
+
+	// PasswordLoginEnabled Email and password sign-in is available.
+	PasswordLoginEnabled bool `json:"password_login_enabled"`
+
+	// PasswordResetEnabled Password reset by email is available. Always false when email
+	// delivery is not configured.
+	PasswordResetEnabled bool `json:"password_reset_enabled"`
+
+	// SignupEnabled Anyone can create an account with email and password. Always false
+	// when email delivery is not configured. When false, accounts are
+	// created by an administrator or by Google sign-in (within the
+	// allowed email domains, if restricted).
+	SignupEnabled bool `json:"signup_enabled"`
 }
 
 // CliGoogleExchangePendingResponse Polling response while the browser authentication is not completed yet.
@@ -594,12 +1050,19 @@ type CreateMockResponse struct {
 	// Example: true
 	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
 
+	// SequenceMode How repeated identical requests walk through recorded response variants.
+	//
+	// Example: cycle
+	SequenceMode *CreateMockResponseSequenceMode `json:"sequence_mode,omitempty"`
+
 	// SslEnabled Whether HTTPS is enabled for generated mock URL.
 	//
 	// Example: true
 	SslEnabled *bool `json:"ssl_enabled,omitempty"`
 
-	// TtlSeconds Time-to-live in seconds before the mock expires.
+	// TtlSeconds Time-to-live in seconds that was last applied to the mock, at creation
+	// or by `PATCH /api/v1/mocks/{mock_id}`.
+	//
 	//
 	// Example: 86400
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
@@ -607,6 +1070,11 @@ type CreateMockResponse struct {
 	// WorkspaceId Workspace that owns the mock; null for a personal mock.
 	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
+
+// CreateMockResponseSequenceMode How repeated identical requests walk through recorded response variants.
+//
+// Example: cycle
+type CreateMockResponseSequenceMode string
 
 // CreateMockWrapped Wrapper payload that combines HAR data with matching rules.
 //
@@ -895,7 +1363,8 @@ type IncomingWorkspaceInvitation struct {
 	Id        string        `json:"id"`
 	InvitedBy WorkspaceUser `json:"invited_by"`
 
-	// Role Workspace permission level. Owners manage invitations and membership;
+	// Role Workspace permission level. Owners manage invitations and membership,
+	// rename and delete the workspace (a workspace can have several owners);
 	// editors can read and change workspace resources; viewers have read-only
 	// access, except that they can spawn mocks from workspace templates and
 	// restart or delete the mocks they spawned themselves.
@@ -912,6 +1381,85 @@ type IncomingWorkspaceInvitation struct {
 // IncomingWorkspaceInvitationListResponse defines model for IncomingWorkspaceInvitationListResponse.
 type IncomingWorkspaceInvitationListResponse struct {
 	Items []IncomingWorkspaceInvitation `json:"items"`
+}
+
+// InstanceSetting One installation setting and where its effective value comes from.
+//
+// Example: {"editable":true,"key":"smtp.host","secret":false,"set":true,"source":"settings","value":"smtp.example.com"}
+type InstanceSetting struct {
+	// Editable False when an environment variable fixes the setting.
+	//
+	// Example: true
+	Editable bool `json:"editable"`
+
+	// Key Setting key: `email.provider`, `email.from`, `email.api_key`,
+	// `smtp.host`, `smtp.port`, `smtp.username`, `smtp.password`,
+	// `smtp.tls`, `auth.signup_enabled`, `auth.allowed_email_domains`,
+	// `google.client_id`, `google.client_secret`, `telemetry.mode`,
+	// `update_check.enabled`. New keys may appear; clients should show
+	// unknown keys read-only or ignore them.
+	//
+	//
+	// Example: smtp.host
+	Key string `json:"key"`
+
+	// Secret The value is secret and never returned.
+	//
+	// Example: false
+	Secret bool `json:"secret"`
+
+	// Set A value exists (from the environment or the stored settings).
+	//
+	// Example: true
+	Set bool `json:"set"`
+
+	// Source Where the effective value comes from; `environment` wins over stored settings.
+	//
+	// Example: settings
+	Source InstanceSettingSource `json:"source"`
+
+	// Value Effective value; null for secrets and for unset settings without a default.
+	//
+	// Example: smtp.example.com
+	Value *string `json:"value"`
+}
+
+// InstanceSettingSource Where the effective value comes from; `environment` wins over stored settings.
+//
+// Example: settings
+type InstanceSettingSource string
+
+// InstanceSettingsResponse All installation settings.
+//
+// Example: {"google_redirect_uri":"https://mocklet.example.com/api/v1/auth/google/callback","https":true,"secret_key_configured":true,"settings":[{"editable":true,"key":"smtp.host","secret":false,"set":true,"source":"settings","value":"smtp.example.com"}]}
+type InstanceSettingsResponse struct {
+	// GoogleRedirectUri Redirect URI to register in the Google OAuth client of this installation; null when the public URL is not configured.
+	//
+	// Example: https://mocklet.example.com/api/v1/auth/google/callback
+	GoogleRedirectUri *string `json:"google_redirect_uri"`
+
+	// Https The installation's public URL uses HTTPS (Google sign-in requires it).
+	//
+	// Example: true
+	Https bool `json:"https"`
+
+	// SecretKeyConfigured `MOCKLET_SECRET_KEY` is set, so secrets can be stored. Without it
+	// secrets can only come from environment variables.
+	//
+	//
+	// Example: true
+	SecretKeyConfigured bool              `json:"secret_key_configured"`
+	Settings            []InstanceSetting `json:"settings"`
+}
+
+// InstanceSettingsUpdateRequest Settings to change; a null value clears the stored setting.
+//
+// Example: {"changes":{"smtp.host":"smtp.example.com","smtp.password":"app-password"}}
+type InstanceSettingsUpdateRequest struct {
+	// Changes Map of setting key to new value (string) or null to clear.
+	//
+	// Example: {"google.client_secret":null,"smtp.host":"smtp.example.com","smtp.password":"app-password"}
+	Changes map[string]*string `json:"changes"`
 }
 
 // ListMocksResponse Paginated list of mocks with aggregate user totals.
@@ -1038,12 +1586,22 @@ type MatchingRules struct {
 
 // MeResponse Authenticated user profile summary.
 //
-// Example: {"email":"user@example.com","user_id":42}
+// Example: {"email":"user@example.com","is_admin":false,"user_id":42}
 type MeResponse struct {
 	// Email User email address.
 	//
 	// Example: user@example.com
 	Email *string `json:"email,omitempty"`
+
+	// IsAdmin The account is an administrator of this self-hosted installation
+	// (installation settings such as email, sign-in and telemetry).
+	// False on the cloud installation. Absent from servers that predate
+	// this field; treat absence as false. Clients use it only to show or
+	// hide admin UI; the server enforces admin rights itself.
+	//
+	//
+	// Example: false
+	IsAdmin *bool `json:"is_admin,omitempty"`
 
 	// UserId Internal numeric user identifier.
 	//
@@ -1082,6 +1640,14 @@ type MockSummary struct {
 	//
 	// Example: https://abc123.mocklet.io
 	BaseUrl *string `json:"base_url,omitempty"`
+
+	// CanManage Whether the caller may restart or delete this mock: always for their own
+	// mocks, and for owners and editors of its workspace. Workspace viewers can
+	// manage only the mocks they spawned.
+	//
+	//
+	// Example: true
+	CanManage *bool `json:"can_manage,omitempty"`
 
 	// CreatedAt RFC3339 UTC timestamp when the mock was created.
 	//
@@ -1143,6 +1709,11 @@ type MockSummary struct {
 	// Example: true
 	SecretsRedacted *bool `json:"secrets_redacted,omitempty"`
 
+	// SequenceMode How repeated identical requests walk through recorded response variants.
+	//
+	// Example: cycle
+	SequenceMode *MockSummarySequenceMode `json:"sequence_mode,omitempty"`
+
 	// SslEnabled Whether HTTPS is enabled for generated mock URL.
 	//
 	// Example: true
@@ -1153,13 +1724,28 @@ type MockSummary struct {
 	// Example: active
 	Status *string `json:"status,omitempty"`
 
-	// TtlSeconds Time-to-live in seconds before the mock expires.
+	// TtlSeconds Time-to-live in seconds that was last applied to the mock, at creation
+	// or by `PATCH /api/v1/mocks/{mock_id}`.
+	//
 	//
 	// Example: 86400
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
 
 	// WorkspaceId Workspace that owns the mock; null for a personal mock.
 	WorkspaceId *string `json:"workspace_id,omitempty"`
+}
+
+// MockSummarySequenceMode How repeated identical requests walk through recorded response variants.
+//
+// Example: cycle
+type MockSummarySequenceMode string
+
+// MockUpdateRequest defines model for MockUpdateRequest.
+type MockUpdateRequest struct {
+	// TtlSeconds New lifetime in seconds, counted from now. Replaces the remaining lifetime.
+	//
+	// Example: 2592000
+	TtlSeconds int `json:"ttl_seconds"`
 }
 
 // OriginBinding defines model for OriginBinding.
@@ -1173,6 +1759,31 @@ type OriginBinding struct {
 	//
 	// Example: https://api.stage-1.example.test
 	RecordedOrigin string `json:"recorded_origin"`
+}
+
+// PasswordResetCompleteRequest Payload to set a new password with a reset token.
+//
+// Example: {"password":"newSecureP@ss123","token":"4f1c9a7e0b2d4c6f8a1e3b5d7c9f0a2b"}
+type PasswordResetCompleteRequest struct {
+	// Password New account password, same rules as at registration.
+	//
+	// Example: newSecureP@ss123
+	Password string `json:"password"`
+
+	// Token Single-use token from the password reset email.
+	//
+	// Example: 4f1c9a7e0b2d4c6f8a1e3b5d7c9f0a2b
+	Token string `json:"token"`
+}
+
+// PasswordResetRequest Payload to request a password reset email.
+//
+// Example: {"email":"user@example.com"}
+type PasswordResetRequest struct {
+	// Email Email address of the account.
+	//
+	// Example: user@example.com
+	Email openapi_types.Email `json:"email"`
 }
 
 // RegisterRequest Payload to register a new user account.
@@ -1345,6 +1956,310 @@ type ReplayRoute struct {
 	} `json:"path"`
 }
 
+// RunnerEndpoint One endpoint group (a distinct request key) and its recorded responses.
+type RunnerEndpoint struct {
+	// BodyHash Hash of the normalized request body; null when the key has no body.
+	BodyHash *string `json:"body_hash"`
+
+	// CanonicalQuery Canonical query string used in the request key.
+	CanonicalQuery     string `json:"canonical_query"`
+	HeadersFingerprint string `json:"headers_fingerprint"`
+
+	// IgnoreRules Ignore rules exactly as stored, including order and empty entries.
+	IgnoreRules RunnerIgnoreRules `json:"ignore_rules"`
+
+	// Method Example: GET
+	Method string `json:"method"`
+
+	// Path Example: /api/users
+	Path string `json:"path"`
+
+	// RecordedBody Recorded request body as stored (null when none was stored), used only for diagnostics of unmatched requests.
+	RecordedBody *struct {
+		// ContentType Stored content type; empty when none was recorded.
+		ContentType string `json:"content_type"`
+		DataBase64  []byte `json:"data_base64"`
+	} `json:"recorded_body"`
+	RequestKeyHash string `json:"request_key_hash"`
+
+	// Responses Response variants ordered by `seq_index`, which runs contiguously from 0; the array length is the endpoint's response count.
+	Responses []RunnerResponseVariant `json:"responses"`
+}
+
+// RunnerIgnoreRules Ignore rules exactly as stored, including order and empty entries.
+type RunnerIgnoreRules struct {
+	BodyParameters      *[]string `json:"body_parameters,omitempty"`
+	Headers             *[]string `json:"headers,omitempty"`
+	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
+	QueryParameters     *[]string `json:"query_parameters,omitempty"`
+}
+
+// RunnerMock An active mock as a runner sees it.
+type RunnerMock struct {
+	// ContentHash Opaque hash of the immutable snapshot content (endpoints and responses, not lifecycle fields), stable for the same content across requests and server restarts. Runners compare it only for equality.
+	//
+	// Example: sha256-3f1a9c
+	ContentHash string    `json:"content_hash"`
+	CreatedAt   time.Time `json:"created_at"`
+
+	// ExpiresAt The runner stops serving the mock after this time, even without contact with the server.
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// LatencyEmulation Whether recorded latency is emulated (capped by the runner's own limit).
+	LatencyEmulation bool `json:"latency_emulation"`
+
+	// MockId Example: abc123
+	MockId string `json:"mock_id"`
+
+	// ParentMockId Parent mock of a child mock in cross-domain mode.
+	ParentMockId *string `json:"parent_mock_id,omitempty"`
+
+	// SecretsRedacted Whether recorded secrets were redacted; the runner then redacts incoming requests before matching, as the cloud does.
+	SecretsRedacted bool `json:"secrets_redacted"`
+
+	// SequenceMode How repeated requests walk through response variants.
+	SequenceMode RunnerMockSequenceMode `json:"sequence_mode"`
+	SslEnabled   bool                   `json:"ssl_enabled"`
+}
+
+// RunnerMockSequenceMode How repeated requests walk through response variants.
+type RunnerMockSequenceMode string
+
+// RunnerMockListResponse defines model for RunnerMockListResponse.
+type RunnerMockListResponse struct {
+	Items []RunnerMock `json:"items"`
+
+	// NextCursor Opaque cursor bound to the token's workspace (another workspace's cursor gets `400`); null on the last page. The list is complete only after a page with `next_cursor` null.
+	NextCursor *string `json:"next_cursor"`
+
+	// ServerTime Server clock, so a runner can detect clock skew before applying `expires_at`.
+	ServerTime time.Time `json:"server_time"`
+
+	// TokenExpiresAt Expiry of the token; null for a token that does not expire.
+	TokenExpiresAt *time.Time `json:"token_expires_at"`
+
+	// WorkspaceId Workspace of the token.
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// RunnerMockSnapshot Normalized matching data of a mock, exactly as stored by the
+// server, including its redaction: a mock with `secrets_redacted`
+// stores and exports redacted data. Hashes are lowercase hex as
+// computed by the server's matcher (see `vectors/README.md`); a runner
+// uses them as they are and must support the snapshot `format`.
+type RunnerMockSnapshot struct {
+	// ContentHash Same value as `content_hash` in the list.
+	ContentHash string `json:"content_hash"`
+
+	// Endpoints Endpoint groups ordered by method, path, then the server's
+	// precedence of ignore-rule sets, then `request_key_hash`. For a
+	// method and path, the cloud runtime and the runner try distinct
+	// `ignore_rules` sets in the order of their first appearance in
+	// this array.
+	Endpoints []RunnerEndpoint         `json:"endpoints"`
+	Format    RunnerMockSnapshotFormat `json:"format"`
+	MockId    string                   `json:"mock_id"`
+}
+
+// RunnerMockSnapshotFormat defines model for RunnerMockSnapshot.Format.
+type RunnerMockSnapshotFormat string
+
+// RunnerResponseVariant defines model for RunnerResponseVariant.
+type RunnerResponseVariant struct {
+	// BodyBase64 Stored body bytes, base64-encoded for transport.
+	BodyBase64 []byte `json:"body_base64"`
+
+	// BodyIsBase64 Whether the stored body is itself base64 text from the HAR (`content.encoding` is `base64`), exactly as in the cloud runtime.
+	BodyIsBase64 bool                `json:"body_is_base64"`
+	ContentType  *string             `json:"content_type"`
+	Headers      map[string][]string `json:"headers"`
+	LatencyMs    int                 `json:"latency_ms"`
+	SeqIndex     int                 `json:"seq_index"`
+
+	// StatusCode Example: 200
+	StatusCode int `json:"status_code"`
+}
+
+// RunnerToken defines model for RunnerToken.
+type RunnerToken struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedByEmail Email of the member who created the token; null when that account no longer exists.
+	CreatedByEmail *string `json:"created_by_email,omitempty"`
+
+	// ExpiresAt Expiry time; null for a token that does not expire.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Id Public identifier of the runner token.
+	//
+	// Example: 01hrunnertokenid
+	Id string `json:"id"`
+
+	// LastRunnerVersion Version from the runner's `User-Agent` on its last request.
+	//
+	// Example: 0.12.0
+	LastRunnerVersion *string `json:"last_runner_version,omitempty"`
+
+	// LastUsedAt Last authenticated runner request, updated at most once a minute.
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+
+	// Name Human-readable name, unique among the workspace's runner tokens that are not revoked.
+	//
+	// Example: ci-runner-eu
+	Name      string     `json:"name"`
+	RevokedAt *time.Time `json:"revoked_at,omitempty"`
+
+	// Status Computed at read time from `expires_at` and `revoked_at`.
+	Status RunnerTokenStatus `json:"status"`
+
+	// TokenPrefix First characters of the token, for identification.
+	//
+	// Example: mrt_01hf4r
+	TokenPrefix string `json:"token_prefix"`
+
+	// WorkspaceId Workspace whose mocks the token can read.
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// RunnerTokenCreateRequest defines model for RunnerTokenCreateRequest.
+type RunnerTokenCreateRequest struct {
+	// ExpiresInSeconds Lifetime in seconds; omit or null for a token that does not expire.
+	ExpiresInSeconds *int `json:"expires_in_seconds,omitempty"`
+
+	// Name Unique among the workspace's runner tokens that are not revoked (`409 runner_token_name_taken` otherwise).
+	Name string `json:"name"`
+}
+
+// RunnerTokenCreateResponse defines model for RunnerTokenCreateResponse.
+type RunnerTokenCreateResponse struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedByEmail Email of the member who created the token; null when that account no longer exists.
+	CreatedByEmail *string `json:"created_by_email,omitempty"`
+
+	// ExpiresAt Expiry time; null for a token that does not expire.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Id Public identifier of the runner token.
+	//
+	// Example: 01hrunnertokenid
+	Id string `json:"id"`
+
+	// LastRunnerVersion Version from the runner's `User-Agent` on its last request.
+	//
+	// Example: 0.12.0
+	LastRunnerVersion *string `json:"last_runner_version,omitempty"`
+
+	// LastUsedAt Last authenticated runner request, updated at most once a minute.
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+
+	// Name Human-readable name, unique among the workspace's runner tokens that are not revoked.
+	//
+	// Example: ci-runner-eu
+	Name      string     `json:"name"`
+	RevokedAt *time.Time `json:"revoked_at,omitempty"`
+
+	// Status Computed at read time from `expires_at` and `revoked_at`.
+	Status RunnerTokenStatus `json:"status"`
+
+	// Token Raw token. Returned only in this response.
+	//
+	// Example: mrt_01hf4r6x2k9q8w7e5r3t1y0u
+	Token string `json:"token"`
+
+	// TokenPrefix First characters of the token, for identification.
+	//
+	// Example: mrt_01hf4r
+	TokenPrefix string `json:"token_prefix"`
+
+	// WorkspaceId Workspace whose mocks the token can read.
+	WorkspaceId string `json:"workspace_id"`
+}
+
+// RunnerTokenListResponse defines model for RunnerTokenListResponse.
+type RunnerTokenListResponse struct {
+	Items []RunnerToken `json:"items"`
+
+	// NextCursor Cursor of the next page; null on the last page.
+	NextCursor *string `json:"next_cursor"`
+}
+
+// RunnerTokenStatus Computed at read time from `expires_at` and `revoked_at`.
+type RunnerTokenStatus string
+
+// ServerUpdateInfo Result of the installation's last daily update check (self-hosted
+// only). Present only when the update check is enabled and has
+// succeeded at least once. The server makes the check itself; clients
+// must never contact the update service directly (that would leak the
+// installation address in `Referer`). Clients show it to
+// administrators only. The server validates the update service's
+// answer and omits `update` when it is malformed.
+//
+// Example: {"checked_at":"2026-12-16T03:12:00Z","latest":"1.5.0","notes_url":"https://mocklet.io/changelog#1.5.0","security_update":false,"update_available":true}
+type ServerUpdateInfo struct {
+	// CheckedAt RFC3339 UTC timestamp of the last successful update check.
+	//
+	// Example: 2026-12-16T03:12:00Z
+	CheckedAt time.Time `json:"checked_at"`
+
+	// Latest Latest released server version (semantic version).
+	//
+	// Example: 1.5.0
+	Latest string `json:"latest"`
+
+	// NotesUrl HTTPS URL of the release notes of `latest`. The server drops any
+	// other value; clients render it as a link only if it starts with
+	// `https://`.
+	//
+	//
+	// Example: https://mocklet.io/changelog#1.5.0
+	NotesUrl *string `json:"notes_url,omitempty"`
+
+	// SecurityUpdate True if a version in the update service's list of security fix
+	// releases is newer than this server's `version`; clients show a
+	// prominent warning.
+	SecurityUpdate bool `json:"security_update"`
+
+	// UpdateAvailable `latest` is newer than this server's `version`. False when this
+	// server runs `latest` or a newer release.
+	UpdateAvailable bool `json:"update_available"`
+}
+
+// ServerVersionResponse Server version and public endpoints of an installation.
+//
+// Example: {"mock_domain":"mocklet.io","version":"1.4.0","web_url":"https://app.mocklet.io"}
+type ServerVersionResponse struct {
+	// MockDomain Host name (no scheme, port, wildcard or path) under which mocks
+	// are served as `<mock_id>.<mock_domain>`. It can differ from the
+	// API domain. The same value is used for `base_url` of mocks and in
+	// replay manifests; take the scheme (HTTP or HTTPS) and port from a
+	// mock's `base_url`.
+	//
+	//
+	// Example: mocklet.io
+	MockDomain string `json:"mock_domain"`
+
+	// Update Result of the last update check (self-hosted only). Absent on the
+	// cloud installation, when `version` is not a plain release (`X.Y.Z`;
+	// for example `dev`, `0.0.0-dev+<sha>` or a pre-release such as
+	// `1.4.0-rc.1`), when the
+	// update check is disabled, and before the first successful check.
+	Update *ServerUpdateInfo `json:"update,omitempty"`
+
+	// Version Server version: semantic version for releases (`1.4.0`) and
+	// pre-releases (`1.4.0-rc.1`); `dev` or `0.0.0-dev+<sha>` for
+	// development builds.
+	//
+	//
+	// Example: 1.4.0
+	Version string `json:"version"`
+
+	// WebUrl Absolute URL of the web UI.
+	//
+	// Example: https://app.mocklet.io
+	WebUrl string `json:"web_url"`
+}
+
 // ServiceTokenCreateRequest Request payload used to create a service token.
 //
 // Example: {"expires_in_seconds":2592000,"name":"nightly-deploy"}
@@ -1507,6 +2422,127 @@ type ServiceUserResponse struct {
 	// Example: 101
 	ServiceUserId *int `json:"service_user_id,omitempty"`
 }
+
+// SetupAdminRequest First instance admin, created in the setup wizard.
+//
+// Example: {"email":"admin@example.com","password":"secureP@ss123","setup_token":"3q2+7w..."}
+type SetupAdminRequest struct {
+	// Email Email of the new admin account.
+	//
+	// Example: admin@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// Password Password of the new admin account (same rules as sign-up).
+	//
+	// Example: secureP@ss123
+	Password string `json:"password"`
+
+	// SetupToken One-time setup token from the auth role's startup log or `MOCKLET_SETUP_TOKEN`.
+	//
+	// Example: 3q2+7w...
+	SetupToken string `json:"setup_token"`
+}
+
+// SetupStatusResponse Whether the installation still needs its first instance admin.
+//
+// Example: {"setup_required":true}
+type SetupStatusResponse struct {
+	// SetupRequired True until the first instance admin exists.
+	//
+	// Example: true
+	SetupRequired bool `json:"setup_required"`
+}
+
+// TelemetryPreview What each telemetry mode would send now.
+type TelemetryPreview struct {
+	// Extended Extended-mode payload.
+	Extended map[string]interface{} `json:"extended"`
+
+	// Minimal Minimal-mode payload.
+	Minimal map[string]interface{} `json:"minimal"`
+}
+
+// TelemetryPrompt Whether to show the "Help improve Mocklet" banner to admins.
+//
+// Example: {"show":false}
+type TelemetryPrompt struct {
+	// Show True only for release builds when telemetry is off by choice
+	// (`mode_source` is `settings` or `default`, never `environment` or
+	// `do_not_track`), the installation is at least 14 days old and the
+	// banner was not dismissed (later: 90 days; never: until the next
+	// major version).
+	//
+	//
+	// Example: false
+	Show bool `json:"show"`
+}
+
+// TelemetryPromptRequest Answer to the "Help improve Mocklet" banner.
+//
+// Example: {"action":"later"}
+type TelemetryPromptRequest struct {
+	// Action `later`: ask again in 90 days; `never`: not until the next major version.
+	//
+	// Example: later
+	Action TelemetryPromptRequestAction `json:"action"`
+}
+
+// TelemetryPromptRequestAction `later`: ask again in 90 days; `never`: not until the next major version.
+//
+// Example: later
+type TelemetryPromptRequestAction string
+
+// TelemetryStatusResponse Telemetry state of this installation.
+//
+// Example: {"editable":true,"instance_id":null,"last_payload":null,"last_sent_at":null,"mode":"off","mode_source":"default","preview":{"extended":{"arch":"amd64","distribution":"compose","instance_id":"(generated on first ping)","roles_mode":"all","schema":1,"usage":{"users":"2-10"},"version":"1.4.0"},"minimal":{"arch":"amd64","distribution":"compose","instance_id":"(generated on first ping)","roles_mode":"all","schema":1,"version":"1.4.0"}},"prompt":{"show":false},"release_build":true}
+type TelemetryStatusResponse struct {
+	// Editable The mode can be changed with the settings update (`telemetry.mode`).
+	//
+	// Example: true
+	Editable bool `json:"editable"`
+
+	// InstanceId Anonymous random instance ID; null until the first ping.
+	InstanceId *string `json:"instance_id"`
+
+	// LastPayload Exact JSON of the last ping sent.
+	LastPayload *map[string]interface{} `json:"last_payload"`
+
+	// LastSentAt When the last ping was sent (RFC3339 UTC).
+	LastSentAt *time.Time `json:"last_sent_at"`
+
+	// Mode Effective telemetry mode.
+	//
+	// Example: off
+	Mode TelemetryStatusResponseMode `json:"mode"`
+
+	// ModeSource Where the mode comes from; `environment` and `do_not_track` cannot be changed here.
+	//
+	// Example: default
+	ModeSource TelemetryStatusResponseModeSource `json:"mode_source"`
+
+	// Preview What each telemetry mode would send now.
+	Preview TelemetryPreview `json:"preview"`
+
+	// Prompt Whether to show the "Help improve Mocklet" banner to admins.
+	//
+	// Example: {"show":false}
+	Prompt TelemetryPrompt `json:"prompt"`
+
+	// ReleaseBuild Only release builds send pings; development builds never do.
+	//
+	// Example: true
+	ReleaseBuild bool `json:"release_build"`
+}
+
+// TelemetryStatusResponseMode Effective telemetry mode.
+//
+// Example: off
+type TelemetryStatusResponseMode string
+
+// TelemetryStatusResponseModeSource Where the mode comes from; `environment` and `do_not_track` cannot be changed here.
+//
+// Example: default
+type TelemetryStatusResponseModeSource string
 
 // Template Persistent HAR template metadata and defaults.
 type Template struct {
@@ -1682,8 +2718,9 @@ type TemplateSpawnRequest struct {
 	// RevisionVersion `browser_replay` only. Pin a template revision. Defaults to the current revision.
 	RevisionVersion *int `json:"revision_version,omitempty"`
 
-	// SequenceMode `browser_replay` only. `cycle` wraps around after the last recorded response;
-	// `stick_last` (default) keeps returning the last one.
+	// SequenceMode `cycle` wraps around after the last recorded response; `stick_last` keeps
+	// returning the last one. Defaults to `cycle` in `standard` mode and to
+	// `stick_last` in `browser_replay` mode.
 	SequenceMode *TemplateSpawnRequestSequenceMode `json:"sequence_mode,omitempty"`
 
 	// SslEnabled Example: false
@@ -1698,8 +2735,9 @@ type TemplateSpawnRequest struct {
 // bindings; the extension reads them from `/api/v1/mocks/{mock_id}/replay-manifest`.
 type TemplateSpawnRequestMode string
 
-// TemplateSpawnRequestSequenceMode `browser_replay` only. `cycle` wraps around after the last recorded response;
-// `stick_last` (default) keeps returning the last one.
+// TemplateSpawnRequestSequenceMode `cycle` wraps around after the last recorded response; `stick_last` keeps
+// returning the last one. Defaults to `cycle` in `standard` mode and to
+// `stick_last` in `browser_replay` mode.
 type TemplateSpawnRequestSequenceMode string
 
 // TemplateUpdateRequest Partial template update payload.
@@ -1727,6 +2765,41 @@ type TemplateUpdateRequest struct {
 	// Replay Partial update of template replay settings.
 	Replay *TemplateReplaySettingsUpdate `json:"replay,omitempty"`
 }
+
+// TestEmailRequest Optional unsaved email settings for a test message to the calling admin.
+//
+// Example: {"settings":{"smtp.host":"smtp.example.com"}}
+type TestEmailRequest struct {
+	// Settings Unsaved email settings (`email.*`, `smtp.*`) overriding the stored ones for this test.
+	//
+	// Example: {"smtp.host":"smtp.example.com"}
+	Settings *map[string]*string `json:"settings,omitempty"`
+}
+
+// TestEmailResponse Result of a test email delivery attempt.
+//
+// Example: {"code":"sent","message":"Test email sent to admin@example.com","success":true}
+type TestEmailResponse struct {
+	// Code Outcome category.
+	//
+	// Example: sent
+	Code TestEmailResponseCode `json:"code"`
+
+	// Message Human-readable outcome built by the server from `code`; never contains remote server text or credentials.
+	//
+	// Example: Test email sent to admin@example.com
+	Message string `json:"message"`
+
+	// Success The provider accepted the message.
+	//
+	// Example: true
+	Success bool `json:"success"`
+}
+
+// TestEmailResponseCode Outcome category.
+//
+// Example: sent
+type TestEmailResponseCode string
 
 // UnmatchedDiffItem Difference between a stored unmatched request and the closest recorded endpoint.
 //
@@ -1926,7 +2999,8 @@ type UserTotals struct {
 type Workspace struct {
 	CreatedAt time.Time `json:"created_at"`
 
-	// CurrentUserRole Workspace permission level. Owners manage invitations and membership;
+	// CurrentUserRole Workspace permission level. Owners manage invitations and membership,
+	// rename and delete the workspace (a workspace can have several owners);
 	// editors can read and change workspace resources; viewers have read-only
 	// access, except that they can spawn mocks from workspace templates and
 	// restart or delete the mocks they spawned themselves.
@@ -1934,6 +3008,11 @@ type Workspace struct {
 
 	// Id Example: 01hworkspaceid
 	Id string `json:"id"`
+
+	// MemberCount Number of members, owners included.
+	//
+	// Example: 4
+	MemberCount int `json:"member_count"`
 
 	// Name Example: Payments API
 	Name      string    `json:"name"`
@@ -1969,7 +3048,8 @@ type WorkspaceInvitation struct {
 	// LastSentAt When Mocklet last emailed this invitation.
 	LastSentAt *time.Time `json:"last_sent_at,omitempty"`
 
-	// Role Workspace permission level. Owners manage invitations and membership;
+	// Role Workspace permission level. Owners manage invitations and membership,
+	// rename and delete the workspace (a workspace can have several owners);
 	// editors can read and change workspace resources; viewers have read-only
 	// access, except that they can spawn mocks from workspace templates and
 	// restart or delete the mocks they spawned themselves.
@@ -2016,7 +3096,8 @@ type WorkspaceInvitationPreview struct {
 		DisplayName string `json:"display_name"`
 	} `json:"invited_by"`
 
-	// Role Workspace permission level. Owners manage invitations and membership;
+	// Role Workspace permission level. Owners manage invitations and membership,
+	// rename and delete the workspace (a workspace can have several owners);
 	// editors can read and change workspace resources; viewers have read-only
 	// access, except that they can spawn mocks from workspace templates and
 	// restart or delete the mocks they spawned themselves.
@@ -2050,7 +3131,8 @@ type WorkspaceListResponse struct {
 type WorkspaceMember struct {
 	JoinedAt time.Time `json:"joined_at"`
 
-	// Role Workspace permission level. Owners manage invitations and membership;
+	// Role Workspace permission level. Owners manage invitations and membership,
+	// rename and delete the workspace (a workspace can have several owners);
 	// editors can read and change workspace resources; viewers have read-only
 	// access, except that they can spawn mocks from workspace templates and
 	// restart or delete the mocks they spawned themselves.
@@ -2068,18 +3150,24 @@ type WorkspaceMemberListResponse struct {
 
 // WorkspaceMemberRoleUpdateRequest defines model for WorkspaceMemberRoleUpdateRequest.
 type WorkspaceMemberRoleUpdateRequest struct {
-	// Role Owners remain owners; this operation assigns editor or viewer access.
 	Role WorkspaceMemberRoleUpdateRequestRole `json:"role"`
 }
 
-// WorkspaceMemberRoleUpdateRequestRole Owners remain owners; this operation assigns editor or viewer access.
+// WorkspaceMemberRoleUpdateRequestRole defines model for WorkspaceMemberRoleUpdateRequest.Role.
 type WorkspaceMemberRoleUpdateRequestRole string
 
-// WorkspaceRole Workspace permission level. Owners manage invitations and membership;
+// WorkspaceRole Workspace permission level. Owners manage invitations and membership,
+// rename and delete the workspace (a workspace can have several owners);
 // editors can read and change workspace resources; viewers have read-only
 // access, except that they can spawn mocks from workspace templates and
 // restart or delete the mocks they spawned themselves.
 type WorkspaceRole string
+
+// WorkspaceUpdateRequest defines model for WorkspaceUpdateRequest.
+type WorkspaceUpdateRequest struct {
+	// Name Example: Payments API
+	Name string `json:"name"`
+}
 
 // WorkspaceUser defines model for WorkspaceUser.
 type WorkspaceUser struct {
@@ -2116,6 +3204,12 @@ type RedactSecrets = bool
 
 // ReplaceLinks Example: false
 type ReplaceLinks = bool
+
+// RunnerTokenIdPath Example: 01hrunnertokenid
+type RunnerTokenIdPath = string
+
+// SequenceMode Example: cycle
+type SequenceMode string
 
 // ServiceTokenId Example: 9001
 type ServiceTokenId = int
@@ -2185,6 +3279,11 @@ type NotFound = ErrorResponse
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type PayloadTooLarge = ErrorResponse
 
+// RunnerUnauthorized Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type RunnerUnauthorized = ErrorResponse
+
 // TooManyRequests Standard API error envelope.
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
@@ -2199,6 +3298,31 @@ type Unauthorized = ErrorResponse
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type UnprocessableEntity = ErrorResponse
+
+// ListAuditEventsParams defines parameters for ListAuditEvents.
+type ListAuditEventsParams struct {
+	// Limit Maximum number of events to return.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor Opaque cursor returned by a previous `next_cursor` value.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Action Exact action name, or a literal prefix ending in `.` (for example
+	// `workspace.` matches `workspace.create` and
+	// `workspace.member.remove`; `workspace` matches only an action
+	// named exactly `workspace`). No wildcards.
+	Action *string `form:"action,omitempty" json:"action,omitempty"`
+
+	// ActorUserId Only events performed by this user.
+	ActorUserId *int64        `form:"actor_user_id,omitempty" json:"actor_user_id,omitempty"`
+	Outcome     *AuditOutcome `form:"outcome,omitempty" json:"outcome,omitempty"`
+
+	// Since Only events with `occurred_at` at or after this time (inclusive).
+	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Only events with `occurred_at` before this time (exclusive).
+	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
+}
 
 // AuthGoogleCallbackParams defines parameters for AuthGoogleCallback.
 type AuthGoogleCallbackParams struct {
@@ -2251,7 +3375,15 @@ type CreateMockRawParams struct {
 
 	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
+
+	// SequenceMode How repeated identical requests walk through recorded response variants.
+	// `cycle` starts again from the first variant after the last one; `stick_last`
+	// keeps returning the last variant once it is reached.
+	SequenceMode *CreateMockRawParamsSequenceMode `form:"sequence_mode,omitempty" json:"sequence_mode,omitempty"`
 }
+
+// CreateMockRawParamsSequenceMode defines parameters for CreateMockRaw.
+type CreateMockRawParamsSequenceMode string
 
 // CreateMockFileMultipartBody defines parameters for CreateMockFile.
 type CreateMockFileMultipartBody struct {
@@ -2286,12 +3418,35 @@ type CreateMockFileParams struct {
 
 	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
+
+	// SequenceMode How repeated identical requests walk through recorded response variants.
+	// `cycle` starts again from the first variant after the last one; `stick_last`
+	// keeps returning the last variant once it is reached.
+	SequenceMode *CreateMockFileParamsSequenceMode `form:"sequence_mode,omitempty" json:"sequence_mode,omitempty"`
 }
+
+// CreateMockFileParamsSequenceMode defines parameters for CreateMockFile.
+type CreateMockFileParamsSequenceMode string
 
 // GetMockStatsParams defines parameters for GetMockStats.
 type GetMockStatsParams struct {
 	// HistoryLimit Maximum number of recent request history entries to return.
 	HistoryLimit *int `form:"history_limit,omitempty" json:"history_limit,omitempty"`
+}
+
+// ListRunnerMocksParams defines parameters for ListRunnerMocks.
+type ListRunnerMocksParams struct {
+	// Cursor Opaque cursor from `next_cursor` of the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum number of mocks per page.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetRunnerMockSnapshotParams defines parameters for GetRunnerMockSnapshot.
+type GetRunnerMockSnapshotParams struct {
+	// IfNoneMatch `content_hash` of the cached snapshot, as an entity tag.
+	IfNoneMatch *string `json:"If-None-Match,omitempty"`
 }
 
 // ListServiceUsersParams defines parameters for ListServiceUsers.
@@ -2406,11 +3561,33 @@ type ImportWorkspaceContractMultipartBody struct {
 	Name string `json:"name"`
 }
 
+// ListRunnerTokensParams defines parameters for ListRunnerTokens.
+type ListRunnerTokensParams struct {
+	// Cursor Opaque cursor from `next_cursor` of the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// UpdateInstanceSettingsJSONRequestBody defines body for UpdateInstanceSettings for application/json ContentType.
+type UpdateInstanceSettingsJSONRequestBody = InstanceSettingsUpdateRequest
+
+// SendTestEmailJSONRequestBody defines body for SendTestEmail for application/json ContentType.
+type SendTestEmailJSONRequestBody = TestEmailRequest
+
+// AnswerTelemetryPromptJSONRequestBody defines body for AnswerTelemetryPrompt for application/json ContentType.
+type AnswerTelemetryPromptJSONRequestBody = TelemetryPromptRequest
+
 // AuthCliGoogleExchangeJSONRequestBody defines body for AuthCliGoogleExchange for application/json ContentType.
 type AuthCliGoogleExchangeJSONRequestBody = CliGoogleExchangeRequest
 
 // AuthLoginJSONRequestBody defines body for AuthLogin for application/json ContentType.
 type AuthLoginJSONRequestBody = LoginRequest
+
+// AuthPasswordResetCompleteJSONRequestBody defines body for AuthPasswordResetComplete for application/json ContentType.
+type AuthPasswordResetCompleteJSONRequestBody = PasswordResetCompleteRequest
+
+// AuthPasswordResetRequestJSONRequestBody defines body for AuthPasswordResetRequest for application/json ContentType.
+type AuthPasswordResetRequestJSONRequestBody = PasswordResetRequest
 
 // AuthRegisterJSONRequestBody defines body for AuthRegister for application/json ContentType.
 //
@@ -2425,6 +3602,9 @@ type AuthRegistrationResendJSONRequestBody = RegistrationResendRequest
 
 // AuthRegistrationStartJSONRequestBody defines body for AuthRegistrationStart for application/json ContentType.
 type AuthRegistrationStartJSONRequestBody = RegistrationStartRequest
+
+// CreateSetupAdminJSONRequestBody defines body for CreateSetupAdmin for application/json ContentType.
+type CreateSetupAdminJSONRequestBody = SetupAdminRequest
 
 // ProposeContractPatchJSONRequestBody defines body for ProposeContractPatch for application/json ContentType.
 type ProposeContractPatchJSONRequestBody = ContractPatchCreateRequest
@@ -2446,6 +3626,9 @@ type CreateMockRawJSONRequestBody CreateMockRawJSONBody
 
 // CreateMockFileMultipartRequestBody defines body for CreateMockFile for multipart/form-data ContentType.
 type CreateMockFileMultipartRequestBody CreateMockFileMultipartBody
+
+// UpdateMockJSONRequestBody defines body for UpdateMock for application/json ContentType.
+type UpdateMockJSONRequestBody = MockUpdateRequest
 
 // CreateServiceUserJSONRequestBody defines body for CreateServiceUser for application/json ContentType.
 type CreateServiceUserJSONRequestBody = ServiceUserCreateRequest
@@ -2477,6 +3660,9 @@ type CreateManagementUserJSONRequestBody CreateManagementUserJSONBody
 // CreateWorkspaceJSONRequestBody defines body for CreateWorkspace for application/json ContentType.
 type CreateWorkspaceJSONRequestBody = WorkspaceCreateRequest
 
+// UpdateWorkspaceJSONRequestBody defines body for UpdateWorkspace for application/json ContentType.
+type UpdateWorkspaceJSONRequestBody = WorkspaceUpdateRequest
+
 // ImportWorkspaceContractMultipartRequestBody defines body for ImportWorkspaceContract for multipart/form-data ContentType.
 type ImportWorkspaceContractMultipartRequestBody ImportWorkspaceContractMultipartBody
 
@@ -2485,6 +3671,9 @@ type CreateWorkspaceInvitationJSONRequestBody = WorkspaceInvitationCreateRequest
 
 // UpdateWorkspaceMemberRoleJSONRequestBody defines body for UpdateWorkspaceMemberRole for application/json ContentType.
 type UpdateWorkspaceMemberRoleJSONRequestBody = WorkspaceMemberRoleUpdateRequest
+
+// CreateRunnerTokenJSONRequestBody defines body for CreateRunnerToken for application/json ContentType.
+type CreateRunnerTokenJSONRequestBody = RunnerTokenCreateRequest
 
 // Getter for additional properties for HarDocument. Returns the specified
 // element and whether it was found
@@ -2690,12 +3879,209 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListAuditEvents List audit events
+	//
+	// Self-hosted only; instance admins only (`403 not_instance_admin`
+	// otherwise, always on the cloud installation).
+	//
+	// Returns audit events in descending `id` order (newest recorded
+	// first): sign-ins, password resets, administrator and settings
+	// changes, workspace, member, invitation, service token, template and
+	// mock deletions. To get the next page, repeat the same filters and
+	// pass `cursor` set to the previous `next_cursor`; `next_cursor` is
+	// omitted on the last page. `occurred_at` and `id` order can differ
+	// slightly for events recorded at the same moment.
+	//
+	// Events hold no secrets and no setting values. Old events are
+	// deleted after the retention period (`MOCKLET_AUDIT_RETENTION`,
+	// default 365 days). For continuous export to a SIEM, use the
+	// server's stdout or syslog audit stream instead of polling this
+	// endpoint. Reading the audit log is not itself recorded.
+	//
+	// `400 invalid_request` when `limit` is outside 1..500, `cursor` is
+	// not a value returned by this endpoint, `action` does not match the
+	// pattern, `outcome` is unknown, a time is not RFC 3339, or `since` is
+	// not before `until`.
+	//
+	// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
+	ListAuditEvents(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInstanceSettings Installation settings
+	//
+	// Self-hosted only; instance admins only (`403 not_instance_admin`
+	// otherwise, always on the cloud installation). Admin rights are read
+	// from the database on every request, so revoking takes effect at once.
+	// Lists every installation setting with its effective source. Settings
+	// fixed by environment variables (including `DO_NOT_TRACK` for
+	// `telemetry.mode` and `update_check.enabled`) are read-only
+	// (`source: environment`, `editable: false`). So are the connection
+	// settings bound to a secret that comes from the environment (for
+	// example `smtp.host`, `smtp.port`, `smtp.tls` and `email.provider`
+	// when `SMTP_PASSWORD` is set), so that a secret can never be sent to
+	// another server. Secret values are never returned: `value` is null
+	// and `set` tells whether a value exists.
+	//
+	// Corresponds with GET /api/v1/admin/settings (the `GetInstanceSettings` operationId).
+	GetInstanceSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInstanceSettingsWithBody Change installation settings
+	//
+	// Instance admins only. Applies all changes atomically: a key with a
+	// string value sets it, a key with `null` clears it (the default
+	// applies again). Values are strings: booleans `true`/`false`, numbers
+	// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+	// empty string is invalid for secrets (clear them with `null`).
+	// Every process picks the change up within about 15 seconds, without a
+	// restart. Changing where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+	// credentials of that provider unless new ones are in the same request,
+	// so a stored secret is never sent to a new destination. Saving
+	// without a successful test email is allowed; the web UI asks for an
+	// explicit confirmation first.
+	//
+	// Errors: `400 invalid_setting` (unknown key or invalid value;
+	// `details[].path` names the key), `400 secret_key_required` (a secret
+	// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+	// set_by_environment` (the setting, set or cleared, is read-only).
+	// Changes are recorded (who, when, which key) without their values.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+	UpdateInstanceSettingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInstanceSettings Change installation settings
+	//
+	// Instance admins only. Applies all changes atomically: a key with a
+	// string value sets it, a key with `null` clears it (the default
+	// applies again). Values are strings: booleans `true`/`false`, numbers
+	// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+	// empty string is invalid for secrets (clear them with `null`).
+	// Every process picks the change up within about 15 seconds, without a
+	// restart. Changing where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+	// credentials of that provider unless new ones are in the same request,
+	// so a stored secret is never sent to a new destination. Saving
+	// without a successful test email is allowed; the web UI asks for an
+	// explicit confirmation first.
+	//
+	// Errors: `400 invalid_setting` (unknown key or invalid value;
+	// `details[].path` names the key), `400 secret_key_required` (a secret
+	// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+	// set_by_environment` (the setting, set or cleared, is read-only).
+	// Changes are recorded (who, when, which key) without their values.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+	UpdateInstanceSettings(ctx context.Context, body UpdateInstanceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestEmailWithBody Send a test email
+	//
+	// Instance admins only. Sends a test message to the calling admin's own
+	// email address with the stored email settings, overridden by
+	// `settings` (unsaved values from the form, same keys and rules as the
+	// settings update). Nothing is saved. A stored secret is used only if
+	// the override does not change where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+	// be in `settings` (`400 secret_required`). Overriding a setting fixed
+	// by the environment answers `409 set_by_environment`. Connection and delivery
+	// time out after 10 seconds. The result is a fixed `code` and a message
+	// built by the server; text from the remote server is never returned.
+	// Rate-limited.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+	SendTestEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendTestEmail Send a test email
+	//
+	// Instance admins only. Sends a test message to the calling admin's own
+	// email address with the stored email settings, overridden by
+	// `settings` (unsaved values from the form, same keys and rules as the
+	// settings update). Nothing is saved. A stored secret is used only if
+	// the override does not change where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+	// be in `settings` (`400 secret_required`). Overriding a setting fixed
+	// by the environment answers `409 set_by_environment`. Connection and delivery
+	// time out after 10 seconds. The result is a fixed `code` and a message
+	// built by the server; text from the remote server is never returned.
+	// Rate-limited.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+	SendTestEmail(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTelemetryStatus Telemetry status
+	//
+	// Instance admins only. Shows the effective telemetry mode and where it
+	// comes from, the anonymous instance ID, the last payload sent and
+	// previews of both modes (exactly what would be sent). Change the mode
+	// with the settings update (`telemetry.mode`) unless it is fixed by the
+	// environment.
+	//
+	// Corresponds with GET /api/v1/admin/telemetry (the `GetTelemetryStatus` operationId).
+	GetTelemetryStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteTelemetryData Delete this installation's telemetry data
+	//
+	// Instance admins only. Asks the telemetry service to delete the record
+	// of the current instance ID (an explicit outgoing request, made even
+	// with `DO_NOT_TRACK`), then forgets the ID and the last payload
+	// locally (a new ID is created at the next ping, if telemetry stays
+	// on). Answers `502 telemetry_unreachable` when the service cannot be
+	// reached; the local ID is then kept so the request can be retried.
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/delete-data (the `DeleteTelemetryData` operationId).
+	DeleteTelemetryData(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTelemetryPrompt Whether to ask the admin to enable telemetry
+	//
+	// Instance admins only. Cheap check for the "Help improve Mocklet"
+	// banner that the web UI can call on every admin page.
+	//
+	// Corresponds with GET /api/v1/admin/telemetry/prompt (the `GetTelemetryPrompt` operationId).
+	GetTelemetryPrompt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerTelemetryPromptWithBody Answer the request to enable telemetry
+	//
+	// Instance admins only. `later` hides the "Help improve Mocklet" banner
+	// for 90 days; `never` hides it until the next major version. Turning
+	// telemetry on is a settings update.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+	AnswerTelemetryPromptWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerTelemetryPrompt Answer the request to enable telemetry
+	//
+	// Instance admins only. `later` hides the "Help improve Mocklet" banner
+	// for 90 days; `never` hides it until the next major version. Turning
+	// telemetry on is a settings update.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+	AnswerTelemetryPrompt(ctx context.Context, body AnswerTelemetryPromptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResetTelemetryID Reset the anonymous instance ID
+	//
+	// Instance admins only. Forgets the current instance ID and the last
+	// payload; the next ping creates a new ID. The service keeps the old
+	// record until it expires (90 days); use delete-data to remove it now.
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/reset-id (the `ResetTelemetryID` operationId).
+	ResetTelemetryID(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AuthCliGoogleExchangeWithBody Exchange CLI one-time code for JWT
 	//
 	// Poll endpoint for CLI OAuth sessions.
 	// - Returns `202` while the browser flow is still pending.
 	// - Returns `200` with a JWT when authentication completes.
-	// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+	// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2707,7 +4093,7 @@ type ClientInterface interface {
 	// Poll endpoint for CLI OAuth sessions.
 	// - Returns `202` while the browser flow is still pending.
 	// - Returns `200` with a JWT when authentication completes.
-	// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+	// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2723,11 +4109,23 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/auth/cli/google/start (the `AuthCliGoogleStart` operationId).
 	AuthCliGoogleStart(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AuthConfig Sign-in options of this installation
+	//
+	// Returns which sign-in features are enabled, so clients show only the
+	// options that work: password sign-in, Google sign-in, public sign-up
+	// and password reset (available only when email delivery is
+	// configured). Contains no secrets and needs no authentication.
+	//
+	// Corresponds with GET /api/v1/auth/config (the `AuthConfig` operationId).
+	AuthConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AuthGoogle Initiate Google OAuth flow
 	//
 	// Starts the Google OAuth login flow and redirects the user to Google.
 	// After consent, Google redirects back to the callback endpoint.
 	// Use this flow when passwordless sign-in is preferred.
+	// Returns `404` with code `google_login_disabled` when Google sign-in
+	// is not configured on this installation (see `/api/v1/auth/config`).
 	//
 	// Corresponds with GET /api/v1/auth/google (the `AuthGoogle` operationId).
 	AuthGoogle(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2774,6 +4172,72 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AuthPasswordResetCompleteWithBody Set a new password with a reset token
+	//
+	// Sets a new password using the token from the reset email. The token is
+	// single-use and expires after one hour. On success every existing
+	// session (JWT) of the user is revoked, other outstanding reset tokens
+	// are invalidated, and the user must sign in again. Service tokens are
+	// not affected.
+	// Error codes: `404 password_reset_token_invalid` for an unknown token,
+	// `410 password_reset_token_expired` for an expired or used one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+	AuthPasswordResetCompleteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthPasswordResetComplete Set a new password with a reset token
+	//
+	// Sets a new password using the token from the reset email. The token is
+	// single-use and expires after one hour. On success every existing
+	// session (JWT) of the user is revoked, other outstanding reset tokens
+	// are invalidated, and the user must sign in again. Service tokens are
+	// not affected.
+	// Error codes: `404 password_reset_token_invalid` for an unknown token,
+	// `410 password_reset_token_expired` for an expired or used one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+	AuthPasswordResetComplete(ctx context.Context, body AuthPasswordResetCompleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthPasswordResetRequestWithBody Request a password reset email
+	//
+	// Sends a single-use password reset link to the email address if an
+	// account with a password exists for it. To avoid user enumeration the
+	// response does not depend on the account: unknown addresses, accounts
+	// without a password (Google only) and password accounts all get the
+	// same empty `202`, in comparable time; email is sent asynchronously and
+	// delivery failures are only logged. `429` is applied per client and
+	// per address regardless of whether the account exists. Returns `409`
+	// with code `password_reset_unavailable` when the installation has no
+	// email delivery configured (an installation-wide state, also shown in
+	// `/api/v1/auth/config`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+	AuthPasswordResetRequestWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthPasswordResetRequest Request a password reset email
+	//
+	// Sends a single-use password reset link to the email address if an
+	// account with a password exists for it. To avoid user enumeration the
+	// response does not depend on the account: unknown addresses, accounts
+	// without a password (Google only) and password accounts all get the
+	// same empty `202`, in comparable time; email is sent asynchronously and
+	// delivery failures are only logged. `429` is applied per client and
+	// per address regardless of whether the account exists. Returns `409`
+	// with code `password_reset_unavailable` when the installation has no
+	// email delivery configured (an installation-wide state, also shown in
+	// `/api/v1/auth/config`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+	AuthPasswordResetRequest(ctx context.Context, body AuthPasswordResetRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AuthRegisterWithBody Register a new user (legacy)
 	//
 	// Legacy endpoint for email/password signup.
@@ -2806,6 +4270,8 @@ type ClientInterface interface {
 	//
 	// Completes registration using a confirmation token and password.
 	// On success creates a new user account with a verified email credential.
+	// Returns `403` with code `signup_disabled` when public sign-up was
+	// turned off, also for registrations started before that.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2816,6 +4282,8 @@ type ClientInterface interface {
 	//
 	// Completes registration using a confirmation token and password.
 	// On success creates a new user account with a verified email credential.
+	// Returns `403` with code `signup_disabled` when public sign-up was
+	// turned off, also for registrations started before that.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2826,6 +4294,7 @@ type ClientInterface interface {
 	//
 	// Resends a registration confirmation link if a pending registration exists.
 	// Always returns a neutral response to avoid user enumeration.
+	// Returns `403` with code `signup_disabled` when public sign-up is off.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2836,6 +4305,7 @@ type ClientInterface interface {
 	//
 	// Resends a registration confirmation link if a pending registration exists.
 	// Always returns a neutral response to avoid user enumeration.
+	// Returns `403` with code `signup_disabled` when public sign-up is off.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2847,6 +4317,8 @@ type ClientInterface interface {
 	// Starts a two-step registration flow by creating or refreshing
 	// a pending registration and sending a confirmation link by email.
 	// The response is neutral and suitable for anti-enumeration behavior.
+	// Returns `403` with code `signup_disabled` when the installation has
+	// public sign-up turned off (see `/api/v1/auth/config`).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2858,11 +4330,81 @@ type ClientInterface interface {
 	// Starts a two-step registration flow by creating or refreshing
 	// a pending registration and sending a confirmation link by email.
 	// The response is neutral and suitable for anti-enumeration behavior.
+	// Returns `403` with code `signup_disabled` when the installation has
+	// public sign-up turned off (see `/api/v1/auth/config`).
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/v1/auth/registration/start (the `AuthRegistrationStart` operationId).
 	AuthRegistrationStart(ctx context.Context, body AuthRegistrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSetupAdminWithBody Create the first instance admin
+	//
+	// Creates a verified password account, makes it an instance admin,
+	// marks setup as completed (atomically, so two concurrent requests
+	// cannot both succeed) and signs the account in. Sign-up switches and
+	// allowed email domains do not apply to this account.
+	//
+	// Checks, in this order: setup already completed (or the cloud
+	// installation) → `409 setup_complete`; wrong or missing token →
+	// `403 invalid_setup_token`; invalid email or password → `400`; an
+	// account with this email exists → `409 account_exists` (it is not
+	// modified; use `mocklet-server admin grant <email>`).
+	//
+	// The setup token is one per installation: generated once and kept in
+	// the database in clear (it is useless once setup is completed), or
+	// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+	// the auth role fails to start), printed by every auth replica at startup while setup is
+	// pending, compared in constant time, and useless once setup is
+	// completed. On the cloud installation no token exists. Attempts are
+	// rate-limited.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+	CreateSetupAdminWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSetupAdmin Create the first instance admin
+	//
+	// Creates a verified password account, makes it an instance admin,
+	// marks setup as completed (atomically, so two concurrent requests
+	// cannot both succeed) and signs the account in. Sign-up switches and
+	// allowed email domains do not apply to this account.
+	//
+	// Checks, in this order: setup already completed (or the cloud
+	// installation) → `409 setup_complete`; wrong or missing token →
+	// `403 invalid_setup_token`; invalid email or password → `400`; an
+	// account with this email exists → `409 account_exists` (it is not
+	// modified; use `mocklet-server admin grant <email>`).
+	//
+	// The setup token is one per installation: generated once and kept in
+	// the database in clear (it is useless once setup is completed), or
+	// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+	// the auth role fails to start), printed by every auth replica at startup while setup is
+	// pending, compared in constant time, and useless once setup is
+	// completed. On the cloud installation no token exists. Attempts are
+	// rate-limited.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+	CreateSetupAdmin(ctx context.Context, body CreateSetupAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSetupStatus Whether this installation still needs its first admin
+	//
+	// Self-hosted only. `setup_required` is true until setup is completed:
+	// by the setup wizard (`POST /api/v1/auth/setup/admin`), by the
+	// bootstrap account from `MOCKLET_ADMIN_EMAIL`/`MOCKLET_ADMIN_PASSWORD`,
+	// by `mocklet-server admin grant`, or automatically when an instance
+	// admin already exists (installations upgraded from a release where
+	// admins were granted before setup existed).
+	// Setup completes once and for all: removing admins later does not
+	// reopen it (use `mocklet-server admin grant`). The web UI opens the
+	// setup wizard instead of the sign-in page while it is true. Always
+	// false on the cloud installation.
+	//
+	// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
+	GetSetupStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetContract Get the current contract
 	//
@@ -3067,6 +4609,48 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMock(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UpdateMockWithBody Extend or shorten a mock's lifetime
+	//
+	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// value replaces the remaining lifetime; it is never added to it, so calling
+	// this endpoint repeatedly does not accumulate time. A shorter value than the
+	// remaining lifetime shortens it.
+	// Only `active` mocks can be updated: an expired or deleted mock is not revived
+	// and returns `409` with code `mock_not_active`.
+	// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+	// group (root and children) gets the same new expiry, whichever mock of the group
+	// is addressed; the response describes the addressed mock.
+	// Workspace mocks can be updated by owners and editors; viewers can update only
+	// the mocks they created.
+	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// snapshot `content_hash` does not change.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+	UpdateMockWithBody(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateMock Extend or shorten a mock's lifetime
+	//
+	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// value replaces the remaining lifetime; it is never added to it, so calling
+	// this endpoint repeatedly does not accumulate time. A shorter value than the
+	// remaining lifetime shortens it.
+	// Only `active` mocks can be updated: an expired or deleted mock is not revived
+	// and returns `409` with code `mock_not_active`.
+	// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+	// group (root and children) gets the same new expiry, whichever mock of the group
+	// is addressed; the response describes the addressed mock.
+	// Workspace mocks can be updated by owners and editors; viewers can update only
+	// the mocks they created.
+	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// snapshot `content_hash` does not change.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+	UpdateMock(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetReplayManifest Get the browser replay manifest of a mock group
 	//
 	// Returns the routing map the browser extension uses to decide which page
@@ -3081,7 +4665,8 @@ type ClientInterface interface {
 
 	// RestartMock Restart a mock (reset sequences)
 	//
-	// Resets runtime sequence state for the specified mock. Workspace mocks can
+	// Resets runtime sequence state for the specified mock in the cloud
+	// runtime only; hybrid runners keep their own sequence state. Workspace mocks can
 	// be restarted by owners and editors; viewers can restart only the mocks
 	// they created.
 	// Use this endpoint when deterministic replay is needed from the first
@@ -3107,6 +4692,65 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
 	GetMockUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListRunnerMocks List active mocks for a runner
+	//
+	// Lists the active, unexpired mocks of the token's workspace, including
+	// child mocks of cross-domain recordings, ordered by `mock_id`. The
+	// cursor is the last `mock_id` of the page (keyset pagination), so
+	// mocks deleted or created between pages never shift other entries; a
+	// malformed cursor gets `400` and the runner restarts from the first
+	// page. A runner applies the result only after it has read every page
+	// successfully: then it deletes each cached mock missing from the
+	// list and updates `expires_at` and the settings of the others. Mock
+	// content never changes after creation, so a runner downloads a
+	// snapshot only for a `mock_id` it does not have, or when
+	// `content_hash` differs from the cached one.
+	//
+	// Response sequences are runner-local: each runner keeps its own
+	// position per endpoint, starting from the first variant when it loads
+	// a mock. Restarting a mock in the cloud (`POST /api/v1/mocks/{mock_id}/restart`)
+	// does not affect runners.
+	//
+	// Every page also carries `workspace_id` and `token_expires_at`. A
+	// runner binds its cache to the server URL, the workspace and the
+	// SHA-256 of the token, discards a cache made for another binding, and stops serving
+	// once `token_expires_at` passes, even without contact with the
+	// server.
+	//
+	// The runner sends its version in the `User-Agent` header
+	// (`mocklet-runner/<version>`); the server shows it as
+	// `last_runner_version` of the token.
+	//
+	// Authentication failures on both runner operations use the
+	// `RunnerUnauthorized` response. A `401` without one of its codes,
+	// `429`, `5xx` and network errors are transient: the runner keeps
+	// serving its cache and retries later.
+	//
+	// Corresponds with GET /api/v1/runner/mocks (the `ListRunnerMocks` operationId).
+	ListRunnerMocks(ctx context.Context, params *ListRunnerMocksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRunnerMockSnapshot Download a mock snapshot for a runner
+	//
+	// Returns the normalized matching data of one active mock of the
+	// token's workspace: the same endpoint groups and response variants
+	// the cloud runtime serves from, so the runner matches requests
+	// exactly like the cloud. The content is immutable for a mock and
+	// holds no lifecycle data (expiry and settings come from the list).
+	// The server checks the token, the workspace and that the mock is
+	// active before it evaluates `If-None-Match`. `ETag` is the weak tag
+	// `W/"<content_hash>"`, the same for gzip and identity encodings
+	// (`Vary: Accept-Encoding`); a matching `If-None-Match` gets `304`.
+	// Servers compress the body when the request has
+	// `Accept-Encoding: gzip`.
+	//
+	// A runner rejects a snapshot whose `format` it does not support and
+	// keeps serving its other mocks. `404` means the mock does not exist,
+	// belongs to another workspace, expired or was deleted: the runner
+	// evicts that mock at once and keeps the others.
+	//
+	// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
+	GetRunnerMockSnapshot(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceUsers List service users
 	//
@@ -3344,6 +4988,19 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/users (the `CreateManagementUser` operationId).
 	CreateManagementUser(ctx context.Context, body CreateManagementUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetServerVersion Server version and public endpoints
+	//
+	// Returns the server version and the public addresses clients need to
+	// work with this installation (cloud or self-hosted): where the web UI
+	// lives and which domain serves mocks. Clients (web UI, browser
+	// extension, CLI) call it with the configured API address to discover
+	// the rest. Self-hosted installations also report the result of their
+	// last update check (`update`); only the web UI uses it. The response
+	// contains no secrets and needs no authentication.
+	//
+	// Corresponds with GET /api/v1/version (the `GetServerVersion` operationId).
+	GetServerVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PreviewWorkspaceInvitation Preview a workspace invitation
 	//
 	// Anonymous preview for the join page behind an invitation link. The
@@ -3398,6 +5055,40 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
 	CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteWorkspace Delete a workspace
+	//
+	// Owners only. Stops and deletes every mock of the workspace, deletes its
+	// templates and contracts, revokes open invitations and removes all members.
+	// This cannot be undone.
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id} (the `DeleteWorkspace` operationId).
+	DeleteWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspace Get a workspace
+	//
+	// Available to every member of the workspace, including viewers.
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id} (the `GetWorkspace` operationId).
+	GetWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceWithBody Rename a workspace
+	//
+	// Owners only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+	UpdateWorkspaceWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspace Rename a workspace
+	//
+	// Owners only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+	UpdateWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListWorkspaceContracts List workspace contracts
 	//
 	// Every workspace member can inspect contracts and their current versions.
@@ -3427,7 +5118,9 @@ type ClientInterface interface {
 	// CreateWorkspaceInvitationWithBody Invite a person to a workspace
 	//
 	// Owners can invite any email address as an editor or viewer. The address
-	// does not need a Mocklet account: the invitee can sign up with it and
+	// does not need a Mocklet account: the invitee can sign up with it (when
+	// public sign-up or Google sign-in is available on the installation, see
+	// `/api/v1/auth/config`) or an administrator creates the account, and
 	// accept afterwards. Mocklet emails a join link to the address; the
 	// response also carries the raw `token` and `invite_url` once.
 	// The response does not reveal whether the address is registered.
@@ -3442,7 +5135,9 @@ type ClientInterface interface {
 	// CreateWorkspaceInvitation Invite a person to a workspace
 	//
 	// Owners can invite any email address as an editor or viewer. The address
-	// does not need a Mocklet account: the invitee can sign up with it and
+	// does not need a Mocklet account: the invitee can sign up with it (when
+	// public sign-up or Google sign-in is available on the installation, see
+	// `/api/v1/auth/config`) or an administrator creates the account, and
 	// accept afterwards. Mocklet emails a join link to the address; the
 	// response also carries the raw `token` and `invite_url` once.
 	// The response does not reveal whether the address is registered.
@@ -3491,16 +5186,28 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
 	ListWorkspaceMembers(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// LeaveWorkspace Leave a workspace
+	//
+	// Removes the caller from the workspace. Mocks and templates they created stay
+	// in the workspace. The last owner cannot leave (409 `last_owner`): make another
+	// member an owner first, or delete the workspace.
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/me (the `LeaveWorkspace` operationId).
+	LeaveWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RemoveWorkspaceMember Remove a workspace member
 	//
-	// Owners can remove editors or viewers; the owner cannot be removed.
+	// Owners can remove any member, other owners included. Removing the last owner
+	// returns 409 `last_owner`; to leave a workspace yourself use `DELETE .../members/me`.
 	//
 	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
 	RemoveWorkspaceMember(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateWorkspaceMemberRoleWithBody Change a workspace member role
 	//
-	// Owners can assign editor or viewer access to another workspace member.
+	// Owners can assign any role to any member, including making another member an
+	// owner. A workspace keeps at least one owner: demoting the last owner returns
+	// 409 `last_owner`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3509,12 +5216,76 @@ type ClientInterface interface {
 
 	// UpdateWorkspaceMemberRole Change a workspace member role
 	//
-	// Owners can assign editor or viewer access to another workspace member.
+	// Owners can assign any role to any member, including making another member an
+	// owner. A workspace keeps at least one owner: demoting the last owner returns
+	// 409 `last_owner`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
 	UpdateWorkspaceMemberRole(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListRunnerTokens List runner tokens of a workspace
+	//
+	// Owners and editors of the workspace can list its runner tokens,
+	// including expired and revoked ones (`403` for viewers). Raw token
+	// values are never returned. `last_used_at` and `last_runner_version`
+	// show when a runner last synchronized and which version it runs.
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/runner-tokens (the `ListRunnerTokens` operationId).
+	ListRunnerTokens(ctx context.Context, workspaceId WorkspaceIdPath, params *ListRunnerTokensParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateRunnerTokenWithBody Create a runner token
+	//
+	// Owners and editors create a read-only token for a hybrid runner
+	// (`mocklet-server serve --role=runtime` with
+	// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+	// workspace's active mocks and download their snapshots; it cannot
+	// read templates, members or anything else. The raw token (prefix
+	// `mrt_`) is returned once and stored only as a hash. There is no
+	// limit on the number of tokens. The action is recorded in the audit
+	// log (`runner_token.create` in the workspace, target type
+	// `runner_token` with its `id`; details: name and expiry, never the
+	// token).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+	CreateRunnerTokenWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateRunnerToken Create a runner token
+	//
+	// Owners and editors create a read-only token for a hybrid runner
+	// (`mocklet-server serve --role=runtime` with
+	// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+	// workspace's active mocks and download their snapshots; it cannot
+	// read templates, members or anything else. The raw token (prefix
+	// `mrt_`) is returned once and stored only as a hash. There is no
+	// limit on the number of tokens. The action is recorded in the audit
+	// log (`runner_token.create` in the workspace, target type
+	// `runner_token` with its `id`; details: name and expiry, never the
+	// token).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+	CreateRunnerToken(ctx context.Context, workspaceId WorkspaceIdPath, body CreateRunnerTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeRunnerToken Revoke a runner token
+	//
+	// Owners and editors revoke a runner token. On its next
+	// synchronization a runner that uses the token receives
+	// `401 runner_token_revoked`, deletes its local cache and stops
+	// serving mocks. The token is looked up by both `workspace_id` and
+	// `runner_token_id`: a token of another workspace gets the same `404`
+	// as a missing one. Revoking an already revoked token of this
+	// workspace is a no-op (`204`).
+	// The action is recorded in the audit log (`runner_token.revoke` in the workspace, target type
+	// `runner_token` with its `id` and name). An idempotent repeat is not
+	// logged again.
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/runner-tokens/{runner_token_id} (the `RevokeRunnerToken` operationId).
+	RevokeRunnerToken(ctx context.Context, workspaceId WorkspaceIdPath, runnerTokenId RunnerTokenIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HealthCheck Health check
 	//
@@ -3526,12 +5297,329 @@ type ClientInterface interface {
 	HealthCheck(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
+// ListAuditEvents List audit events
+//
+// Self-hosted only; instance admins only (`403 not_instance_admin`
+// otherwise, always on the cloud installation).
+//
+// Returns audit events in descending `id` order (newest recorded
+// first): sign-ins, password resets, administrator and settings
+// changes, workspace, member, invitation, service token, template and
+// mock deletions. To get the next page, repeat the same filters and
+// pass `cursor` set to the previous `next_cursor`; `next_cursor` is
+// omitted on the last page. `occurred_at` and `id` order can differ
+// slightly for events recorded at the same moment.
+//
+// Events hold no secrets and no setting values. Old events are
+// deleted after the retention period (`MOCKLET_AUDIT_RETENTION`,
+// default 365 days). For continuous export to a SIEM, use the
+// server's stdout or syslog audit stream instead of polling this
+// endpoint. Reading the audit log is not itself recorded.
+//
+// `400 invalid_request` when `limit` is outside 1..500, `cursor` is
+// not a value returned by this endpoint, `action` does not match the
+// pattern, `outcome` is unknown, a time is not RFC 3339, or `since` is
+// not before `until`.
+//
+// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
+func (c *Client) ListAuditEvents(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAuditEventsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetInstanceSettings Installation settings
+//
+// Self-hosted only; instance admins only (`403 not_instance_admin`
+// otherwise, always on the cloud installation). Admin rights are read
+// from the database on every request, so revoking takes effect at once.
+// Lists every installation setting with its effective source. Settings
+// fixed by environment variables (including `DO_NOT_TRACK` for
+// `telemetry.mode` and `update_check.enabled`) are read-only
+// (`source: environment`, `editable: false`). So are the connection
+// settings bound to a secret that comes from the environment (for
+// example `smtp.host`, `smtp.port`, `smtp.tls` and `email.provider`
+// when `SMTP_PASSWORD` is set), so that a secret can never be sent to
+// another server. Secret values are never returned: `value` is null
+// and `set` tells whether a value exists.
+//
+// Corresponds with GET /api/v1/admin/settings (the `GetInstanceSettings` operationId).
+func (c *Client) GetInstanceSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInstanceSettingsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInstanceSettingsWithBody Change installation settings
+//
+// Instance admins only. Applies all changes atomically: a key with a
+// string value sets it, a key with `null` clears it (the default
+// applies again). Values are strings: booleans `true`/`false`, numbers
+// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+// empty string is invalid for secrets (clear them with `null`).
+// Every process picks the change up within about 15 seconds, without a
+// restart. Changing where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+// credentials of that provider unless new ones are in the same request,
+// so a stored secret is never sent to a new destination. Saving
+// without a successful test email is allowed; the web UI asks for an
+// explicit confirmation first.
+//
+// Errors: `400 invalid_setting` (unknown key or invalid value;
+// `details[].path` names the key), `400 secret_key_required` (a secret
+// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+// set_by_environment` (the setting, set or cleared, is read-only).
+// Changes are recorded (who, when, which key) without their values.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+func (c *Client) UpdateInstanceSettingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInstanceSettingsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInstanceSettings Change installation settings
+//
+// Instance admins only. Applies all changes atomically: a key with a
+// string value sets it, a key with `null` clears it (the default
+// applies again). Values are strings: booleans `true`/`false`, numbers
+// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+// empty string is invalid for secrets (clear them with `null`).
+// Every process picks the change up within about 15 seconds, without a
+// restart. Changing where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+// credentials of that provider unless new ones are in the same request,
+// so a stored secret is never sent to a new destination. Saving
+// without a successful test email is allowed; the web UI asks for an
+// explicit confirmation first.
+//
+// Errors: `400 invalid_setting` (unknown key or invalid value;
+// `details[].path` names the key), `400 secret_key_required` (a secret
+// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+// set_by_environment` (the setting, set or cleared, is read-only).
+// Changes are recorded (who, when, which key) without their values.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+func (c *Client) UpdateInstanceSettings(ctx context.Context, body UpdateInstanceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInstanceSettingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestEmailWithBody Send a test email
+//
+// Instance admins only. Sends a test message to the calling admin's own
+// email address with the stored email settings, overridden by
+// `settings` (unsaved values from the form, same keys and rules as the
+// settings update). Nothing is saved. A stored secret is used only if
+// the override does not change where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+// be in `settings` (`400 secret_required`). Overriding a setting fixed
+// by the environment answers `409 set_by_environment`. Connection and delivery
+// time out after 10 seconds. The result is a fixed `code` and a message
+// built by the server; text from the remote server is never returned.
+// Rate-limited.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+func (c *Client) SendTestEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestEmailRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendTestEmail Send a test email
+//
+// Instance admins only. Sends a test message to the calling admin's own
+// email address with the stored email settings, overridden by
+// `settings` (unsaved values from the form, same keys and rules as the
+// settings update). Nothing is saved. A stored secret is used only if
+// the override does not change where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+// be in `settings` (`400 secret_required`). Overriding a setting fixed
+// by the environment answers `409 set_by_environment`. Connection and delivery
+// time out after 10 seconds. The result is a fixed `code` and a message
+// built by the server; text from the remote server is never returned.
+// Rate-limited.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+func (c *Client) SendTestEmail(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendTestEmailRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTelemetryStatus Telemetry status
+//
+// Instance admins only. Shows the effective telemetry mode and where it
+// comes from, the anonymous instance ID, the last payload sent and
+// previews of both modes (exactly what would be sent). Change the mode
+// with the settings update (`telemetry.mode`) unless it is fixed by the
+// environment.
+//
+// Corresponds with GET /api/v1/admin/telemetry (the `GetTelemetryStatus` operationId).
+func (c *Client) GetTelemetryStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTelemetryStatusRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteTelemetryData Delete this installation's telemetry data
+//
+// Instance admins only. Asks the telemetry service to delete the record
+// of the current instance ID (an explicit outgoing request, made even
+// with `DO_NOT_TRACK`), then forgets the ID and the last payload
+// locally (a new ID is created at the next ping, if telemetry stays
+// on). Answers `502 telemetry_unreachable` when the service cannot be
+// reached; the local ID is then kept so the request can be retried.
+//
+// Corresponds with POST /api/v1/admin/telemetry/delete-data (the `DeleteTelemetryData` operationId).
+func (c *Client) DeleteTelemetryData(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteTelemetryDataRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTelemetryPrompt Whether to ask the admin to enable telemetry
+//
+// Instance admins only. Cheap check for the "Help improve Mocklet"
+// banner that the web UI can call on every admin page.
+//
+// Corresponds with GET /api/v1/admin/telemetry/prompt (the `GetTelemetryPrompt` operationId).
+func (c *Client) GetTelemetryPrompt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTelemetryPromptRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerTelemetryPromptWithBody Answer the request to enable telemetry
+//
+// Instance admins only. `later` hides the "Help improve Mocklet" banner
+// for 90 days; `never` hides it until the next major version. Turning
+// telemetry on is a settings update.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+func (c *Client) AnswerTelemetryPromptWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerTelemetryPromptRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerTelemetryPrompt Answer the request to enable telemetry
+//
+// Instance admins only. `later` hides the "Help improve Mocklet" banner
+// for 90 days; `never` hides it until the next major version. Turning
+// telemetry on is a settings update.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+func (c *Client) AnswerTelemetryPrompt(ctx context.Context, body AnswerTelemetryPromptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerTelemetryPromptRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResetTelemetryID Reset the anonymous instance ID
+//
+// Instance admins only. Forgets the current instance ID and the last
+// payload; the next ping creates a new ID. The service keeps the old
+// record until it expires (90 days); use delete-data to remove it now.
+//
+// Corresponds with POST /api/v1/admin/telemetry/reset-id (the `ResetTelemetryID` operationId).
+func (c *Client) ResetTelemetryID(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResetTelemetryIDRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AuthCliGoogleExchangeWithBody Exchange CLI one-time code for JWT
 //
 // Poll endpoint for CLI OAuth sessions.
 // - Returns `202` while the browser flow is still pending.
 // - Returns `200` with a JWT when authentication completes.
-// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 //
 // Takes any type of body and a specified content type.
 //
@@ -3553,7 +5641,7 @@ func (c *Client) AuthCliGoogleExchangeWithBody(ctx context.Context, contentType 
 // Poll endpoint for CLI OAuth sessions.
 // - Returns `202` while the browser flow is still pending.
 // - Returns `200` with a JWT when authentication completes.
-// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3589,11 +5677,33 @@ func (c *Client) AuthCliGoogleStart(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
+// AuthConfig Sign-in options of this installation
+//
+// Returns which sign-in features are enabled, so clients show only the
+// options that work: password sign-in, Google sign-in, public sign-up
+// and password reset (available only when email delivery is
+// configured). Contains no secrets and needs no authentication.
+//
+// Corresponds with GET /api/v1/auth/config (the `AuthConfig` operationId).
+func (c *Client) AuthConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthConfigRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AuthGoogle Initiate Google OAuth flow
 //
 // Starts the Google OAuth login flow and redirects the user to Google.
 // After consent, Google redirects back to the callback endpoint.
 // Use this flow when passwordless sign-in is preferred.
+// Returns `404` with code `google_login_disabled` when Google sign-in
+// is not configured on this installation (see `/api/v1/auth/config`).
 //
 // Corresponds with GET /api/v1/auth/google (the `AuthGoogle` operationId).
 func (c *Client) AuthGoogle(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3690,6 +5800,112 @@ func (c *Client) AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*ht
 	return c.Client.Do(req)
 }
 
+// AuthPasswordResetCompleteWithBody Set a new password with a reset token
+//
+// Sets a new password using the token from the reset email. The token is
+// single-use and expires after one hour. On success every existing
+// session (JWT) of the user is revoked, other outstanding reset tokens
+// are invalidated, and the user must sign in again. Service tokens are
+// not affected.
+// Error codes: `404 password_reset_token_invalid` for an unknown token,
+// `410 password_reset_token_expired` for an expired or used one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+func (c *Client) AuthPasswordResetCompleteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthPasswordResetCompleteRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthPasswordResetComplete Set a new password with a reset token
+//
+// Sets a new password using the token from the reset email. The token is
+// single-use and expires after one hour. On success every existing
+// session (JWT) of the user is revoked, other outstanding reset tokens
+// are invalidated, and the user must sign in again. Service tokens are
+// not affected.
+// Error codes: `404 password_reset_token_invalid` for an unknown token,
+// `410 password_reset_token_expired` for an expired or used one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+func (c *Client) AuthPasswordResetComplete(ctx context.Context, body AuthPasswordResetCompleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthPasswordResetCompleteRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthPasswordResetRequestWithBody Request a password reset email
+//
+// Sends a single-use password reset link to the email address if an
+// account with a password exists for it. To avoid user enumeration the
+// response does not depend on the account: unknown addresses, accounts
+// without a password (Google only) and password accounts all get the
+// same empty `202`, in comparable time; email is sent asynchronously and
+// delivery failures are only logged. `429` is applied per client and
+// per address regardless of whether the account exists. Returns `409`
+// with code `password_reset_unavailable` when the installation has no
+// email delivery configured (an installation-wide state, also shown in
+// `/api/v1/auth/config`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+func (c *Client) AuthPasswordResetRequestWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthPasswordResetRequestRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthPasswordResetRequest Request a password reset email
+//
+// Sends a single-use password reset link to the email address if an
+// account with a password exists for it. To avoid user enumeration the
+// response does not depend on the account: unknown addresses, accounts
+// without a password (Google only) and password accounts all get the
+// same empty `202`, in comparable time; email is sent asynchronously and
+// delivery failures are only logged. `429` is applied per client and
+// per address regardless of whether the account exists. Returns `409`
+// with code `password_reset_unavailable` when the installation has no
+// email delivery configured (an installation-wide state, also shown in
+// `/api/v1/auth/config`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+func (c *Client) AuthPasswordResetRequest(ctx context.Context, body AuthPasswordResetRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthPasswordResetRequestRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AuthRegisterWithBody Register a new user (legacy)
 //
 // Legacy endpoint for email/password signup.
@@ -3740,6 +5956,8 @@ func (c *Client) AuthRegister(ctx context.Context, body AuthRegisterJSONRequestB
 //
 // Completes registration using a confirmation token and password.
 // On success creates a new user account with a verified email credential.
+// Returns `403` with code `signup_disabled` when public sign-up was
+// turned off, also for registrations started before that.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3760,6 +5978,8 @@ func (c *Client) AuthRegistrationCompleteWithBody(ctx context.Context, contentTy
 //
 // Completes registration using a confirmation token and password.
 // On success creates a new user account with a verified email credential.
+// Returns `403` with code `signup_disabled` when public sign-up was
+// turned off, also for registrations started before that.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3780,6 +6000,7 @@ func (c *Client) AuthRegistrationComplete(ctx context.Context, body AuthRegistra
 //
 // Resends a registration confirmation link if a pending registration exists.
 // Always returns a neutral response to avoid user enumeration.
+// Returns `403` with code `signup_disabled` when public sign-up is off.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3800,6 +6021,7 @@ func (c *Client) AuthRegistrationResendWithBody(ctx context.Context, contentType
 //
 // Resends a registration confirmation link if a pending registration exists.
 // Always returns a neutral response to avoid user enumeration.
+// Returns `403` with code `signup_disabled` when public sign-up is off.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3821,6 +6043,8 @@ func (c *Client) AuthRegistrationResend(ctx context.Context, body AuthRegistrati
 // Starts a two-step registration flow by creating or refreshing
 // a pending registration and sending a confirmation link by email.
 // The response is neutral and suitable for anti-enumeration behavior.
+// Returns `403` with code `signup_disabled` when the installation has
+// public sign-up turned off (see `/api/v1/auth/config`).
 //
 // Takes any type of body and a specified content type.
 //
@@ -3842,12 +6066,112 @@ func (c *Client) AuthRegistrationStartWithBody(ctx context.Context, contentType 
 // Starts a two-step registration flow by creating or refreshing
 // a pending registration and sending a confirmation link by email.
 // The response is neutral and suitable for anti-enumeration behavior.
+// Returns `403` with code `signup_disabled` when the installation has
+// public sign-up turned off (see `/api/v1/auth/config`).
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/v1/auth/registration/start (the `AuthRegistrationStart` operationId).
 func (c *Client) AuthRegistrationStart(ctx context.Context, body AuthRegistrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAuthRegistrationStartRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSetupAdminWithBody Create the first instance admin
+//
+// Creates a verified password account, makes it an instance admin,
+// marks setup as completed (atomically, so two concurrent requests
+// cannot both succeed) and signs the account in. Sign-up switches and
+// allowed email domains do not apply to this account.
+//
+// Checks, in this order: setup already completed (or the cloud
+// installation) → `409 setup_complete`; wrong or missing token →
+// `403 invalid_setup_token`; invalid email or password → `400`; an
+// account with this email exists → `409 account_exists` (it is not
+// modified; use `mocklet-server admin grant <email>`).
+//
+// The setup token is one per installation: generated once and kept in
+// the database in clear (it is useless once setup is completed), or
+// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+// the auth role fails to start), printed by every auth replica at startup while setup is
+// pending, compared in constant time, and useless once setup is
+// completed. On the cloud installation no token exists. Attempts are
+// rate-limited.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+func (c *Client) CreateSetupAdminWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSetupAdminRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSetupAdmin Create the first instance admin
+//
+// Creates a verified password account, makes it an instance admin,
+// marks setup as completed (atomically, so two concurrent requests
+// cannot both succeed) and signs the account in. Sign-up switches and
+// allowed email domains do not apply to this account.
+//
+// Checks, in this order: setup already completed (or the cloud
+// installation) → `409 setup_complete`; wrong or missing token →
+// `403 invalid_setup_token`; invalid email or password → `400`; an
+// account with this email exists → `409 account_exists` (it is not
+// modified; use `mocklet-server admin grant <email>`).
+//
+// The setup token is one per installation: generated once and kept in
+// the database in clear (it is useless once setup is completed), or
+// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+// the auth role fails to start), printed by every auth replica at startup while setup is
+// pending, compared in constant time, and useless once setup is
+// completed. On the cloud installation no token exists. Attempts are
+// rate-limited.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+func (c *Client) CreateSetupAdmin(ctx context.Context, body CreateSetupAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSetupAdminRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSetupStatus Whether this installation still needs its first admin
+//
+// Self-hosted only. `setup_required` is true until setup is completed:
+// by the setup wizard (`POST /api/v1/auth/setup/admin`), by the
+// bootstrap account from `MOCKLET_ADMIN_EMAIL`/`MOCKLET_ADMIN_PASSWORD`,
+// by `mocklet-server admin grant`, or automatically when an instance
+// admin already exists (installations upgraded from a release where
+// admins were granted before setup existed).
+// Setup completes once and for all: removing admins later does not
+// reopen it (use `mocklet-server admin grant`). The web UI opens the
+// setup wizard instead of the sign-in page while it is true. Always
+// false on the cloud installation.
+//
+// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
+func (c *Client) GetSetupStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSetupStatusRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -4261,6 +6585,68 @@ func (c *Client) GetMock(ctx context.Context, mockId MockId, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
+// UpdateMockWithBody Extend or shorten a mock's lifetime
+//
+// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// value replaces the remaining lifetime; it is never added to it, so calling
+// this endpoint repeatedly does not accumulate time. A shorter value than the
+// remaining lifetime shortens it.
+// Only `active` mocks can be updated: an expired or deleted mock is not revived
+// and returns `409` with code `mock_not_active`.
+// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+// group (root and children) gets the same new expiry, whichever mock of the group
+// is addressed; the response describes the addressed mock.
+// Workspace mocks can be updated by owners and editors; viewers can update only
+// the mocks they created.
+// Hybrid runners pick up the new expiry on their next list reconcile; the
+// snapshot `content_hash` does not change.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+func (c *Client) UpdateMockWithBody(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMockRequestWithBody(c.Server, mockId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateMock Extend or shorten a mock's lifetime
+//
+// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// value replaces the remaining lifetime; it is never added to it, so calling
+// this endpoint repeatedly does not accumulate time. A shorter value than the
+// remaining lifetime shortens it.
+// Only `active` mocks can be updated: an expired or deleted mock is not revived
+// and returns `409` with code `mock_not_active`.
+// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+// group (root and children) gets the same new expiry, whichever mock of the group
+// is addressed; the response describes the addressed mock.
+// Workspace mocks can be updated by owners and editors; viewers can update only
+// the mocks they created.
+// Hybrid runners pick up the new expiry on their next list reconcile; the
+// snapshot `content_hash` does not change.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+func (c *Client) UpdateMock(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMockRequest(c.Server, mockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetReplayManifest Get the browser replay manifest of a mock group
 //
 // Returns the routing map the browser extension uses to decide which page
@@ -4285,7 +6671,8 @@ func (c *Client) GetReplayManifest(ctx context.Context, mockId MockId, reqEditor
 
 // RestartMock Restart a mock (reset sequences)
 //
-// Resets runtime sequence state for the specified mock. Workspace mocks can
+// Resets runtime sequence state for the specified mock in the cloud
+// runtime only; hybrid runners keep their own sequence state. Workspace mocks can
 // be restarted by owners and editors; viewers can restart only the mocks
 // they created.
 // Use this endpoint when deterministic replay is needed from the first
@@ -4332,6 +6719,85 @@ func (c *Client) GetMockStats(ctx context.Context, mockId MockId, params *GetMoc
 // Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
 func (c *Client) GetMockUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMockUnmatchedRequestRequest(c.Server, mockId, unmatchedId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListRunnerMocks List active mocks for a runner
+//
+// Lists the active, unexpired mocks of the token's workspace, including
+// child mocks of cross-domain recordings, ordered by `mock_id`. The
+// cursor is the last `mock_id` of the page (keyset pagination), so
+// mocks deleted or created between pages never shift other entries; a
+// malformed cursor gets `400` and the runner restarts from the first
+// page. A runner applies the result only after it has read every page
+// successfully: then it deletes each cached mock missing from the
+// list and updates `expires_at` and the settings of the others. Mock
+// content never changes after creation, so a runner downloads a
+// snapshot only for a `mock_id` it does not have, or when
+// `content_hash` differs from the cached one.
+//
+// Response sequences are runner-local: each runner keeps its own
+// position per endpoint, starting from the first variant when it loads
+// a mock. Restarting a mock in the cloud (`POST /api/v1/mocks/{mock_id}/restart`)
+// does not affect runners.
+//
+// Every page also carries `workspace_id` and `token_expires_at`. A
+// runner binds its cache to the server URL, the workspace and the
+// SHA-256 of the token, discards a cache made for another binding, and stops serving
+// once `token_expires_at` passes, even without contact with the
+// server.
+//
+// The runner sends its version in the `User-Agent` header
+// (`mocklet-runner/<version>`); the server shows it as
+// `last_runner_version` of the token.
+//
+// Authentication failures on both runner operations use the
+// `RunnerUnauthorized` response. A `401` without one of its codes,
+// `429`, `5xx` and network errors are transient: the runner keeps
+// serving its cache and retries later.
+//
+// Corresponds with GET /api/v1/runner/mocks (the `ListRunnerMocks` operationId).
+func (c *Client) ListRunnerMocks(ctx context.Context, params *ListRunnerMocksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListRunnerMocksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRunnerMockSnapshot Download a mock snapshot for a runner
+//
+// Returns the normalized matching data of one active mock of the
+// token's workspace: the same endpoint groups and response variants
+// the cloud runtime serves from, so the runner matches requests
+// exactly like the cloud. The content is immutable for a mock and
+// holds no lifecycle data (expiry and settings come from the list).
+// The server checks the token, the workspace and that the mock is
+// active before it evaluates `If-None-Match`. `ETag` is the weak tag
+// `W/"<content_hash>"`, the same for gzip and identity encodings
+// (`Vary: Accept-Encoding`); a matching `If-None-Match` gets `304`.
+// Servers compress the body when the request has
+// `Accept-Encoding: gzip`.
+//
+// A runner rejects a snapshot whose `format` it does not support and
+// keeps serving its other mocks. `404` means the mock does not exist,
+// belongs to another workspace, expired or was deleted: the runner
+// evicts that mock at once and keeps the others.
+//
+// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
+func (c *Client) GetRunnerMockSnapshot(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRunnerMockSnapshotRequest(c.Server, mockId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -4868,6 +7334,29 @@ func (c *Client) CreateManagementUser(ctx context.Context, body CreateManagement
 	return c.Client.Do(req)
 }
 
+// GetServerVersion Server version and public endpoints
+//
+// Returns the server version and the public addresses clients need to
+// work with this installation (cloud or self-hosted): where the web UI
+// lives and which domain serves mocks. Clients (web UI, browser
+// extension, CLI) call it with the configured API address to discover
+// the rest. Self-hosted installations also report the result of their
+// last update check (`update`); only the web UI uses it. The response
+// contains no secrets and needs no authentication.
+//
+// Corresponds with GET /api/v1/version (the `GetServerVersion` operationId).
+func (c *Client) GetServerVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetServerVersionRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PreviewWorkspaceInvitation Preview a workspace invitation
 //
 // Anonymous preview for the join page behind an invitation link. The
@@ -4982,6 +7471,80 @@ func (c *Client) CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRe
 	return c.Client.Do(req)
 }
 
+// DeleteWorkspace Delete a workspace
+//
+// Owners only. Stops and deletes every mock of the workspace, deletes its
+// templates and contracts, revokes open invitations and removes all members.
+// This cannot be undone.
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id} (the `DeleteWorkspace` operationId).
+func (c *Client) DeleteWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWorkspaceRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspace Get a workspace
+//
+// Available to every member of the workspace, including viewers.
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id} (the `GetWorkspace` operationId).
+func (c *Client) GetWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceWithBody Rename a workspace
+//
+// Owners only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+func (c *Client) UpdateWorkspaceWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceRequestWithBody(c.Server, workspaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspace Rename a workspace
+//
+// Owners only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+func (c *Client) UpdateWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceRequest(c.Server, workspaceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListWorkspaceContracts List workspace contracts
 //
 // Every workspace member can inspect contracts and their current versions.
@@ -5041,7 +7604,9 @@ func (c *Client) ListWorkspaceInvitations(ctx context.Context, workspaceId Works
 // CreateWorkspaceInvitationWithBody Invite a person to a workspace
 //
 // Owners can invite any email address as an editor or viewer. The address
-// does not need a Mocklet account: the invitee can sign up with it and
+// does not need a Mocklet account: the invitee can sign up with it (when
+// public sign-up or Google sign-in is available on the installation, see
+// `/api/v1/auth/config`) or an administrator creates the account, and
 // accept afterwards. Mocklet emails a join link to the address; the
 // response also carries the raw `token` and `invite_url` once.
 // The response does not reveal whether the address is registered.
@@ -5066,7 +7631,9 @@ func (c *Client) CreateWorkspaceInvitationWithBody(ctx context.Context, workspac
 // CreateWorkspaceInvitation Invite a person to a workspace
 //
 // Owners can invite any email address as an editor or viewer. The address
-// does not need a Mocklet account: the invitee can sign up with it and
+// does not need a Mocklet account: the invitee can sign up with it (when
+// public sign-up or Google sign-in is available on the installation, see
+// `/api/v1/auth/config`) or an administrator creates the account, and
 // accept afterwards. Mocklet emails a join link to the address; the
 // response also carries the raw `token` and `invite_url` once.
 // The response does not reveal whether the address is registered.
@@ -5165,9 +7732,29 @@ func (c *Client) ListWorkspaceMembers(ctx context.Context, workspaceId Workspace
 	return c.Client.Do(req)
 }
 
+// LeaveWorkspace Leave a workspace
+//
+// Removes the caller from the workspace. Mocks and templates they created stay
+// in the workspace. The last owner cannot leave (409 `last_owner`): make another
+// member an owner first, or delete the workspace.
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/me (the `LeaveWorkspace` operationId).
+func (c *Client) LeaveWorkspace(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLeaveWorkspaceRequest(c.Server, workspaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RemoveWorkspaceMember Remove a workspace member
 //
-// Owners can remove editors or viewers; the owner cannot be removed.
+// Owners can remove any member, other owners included. Removing the last owner
+// returns 409 `last_owner`; to leave a workspace yourself use `DELETE .../members/me`.
 //
 // Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/{user_id} (the `RemoveWorkspaceMember` operationId).
 func (c *Client) RemoveWorkspaceMember(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5184,7 +7771,9 @@ func (c *Client) RemoveWorkspaceMember(ctx context.Context, workspaceId Workspac
 
 // UpdateWorkspaceMemberRoleWithBody Change a workspace member role
 //
-// Owners can assign editor or viewer access to another workspace member.
+// Owners can assign any role to any member, including making another member an
+// owner. A workspace keeps at least one owner: demoting the last owner returns
+// 409 `last_owner`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -5203,13 +7792,117 @@ func (c *Client) UpdateWorkspaceMemberRoleWithBody(ctx context.Context, workspac
 
 // UpdateWorkspaceMemberRole Change a workspace member role
 //
-// Owners can assign editor or viewer access to another workspace member.
+// Owners can assign any role to any member, including making another member an
+// owner. A workspace keeps at least one owner: demoting the last owner returns
+// 409 `last_owner`.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
 func (c *Client) UpdateWorkspaceMemberRole(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWorkspaceMemberRoleRequest(c.Server, workspaceId, userId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListRunnerTokens List runner tokens of a workspace
+//
+// Owners and editors of the workspace can list its runner tokens,
+// including expired and revoked ones (`403` for viewers). Raw token
+// values are never returned. `last_used_at` and `last_runner_version`
+// show when a runner last synchronized and which version it runs.
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/runner-tokens (the `ListRunnerTokens` operationId).
+func (c *Client) ListRunnerTokens(ctx context.Context, workspaceId WorkspaceIdPath, params *ListRunnerTokensParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListRunnerTokensRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateRunnerTokenWithBody Create a runner token
+//
+// Owners and editors create a read-only token for a hybrid runner
+// (`mocklet-server serve --role=runtime` with
+// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+// workspace's active mocks and download their snapshots; it cannot
+// read templates, members or anything else. The raw token (prefix
+// `mrt_`) is returned once and stored only as a hash. There is no
+// limit on the number of tokens. The action is recorded in the audit
+// log (`runner_token.create` in the workspace, target type
+// `runner_token` with its `id`; details: name and expiry, never the
+// token).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+func (c *Client) CreateRunnerTokenWithBody(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateRunnerTokenRequestWithBody(c.Server, workspaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateRunnerToken Create a runner token
+//
+// Owners and editors create a read-only token for a hybrid runner
+// (`mocklet-server serve --role=runtime` with
+// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+// workspace's active mocks and download their snapshots; it cannot
+// read templates, members or anything else. The raw token (prefix
+// `mrt_`) is returned once and stored only as a hash. There is no
+// limit on the number of tokens. The action is recorded in the audit
+// log (`runner_token.create` in the workspace, target type
+// `runner_token` with its `id`; details: name and expiry, never the
+// token).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+func (c *Client) CreateRunnerToken(ctx context.Context, workspaceId WorkspaceIdPath, body CreateRunnerTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateRunnerTokenRequest(c.Server, workspaceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeRunnerToken Revoke a runner token
+//
+// Owners and editors revoke a runner token. On its next
+// synchronization a runner that uses the token receives
+// `401 runner_token_revoked`, deletes its local cache and stops
+// serving mocks. The token is looked up by both `workspace_id` and
+// `runner_token_id`: a token of another workspace gets the same `404`
+// as a missing one. Revoking an already revoked token of this
+// workspace is a no-op (`204`).
+// The action is recorded in the audit log (`runner_token.revoke` in the workspace, target type
+// `runner_token` with its `id` and name). An idempotent repeat is not
+// logged again.
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/runner-tokens/{runner_token_id} (the `RevokeRunnerToken` operationId).
+func (c *Client) RevokeRunnerToken(ctx context.Context, workspaceId WorkspaceIdPath, runnerTokenId RunnerTokenIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeRunnerTokenRequest(c.Server, workspaceId, runnerTokenId)
 	if err != nil {
 		return nil, err
 	}
@@ -5237,6 +7930,387 @@ func (c *Client) HealthCheck(ctx context.Context, reqEditors ...RequestEditorFn)
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListAuditEventsRequest constructs an http.Request for the ListAuditEvents method
+func NewListAuditEventsRequest(server string, params *ListAuditEventsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/audit-events")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Action != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "action", *params.Action, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ActorUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_user_id", *params.ActorUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Outcome != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "outcome", *params.Outcome, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Since != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Until != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetInstanceSettingsRequest constructs an http.Request for the GetInstanceSettings method
+func NewGetInstanceSettingsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/settings")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateInstanceSettingsRequest calls the generic UpdateInstanceSettings builder with application/json body
+func NewUpdateInstanceSettingsRequest(server string, body UpdateInstanceSettingsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateInstanceSettingsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateInstanceSettingsRequestWithBody constructs an http.Request for the UpdateInstanceSettings method, with any body, and a specified content type
+func NewUpdateInstanceSettingsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/settings")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSendTestEmailRequest calls the generic SendTestEmail builder with application/json body
+func NewSendTestEmailRequest(server string, body SendTestEmailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendTestEmailRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSendTestEmailRequestWithBody constructs an http.Request for the SendTestEmail method, with any body, and a specified content type
+func NewSendTestEmailRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/settings/test-email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetTelemetryStatusRequest constructs an http.Request for the GetTelemetryStatus method
+func NewGetTelemetryStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/telemetry")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteTelemetryDataRequest constructs an http.Request for the DeleteTelemetryData method
+func NewDeleteTelemetryDataRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/telemetry/delete-data")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTelemetryPromptRequest constructs an http.Request for the GetTelemetryPrompt method
+func NewGetTelemetryPromptRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/telemetry/prompt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAnswerTelemetryPromptRequest calls the generic AnswerTelemetryPrompt builder with application/json body
+func NewAnswerTelemetryPromptRequest(server string, body AnswerTelemetryPromptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAnswerTelemetryPromptRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAnswerTelemetryPromptRequestWithBody constructs an http.Request for the AnswerTelemetryPrompt method, with any body, and a specified content type
+func NewAnswerTelemetryPromptRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/telemetry/prompt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewResetTelemetryIDRequest constructs an http.Request for the ResetTelemetryID method
+func NewResetTelemetryIDRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/admin/telemetry/reset-id")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewAuthCliGoogleExchangeRequest calls the generic AuthCliGoogleExchange builder with application/json body
@@ -5299,6 +8373,33 @@ func NewAuthCliGoogleStartRequest(server string) (*http.Request, error) {
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAuthConfigRequest constructs an http.Request for the AuthConfig method
+func NewAuthConfigRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/auth/config")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -5454,6 +8555,86 @@ func NewAuthMeRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewAuthPasswordResetCompleteRequest calls the generic AuthPasswordResetComplete builder with application/json body
+func NewAuthPasswordResetCompleteRequest(server string, body AuthPasswordResetCompleteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAuthPasswordResetCompleteRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAuthPasswordResetCompleteRequestWithBody constructs an http.Request for the AuthPasswordResetComplete method, with any body, and a specified content type
+func NewAuthPasswordResetCompleteRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/auth/password-reset/complete")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAuthPasswordResetRequestRequest calls the generic AuthPasswordResetRequest builder with application/json body
+func NewAuthPasswordResetRequestRequest(server string, body AuthPasswordResetRequestJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAuthPasswordResetRequestRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAuthPasswordResetRequestRequestWithBody constructs an http.Request for the AuthPasswordResetRequest method, with any body, and a specified content type
+func NewAuthPasswordResetRequestRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/auth/password-reset/request")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -5614,6 +8795,73 @@ func NewAuthRegistrationStartRequestWithBody(server string, contentType string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCreateSetupAdminRequest calls the generic CreateSetupAdmin builder with application/json body
+func NewCreateSetupAdminRequest(server string, body CreateSetupAdminJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSetupAdminRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateSetupAdminRequestWithBody constructs an http.Request for the CreateSetupAdmin method, with any body, and a specified content type
+func NewCreateSetupAdminRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/auth/setup/admin")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetSetupStatusRequest constructs an http.Request for the GetSetupStatus method
+func NewGetSetupStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/auth/setup/status")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -6209,6 +9457,18 @@ func NewCreateMockRawRequestWithBody(server string, params *CreateMockRawParams,
 
 		}
 
+		if params.SequenceMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sequence_mode", *params.SequenceMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -6333,6 +9593,18 @@ func NewCreateMockFileRequestWithBody(server string, params *CreateMockFileParam
 
 		}
 
+		if params.SequenceMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sequence_mode", *params.SequenceMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -6413,6 +9685,53 @@ func NewGetMockRequest(server string, mockId MockId) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUpdateMockRequest calls the generic UpdateMock builder with application/json body
+func NewUpdateMockRequest(server string, mockId MockId, body UpdateMockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateMockRequestWithBody(server, mockId, "application/json", bodyReader)
+}
+
+// NewUpdateMockRequestWithBody constructs an http.Request for the UpdateMock method, with any body, and a specified content type
+func NewUpdateMockRequestWithBody(server string, mockId MockId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/mocks/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -6582,6 +9901,121 @@ func NewGetMockUnmatchedRequestRequest(server string, mockId MockId, unmatchedId
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListRunnerMocksRequest constructs an http.Request for the ListRunnerMocks method
+func NewListRunnerMocksRequest(server string, params *ListRunnerMocksParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/runner/mocks")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRunnerMockSnapshotRequest constructs an http.Request for the GetRunnerMockSnapshot method
+func NewGetRunnerMockSnapshotRequest(server string, mockId string, params *GetRunnerMockSnapshotParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/runner/mocks/%s/snapshot", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IfNoneMatch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "If-None-Match", *params.IfNoneMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("If-None-Match", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -7549,6 +10983,33 @@ func NewCreateManagementUserRequestWithBody(server string, contentType string, b
 	return req, nil
 }
 
+// NewGetServerVersionRequest constructs an http.Request for the GetServerVersion method
+func NewGetServerVersionRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/version")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPreviewWorkspaceInvitationRequest constructs an http.Request for the PreviewWorkspaceInvitation method
 func NewPreviewWorkspaceInvitationRequest(server string, invitationToken WorkspaceInvitationTokenPath) (*http.Request, error) {
 	var err error
@@ -7709,6 +11170,121 @@ func NewCreateWorkspaceRequestWithBody(server string, contentType string, body i
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteWorkspaceRequest constructs an http.Request for the DeleteWorkspace method
+func NewDeleteWorkspaceRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWorkspaceRequest constructs an http.Request for the GetWorkspace method
+func NewGetWorkspaceRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWorkspaceRequest calls the generic UpdateWorkspace builder with application/json body
+func NewUpdateWorkspaceRequest(server string, workspaceId WorkspaceIdPath, body UpdateWorkspaceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkspaceRequestWithBody(server, workspaceId, "application/json", bodyReader)
+}
+
+// NewUpdateWorkspaceRequestWithBody constructs an http.Request for the UpdateWorkspace method, with any body, and a specified content type
+func NewUpdateWorkspaceRequestWithBody(server string, workspaceId WorkspaceIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -8026,6 +11602,40 @@ func NewListWorkspaceMembersRequest(server string, workspaceId WorkspaceIdPath) 
 	return req, nil
 }
 
+// NewLeaveWorkspaceRequest constructs an http.Request for the LeaveWorkspace method
+func NewLeaveWorkspaceRequest(server string, workspaceId WorkspaceIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/members/me", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewRemoveWorkspaceMemberRequest constructs an http.Request for the RemoveWorkspaceMember method
 func NewRemoveWorkspaceMemberRequest(server string, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath) (*http.Request, error) {
 	var err error
@@ -8121,6 +11731,167 @@ func NewUpdateWorkspaceMemberRoleRequestWithBody(server string, workspaceId Work
 	return req, nil
 }
 
+// NewListRunnerTokensRequest constructs an http.Request for the ListRunnerTokens method
+func NewListRunnerTokensRequest(server string, workspaceId WorkspaceIdPath, params *ListRunnerTokensParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/runner-tokens", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateRunnerTokenRequest calls the generic CreateRunnerToken builder with application/json body
+func NewCreateRunnerTokenRequest(server string, workspaceId WorkspaceIdPath, body CreateRunnerTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateRunnerTokenRequestWithBody(server, workspaceId, "application/json", bodyReader)
+}
+
+// NewCreateRunnerTokenRequestWithBody constructs an http.Request for the CreateRunnerToken method, with any body, and a specified content type
+func NewCreateRunnerTokenRequestWithBody(server string, workspaceId WorkspaceIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/runner-tokens", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeRunnerTokenRequest constructs an http.Request for the RevokeRunnerToken method
+func NewRevokeRunnerTokenRequest(server string, workspaceId WorkspaceIdPath, runnerTokenId RunnerTokenIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "runner_token_id", runnerTokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/workspaces/%s/runner-tokens/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHealthCheckRequest constructs an http.Request for the HealthCheck method
 func NewHealthCheckRequest(server string) (*http.Request, error) {
 	var err error
@@ -8192,12 +11963,221 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListAuditEventsWithResponse List audit events
+	//
+	// Self-hosted only; instance admins only (`403 not_instance_admin`
+	// otherwise, always on the cloud installation).
+	//
+	// Returns audit events in descending `id` order (newest recorded
+	// first): sign-ins, password resets, administrator and settings
+	// changes, workspace, member, invitation, service token, template and
+	// mock deletions. To get the next page, repeat the same filters and
+	// pass `cursor` set to the previous `next_cursor`; `next_cursor` is
+	// omitted on the last page. `occurred_at` and `id` order can differ
+	// slightly for events recorded at the same moment.
+	//
+	// Events hold no secrets and no setting values. Old events are
+	// deleted after the retention period (`MOCKLET_AUDIT_RETENTION`,
+	// default 365 days). For continuous export to a SIEM, use the
+	// server's stdout or syslog audit stream instead of polling this
+	// endpoint. Reading the audit log is not itself recorded.
+	//
+	// `400 invalid_request` when `limit` is outside 1..500, `cursor` is
+	// not a value returned by this endpoint, `action` does not match the
+	// pattern, `outcome` is unknown, a time is not RFC 3339, or `since` is
+	// not before `until`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
+	ListAuditEventsWithResponse(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*ListAuditEventsWrapper, error)
+
+	// GetInstanceSettingsWithResponse Installation settings
+	//
+	// Self-hosted only; instance admins only (`403 not_instance_admin`
+	// otherwise, always on the cloud installation). Admin rights are read
+	// from the database on every request, so revoking takes effect at once.
+	// Lists every installation setting with its effective source. Settings
+	// fixed by environment variables (including `DO_NOT_TRACK` for
+	// `telemetry.mode` and `update_check.enabled`) are read-only
+	// (`source: environment`, `editable: false`). So are the connection
+	// settings bound to a secret that comes from the environment (for
+	// example `smtp.host`, `smtp.port`, `smtp.tls` and `email.provider`
+	// when `SMTP_PASSWORD` is set), so that a secret can never be sent to
+	// another server. Secret values are never returned: `value` is null
+	// and `set` tells whether a value exists.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/settings (the `GetInstanceSettings` operationId).
+	GetInstanceSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetInstanceSettingsWrapper, error)
+
+	// UpdateInstanceSettingsWithBodyWithResponse Change installation settings
+	//
+	// Instance admins only. Applies all changes atomically: a key with a
+	// string value sets it, a key with `null` clears it (the default
+	// applies again). Values are strings: booleans `true`/`false`, numbers
+	// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+	// empty string is invalid for secrets (clear them with `null`).
+	// Every process picks the change up within about 15 seconds, without a
+	// restart. Changing where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+	// credentials of that provider unless new ones are in the same request,
+	// so a stored secret is never sent to a new destination. Saving
+	// without a successful test email is allowed; the web UI asks for an
+	// explicit confirmation first.
+	//
+	// Errors: `400 invalid_setting` (unknown key or invalid value;
+	// `details[].path` names the key), `400 secret_key_required` (a secret
+	// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+	// set_by_environment` (the setting, set or cleared, is read-only).
+	// Changes are recorded (who, when, which key) without their values.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+	UpdateInstanceSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInstanceSettingsWrapper, error)
+
+	// UpdateInstanceSettingsWithResponse Change installation settings
+	//
+	// Instance admins only. Applies all changes atomically: a key with a
+	// string value sets it, a key with `null` clears it (the default
+	// applies again). Values are strings: booleans `true`/`false`, numbers
+	// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+	// empty string is invalid for secrets (clear them with `null`).
+	// Every process picks the change up within about 15 seconds, without a
+	// restart. Changing where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+	// credentials of that provider unless new ones are in the same request,
+	// so a stored secret is never sent to a new destination. Saving
+	// without a successful test email is allowed; the web UI asks for an
+	// explicit confirmation first.
+	//
+	// Errors: `400 invalid_setting` (unknown key or invalid value;
+	// `details[].path` names the key), `400 secret_key_required` (a secret
+	// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+	// set_by_environment` (the setting, set or cleared, is read-only).
+	// Changes are recorded (who, when, which key) without their values.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+	UpdateInstanceSettingsWithResponse(ctx context.Context, body UpdateInstanceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInstanceSettingsWrapper, error)
+
+	// SendTestEmailWithBodyWithResponse Send a test email
+	//
+	// Instance admins only. Sends a test message to the calling admin's own
+	// email address with the stored email settings, overridden by
+	// `settings` (unsaved values from the form, same keys and rules as the
+	// settings update). Nothing is saved. A stored secret is used only if
+	// the override does not change where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+	// be in `settings` (`400 secret_required`). Overriding a setting fixed
+	// by the environment answers `409 set_by_environment`. Connection and delivery
+	// time out after 10 seconds. The result is a fixed `code` and a message
+	// built by the server; text from the remote server is never returned.
+	// Rate-limited.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+	SendTestEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestEmailWrapper, error)
+
+	// SendTestEmailWithResponse Send a test email
+	//
+	// Instance admins only. Sends a test message to the calling admin's own
+	// email address with the stored email settings, overridden by
+	// `settings` (unsaved values from the form, same keys and rules as the
+	// settings update). Nothing is saved. A stored secret is used only if
+	// the override does not change where credentials are sent (`smtp.host`,
+	// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+	// be in `settings` (`400 secret_required`). Overriding a setting fixed
+	// by the environment answers `409 set_by_environment`. Connection and delivery
+	// time out after 10 seconds. The result is a fixed `code` and a message
+	// built by the server; text from the remote server is never returned.
+	// Rate-limited.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+	SendTestEmailWithResponse(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestEmailWrapper, error)
+
+	// GetTelemetryStatusWithResponse Telemetry status
+	//
+	// Instance admins only. Shows the effective telemetry mode and where it
+	// comes from, the anonymous instance ID, the last payload sent and
+	// previews of both modes (exactly what would be sent). Change the mode
+	// with the settings update (`telemetry.mode`) unless it is fixed by the
+	// environment.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/telemetry (the `GetTelemetryStatus` operationId).
+	GetTelemetryStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryStatusWrapper, error)
+
+	// DeleteTelemetryDataWithResponse Delete this installation's telemetry data
+	//
+	// Instance admins only. Asks the telemetry service to delete the record
+	// of the current instance ID (an explicit outgoing request, made even
+	// with `DO_NOT_TRACK`), then forgets the ID and the last payload
+	// locally (a new ID is created at the next ping, if telemetry stays
+	// on). Answers `502 telemetry_unreachable` when the service cannot be
+	// reached; the local ID is then kept so the request can be retried.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/delete-data (the `DeleteTelemetryData` operationId).
+	DeleteTelemetryDataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteTelemetryDataWrapper, error)
+
+	// GetTelemetryPromptWithResponse Whether to ask the admin to enable telemetry
+	//
+	// Instance admins only. Cheap check for the "Help improve Mocklet"
+	// banner that the web UI can call on every admin page.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/telemetry/prompt (the `GetTelemetryPrompt` operationId).
+	GetTelemetryPromptWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryPromptWrapper, error)
+
+	// AnswerTelemetryPromptWithBodyWithResponse Answer the request to enable telemetry
+	//
+	// Instance admins only. `later` hides the "Help improve Mocklet" banner
+	// for 90 days; `never` hides it until the next major version. Turning
+	// telemetry on is a settings update.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+	AnswerTelemetryPromptWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerTelemetryPromptWrapper, error)
+
+	// AnswerTelemetryPromptWithResponse Answer the request to enable telemetry
+	//
+	// Instance admins only. `later` hides the "Help improve Mocklet" banner
+	// for 90 days; `never` hides it until the next major version. Turning
+	// telemetry on is a settings update.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+	AnswerTelemetryPromptWithResponse(ctx context.Context, body AnswerTelemetryPromptJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerTelemetryPromptWrapper, error)
+
+	// ResetTelemetryIDWithResponse Reset the anonymous instance ID
+	//
+	// Instance admins only. Forgets the current instance ID and the last
+	// payload; the next ping creates a new ID. The service keeps the old
+	// record until it expires (90 days); use delete-data to remove it now.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/telemetry/reset-id (the `ResetTelemetryID` operationId).
+	ResetTelemetryIDWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ResetTelemetryIDWrapper, error)
+
 	// AuthCliGoogleExchangeWithBodyWithResponse Exchange CLI one-time code for JWT
 	//
 	// Poll endpoint for CLI OAuth sessions.
 	// - Returns `202` while the browser flow is still pending.
 	// - Returns `200` with a JWT when authentication completes.
-	// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+	// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8209,7 +12189,7 @@ type ClientWithResponsesInterface interface {
 	// Poll endpoint for CLI OAuth sessions.
 	// - Returns `202` while the browser flow is still pending.
 	// - Returns `200` with a JWT when authentication completes.
-	// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+	// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8227,11 +12207,25 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/auth/cli/google/start (the `AuthCliGoogleStart` operationId).
 	AuthCliGoogleStartWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthCliGoogleStartWrapper, error)
 
+	// AuthConfigWithResponse Sign-in options of this installation
+	//
+	// Returns which sign-in features are enabled, so clients show only the
+	// options that work: password sign-in, Google sign-in, public sign-up
+	// and password reset (available only when email delivery is
+	// configured). Contains no secrets and needs no authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/auth/config (the `AuthConfig` operationId).
+	AuthConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthConfigWrapper, error)
+
 	// AuthGoogleWithResponse Initiate Google OAuth flow
 	//
 	// Starts the Google OAuth login flow and redirects the user to Google.
 	// After consent, Google redirects back to the callback endpoint.
 	// Use this flow when passwordless sign-in is preferred.
+	// Returns `404` with code `google_login_disabled` when Google sign-in
+	// is not configured on this installation (see `/api/v1/auth/config`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -8284,6 +12278,72 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthMeWrapper, error)
 
+	// AuthPasswordResetCompleteWithBodyWithResponse Set a new password with a reset token
+	//
+	// Sets a new password using the token from the reset email. The token is
+	// single-use and expires after one hour. On success every existing
+	// session (JWT) of the user is revoked, other outstanding reset tokens
+	// are invalidated, and the user must sign in again. Service tokens are
+	// not affected.
+	// Error codes: `404 password_reset_token_invalid` for an unknown token,
+	// `410 password_reset_token_expired` for an expired or used one.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+	AuthPasswordResetCompleteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthPasswordResetCompleteWrapper, error)
+
+	// AuthPasswordResetCompleteWithResponse Set a new password with a reset token
+	//
+	// Sets a new password using the token from the reset email. The token is
+	// single-use and expires after one hour. On success every existing
+	// session (JWT) of the user is revoked, other outstanding reset tokens
+	// are invalidated, and the user must sign in again. Service tokens are
+	// not affected.
+	// Error codes: `404 password_reset_token_invalid` for an unknown token,
+	// `410 password_reset_token_expired` for an expired or used one.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+	AuthPasswordResetCompleteWithResponse(ctx context.Context, body AuthPasswordResetCompleteJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthPasswordResetCompleteWrapper, error)
+
+	// AuthPasswordResetRequestWithBodyWithResponse Request a password reset email
+	//
+	// Sends a single-use password reset link to the email address if an
+	// account with a password exists for it. To avoid user enumeration the
+	// response does not depend on the account: unknown addresses, accounts
+	// without a password (Google only) and password accounts all get the
+	// same empty `202`, in comparable time; email is sent asynchronously and
+	// delivery failures are only logged. `429` is applied per client and
+	// per address regardless of whether the account exists. Returns `409`
+	// with code `password_reset_unavailable` when the installation has no
+	// email delivery configured (an installation-wide state, also shown in
+	// `/api/v1/auth/config`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+	AuthPasswordResetRequestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthPasswordResetRequestWrapper, error)
+
+	// AuthPasswordResetRequestWithResponse Request a password reset email
+	//
+	// Sends a single-use password reset link to the email address if an
+	// account with a password exists for it. To avoid user enumeration the
+	// response does not depend on the account: unknown addresses, accounts
+	// without a password (Google only) and password accounts all get the
+	// same empty `202`, in comparable time; email is sent asynchronously and
+	// delivery failures are only logged. `429` is applied per client and
+	// per address regardless of whether the account exists. Returns `409`
+	// with code `password_reset_unavailable` when the installation has no
+	// email delivery configured (an installation-wide state, also shown in
+	// `/api/v1/auth/config`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+	AuthPasswordResetRequestWithResponse(ctx context.Context, body AuthPasswordResetRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthPasswordResetRequestWrapper, error)
+
 	// AuthRegisterWithBodyWithResponse Register a new user (legacy)
 	//
 	// Legacy endpoint for email/password signup.
@@ -8316,6 +12376,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Completes registration using a confirmation token and password.
 	// On success creates a new user account with a verified email credential.
+	// Returns `403` with code `signup_disabled` when public sign-up was
+	// turned off, also for registrations started before that.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8326,6 +12388,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Completes registration using a confirmation token and password.
 	// On success creates a new user account with a verified email credential.
+	// Returns `403` with code `signup_disabled` when public sign-up was
+	// turned off, also for registrations started before that.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8336,6 +12400,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Resends a registration confirmation link if a pending registration exists.
 	// Always returns a neutral response to avoid user enumeration.
+	// Returns `403` with code `signup_disabled` when public sign-up is off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8346,6 +12411,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Resends a registration confirmation link if a pending registration exists.
 	// Always returns a neutral response to avoid user enumeration.
+	// Returns `403` with code `signup_disabled` when public sign-up is off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8357,6 +12423,8 @@ type ClientWithResponsesInterface interface {
 	// Starts a two-step registration flow by creating or refreshing
 	// a pending registration and sending a confirmation link by email.
 	// The response is neutral and suitable for anti-enumeration behavior.
+	// Returns `403` with code `signup_disabled` when the installation has
+	// public sign-up turned off (see `/api/v1/auth/config`).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8368,11 +12436,83 @@ type ClientWithResponsesInterface interface {
 	// Starts a two-step registration flow by creating or refreshing
 	// a pending registration and sending a confirmation link by email.
 	// The response is neutral and suitable for anti-enumeration behavior.
+	// Returns `403` with code `signup_disabled` when the installation has
+	// public sign-up turned off (see `/api/v1/auth/config`).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/auth/registration/start (the `AuthRegistrationStart` operationId).
 	AuthRegistrationStartWithResponse(ctx context.Context, body AuthRegistrationStartJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthRegistrationStartWrapper, error)
+
+	// CreateSetupAdminWithBodyWithResponse Create the first instance admin
+	//
+	// Creates a verified password account, makes it an instance admin,
+	// marks setup as completed (atomically, so two concurrent requests
+	// cannot both succeed) and signs the account in. Sign-up switches and
+	// allowed email domains do not apply to this account.
+	//
+	// Checks, in this order: setup already completed (or the cloud
+	// installation) → `409 setup_complete`; wrong or missing token →
+	// `403 invalid_setup_token`; invalid email or password → `400`; an
+	// account with this email exists → `409 account_exists` (it is not
+	// modified; use `mocklet-server admin grant <email>`).
+	//
+	// The setup token is one per installation: generated once and kept in
+	// the database in clear (it is useless once setup is completed), or
+	// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+	// the auth role fails to start), printed by every auth replica at startup while setup is
+	// pending, compared in constant time, and useless once setup is
+	// completed. On the cloud installation no token exists. Attempts are
+	// rate-limited.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+	CreateSetupAdminWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSetupAdminWrapper, error)
+
+	// CreateSetupAdminWithResponse Create the first instance admin
+	//
+	// Creates a verified password account, makes it an instance admin,
+	// marks setup as completed (atomically, so two concurrent requests
+	// cannot both succeed) and signs the account in. Sign-up switches and
+	// allowed email domains do not apply to this account.
+	//
+	// Checks, in this order: setup already completed (or the cloud
+	// installation) → `409 setup_complete`; wrong or missing token →
+	// `403 invalid_setup_token`; invalid email or password → `400`; an
+	// account with this email exists → `409 account_exists` (it is not
+	// modified; use `mocklet-server admin grant <email>`).
+	//
+	// The setup token is one per installation: generated once and kept in
+	// the database in clear (it is useless once setup is completed), or
+	// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+	// the auth role fails to start), printed by every auth replica at startup while setup is
+	// pending, compared in constant time, and useless once setup is
+	// completed. On the cloud installation no token exists. Attempts are
+	// rate-limited.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+	CreateSetupAdminWithResponse(ctx context.Context, body CreateSetupAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSetupAdminWrapper, error)
+
+	// GetSetupStatusWithResponse Whether this installation still needs its first admin
+	//
+	// Self-hosted only. `setup_required` is true until setup is completed:
+	// by the setup wizard (`POST /api/v1/auth/setup/admin`), by the
+	// bootstrap account from `MOCKLET_ADMIN_EMAIL`/`MOCKLET_ADMIN_PASSWORD`,
+	// by `mocklet-server admin grant`, or automatically when an instance
+	// admin already exists (installations upgraded from a release where
+	// admins were granted before setup existed).
+	// Setup completes once and for all: removing admins later does not
+	// reopen it (use `mocklet-server admin grant`). The web UI opens the
+	// setup wizard instead of the sign-in page while it is true. Always
+	// false on the cloud installation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
+	GetSetupStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSetupStatusWrapper, error)
 
 	// GetContractWithResponse Get the current contract
 	//
@@ -8593,6 +12733,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMockWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetMockWrapper, error)
 
+	// UpdateMockWithBodyWithResponse Extend or shorten a mock's lifetime
+	//
+	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// value replaces the remaining lifetime; it is never added to it, so calling
+	// this endpoint repeatedly does not accumulate time. A shorter value than the
+	// remaining lifetime shortens it.
+	// Only `active` mocks can be updated: an expired or deleted mock is not revived
+	// and returns `409` with code `mock_not_active`.
+	// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+	// group (root and children) gets the same new expiry, whichever mock of the group
+	// is addressed; the response describes the addressed mock.
+	// Workspace mocks can be updated by owners and editors; viewers can update only
+	// the mocks they created.
+	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// snapshot `content_hash` does not change.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+	UpdateMockWithBodyWithResponse(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error)
+
+	// UpdateMockWithResponse Extend or shorten a mock's lifetime
+	//
+	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// value replaces the remaining lifetime; it is never added to it, so calling
+	// this endpoint repeatedly does not accumulate time. A shorter value than the
+	// remaining lifetime shortens it.
+	// Only `active` mocks can be updated: an expired or deleted mock is not revived
+	// and returns `409` with code `mock_not_active`.
+	// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+	// group (root and children) gets the same new expiry, whichever mock of the group
+	// is addressed; the response describes the addressed mock.
+	// Workspace mocks can be updated by owners and editors; viewers can update only
+	// the mocks they created.
+	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// snapshot `content_hash` does not change.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+	UpdateMockWithResponse(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error)
+
 	// GetReplayManifestWithResponse Get the browser replay manifest of a mock group
 	//
 	// Returns the routing map the browser extension uses to decide which page
@@ -8609,7 +12791,8 @@ type ClientWithResponsesInterface interface {
 
 	// RestartMockWithResponse Restart a mock (reset sequences)
 	//
-	// Resets runtime sequence state for the specified mock. Workspace mocks can
+	// Resets runtime sequence state for the specified mock in the cloud
+	// runtime only; hybrid runners keep their own sequence state. Workspace mocks can
 	// be restarted by owners and editors; viewers can restart only the mocks
 	// they created.
 	// Use this endpoint when deterministic replay is needed from the first
@@ -8641,6 +12824,69 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id} (the `GetMockUnmatchedRequest` operationId).
 	GetMockUnmatchedRequestWithResponse(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*GetMockUnmatchedRequestWrapper, error)
+
+	// ListRunnerMocksWithResponse List active mocks for a runner
+	//
+	// Lists the active, unexpired mocks of the token's workspace, including
+	// child mocks of cross-domain recordings, ordered by `mock_id`. The
+	// cursor is the last `mock_id` of the page (keyset pagination), so
+	// mocks deleted or created between pages never shift other entries; a
+	// malformed cursor gets `400` and the runner restarts from the first
+	// page. A runner applies the result only after it has read every page
+	// successfully: then it deletes each cached mock missing from the
+	// list and updates `expires_at` and the settings of the others. Mock
+	// content never changes after creation, so a runner downloads a
+	// snapshot only for a `mock_id` it does not have, or when
+	// `content_hash` differs from the cached one.
+	//
+	// Response sequences are runner-local: each runner keeps its own
+	// position per endpoint, starting from the first variant when it loads
+	// a mock. Restarting a mock in the cloud (`POST /api/v1/mocks/{mock_id}/restart`)
+	// does not affect runners.
+	//
+	// Every page also carries `workspace_id` and `token_expires_at`. A
+	// runner binds its cache to the server URL, the workspace and the
+	// SHA-256 of the token, discards a cache made for another binding, and stops serving
+	// once `token_expires_at` passes, even without contact with the
+	// server.
+	//
+	// The runner sends its version in the `User-Agent` header
+	// (`mocklet-runner/<version>`); the server shows it as
+	// `last_runner_version` of the token.
+	//
+	// Authentication failures on both runner operations use the
+	// `RunnerUnauthorized` response. A `401` without one of its codes,
+	// `429`, `5xx` and network errors are transient: the runner keeps
+	// serving its cache and retries later.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/runner/mocks (the `ListRunnerMocks` operationId).
+	ListRunnerMocksWithResponse(ctx context.Context, params *ListRunnerMocksParams, reqEditors ...RequestEditorFn) (*ListRunnerMocksWrapper, error)
+
+	// GetRunnerMockSnapshotWithResponse Download a mock snapshot for a runner
+	//
+	// Returns the normalized matching data of one active mock of the
+	// token's workspace: the same endpoint groups and response variants
+	// the cloud runtime serves from, so the runner matches requests
+	// exactly like the cloud. The content is immutable for a mock and
+	// holds no lifecycle data (expiry and settings come from the list).
+	// The server checks the token, the workspace and that the mock is
+	// active before it evaluates `If-None-Match`. `ETag` is the weak tag
+	// `W/"<content_hash>"`, the same for gzip and identity encodings
+	// (`Vary: Accept-Encoding`); a matching `If-None-Match` gets `304`.
+	// Servers compress the body when the request has
+	// `Accept-Encoding: gzip`.
+	//
+	// A runner rejects a snapshot whose `format` it does not support and
+	// keeps serving its other mocks. `404` means the mock does not exist,
+	// belongs to another workspace, expired or was deleted: the runner
+	// evicts that mock at once and keeps the others.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
+	GetRunnerMockSnapshotWithResponse(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*GetRunnerMockSnapshotWrapper, error)
 
 	// ListServiceUsersWithResponse List service users
 	//
@@ -8904,6 +13150,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/users (the `CreateManagementUser` operationId).
 	CreateManagementUserWithResponse(ctx context.Context, body CreateManagementUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManagementUserWrapper, error)
 
+	// GetServerVersionWithResponse Server version and public endpoints
+	//
+	// Returns the server version and the public addresses clients need to
+	// work with this installation (cloud or self-hosted): where the web UI
+	// lives and which domain serves mocks. Clients (web UI, browser
+	// extension, CLI) call it with the configured API address to discover
+	// the rest. Self-hosted installations also report the result of their
+	// last update check (`update`); only the web UI uses it. The response
+	// contains no secrets and needs no authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/version (the `GetServerVersion` operationId).
+	GetServerVersionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetServerVersionWrapper, error)
+
 	// PreviewWorkspaceInvitationWithResponse Preview a workspace invitation
 	//
 	// Anonymous preview for the join page behind an invitation link. The
@@ -8966,6 +13227,44 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/workspaces (the `CreateWorkspace` operationId).
 	CreateWorkspaceWithResponse(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceWrapper, error)
 
+	// DeleteWorkspaceWithResponse Delete a workspace
+	//
+	// Owners only. Stops and deletes every mock of the workspace, deletes its
+	// templates and contracts, revokes open invitations and removes all members.
+	// This cannot be undone.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id} (the `DeleteWorkspace` operationId).
+	DeleteWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*DeleteWorkspaceWrapper, error)
+
+	// GetWorkspaceWithResponse Get a workspace
+	//
+	// Available to every member of the workspace, including viewers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id} (the `GetWorkspace` operationId).
+	GetWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*GetWorkspaceWrapper, error)
+
+	// UpdateWorkspaceWithBodyWithResponse Rename a workspace
+	//
+	// Owners only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+	UpdateWorkspaceWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceWrapper, error)
+
+	// UpdateWorkspaceWithResponse Rename a workspace
+	//
+	// Owners only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+	UpdateWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceWrapper, error)
+
 	// ListWorkspaceContractsWithResponse List workspace contracts
 	//
 	// Every workspace member can inspect contracts and their current versions.
@@ -8999,7 +13298,9 @@ type ClientWithResponsesInterface interface {
 	// CreateWorkspaceInvitationWithBodyWithResponse Invite a person to a workspace
 	//
 	// Owners can invite any email address as an editor or viewer. The address
-	// does not need a Mocklet account: the invitee can sign up with it and
+	// does not need a Mocklet account: the invitee can sign up with it (when
+	// public sign-up or Google sign-in is available on the installation, see
+	// `/api/v1/auth/config`) or an administrator creates the account, and
 	// accept afterwards. Mocklet emails a join link to the address; the
 	// response also carries the raw `token` and `invite_url` once.
 	// The response does not reveal whether the address is registered.
@@ -9014,7 +13315,9 @@ type ClientWithResponsesInterface interface {
 	// CreateWorkspaceInvitationWithResponse Invite a person to a workspace
 	//
 	// Owners can invite any email address as an editor or viewer. The address
-	// does not need a Mocklet account: the invitee can sign up with it and
+	// does not need a Mocklet account: the invitee can sign up with it (when
+	// public sign-up or Google sign-in is available on the installation, see
+	// `/api/v1/auth/config`) or an administrator creates the account, and
 	// accept afterwards. Mocklet emails a join link to the address; the
 	// response also carries the raw `token` and `invite_url` once.
 	// The response does not reveal whether the address is registered.
@@ -9071,9 +13374,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/workspaces/{workspace_id}/members (the `ListWorkspaceMembers` operationId).
 	ListWorkspaceMembersWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*ListWorkspaceMembersWrapper, error)
 
+	// LeaveWorkspaceWithResponse Leave a workspace
+	//
+	// Removes the caller from the workspace. Mocks and templates they created stay
+	// in the workspace. The last owner cannot leave (409 `last_owner`): make another
+	// member an owner first, or delete the workspace.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/me (the `LeaveWorkspace` operationId).
+	LeaveWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*LeaveWorkspaceWrapper, error)
+
 	// RemoveWorkspaceMemberWithResponse Remove a workspace member
 	//
-	// Owners can remove editors or viewers; the owner cannot be removed.
+	// Owners can remove any member, other owners included. Removing the last owner
+	// returns 409 `last_owner`; to leave a workspace yourself use `DELETE .../members/me`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -9082,7 +13397,9 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateWorkspaceMemberRoleWithBodyWithResponse Change a workspace member role
 	//
-	// Owners can assign editor or viewer access to another workspace member.
+	// Owners can assign any role to any member, including making another member an
+	// owner. A workspace keeps at least one owner: demoting the last owner returns
+	// 409 `last_owner`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -9091,12 +13408,80 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateWorkspaceMemberRoleWithResponse Change a workspace member role
 	//
-	// Owners can assign editor or viewer access to another workspace member.
+	// Owners can assign any role to any member, including making another member an
+	// owner. A workspace keeps at least one owner: demoting the last owner returns
+	// 409 `last_owner`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/v1/workspaces/{workspace_id}/members/{user_id} (the `UpdateWorkspaceMemberRole` operationId).
 	UpdateWorkspaceMemberRoleWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, userId WorkspaceUserIdPath, body UpdateWorkspaceMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberRoleWrapper, error)
+
+	// ListRunnerTokensWithResponse List runner tokens of a workspace
+	//
+	// Owners and editors of the workspace can list its runner tokens,
+	// including expired and revoked ones (`403` for viewers). Raw token
+	// values are never returned. `last_used_at` and `last_runner_version`
+	// show when a runner last synchronized and which version it runs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/workspaces/{workspace_id}/runner-tokens (the `ListRunnerTokens` operationId).
+	ListRunnerTokensWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, params *ListRunnerTokensParams, reqEditors ...RequestEditorFn) (*ListRunnerTokensWrapper, error)
+
+	// CreateRunnerTokenWithBodyWithResponse Create a runner token
+	//
+	// Owners and editors create a read-only token for a hybrid runner
+	// (`mocklet-server serve --role=runtime` with
+	// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+	// workspace's active mocks and download their snapshots; it cannot
+	// read templates, members or anything else. The raw token (prefix
+	// `mrt_`) is returned once and stored only as a hash. There is no
+	// limit on the number of tokens. The action is recorded in the audit
+	// log (`runner_token.create` in the workspace, target type
+	// `runner_token` with its `id`; details: name and expiry, never the
+	// token).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+	CreateRunnerTokenWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateRunnerTokenWrapper, error)
+
+	// CreateRunnerTokenWithResponse Create a runner token
+	//
+	// Owners and editors create a read-only token for a hybrid runner
+	// (`mocklet-server serve --role=runtime` with
+	// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+	// workspace's active mocks and download their snapshots; it cannot
+	// read templates, members or anything else. The raw token (prefix
+	// `mrt_`) is returned once and stored only as a hash. There is no
+	// limit on the number of tokens. The action is recorded in the audit
+	// log (`runner_token.create` in the workspace, target type
+	// `runner_token` with its `id`; details: name and expiry, never the
+	// token).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+	CreateRunnerTokenWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body CreateRunnerTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateRunnerTokenWrapper, error)
+
+	// RevokeRunnerTokenWithResponse Revoke a runner token
+	//
+	// Owners and editors revoke a runner token. On its next
+	// synchronization a runner that uses the token receives
+	// `401 runner_token_revoked`, deletes its local cache and stops
+	// serving mocks. The token is looked up by both `workspace_id` and
+	// `runner_token_id`: a token of another workspace gets the same `404`
+	// as a missing one. Revoking an already revoked token of this
+	// workspace is a no-op (`204`).
+	// The action is recorded in the audit log (`runner_token.revoke` in the workspace, target type
+	// `runner_token` with its `id` and name). An idempotent repeat is not
+	// logged again.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/runner-tokens/{runner_token_id} (the `RevokeRunnerToken` operationId).
+	RevokeRunnerTokenWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, runnerTokenId RunnerTokenIdPath, reqEditors ...RequestEditorFn) (*RevokeRunnerTokenWrapper, error)
 
 	// HealthCheckWithResponse Health check
 	//
@@ -9110,6 +13495,606 @@ type ClientWithResponsesInterface interface {
 	HealthCheckWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HealthCheckWrapper, error)
 }
 
+type ListAuditEventsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AuditEventListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAuditEventsWrapper) GetJSON200() *AuditEventListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListAuditEventsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListAuditEventsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListAuditEventsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListAuditEventsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAuditEventsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAuditEventsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAuditEventsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAuditEventsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetInstanceSettingsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *InstanceSettingsResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetInstanceSettingsWrapper) GetJSON200() *InstanceSettingsResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetInstanceSettingsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetInstanceSettingsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetInstanceSettingsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetInstanceSettingsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInstanceSettingsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInstanceSettingsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInstanceSettingsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateInstanceSettingsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *InstanceSettingsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON200() *InstanceSettingsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateInstanceSettingsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateInstanceSettingsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateInstanceSettingsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateInstanceSettingsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateInstanceSettingsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendTestEmailWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TestEmailResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SendTestEmailWrapper) GetJSON200() *TestEmailResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SendTestEmailWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SendTestEmailWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SendTestEmailWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SendTestEmailWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SendTestEmailWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SendTestEmailWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SendTestEmailWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendTestEmailWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendTestEmailWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendTestEmailWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTelemetryStatusWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TelemetryStatusResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTelemetryStatusWrapper) GetJSON200() *TelemetryStatusResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTelemetryStatusWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTelemetryStatusWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTelemetryStatusWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTelemetryStatusWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTelemetryStatusWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTelemetryStatusWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTelemetryStatusWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteTelemetryDataWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ErrorResponse
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteTelemetryDataWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteTelemetryDataWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r DeleteTelemetryDataWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteTelemetryDataWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r DeleteTelemetryDataWrapper) GetJSON502() *ErrorResponse {
+	return r.JSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteTelemetryDataWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteTelemetryDataWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteTelemetryDataWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteTelemetryDataWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTelemetryPromptWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TelemetryPrompt
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTelemetryPromptWrapper) GetJSON200() *TelemetryPrompt {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTelemetryPromptWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTelemetryPromptWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTelemetryPromptWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTelemetryPromptWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTelemetryPromptWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTelemetryPromptWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTelemetryPromptWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AnswerTelemetryPromptWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AnswerTelemetryPromptWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AnswerTelemetryPromptWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AnswerTelemetryPromptWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AnswerTelemetryPromptWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AnswerTelemetryPromptWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AnswerTelemetryPromptWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AnswerTelemetryPromptWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AnswerTelemetryPromptWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResetTelemetryIDWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResetTelemetryIDWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResetTelemetryIDWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResetTelemetryIDWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResetTelemetryIDWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResetTelemetryIDWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResetTelemetryIDWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResetTelemetryIDWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AuthCliGoogleExchangeWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -9121,6 +14106,8 @@ type AuthCliGoogleExchangeWrapper struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 }
@@ -9143,6 +14130,11 @@ func (r AuthCliGoogleExchangeWrapper) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r AuthCliGoogleExchangeWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthCliGoogleExchangeWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -9184,6 +14176,8 @@ type AuthCliGoogleStartWrapper struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CliGoogleStartResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -9191,6 +14185,11 @@ type AuthCliGoogleStartWrapper struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r AuthCliGoogleStartWrapper) GetJSON201() *CliGoogleStartResponse {
 	return r.JSON201
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthCliGoogleStartWrapper) GetJSON404() *ErrorResponse {
+	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -9227,11 +14226,73 @@ func (r AuthCliGoogleStartWrapper) ContentType() string {
 	return ""
 }
 
+type AuthConfigWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AuthConfigResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AuthConfigWrapper) GetJSON200() *AuthConfigResponse {
+	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AuthConfigWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthConfigWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthConfigWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthConfigWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthConfigWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthConfigWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AuthGoogleWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthGoogleWrapper) GetJSON404() *NotFound {
+	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -9426,6 +14487,151 @@ func (r AuthMeWrapper) ContentType() string {
 	return ""
 }
 
+type AuthPasswordResetCompleteWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON410() *ErrorResponse {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthPasswordResetCompleteWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthPasswordResetCompleteWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthPasswordResetCompleteWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthPasswordResetCompleteWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthPasswordResetCompleteWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthPasswordResetRequestWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AuthPasswordResetRequestWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AuthPasswordResetRequestWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AuthPasswordResetRequestWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AuthPasswordResetRequestWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthPasswordResetRequestWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthPasswordResetRequestWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthPasswordResetRequestWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthPasswordResetRequestWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthPasswordResetRequestWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AuthRegisterWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -9433,6 +14639,8 @@ type AuthRegisterWrapper struct {
 	JSON202 *RegistrationAcceptedResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Conflict
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -9447,6 +14655,11 @@ func (r AuthRegisterWrapper) GetJSON202() *RegistrationAcceptedResponse {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AuthRegisterWrapper) GetJSON400() *BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthRegisterWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -9495,6 +14708,8 @@ type AuthRegistrationCompleteWrapper struct {
 	JSON201 *RegistrationCompleteResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -9515,6 +14730,11 @@ func (r AuthRegistrationCompleteWrapper) GetJSON201() *RegistrationCompleteRespo
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AuthRegistrationCompleteWrapper) GetJSON400() *BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthRegistrationCompleteWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -9578,6 +14798,8 @@ type AuthRegistrationResendWrapper struct {
 	JSON202 *RegistrationAcceptedResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *UnprocessableEntity
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -9592,6 +14814,11 @@ func (r AuthRegistrationResendWrapper) GetJSON202() *RegistrationAcceptedRespons
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AuthRegistrationResendWrapper) GetJSON400() *BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthRegistrationResendWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -9640,6 +14867,8 @@ type AuthRegistrationStartWrapper struct {
 	JSON202 *RegistrationAcceptedResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Conflict
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -9656,6 +14885,11 @@ func (r AuthRegistrationStartWrapper) GetJSON202() *RegistrationAcceptedResponse
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r AuthRegistrationStartWrapper) GetJSON400() *BadRequest {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthRegistrationStartWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -9696,6 +14930,137 @@ func (r AuthRegistrationStartWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AuthRegistrationStartWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateSetupAdminWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *LoginResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON201() *LoginResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateSetupAdminWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateSetupAdminWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSetupAdminWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSetupAdminWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSetupAdminWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSetupStatusWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SetupStatusResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSetupStatusWrapper) GetJSON200() *SetupStatusResponse {
+	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetSetupStatusWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetSetupStatusWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSetupStatusWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSetupStatusWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSetupStatusWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSetupStatusWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10835,6 +16200,89 @@ func (r GetMockWrapper) ContentType() string {
 	return ""
 }
 
+type UpdateMockWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MockSummary
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateMockWrapper) GetJSON200() *MockSummary {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateMockWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateMockWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateMockWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateMockWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateMockWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateMockWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateMockWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateMockWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateMockWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateMockWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetReplayManifestWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11146,6 +16594,160 @@ func (r GetMockUnmatchedRequestWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMockUnmatchedRequestWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListRunnerMocksWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunnerMockListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunnerUnauthorized
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListRunnerMocksWrapper) GetJSON200() *RunnerMockListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListRunnerMocksWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListRunnerMocksWrapper) GetJSON401() *RunnerUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListRunnerMocksWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListRunnerMocksWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListRunnerMocksWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListRunnerMocksWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListRunnerMocksWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListRunnerMocksWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetRunnerMockSnapshotWrapper200Headers the declared response headers of an HTTP 200 response for GetRunnerMockSnapshot
+type GetRunnerMockSnapshotWrapper200Headers struct {
+	ETag *string
+	Vary *string
+}
+
+// GetRunnerMockSnapshotWrapper304Headers the declared response headers of an HTTP 304 response for GetRunnerMockSnapshot
+type GetRunnerMockSnapshotWrapper304Headers struct {
+	ETag *string
+	Vary *string
+}
+
+type GetRunnerMockSnapshotWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunnerMockSnapshot
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunnerUnauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetRunnerMockSnapshotWrapper200Headers
+	// Headers304 the parsed response headers for an HTTP 304 response
+	Headers304 *GetRunnerMockSnapshotWrapper304Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRunnerMockSnapshotWrapper) GetJSON200() *RunnerMockSnapshot {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetRunnerMockSnapshotWrapper) GetJSON401() *RunnerUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetRunnerMockSnapshotWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetRunnerMockSnapshotWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRunnerMockSnapshotWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRunnerMockSnapshotWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRunnerMockSnapshotWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRunnerMockSnapshotWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRunnerMockSnapshotWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12618,6 +18220,61 @@ func (r CreateManagementUserWrapper) ContentType() string {
 	return ""
 }
 
+type GetServerVersionWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServerVersionResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetServerVersionWrapper) GetJSON200() *ServerVersionResponse {
+	return r.JSON200
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetServerVersionWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetServerVersionWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetServerVersionWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetServerVersionWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetServerVersionWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetServerVersionWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PreviewWorkspaceInvitationWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12943,6 +18600,213 @@ func (r CreateWorkspaceWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateWorkspaceWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWorkspaceWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteWorkspaceWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteWorkspaceWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteWorkspaceWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteWorkspaceWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteWorkspaceWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWorkspaceWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWorkspaceWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWorkspaceWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Workspace
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceWrapper) GetJSON200() *Workspace {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWorkspaceWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWorkspaceWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWorkspaceWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWorkspaceWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWorkspaceWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Workspace
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON200() *Workspace {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateWorkspaceWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWorkspaceWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkspaceWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkspaceWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkspaceWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13557,6 +19421,75 @@ func (r ListWorkspaceMembersWrapper) ContentType() string {
 	return ""
 }
 
+type LeaveWorkspaceWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r LeaveWorkspaceWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r LeaveWorkspaceWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r LeaveWorkspaceWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r LeaveWorkspaceWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r LeaveWorkspaceWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r LeaveWorkspaceWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LeaveWorkspaceWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LeaveWorkspaceWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LeaveWorkspaceWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RemoveWorkspaceMemberWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13709,6 +19642,227 @@ func (r UpdateWorkspaceMemberRoleWrapper) ContentType() string {
 	return ""
 }
 
+type ListRunnerTokensWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunnerTokenListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON200() *RunnerTokenListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListRunnerTokensWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListRunnerTokensWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListRunnerTokensWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListRunnerTokensWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListRunnerTokensWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateRunnerTokenWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *RunnerTokenCreateResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON201() *RunnerTokenCreateResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateRunnerTokenWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateRunnerTokenWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateRunnerTokenWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateRunnerTokenWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateRunnerTokenWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeRunnerTokenWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeRunnerTokenWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeRunnerTokenWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeRunnerTokenWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RevokeRunnerTokenWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeRunnerTokenWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeRunnerTokenWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeRunnerTokenWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeRunnerTokenWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HealthCheckWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13787,12 +19941,293 @@ func (r HealthCheckWrapper) ContentType() string {
 	return ""
 }
 
+// ListAuditEventsWithResponse List audit events
+//
+// Self-hosted only; instance admins only (`403 not_instance_admin`
+// otherwise, always on the cloud installation).
+//
+// Returns audit events in descending `id` order (newest recorded
+// first): sign-ins, password resets, administrator and settings
+// changes, workspace, member, invitation, service token, template and
+// mock deletions. To get the next page, repeat the same filters and
+// pass `cursor` set to the previous `next_cursor`; `next_cursor` is
+// omitted on the last page. `occurred_at` and `id` order can differ
+// slightly for events recorded at the same moment.
+//
+// Events hold no secrets and no setting values. Old events are
+// deleted after the retention period (`MOCKLET_AUDIT_RETENTION`,
+// default 365 days). For continuous export to a SIEM, use the
+// server's stdout or syslog audit stream instead of polling this
+// endpoint. Reading the audit log is not itself recorded.
+//
+// `400 invalid_request` when `limit` is outside 1..500, `cursor` is
+// not a value returned by this endpoint, `action` does not match the
+// pattern, `outcome` is unknown, a time is not RFC 3339, or `since` is
+// not before `until`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
+func (c *ClientWithResponses) ListAuditEventsWithResponse(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*ListAuditEventsWrapper, error) {
+	rsp, err := c.ListAuditEvents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAuditEventsWrapper(rsp)
+}
+
+// GetInstanceSettingsWithResponse Installation settings
+//
+// Self-hosted only; instance admins only (`403 not_instance_admin`
+// otherwise, always on the cloud installation). Admin rights are read
+// from the database on every request, so revoking takes effect at once.
+// Lists every installation setting with its effective source. Settings
+// fixed by environment variables (including `DO_NOT_TRACK` for
+// `telemetry.mode` and `update_check.enabled`) are read-only
+// (`source: environment`, `editable: false`). So are the connection
+// settings bound to a secret that comes from the environment (for
+// example `smtp.host`, `smtp.port`, `smtp.tls` and `email.provider`
+// when `SMTP_PASSWORD` is set), so that a secret can never be sent to
+// another server. Secret values are never returned: `value` is null
+// and `set` tells whether a value exists.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/settings (the `GetInstanceSettings` operationId).
+func (c *ClientWithResponses) GetInstanceSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetInstanceSettingsWrapper, error) {
+	rsp, err := c.GetInstanceSettings(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInstanceSettingsWrapper(rsp)
+}
+
+// UpdateInstanceSettingsWithBodyWithResponse Change installation settings
+//
+// Instance admins only. Applies all changes atomically: a key with a
+// string value sets it, a key with `null` clears it (the default
+// applies again). Values are strings: booleans `true`/`false`, numbers
+// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+// empty string is invalid for secrets (clear them with `null`).
+// Every process picks the change up within about 15 seconds, without a
+// restart. Changing where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+// credentials of that provider unless new ones are in the same request,
+// so a stored secret is never sent to a new destination. Saving
+// without a successful test email is allowed; the web UI asks for an
+// explicit confirmation first.
+//
+// Errors: `400 invalid_setting` (unknown key or invalid value;
+// `details[].path` names the key), `400 secret_key_required` (a secret
+// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+// set_by_environment` (the setting, set or cleared, is read-only).
+// Changes are recorded (who, when, which key) without their values.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+func (c *ClientWithResponses) UpdateInstanceSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInstanceSettingsWrapper, error) {
+	rsp, err := c.UpdateInstanceSettingsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInstanceSettingsWrapper(rsp)
+}
+
+// UpdateInstanceSettingsWithResponse Change installation settings
+//
+// Instance admins only. Applies all changes atomically: a key with a
+// string value sets it, a key with `null` clears it (the default
+// applies again). Values are strings: booleans `true`/`false`, numbers
+// in decimal, lists comma-separated (`auth.allowed_email_domains`). An
+// empty string is invalid for secrets (clear them with `null`).
+// Every process picks the change up within about 15 seconds, without a
+// restart. Changing where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`) clears the stored
+// credentials of that provider unless new ones are in the same request,
+// so a stored secret is never sent to a new destination. Saving
+// without a successful test email is allowed; the web UI asks for an
+// explicit confirmation first.
+//
+// Errors: `400 invalid_setting` (unknown key or invalid value;
+// `details[].path` names the key), `400 secret_key_required` (a secret
+// cannot be stored without `MOCKLET_SECRET_KEY`), `409
+// set_by_environment` (the setting, set or cleared, is read-only).
+// Changes are recorded (who, when, which key) without their values.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/admin/settings (the `UpdateInstanceSettings` operationId).
+func (c *ClientWithResponses) UpdateInstanceSettingsWithResponse(ctx context.Context, body UpdateInstanceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInstanceSettingsWrapper, error) {
+	rsp, err := c.UpdateInstanceSettings(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInstanceSettingsWrapper(rsp)
+}
+
+// SendTestEmailWithBodyWithResponse Send a test email
+//
+// Instance admins only. Sends a test message to the calling admin's own
+// email address with the stored email settings, overridden by
+// `settings` (unsaved values from the form, same keys and rules as the
+// settings update). Nothing is saved. A stored secret is used only if
+// the override does not change where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+// be in `settings` (`400 secret_required`). Overriding a setting fixed
+// by the environment answers `409 set_by_environment`. Connection and delivery
+// time out after 10 seconds. The result is a fixed `code` and a message
+// built by the server; text from the remote server is never returned.
+// Rate-limited.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+func (c *ClientWithResponses) SendTestEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendTestEmailWrapper, error) {
+	rsp, err := c.SendTestEmailWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestEmailWrapper(rsp)
+}
+
+// SendTestEmailWithResponse Send a test email
+//
+// Instance admins only. Sends a test message to the calling admin's own
+// email address with the stored email settings, overridden by
+// `settings` (unsaved values from the form, same keys and rules as the
+// settings update). Nothing is saved. A stored secret is used only if
+// the override does not change where credentials are sent (`smtp.host`,
+// `smtp.port`, `smtp.tls`, `email.provider`); otherwise the secret must
+// be in `settings` (`400 secret_required`). Overriding a setting fixed
+// by the environment answers `409 set_by_environment`. Connection and delivery
+// time out after 10 seconds. The result is a fixed `code` and a message
+// built by the server; text from the remote server is never returned.
+// Rate-limited.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/settings/test-email (the `SendTestEmail` operationId).
+func (c *ClientWithResponses) SendTestEmailWithResponse(ctx context.Context, body SendTestEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SendTestEmailWrapper, error) {
+	rsp, err := c.SendTestEmail(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendTestEmailWrapper(rsp)
+}
+
+// GetTelemetryStatusWithResponse Telemetry status
+//
+// Instance admins only. Shows the effective telemetry mode and where it
+// comes from, the anonymous instance ID, the last payload sent and
+// previews of both modes (exactly what would be sent). Change the mode
+// with the settings update (`telemetry.mode`) unless it is fixed by the
+// environment.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/telemetry (the `GetTelemetryStatus` operationId).
+func (c *ClientWithResponses) GetTelemetryStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryStatusWrapper, error) {
+	rsp, err := c.GetTelemetryStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTelemetryStatusWrapper(rsp)
+}
+
+// DeleteTelemetryDataWithResponse Delete this installation's telemetry data
+//
+// Instance admins only. Asks the telemetry service to delete the record
+// of the current instance ID (an explicit outgoing request, made even
+// with `DO_NOT_TRACK`), then forgets the ID and the last payload
+// locally (a new ID is created at the next ping, if telemetry stays
+// on). Answers `502 telemetry_unreachable` when the service cannot be
+// reached; the local ID is then kept so the request can be retried.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/telemetry/delete-data (the `DeleteTelemetryData` operationId).
+func (c *ClientWithResponses) DeleteTelemetryDataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteTelemetryDataWrapper, error) {
+	rsp, err := c.DeleteTelemetryData(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteTelemetryDataWrapper(rsp)
+}
+
+// GetTelemetryPromptWithResponse Whether to ask the admin to enable telemetry
+//
+// Instance admins only. Cheap check for the "Help improve Mocklet"
+// banner that the web UI can call on every admin page.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/telemetry/prompt (the `GetTelemetryPrompt` operationId).
+func (c *ClientWithResponses) GetTelemetryPromptWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryPromptWrapper, error) {
+	rsp, err := c.GetTelemetryPrompt(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTelemetryPromptWrapper(rsp)
+}
+
+// AnswerTelemetryPromptWithBodyWithResponse Answer the request to enable telemetry
+//
+// Instance admins only. `later` hides the "Help improve Mocklet" banner
+// for 90 days; `never` hides it until the next major version. Turning
+// telemetry on is a settings update.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+func (c *ClientWithResponses) AnswerTelemetryPromptWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerTelemetryPromptWrapper, error) {
+	rsp, err := c.AnswerTelemetryPromptWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerTelemetryPromptWrapper(rsp)
+}
+
+// AnswerTelemetryPromptWithResponse Answer the request to enable telemetry
+//
+// Instance admins only. `later` hides the "Help improve Mocklet" banner
+// for 90 days; `never` hides it until the next major version. Turning
+// telemetry on is a settings update.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/telemetry/prompt (the `AnswerTelemetryPrompt` operationId).
+func (c *ClientWithResponses) AnswerTelemetryPromptWithResponse(ctx context.Context, body AnswerTelemetryPromptJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerTelemetryPromptWrapper, error) {
+	rsp, err := c.AnswerTelemetryPrompt(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerTelemetryPromptWrapper(rsp)
+}
+
+// ResetTelemetryIDWithResponse Reset the anonymous instance ID
+//
+// Instance admins only. Forgets the current instance ID and the last
+// payload; the next ping creates a new ID. The service keeps the old
+// record until it expires (90 days); use delete-data to remove it now.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/telemetry/reset-id (the `ResetTelemetryID` operationId).
+func (c *ClientWithResponses) ResetTelemetryIDWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ResetTelemetryIDWrapper, error) {
+	rsp, err := c.ResetTelemetryID(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResetTelemetryIDWrapper(rsp)
+}
+
 // AuthCliGoogleExchangeWithBodyWithResponse Exchange CLI one-time code for JWT
 //
 // Poll endpoint for CLI OAuth sessions.
 // - Returns `202` while the browser flow is still pending.
 // - Returns `200` with a JWT when authentication completes.
-// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13810,7 +20245,7 @@ func (c *ClientWithResponses) AuthCliGoogleExchangeWithBodyWithResponse(ctx cont
 // Poll endpoint for CLI OAuth sessions.
 // - Returns `202` while the browser flow is still pending.
 // - Returns `200` with a JWT when authentication completes.
-// - The `one_time_code` is consumed after a terminal response (`200` or `401`).
+// - The `one_time_code` is consumed after a terminal response (`200`, `401` or `403`).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13840,11 +20275,31 @@ func (c *ClientWithResponses) AuthCliGoogleStartWithResponse(ctx context.Context
 	return ParseAuthCliGoogleStartWrapper(rsp)
 }
 
+// AuthConfigWithResponse Sign-in options of this installation
+//
+// Returns which sign-in features are enabled, so clients show only the
+// options that work: password sign-in, Google sign-in, public sign-up
+// and password reset (available only when email delivery is
+// configured). Contains no secrets and needs no authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/auth/config (the `AuthConfig` operationId).
+func (c *ClientWithResponses) AuthConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthConfigWrapper, error) {
+	rsp, err := c.AuthConfig(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthConfigWrapper(rsp)
+}
+
 // AuthGoogleWithResponse Initiate Google OAuth flow
 //
 // Starts the Google OAuth login flow and redirects the user to Google.
 // After consent, Google redirects back to the callback endpoint.
 // Use this flow when passwordless sign-in is preferred.
+// Returns `404` with code `google_login_disabled` when Google sign-in
+// is not configured on this installation (see `/api/v1/auth/config`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13927,6 +20382,96 @@ func (c *ClientWithResponses) AuthMeWithResponse(ctx context.Context, reqEditors
 	return ParseAuthMeWrapper(rsp)
 }
 
+// AuthPasswordResetCompleteWithBodyWithResponse Set a new password with a reset token
+//
+// Sets a new password using the token from the reset email. The token is
+// single-use and expires after one hour. On success every existing
+// session (JWT) of the user is revoked, other outstanding reset tokens
+// are invalidated, and the user must sign in again. Service tokens are
+// not affected.
+// Error codes: `404 password_reset_token_invalid` for an unknown token,
+// `410 password_reset_token_expired` for an expired or used one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+func (c *ClientWithResponses) AuthPasswordResetCompleteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthPasswordResetCompleteWrapper, error) {
+	rsp, err := c.AuthPasswordResetCompleteWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthPasswordResetCompleteWrapper(rsp)
+}
+
+// AuthPasswordResetCompleteWithResponse Set a new password with a reset token
+//
+// Sets a new password using the token from the reset email. The token is
+// single-use and expires after one hour. On success every existing
+// session (JWT) of the user is revoked, other outstanding reset tokens
+// are invalidated, and the user must sign in again. Service tokens are
+// not affected.
+// Error codes: `404 password_reset_token_invalid` for an unknown token,
+// `410 password_reset_token_expired` for an expired or used one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/password-reset/complete (the `AuthPasswordResetComplete` operationId).
+func (c *ClientWithResponses) AuthPasswordResetCompleteWithResponse(ctx context.Context, body AuthPasswordResetCompleteJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthPasswordResetCompleteWrapper, error) {
+	rsp, err := c.AuthPasswordResetComplete(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthPasswordResetCompleteWrapper(rsp)
+}
+
+// AuthPasswordResetRequestWithBodyWithResponse Request a password reset email
+//
+// Sends a single-use password reset link to the email address if an
+// account with a password exists for it. To avoid user enumeration the
+// response does not depend on the account: unknown addresses, accounts
+// without a password (Google only) and password accounts all get the
+// same empty `202`, in comparable time; email is sent asynchronously and
+// delivery failures are only logged. `429` is applied per client and
+// per address regardless of whether the account exists. Returns `409`
+// with code `password_reset_unavailable` when the installation has no
+// email delivery configured (an installation-wide state, also shown in
+// `/api/v1/auth/config`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+func (c *ClientWithResponses) AuthPasswordResetRequestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthPasswordResetRequestWrapper, error) {
+	rsp, err := c.AuthPasswordResetRequestWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthPasswordResetRequestWrapper(rsp)
+}
+
+// AuthPasswordResetRequestWithResponse Request a password reset email
+//
+// Sends a single-use password reset link to the email address if an
+// account with a password exists for it. To avoid user enumeration the
+// response does not depend on the account: unknown addresses, accounts
+// without a password (Google only) and password accounts all get the
+// same empty `202`, in comparable time; email is sent asynchronously and
+// delivery failures are only logged. `429` is applied per client and
+// per address regardless of whether the account exists. Returns `409`
+// with code `password_reset_unavailable` when the installation has no
+// email delivery configured (an installation-wide state, also shown in
+// `/api/v1/auth/config`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/password-reset/request (the `AuthPasswordResetRequest` operationId).
+func (c *ClientWithResponses) AuthPasswordResetRequestWithResponse(ctx context.Context, body AuthPasswordResetRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthPasswordResetRequestWrapper, error) {
+	rsp, err := c.AuthPasswordResetRequest(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthPasswordResetRequestWrapper(rsp)
+}
+
 // AuthRegisterWithBodyWithResponse Register a new user (legacy)
 //
 // Legacy endpoint for email/password signup.
@@ -13970,6 +20515,8 @@ func (c *ClientWithResponses) AuthRegisterWithResponse(ctx context.Context, body
 //
 // Completes registration using a confirmation token and password.
 // On success creates a new user account with a verified email credential.
+// Returns `403` with code `signup_disabled` when public sign-up was
+// turned off, also for registrations started before that.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13986,6 +20533,8 @@ func (c *ClientWithResponses) AuthRegistrationCompleteWithBodyWithResponse(ctx c
 //
 // Completes registration using a confirmation token and password.
 // On success creates a new user account with a verified email credential.
+// Returns `403` with code `signup_disabled` when public sign-up was
+// turned off, also for registrations started before that.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14002,6 +20551,7 @@ func (c *ClientWithResponses) AuthRegistrationCompleteWithResponse(ctx context.C
 //
 // Resends a registration confirmation link if a pending registration exists.
 // Always returns a neutral response to avoid user enumeration.
+// Returns `403` with code `signup_disabled` when public sign-up is off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14018,6 +20568,7 @@ func (c *ClientWithResponses) AuthRegistrationResendWithBodyWithResponse(ctx con
 //
 // Resends a registration confirmation link if a pending registration exists.
 // Always returns a neutral response to avoid user enumeration.
+// Returns `403` with code `signup_disabled` when public sign-up is off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14035,6 +20586,8 @@ func (c *ClientWithResponses) AuthRegistrationResendWithResponse(ctx context.Con
 // Starts a two-step registration flow by creating or refreshing
 // a pending registration and sending a confirmation link by email.
 // The response is neutral and suitable for anti-enumeration behavior.
+// Returns `403` with code `signup_disabled` when the installation has
+// public sign-up turned off (see `/api/v1/auth/config`).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14052,6 +20605,8 @@ func (c *ClientWithResponses) AuthRegistrationStartWithBodyWithResponse(ctx cont
 // Starts a two-step registration flow by creating or refreshing
 // a pending registration and sending a confirmation link by email.
 // The response is neutral and suitable for anti-enumeration behavior.
+// Returns `403` with code `signup_disabled` when the installation has
+// public sign-up turned off (see `/api/v1/auth/config`).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14062,6 +20617,94 @@ func (c *ClientWithResponses) AuthRegistrationStartWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseAuthRegistrationStartWrapper(rsp)
+}
+
+// CreateSetupAdminWithBodyWithResponse Create the first instance admin
+//
+// Creates a verified password account, makes it an instance admin,
+// marks setup as completed (atomically, so two concurrent requests
+// cannot both succeed) and signs the account in. Sign-up switches and
+// allowed email domains do not apply to this account.
+//
+// Checks, in this order: setup already completed (or the cloud
+// installation) → `409 setup_complete`; wrong or missing token →
+// `403 invalid_setup_token`; invalid email or password → `400`; an
+// account with this email exists → `409 account_exists` (it is not
+// modified; use `mocklet-server admin grant <email>`).
+//
+// The setup token is one per installation: generated once and kept in
+// the database in clear (it is useless once setup is completed), or
+// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+// the auth role fails to start), printed by every auth replica at startup while setup is
+// pending, compared in constant time, and useless once setup is
+// completed. On the cloud installation no token exists. Attempts are
+// rate-limited.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+func (c *ClientWithResponses) CreateSetupAdminWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSetupAdminWrapper, error) {
+	rsp, err := c.CreateSetupAdminWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSetupAdminWrapper(rsp)
+}
+
+// CreateSetupAdminWithResponse Create the first instance admin
+//
+// Creates a verified password account, makes it an instance admin,
+// marks setup as completed (atomically, so two concurrent requests
+// cannot both succeed) and signs the account in. Sign-up switches and
+// allowed email domains do not apply to this account.
+//
+// Checks, in this order: setup already completed (or the cloud
+// installation) → `409 setup_complete`; wrong or missing token →
+// `403 invalid_setup_token`; invalid email or password → `400`; an
+// account with this email exists → `409 account_exists` (it is not
+// modified; use `mocklet-server admin grant <email>`).
+//
+// The setup token is one per installation: generated once and kept in
+// the database in clear (it is useless once setup is completed), or
+// taken from `MOCKLET_SETUP_TOKEN` (at least 32 characters, otherwise
+// the auth role fails to start), printed by every auth replica at startup while setup is
+// pending, compared in constant time, and useless once setup is
+// completed. On the cloud installation no token exists. Attempts are
+// rate-limited.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/setup/admin (the `CreateSetupAdmin` operationId).
+func (c *ClientWithResponses) CreateSetupAdminWithResponse(ctx context.Context, body CreateSetupAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSetupAdminWrapper, error) {
+	rsp, err := c.CreateSetupAdmin(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSetupAdminWrapper(rsp)
+}
+
+// GetSetupStatusWithResponse Whether this installation still needs its first admin
+//
+// Self-hosted only. `setup_required` is true until setup is completed:
+// by the setup wizard (`POST /api/v1/auth/setup/admin`), by the
+// bootstrap account from `MOCKLET_ADMIN_EMAIL`/`MOCKLET_ADMIN_PASSWORD`,
+// by `mocklet-server admin grant`, or automatically when an instance
+// admin already exists (installations upgraded from a release where
+// admins were granted before setup existed).
+// Setup completes once and for all: removing admins later does not
+// reopen it (use `mocklet-server admin grant`). The web UI opens the
+// setup wizard instead of the sign-in page while it is true. Always
+// false on the cloud installation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
+func (c *ClientWithResponses) GetSetupStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSetupStatusWrapper, error) {
+	rsp, err := c.GetSetupStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSetupStatusWrapper(rsp)
 }
 
 // GetContractWithResponse Get the current contract
@@ -14403,6 +21046,60 @@ func (c *ClientWithResponses) GetMockWithResponse(ctx context.Context, mockId Mo
 	return ParseGetMockWrapper(rsp)
 }
 
+// UpdateMockWithBodyWithResponse Extend or shorten a mock's lifetime
+//
+// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// value replaces the remaining lifetime; it is never added to it, so calling
+// this endpoint repeatedly does not accumulate time. A shorter value than the
+// remaining lifetime shortens it.
+// Only `active` mocks can be updated: an expired or deleted mock is not revived
+// and returns `409` with code `mock_not_active`.
+// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+// group (root and children) gets the same new expiry, whichever mock of the group
+// is addressed; the response describes the addressed mock.
+// Workspace mocks can be updated by owners and editors; viewers can update only
+// the mocks they created.
+// Hybrid runners pick up the new expiry on their next list reconcile; the
+// snapshot `content_hash` does not change.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+func (c *ClientWithResponses) UpdateMockWithBodyWithResponse(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error) {
+	rsp, err := c.UpdateMockWithBody(ctx, mockId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMockWrapper(rsp)
+}
+
+// UpdateMockWithResponse Extend or shorten a mock's lifetime
+//
+// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// value replaces the remaining lifetime; it is never added to it, so calling
+// this endpoint repeatedly does not accumulate time. A shorter value than the
+// remaining lifetime shortens it.
+// Only `active` mocks can be updated: an expired or deleted mock is not revived
+// and returns `409` with code `mock_not_active`.
+// When the mock belongs to a cross-domain or `browser_replay` group, the whole
+// group (root and children) gets the same new expiry, whichever mock of the group
+// is addressed; the response describes the addressed mock.
+// Workspace mocks can be updated by owners and editors; viewers can update only
+// the mocks they created.
+// Hybrid runners pick up the new expiry on their next list reconcile; the
+// snapshot `content_hash` does not change.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
+func (c *ClientWithResponses) UpdateMockWithResponse(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error) {
+	rsp, err := c.UpdateMock(ctx, mockId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMockWrapper(rsp)
+}
+
 // GetReplayManifestWithResponse Get the browser replay manifest of a mock group
 //
 // Returns the routing map the browser extension uses to decide which page
@@ -14425,7 +21122,8 @@ func (c *ClientWithResponses) GetReplayManifestWithResponse(ctx context.Context,
 
 // RestartMockWithResponse Restart a mock (reset sequences)
 //
-// Resets runtime sequence state for the specified mock. Workspace mocks can
+// Resets runtime sequence state for the specified mock in the cloud
+// runtime only; hybrid runners keep their own sequence state. Workspace mocks can
 // be restarted by owners and editors; viewers can restart only the mocks
 // they created.
 // Use this endpoint when deterministic replay is needed from the first
@@ -14474,6 +21172,81 @@ func (c *ClientWithResponses) GetMockUnmatchedRequestWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseGetMockUnmatchedRequestWrapper(rsp)
+}
+
+// ListRunnerMocksWithResponse List active mocks for a runner
+//
+// Lists the active, unexpired mocks of the token's workspace, including
+// child mocks of cross-domain recordings, ordered by `mock_id`. The
+// cursor is the last `mock_id` of the page (keyset pagination), so
+// mocks deleted or created between pages never shift other entries; a
+// malformed cursor gets `400` and the runner restarts from the first
+// page. A runner applies the result only after it has read every page
+// successfully: then it deletes each cached mock missing from the
+// list and updates `expires_at` and the settings of the others. Mock
+// content never changes after creation, so a runner downloads a
+// snapshot only for a `mock_id` it does not have, or when
+// `content_hash` differs from the cached one.
+//
+// Response sequences are runner-local: each runner keeps its own
+// position per endpoint, starting from the first variant when it loads
+// a mock. Restarting a mock in the cloud (`POST /api/v1/mocks/{mock_id}/restart`)
+// does not affect runners.
+//
+// Every page also carries `workspace_id` and `token_expires_at`. A
+// runner binds its cache to the server URL, the workspace and the
+// SHA-256 of the token, discards a cache made for another binding, and stops serving
+// once `token_expires_at` passes, even without contact with the
+// server.
+//
+// The runner sends its version in the `User-Agent` header
+// (`mocklet-runner/<version>`); the server shows it as
+// `last_runner_version` of the token.
+//
+// Authentication failures on both runner operations use the
+// `RunnerUnauthorized` response. A `401` without one of its codes,
+// `429`, `5xx` and network errors are transient: the runner keeps
+// serving its cache and retries later.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/runner/mocks (the `ListRunnerMocks` operationId).
+func (c *ClientWithResponses) ListRunnerMocksWithResponse(ctx context.Context, params *ListRunnerMocksParams, reqEditors ...RequestEditorFn) (*ListRunnerMocksWrapper, error) {
+	rsp, err := c.ListRunnerMocks(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListRunnerMocksWrapper(rsp)
+}
+
+// GetRunnerMockSnapshotWithResponse Download a mock snapshot for a runner
+//
+// Returns the normalized matching data of one active mock of the
+// token's workspace: the same endpoint groups and response variants
+// the cloud runtime serves from, so the runner matches requests
+// exactly like the cloud. The content is immutable for a mock and
+// holds no lifecycle data (expiry and settings come from the list).
+// The server checks the token, the workspace and that the mock is
+// active before it evaluates `If-None-Match`. `ETag` is the weak tag
+// `W/"<content_hash>"`, the same for gzip and identity encodings
+// (`Vary: Accept-Encoding`); a matching `If-None-Match` gets `304`.
+// Servers compress the body when the request has
+// `Accept-Encoding: gzip`.
+//
+// A runner rejects a snapshot whose `format` it does not support and
+// keeps serving its other mocks. `404` means the mock does not exist,
+// belongs to another workspace, expired or was deleted: the runner
+// evicts that mock at once and keeps the others.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
+func (c *ClientWithResponses) GetRunnerMockSnapshotWithResponse(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*GetRunnerMockSnapshotWrapper, error) {
+	rsp, err := c.GetRunnerMockSnapshot(ctx, mockId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRunnerMockSnapshotWrapper(rsp)
 }
 
 // ListServiceUsersWithResponse List service users
@@ -14912,6 +21685,27 @@ func (c *ClientWithResponses) CreateManagementUserWithResponse(ctx context.Conte
 	return ParseCreateManagementUserWrapper(rsp)
 }
 
+// GetServerVersionWithResponse Server version and public endpoints
+//
+// Returns the server version and the public addresses clients need to
+// work with this installation (cloud or self-hosted): where the web UI
+// lives and which domain serves mocks. Clients (web UI, browser
+// extension, CLI) call it with the configured API address to discover
+// the rest. Self-hosted installations also report the result of their
+// last update check (`update`); only the web UI uses it. The response
+// contains no secrets and needs no authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/version (the `GetServerVersion` operationId).
+func (c *ClientWithResponses) GetServerVersionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetServerVersionWrapper, error) {
+	rsp, err := c.GetServerVersion(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetServerVersionWrapper(rsp)
+}
+
 // PreviewWorkspaceInvitationWithResponse Preview a workspace invitation
 //
 // Anonymous preview for the join page behind an invitation link. The
@@ -15010,6 +21804,68 @@ func (c *ClientWithResponses) CreateWorkspaceWithResponse(ctx context.Context, b
 	return ParseCreateWorkspaceWrapper(rsp)
 }
 
+// DeleteWorkspaceWithResponse Delete a workspace
+//
+// Owners only. Stops and deletes every mock of the workspace, deletes its
+// templates and contracts, revokes open invitations and removes all members.
+// This cannot be undone.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id} (the `DeleteWorkspace` operationId).
+func (c *ClientWithResponses) DeleteWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*DeleteWorkspaceWrapper, error) {
+	rsp, err := c.DeleteWorkspace(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWorkspaceWrapper(rsp)
+}
+
+// GetWorkspaceWithResponse Get a workspace
+//
+// Available to every member of the workspace, including viewers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id} (the `GetWorkspace` operationId).
+func (c *ClientWithResponses) GetWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*GetWorkspaceWrapper, error) {
+	rsp, err := c.GetWorkspace(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceWrapper(rsp)
+}
+
+// UpdateWorkspaceWithBodyWithResponse Rename a workspace
+//
+// Owners only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceWrapper, error) {
+	rsp, err := c.UpdateWorkspaceWithBody(ctx, workspaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceWrapper(rsp)
+}
+
+// UpdateWorkspaceWithResponse Rename a workspace
+//
+// Owners only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/workspaces/{workspace_id} (the `UpdateWorkspace` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceWrapper, error) {
+	rsp, err := c.UpdateWorkspace(ctx, workspaceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceWrapper(rsp)
+}
+
 // ListWorkspaceContractsWithResponse List workspace contracts
 //
 // Every workspace member can inspect contracts and their current versions.
@@ -15061,7 +21917,9 @@ func (c *ClientWithResponses) ListWorkspaceInvitationsWithResponse(ctx context.C
 // CreateWorkspaceInvitationWithBodyWithResponse Invite a person to a workspace
 //
 // Owners can invite any email address as an editor or viewer. The address
-// does not need a Mocklet account: the invitee can sign up with it and
+// does not need a Mocklet account: the invitee can sign up with it (when
+// public sign-up or Google sign-in is available on the installation, see
+// `/api/v1/auth/config`) or an administrator creates the account, and
 // accept afterwards. Mocklet emails a join link to the address; the
 // response also carries the raw `token` and `invite_url` once.
 // The response does not reveal whether the address is registered.
@@ -15082,7 +21940,9 @@ func (c *ClientWithResponses) CreateWorkspaceInvitationWithBodyWithResponse(ctx 
 // CreateWorkspaceInvitationWithResponse Invite a person to a workspace
 //
 // Owners can invite any email address as an editor or viewer. The address
-// does not need a Mocklet account: the invitee can sign up with it and
+// does not need a Mocklet account: the invitee can sign up with it (when
+// public sign-up or Google sign-in is available on the installation, see
+// `/api/v1/auth/config`) or an administrator creates the account, and
 // accept afterwards. Mocklet emails a join link to the address; the
 // response also carries the raw `token` and `invite_url` once.
 // The response does not reveal whether the address is registered.
@@ -15169,9 +22029,27 @@ func (c *ClientWithResponses) ListWorkspaceMembersWithResponse(ctx context.Conte
 	return ParseListWorkspaceMembersWrapper(rsp)
 }
 
+// LeaveWorkspaceWithResponse Leave a workspace
+//
+// Removes the caller from the workspace. Mocks and templates they created stay
+// in the workspace. The last owner cannot leave (409 `last_owner`): make another
+// member an owner first, or delete the workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/members/me (the `LeaveWorkspace` operationId).
+func (c *ClientWithResponses) LeaveWorkspaceWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, reqEditors ...RequestEditorFn) (*LeaveWorkspaceWrapper, error) {
+	rsp, err := c.LeaveWorkspace(ctx, workspaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLeaveWorkspaceWrapper(rsp)
+}
+
 // RemoveWorkspaceMemberWithResponse Remove a workspace member
 //
-// Owners can remove editors or viewers; the owner cannot be removed.
+// Owners can remove any member, other owners included. Removing the last owner
+// returns 409 `last_owner`; to leave a workspace yourself use `DELETE .../members/me`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15186,7 +22064,9 @@ func (c *ClientWithResponses) RemoveWorkspaceMemberWithResponse(ctx context.Cont
 
 // UpdateWorkspaceMemberRoleWithBodyWithResponse Change a workspace member role
 //
-// Owners can assign editor or viewer access to another workspace member.
+// Owners can assign any role to any member, including making another member an
+// owner. A workspace keeps at least one owner: demoting the last owner returns
+// 409 `last_owner`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15201,7 +22081,9 @@ func (c *ClientWithResponses) UpdateWorkspaceMemberRoleWithBodyWithResponse(ctx 
 
 // UpdateWorkspaceMemberRoleWithResponse Change a workspace member role
 //
-// Owners can assign editor or viewer access to another workspace member.
+// Owners can assign any role to any member, including making another member an
+// owner. A workspace keeps at least one owner: demoting the last owner returns
+// 409 `last_owner`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15212,6 +22094,96 @@ func (c *ClientWithResponses) UpdateWorkspaceMemberRoleWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseUpdateWorkspaceMemberRoleWrapper(rsp)
+}
+
+// ListRunnerTokensWithResponse List runner tokens of a workspace
+//
+// Owners and editors of the workspace can list its runner tokens,
+// including expired and revoked ones (`403` for viewers). Raw token
+// values are never returned. `last_used_at` and `last_runner_version`
+// show when a runner last synchronized and which version it runs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/workspaces/{workspace_id}/runner-tokens (the `ListRunnerTokens` operationId).
+func (c *ClientWithResponses) ListRunnerTokensWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, params *ListRunnerTokensParams, reqEditors ...RequestEditorFn) (*ListRunnerTokensWrapper, error) {
+	rsp, err := c.ListRunnerTokens(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListRunnerTokensWrapper(rsp)
+}
+
+// CreateRunnerTokenWithBodyWithResponse Create a runner token
+//
+// Owners and editors create a read-only token for a hybrid runner
+// (`mocklet-server serve --role=runtime` with
+// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+// workspace's active mocks and download their snapshots; it cannot
+// read templates, members or anything else. The raw token (prefix
+// `mrt_`) is returned once and stored only as a hash. There is no
+// limit on the number of tokens. The action is recorded in the audit
+// log (`runner_token.create` in the workspace, target type
+// `runner_token` with its `id`; details: name and expiry, never the
+// token).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+func (c *ClientWithResponses) CreateRunnerTokenWithBodyWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateRunnerTokenWrapper, error) {
+	rsp, err := c.CreateRunnerTokenWithBody(ctx, workspaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateRunnerTokenWrapper(rsp)
+}
+
+// CreateRunnerTokenWithResponse Create a runner token
+//
+// Owners and editors create a read-only token for a hybrid runner
+// (`mocklet-server serve --role=runtime` with
+// `MOCKLET_RUNTIME_SOURCE=cloud`). The token can only list the
+// workspace's active mocks and download their snapshots; it cannot
+// read templates, members or anything else. The raw token (prefix
+// `mrt_`) is returned once and stored only as a hash. There is no
+// limit on the number of tokens. The action is recorded in the audit
+// log (`runner_token.create` in the workspace, target type
+// `runner_token` with its `id`; details: name and expiry, never the
+// token).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/workspaces/{workspace_id}/runner-tokens (the `CreateRunnerToken` operationId).
+func (c *ClientWithResponses) CreateRunnerTokenWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, body CreateRunnerTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateRunnerTokenWrapper, error) {
+	rsp, err := c.CreateRunnerToken(ctx, workspaceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateRunnerTokenWrapper(rsp)
+}
+
+// RevokeRunnerTokenWithResponse Revoke a runner token
+//
+// Owners and editors revoke a runner token. On its next
+// synchronization a runner that uses the token receives
+// `401 runner_token_revoked`, deletes its local cache and stops
+// serving mocks. The token is looked up by both `workspace_id` and
+// `runner_token_id`: a token of another workspace gets the same `404`
+// as a missing one. Revoking an already revoked token of this
+// workspace is a no-op (`204`).
+// The action is recorded in the audit log (`runner_token.revoke` in the workspace, target type
+// `runner_token` with its `id` and name). An idempotent repeat is not
+// logged again.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/workspaces/{workspace_id}/runner-tokens/{runner_token_id} (the `RevokeRunnerToken` operationId).
+func (c *ClientWithResponses) RevokeRunnerTokenWithResponse(ctx context.Context, workspaceId WorkspaceIdPath, runnerTokenId RunnerTokenIdPath, reqEditors ...RequestEditorFn) (*RevokeRunnerTokenWrapper, error) {
+	rsp, err := c.RevokeRunnerToken(ctx, workspaceId, runnerTokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeRunnerTokenWrapper(rsp)
 }
 
 // HealthCheckWithResponse Health check
@@ -15229,6 +22201,480 @@ func (c *ClientWithResponses) HealthCheckWithResponse(ctx context.Context, reqEd
 		return nil, err
 	}
 	return ParseHealthCheckWrapper(rsp)
+}
+
+// ParseListAuditEventsWrapper parses an HTTP response from a ListAuditEventsWithResponse call
+func ParseListAuditEventsWrapper(rsp *http.Response) (*ListAuditEventsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAuditEventsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuditEventListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInstanceSettingsWrapper parses an HTTP response from a GetInstanceSettingsWithResponse call
+func ParseGetInstanceSettingsWrapper(rsp *http.Response) (*GetInstanceSettingsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInstanceSettingsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InstanceSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInstanceSettingsWrapper parses an HTTP response from a UpdateInstanceSettingsWithResponse call
+func ParseUpdateInstanceSettingsWrapper(rsp *http.Response) (*UpdateInstanceSettingsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInstanceSettingsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InstanceSettingsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendTestEmailWrapper parses an HTTP response from a SendTestEmailWithResponse call
+func ParseSendTestEmailWrapper(rsp *http.Response) (*SendTestEmailWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendTestEmailWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TestEmailResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTelemetryStatusWrapper parses an HTTP response from a GetTelemetryStatusWithResponse call
+func ParseGetTelemetryStatusWrapper(rsp *http.Response) (*GetTelemetryStatusWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTelemetryStatusWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteTelemetryDataWrapper parses an HTTP response from a DeleteTelemetryDataWithResponse call
+func ParseDeleteTelemetryDataWrapper(rsp *http.Response) (*DeleteTelemetryDataWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteTelemetryDataWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTelemetryPromptWrapper parses an HTTP response from a GetTelemetryPromptWithResponse call
+func ParseGetTelemetryPromptWrapper(rsp *http.Response) (*GetTelemetryPromptWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTelemetryPromptWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryPrompt
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAnswerTelemetryPromptWrapper parses an HTTP response from a AnswerTelemetryPromptWithResponse call
+func ParseAnswerTelemetryPromptWrapper(rsp *http.Response) (*AnswerTelemetryPromptWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AnswerTelemetryPromptWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResetTelemetryIDWrapper parses an HTTP response from a ResetTelemetryIDWithResponse call
+func ParseResetTelemetryIDWrapper(rsp *http.Response) (*ResetTelemetryIDWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResetTelemetryIDWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseAuthCliGoogleExchangeWrapper parses an HTTP response from a AuthCliGoogleExchangeWithResponse call
@@ -15273,6 +22719,13 @@ func ParseAuthCliGoogleExchangeWrapper(rsp *http.Response) (*AuthCliGoogleExchan
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -15306,6 +22759,53 @@ func ParseAuthCliGoogleStartWrapper(rsp *http.Response) (*AuthCliGoogleStartWrap
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthConfigWrapper parses an HTTP response from a AuthConfigWithResponse call
+func ParseAuthConfigWrapper(rsp *http.Response) (*AuthConfigWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthConfigWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthConfigResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -15332,8 +22832,15 @@ func ParseAuthGoogleWrapper(rsp *http.Response) (*AuthGoogleWrapper, error) {
 	}
 
 	switch {
-	case rsp.StatusCode == 302:
+	case rsp.StatusCode == 307:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -15460,6 +22967,127 @@ func ParseAuthMeWrapper(rsp *http.Response) (*AuthMeWrapper, error) {
 	return response, nil
 }
 
+// ParseAuthPasswordResetCompleteWrapper parses an HTTP response from a AuthPasswordResetCompleteWithResponse call
+func ParseAuthPasswordResetCompleteWrapper(rsp *http.Response) (*AuthPasswordResetCompleteWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthPasswordResetCompleteWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthPasswordResetRequestWrapper parses an HTTP response from a AuthPasswordResetRequestWithResponse call
+func ParseAuthPasswordResetRequestWrapper(rsp *http.Response) (*AuthPasswordResetRequestWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthPasswordResetRequestWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 202:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAuthRegisterWrapper parses an HTTP response from a AuthRegisterWithResponse call
 func ParseAuthRegisterWrapper(rsp *http.Response) (*AuthRegisterWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -15487,6 +23115,13 @@ func ParseAuthRegisterWrapper(rsp *http.Response) (*AuthRegisterWrapper, error) 
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
@@ -15534,6 +23169,13 @@ func ParseAuthRegistrationCompleteWrapper(rsp *http.Response) (*AuthRegistration
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -15603,6 +23245,13 @@ func ParseAuthRegistrationResendWrapper(rsp *http.Response) (*AuthRegistrationRe
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest UnprocessableEntity
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -15650,6 +23299,13 @@ func ParseAuthRegistrationStartWrapper(rsp *http.Response) (*AuthRegistrationSta
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -15663,6 +23319,107 @@ func ParseAuthRegistrationStartWrapper(rsp *http.Response) (*AuthRegistrationSta
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSetupAdminWrapper parses an HTTP response from a CreateSetupAdminWithResponse call
+func ParseCreateSetupAdminWrapper(rsp *http.Response) (*CreateSetupAdminWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSetupAdminWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest LoginResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSetupStatusWrapper parses an HTTP response from a GetSetupStatusWithResponse call
+func ParseGetSetupStatusWrapper(rsp *http.Response) (*GetSetupStatusWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSetupStatusWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SetupStatusResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -16590,6 +24347,74 @@ func ParseGetMockWrapper(rsp *http.Response) (*GetMockWrapper, error) {
 	return response, nil
 }
 
+// ParseUpdateMockWrapper parses an HTTP response from a UpdateMockWithResponse call
+func ParseUpdateMockWrapper(rsp *http.Response) (*UpdateMockWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateMockWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MockSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetReplayManifestWrapper parses an HTTP response from a GetReplayManifestWithResponse call
 func ParseGetReplayManifestWrapper(rsp *http.Response) (*GetReplayManifestWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -16825,6 +24650,154 @@ func ParseGetMockUnmatchedRequestWrapper(rsp *http.Response) (*GetMockUnmatchedR
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseListRunnerMocksWrapper parses an HTTP response from a ListRunnerMocksWithResponse call
+func ParseListRunnerMocksWrapper(rsp *http.Response) (*ListRunnerMocksWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListRunnerMocksWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunnerMockListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunnerUnauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRunnerMockSnapshotWrapper parses an HTTP response from a GetRunnerMockSnapshotWithResponse call
+func ParseGetRunnerMockSnapshotWrapper(rsp *http.Response) (*GetRunnerMockSnapshotWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRunnerMockSnapshotWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunnerMockSnapshot
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunnerUnauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetRunnerMockSnapshotWrapper200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		if values := rsp.Header.Values("Vary"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Vary", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Vary = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 304:
+		var headers GetRunnerMockSnapshotWrapper304Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		if values := rsp.Header.Values("Vary"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Vary", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Vary = &value
+		}
+		response.Headers304 = &headers
 	}
 
 	return response, nil
@@ -18014,6 +25987,46 @@ func ParseCreateManagementUserWrapper(rsp *http.Response) (*CreateManagementUser
 	return response, nil
 }
 
+// ParseGetServerVersionWrapper parses an HTTP response from a GetServerVersionWithResponse call
+func ParseGetServerVersionWrapper(rsp *http.Response) (*GetServerVersionWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetServerVersionWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServerVersionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePreviewWorkspaceInvitationWrapper parses an HTTP response from a PreviewWorkspaceInvitationWithResponse call
 func ParsePreviewWorkspaceInvitationWrapper(rsp *http.Response) (*PreviewWorkspaceInvitationWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18260,6 +26273,171 @@ func ParseCreateWorkspaceWrapper(rsp *http.Response) (*CreateWorkspaceWrapper, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWorkspaceWrapper parses an HTTP response from a DeleteWorkspaceWithResponse call
+func ParseDeleteWorkspaceWrapper(rsp *http.Response) (*DeleteWorkspaceWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWorkspaceWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceWrapper parses an HTTP response from a GetWorkspaceWithResponse call
+func ParseGetWorkspaceWrapper(rsp *http.Response) (*GetWorkspaceWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Workspace
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWorkspaceWrapper parses an HTTP response from a UpdateWorkspaceWithResponse call
+func ParseUpdateWorkspaceWrapper(rsp *http.Response) (*UpdateWorkspaceWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkspaceWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Workspace
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -18764,6 +26942,63 @@ func ParseListWorkspaceMembersWrapper(rsp *http.Response) (*ListWorkspaceMembers
 	return response, nil
 }
 
+// ParseLeaveWorkspaceWrapper parses an HTTP response from a LeaveWorkspaceWithResponse call
+func ParseLeaveWorkspaceWrapper(rsp *http.Response) (*LeaveWorkspaceWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LeaveWorkspaceWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRemoveWorkspaceMemberWrapper parses an HTTP response from a RemoveWorkspaceMemberWithResponse call
 func ParseRemoveWorkspaceMemberWrapper(rsp *http.Response) (*RemoveWorkspaceMemberWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18876,6 +27111,185 @@ func ParseUpdateWorkspaceMemberRoleWrapper(rsp *http.Response) (*UpdateWorkspace
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListRunnerTokensWrapper parses an HTTP response from a ListRunnerTokensWithResponse call
+func ParseListRunnerTokensWrapper(rsp *http.Response) (*ListRunnerTokensWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListRunnerTokensWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunnerTokenListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateRunnerTokenWrapper parses an HTTP response from a CreateRunnerTokenWithResponse call
+func ParseCreateRunnerTokenWrapper(rsp *http.Response) (*CreateRunnerTokenWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateRunnerTokenWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RunnerTokenCreateResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeRunnerTokenWrapper parses an HTTP response from a RevokeRunnerTokenWithResponse call
+func ParseRevokeRunnerTokenWrapper(rsp *http.Response) (*RevokeRunnerTokenWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeRunnerTokenWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
