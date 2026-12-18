@@ -7,6 +7,7 @@ import (
 	"crypto/elliptic"
 	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"golang.org/x/sync/singleflight"
 	"mocklet-mcp/internal/principal"
 )
 
@@ -38,13 +40,22 @@ type OAuthVerifier struct {
 
 	now func() time.Time
 
-	keysMu      sync.Mutex
-	keys        map[string]*ecdsa.PublicKey
+	keysMu sync.Mutex
+	keys   map[string]*ecdsa.PublicKey
+	// keysFetched is the last successful fetch, keysTried the last attempt.
 	keysFetched time.Time
+	keysTried   time.Time
 
 	exMu      sync.Mutex
 	exchanged map[[32]byte]exchanged
+
+	// flight deduplicates JWKS fetches and token exchanges.
+	flight singleflight.Group
 }
+
+// upstreamTimeout bounds JWKS fetches and token exchanges. They run detached
+// from the request (singleflight shares them), so they get their own timeout.
+const upstreamTimeout = 10 * time.Second
 
 type exchanged struct {
 	token   string
@@ -89,7 +100,9 @@ type accessClaims struct {
 func (v *OAuthVerifier) Verify(ctx context.Context, token, clientIP string) (*principal.Principal, error) {
 	claims := &accessClaims{}
 	parsed, err := jwt.ParseWithClaims(token, claims, func(t *jwt.Token) (any, error) {
-		if typ, _ := t.Header["typ"].(string); typ != "" && !strings.EqualFold(typ, "at+jwt") && !strings.EqualFold(typ, "application/at+jwt") {
+		// RFC 9068 §4: access tokens must be typed, so an ID token or another
+		// JWT signed by the same key is never accepted.
+		if typ, _ := t.Header["typ"].(string); !strings.EqualFold(typ, "at+jwt") && !strings.EqualFold(typ, "application/at+jwt") {
 			return nil, fmt.Errorf("unexpected token type %q", typ)
 		}
 		kid, _ := t.Header["kid"].(string)
@@ -157,6 +170,20 @@ func (v *OAuthVerifier) exchange(ctx context.Context, token string, accessExp ti
 	}
 	v.exMu.Unlock()
 
+	// Concurrent requests with the same token share one exchange.
+	res, err, _ := v.flight.Do("exchange:"+hex.EncodeToString(sum[:]), func() (any, error) {
+		return v.doExchange(ctx, token, sum, accessExp)
+	})
+	if err != nil {
+		return "", err
+	}
+	return res.(string), nil
+}
+
+func (v *OAuthVerifier) doExchange(ctx context.Context, token string, sum [32]byte, accessExp time.Time) (string, error) {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), upstreamTimeout)
+	defer cancel()
+	now := v.clock()
 	body, _ := json.Marshal(map[string]string{"access_token": token})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, v.ExchangeURL, bytes.NewReader(body))
 	if err != nil {
@@ -210,32 +237,66 @@ func (v *OAuthVerifier) exchange(ctx context.Context, token string, accessExp ti
 	return out.Token, nil
 }
 
-// key returns the signing key for kid, refetching the JWKS when the kid is
-// unknown (key rotation), at most once per JWKSRefreshWait.
+// key returns the signing key for kid. Keys are refreshed hourly in the
+// background (cached keys keep serving meanwhile) and refetched when a kid
+// is unknown (key rotation). Fetches are shared and attempted at most once
+// per JWKSRefreshWait, whatever their outcome.
 func (v *OAuthVerifier) key(ctx context.Context, kid string) (*ecdsa.PublicKey, error) {
 	v.keysMu.Lock()
-	defer v.keysMu.Unlock()
-	if k, ok := v.keys[kid]; ok && v.clock().Sub(v.keysFetched) < time.Hour {
+	k, ok := v.keys[kid]
+	stale := v.clock().Sub(v.keysFetched) >= time.Hour
+	v.keysMu.Unlock()
+
+	if ok {
+		if stale {
+			go v.refreshJWKS(ctx) //nolint:errcheck // failures keep the cached keys
+		}
 		return k, nil
 	}
-	if !v.keysFetched.IsZero() && v.clock().Sub(v.keysFetched) < v.JWKSRefreshWait {
-		if k, ok := v.keys[kid]; ok {
-			return k, nil
-		}
-		return nil, fmt.Errorf("unknown key id %q", kid)
-	}
-	keys, err := v.fetchJWKS(ctx)
-	if err != nil {
-		if k, ok := v.keys[kid]; ok {
-			return k, nil // keep serving with the cached key during an outage
-		}
+	err := v.refreshJWKS(ctx)
+	v.keysMu.Lock()
+	k, ok = v.keys[kid]
+	haveKeys := len(v.keys) > 0
+	v.keysMu.Unlock()
+	switch {
+	case ok:
+		return k, nil
+	case err != nil && !errors.Is(err, errJWKSThrottled):
+		// The kid may be a new key we cannot load yet: retryable (503).
 		return nil, err
-	}
-	v.keys, v.keysFetched = keys, v.clock()
-	if k, ok := keys[kid]; ok {
-		return k, nil
+	case !haveKeys:
+		return nil, fmt.Errorf("%w: jwks unavailable", ErrUpstream)
 	}
 	return nil, fmt.Errorf("unknown key id %q", kid)
+}
+
+var errJWKSThrottled = errors.New("jwks fetched recently")
+
+// refreshJWKS fetches the key set once for all concurrent callers, without
+// holding keysMu during the fetch. Attempts are spaced by JWKSRefreshWait,
+// whatever their outcome.
+func (v *OAuthVerifier) refreshJWKS(ctx context.Context) error {
+	_, err, _ := v.flight.Do("jwks", func() (any, error) {
+		v.keysMu.Lock()
+		now := v.clock()
+		if !v.keysTried.IsZero() && now.Sub(v.keysTried) < v.JWKSRefreshWait {
+			v.keysMu.Unlock()
+			return nil, errJWKSThrottled
+		}
+		v.keysTried = now
+		v.keysMu.Unlock()
+		fetchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), upstreamTimeout)
+		defer cancel()
+		keys, err := v.fetchJWKS(fetchCtx)
+		if err != nil {
+			return nil, err
+		}
+		v.keysMu.Lock()
+		v.keys, v.keysFetched = keys, v.clock()
+		v.keysMu.Unlock()
+		return nil, nil
+	})
+	return err
 }
 
 func (v *OAuthVerifier) fetchJWKS(ctx context.Context) (map[string]*ecdsa.PublicKey, error) {
