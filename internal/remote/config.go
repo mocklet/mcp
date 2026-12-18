@@ -215,6 +215,11 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	if cfg.DevAnonymousToken != "" && cfg.Public {
 		errs = append(errs, errors.New("MCP_DEV_ANONYMOUS_SERVICE_TOKEN must not be set with MCP_PUBLIC=true"))
 	}
+	if cfg.Public && len(cfg.TrustedProxies) == 0 {
+		// Behind the gateway every request would share the gateway's address,
+		// so per-IP limits would throttle everyone at once.
+		errs = append(errs, errors.New("MCP_PUBLIC=true requires MCP_TRUSTED_PROXIES (the gateway addresses)"))
+	}
 	if cfg.MaxHARBytes > cfg.MaxBodyBytes {
 		cfg.MaxBodyBytes = cfg.MaxHARBytes + cfg.MaxHARBytes/2
 	}

@@ -1,7 +1,10 @@
 package remote
 
 import (
+	"sync/atomic"
+
 	"context"
+	"github.com/prometheus/client_golang/prometheus"
 	"log/slog"
 	"math"
 	"sync"
@@ -20,12 +23,30 @@ type Limiter interface {
 
 // NewLimiter returns a Redis limiter when rdb is not nil (shared by all
 // replicas), otherwise an in-memory one.
-func NewLimiter(rdb redis.UniversalClient, name string, perSecond float64, burst int, logger *slog.Logger) Limiter {
+func NewLimiter(rdb redis.UniversalClient, name string, perSecond float64, burst int, logger *slog.Logger, opts ...LimiterOption) Limiter {
 	if rdb != nil {
-		return &redisLimiter{rdb: rdb, prefix: "mcp:rl:" + name + ":", rate: perSecond, burst: burst, logger: logger}
+		l := &redisLimiter{
+			rdb: rdb, prefix: "mcp:rl:" + name + ":", rate: perSecond, burst: burst, logger: logger,
+			fallback: newMemoryLimiter(perSecond, burst),
+		}
+		for _, o := range opts {
+			o(l)
+		}
+		return l
 	}
 	return newMemoryLimiter(perSecond, burst)
 }
+
+// LimiterOption configures a Redis limiter.
+type LimiterOption func(*redisLimiter)
+
+// WithErrorCounter counts requests the Redis limiter could not check.
+func WithErrorCounter(c prometheus.Counter) LimiterOption {
+	return func(l *redisLimiter) { l.errors = c }
+}
+
+// redisErrorLogInterval spaces out the warning logged while Redis is down.
+const redisErrorLogInterval = time.Minute
 
 type memoryLimiter struct {
 	mu      sync.Mutex
@@ -105,14 +126,26 @@ type redisLimiter struct {
 	rate   float64
 	burst  int
 	logger *slog.Logger
+	// fallback limits this replica alone while Redis is unavailable.
+	fallback *memoryLimiter
+	errors   prometheus.Counter
+	lastLog  atomic.Int64
 }
 
 func (l *redisLimiter) Allow(ctx context.Context, key string) (bool, time.Duration) {
 	res, err := tokenBucketScript.Run(ctx, l.rdb, []string{l.prefix + key}, l.rate, l.burst).Int64Slice()
 	if err != nil || len(res) != 2 {
-		// Fail open: a Redis outage must not take the MCP server down.
-		l.logger.Warn("rate limiter unavailable, allowing request", "error", err)
-		return true, 0
+		// A Redis outage must not take the MCP server down: limit per replica
+		// until it is back.
+		if l.errors != nil {
+			l.errors.Inc()
+		}
+		now := time.Now().UnixNano()
+		last := l.lastLog.Load()
+		if now-last >= int64(redisErrorLogInterval) && l.lastLog.CompareAndSwap(last, now) {
+			l.logger.Warn("redis rate limiter unavailable, limiting per replica", "error", err)
+		}
+		return l.fallback.Allow(ctx, key)
 	}
 	if res[0] == 1 {
 		return true, 0

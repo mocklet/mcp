@@ -297,6 +297,8 @@ func TestHealthMetricsRobotsVerification(t *testing.T) {
 	f := newFixture(t, func(c *Config) {
 		c.DomainVerificationPath = "/.well-known/openai-apps-challenge"
 		c.DomainVerificationToken = "tok-123"
+		// The fixture trusts 127.0.0.1 as a proxy; metrics refuse proxied peers.
+		c.TrustedProxies = nil
 	})
 	f.post(t, goodToken, initBody, nil)
 	get := func(path string, hdr map[string]string) (int, string, http.Header) {
@@ -387,5 +389,107 @@ func TestLoadConfigErrors(t *testing.T) {
 	cfg, err := LoadConfig(func(string) string { return "" })
 	if err != nil || cfg.PublicURL.String() != "http://localhost:8087/mcp" || cfg.MaxBodyBytes != 8<<20 || cfg.MaxHARBytes != 5<<20 || cfg.RateLimitRPS != 20 {
 		t.Fatalf("defaults: %+v %v", cfg, err)
+	}
+}
+
+func TestInternalPeer(t *testing.T) {
+	s := &Server{cfg: Config{TrustedProxies: []netip.Prefix{netip.MustParsePrefix("10.77.0.1/32")}}}
+	cases := []struct {
+		remote string
+		header string
+		want   bool
+	}{
+		{"127.0.0.1:1", "", true},
+		{"10.77.0.2:1", "", true},
+		{"[::1]:1", "", true},
+		{"10.77.0.1:1", "", false}, // the gateway
+		{"203.0.113.5:1", "", false},
+		{"127.0.0.1:1", "1.2.3.4", false},
+	}
+	for _, c := range cases {
+		r := httptest.NewRequest(http.MethodGet, "/metrics", nil)
+		r.RemoteAddr = c.remote
+		if c.header != "" {
+			r.Header.Set("X-Forwarded-For", c.header)
+		}
+		if got := s.internalPeer(r); got != c.want {
+			t.Errorf("%s %q: got %v", c.remote, c.header, got)
+		}
+	}
+}
+
+func TestGetMCPNotAllowed(t *testing.T) {
+	f := newFixture(t, nil)
+	req, _ := http.NewRequest(http.MethodGet, f.srv.URL+"/mcp", nil)
+	req.Header.Set("Authorization", "Bearer "+goodToken)
+	req.Header.Set("Accept", "text/event-stream")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close() //nolint:errcheck,gosec
+	if resp.StatusCode != http.StatusMethodNotAllowed {
+		t.Fatalf("GET /mcp: %d", resp.StatusCode)
+	}
+}
+
+func TestIPLimitOnlyWithoutValidCredentials(t *testing.T) {
+	cfg, err := LoadConfig(func(name string) string {
+		return map[string]string{"MCP_PUBLIC_URL": "http://localhost:8087/mcp"}[name]
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer "+goodToken {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		_, _ = w.Write([]byte(`{"items":[]}`))
+	}))
+	defer api.Close()
+	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
+	s := New(cfg, Deps{
+		MCP:       server.NewMCPServer("test", "1"),
+		Auth:      &Authenticator{ServiceTokens: NewServiceTokenVerifier(api.URL, api.Client())},
+		Metrics:   NewMetrics(),
+		Limiter:   NewLimiter(nil, "p", 1000, 1000, logger),
+		IPLimiter: NewLimiter(nil, "ip", 0.001, 2, logger),
+		Logger:    logger,
+	})
+	h := s.Handler()
+	do := func(token string) int {
+		req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(initBody))
+		req.Host = "localhost:8087"
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json, text/event-stream")
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec.Code
+	}
+	for i := 0; i < 5; i++ {
+		if code := do(goodToken); code != http.StatusOK {
+			t.Fatalf("authenticated request %d: %d", i, code)
+		}
+	}
+	codes := []int{do(""), do("mst_wrong_x"), do("")}
+	if codes[0] != http.StatusUnauthorized || codes[1] != http.StatusUnauthorized || codes[2] != http.StatusTooManyRequests {
+		t.Fatalf("unauthenticated codes: %v", codes)
+	}
+	if code := do(goodToken); code != http.StatusOK {
+		t.Fatalf("authenticated after IP limit: %d", code)
+	}
+}
+
+func TestInsufficientScopeIs403(t *testing.T) {
+	cfg, _ := LoadConfig(func(string) string { return "" })
+	s := &Server{cfg: cfg}
+	rec := httptest.NewRecorder()
+	s.unauthorized(rec, &AuthError{Code: "insufficient_scope", Description: "needs write"})
+	if rec.Code != http.StatusForbidden || !strings.Contains(rec.Header().Get("WWW-Authenticate"), `error="insufficient_scope"`) {
+		t.Fatalf("got %d %v", rec.Code, rec.Header())
 	}
 }

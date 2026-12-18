@@ -23,6 +23,7 @@ type Metrics struct {
 	Inflight       prometheus.Gauge
 	Clients        *prometheus.CounterVec
 	RateLimited    prometheus.Counter
+	LimiterErrors  prometheus.Counter
 
 	clientsMu sync.Mutex
 	clients   map[string]struct{}
@@ -63,10 +64,13 @@ func NewMetrics() *Metrics {
 		RateLimited: prometheus.NewCounter(prometheus.CounterOpts{
 			Name: "mocklet_mcp_rate_limited_total", Help: "Requests answered 429.",
 		}),
+		LimiterErrors: prometheus.NewCounter(prometheus.CounterOpts{
+			Name: "mocklet_mcp_rate_limiter_errors_total", Help: "Requests the Redis rate limiter could not check (limited per replica instead).",
+		}),
 		clients: map[string]struct{}{},
 	}
 	m.Registry.MustRegister(m.Requests, m.ToolDuration, m.AuthFailures, m.UpstreamErrors, m.Uploads,
-		m.UploadBytes, m.Inflight, m.Clients, m.RateLimited,
+		m.UploadBytes, m.Inflight, m.Clients, m.RateLimited, m.LimiterErrors,
 		collectors.NewGoCollector(), collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}))
 	return m
 }

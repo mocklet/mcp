@@ -160,6 +160,10 @@ func registerTools() {
 
 // harSourceOptions declares where HAR-consuming tools read the HAR from.
 func harSourceOptions() []mcp.ToolOption {
+	if remoteMode {
+		// The remote server never reads its own file system.
+		return nil
+	}
 	return []mcp.ToolOption{
 		mcp.WithString("har_file_path", mcp.Required(), mcp.Description("Path to the HAR file on the machine running this MCP server")),
 	}
