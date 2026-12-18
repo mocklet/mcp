@@ -204,6 +204,7 @@ Once connected, the AI assistant will have access to the following operations:
 - `mocklet_list_mocks` — Retrieves a list of active mocks.
 - `mocklet_get_mock_stats` — Retrieves statistics (hits/misses) for a specific mock.
 - `mocklet_delete_mock` — Stops and deletes a mock server.
+- `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry, not just the mock you pass.
 - `mocklet_create_template` — Uploads a HAR file to create a reusable template.
 - `mocklet_list_templates` — Searches for existing templates.
 - `mocklet_spawn_mock` — Quickly launches an ephemeral mock based on an existing template.
@@ -215,6 +216,8 @@ Once connected, the AI assistant will have access to the following operations:
 - `mocklet_list_workspaces` — Lists the shared workspaces you belong to and your role in each.
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
+
+`mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants; without it the server default applies.
 
 ## 💬 Built-in Prompts
 
