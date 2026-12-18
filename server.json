@@ -3,7 +3,7 @@
   "name": "io.mocklet/mcp",
   "title": "Mocklet",
   "description": "Turn HAR recordings into API mocks and templates, spawn mocks and inspect their traffic.",
-  "websiteUrl": "https://mocklet.io",
+  "websiteUrl": "https://docs.mocklet.io/integrations/mcp",
   "repository": {
     "url": "https://github.com/mocklet/mcp",
     "source": "github"

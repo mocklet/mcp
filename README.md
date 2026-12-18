@@ -4,6 +4,8 @@ Mocklet MCP Server is a [Model Context Protocol (MCP)](https://modelcontextproto
 
 With this server, an AI assistant can seamlessly upload HAR files, create templates, and spawn disposable (ephemeral) mock servers out-of-the-box for autonomous frontend prototyping and E2E testing.
 
+Full documentation: [docs.mocklet.io/integrations/mcp](https://docs.mocklet.io/integrations/mcp) (setup per client) and the [tool reference](https://docs.mocklet.io/reference/mcp).
+
 ## Open Source & Repositories
 
 Mocklet components are developed in GitLab, with read-only mirrors maintained on GitHub for integrations and releases.
