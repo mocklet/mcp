@@ -199,23 +199,32 @@ Alternatively, to configure the MCP server manually without the extension, open 
 
 ## 🧰 Available Tools
 
-Once connected, the AI assistant will have access to the following operations:
+Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`; tools that change data are annotated `destructiveHint: true`.
 
-- `mocklet_validate_har` — Validates a HAR file before deployment.
-- `mocklet_create_mock` — Creates a disposable mock server from a HAR file.
-- `mocklet_list_mocks` — Retrieves a list of active mocks.
-- `mocklet_get_mock_stats` — Retrieves statistics (hits/misses) for a specific mock.
-- `mocklet_delete_mock` — Stops and deletes a mock server.
-- `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry, not just the mock you pass.
-- `mocklet_create_template` — Uploads a HAR file to create a reusable template.
-- `mocklet_list_templates` — Searches for existing templates.
-- `mocklet_spawn_mock` — Quickly launches an ephemeral mock based on an existing template.
-- `mocklet_upload_template_revision` — Updates the logic of an existing template using a new HAR file.
-- `mocklet_get_template_openapi` — Generates and downloads an OpenAPI 3.0 specification for a template.
-- `mocklet_update_template` — Updates template metadata (name, description, visibility).
-- `mocklet_download_template_har` — Downloads the original HAR document of a template.
-- `mocklet_restart_mock` — Restarts an active mock to reset its sequence states.
+Read-only:
+
+- `mocklet_whoami` — Shows which credentials the server uses and the workspaces they can access.
 - `mocklet_list_workspaces` — Lists the shared workspaces you belong to and your role in each.
+- `mocklet_validate_har` — Checks a HAR file and reports problems; creates nothing.
+- `mocklet_list_mocks` — Lists active mocks (`limit` default 20, maximum 100; `cursor` for the next page).
+- `mocklet_get_mock` — Gets one mock: base URL, expiry, settings and counters.
+- `mocklet_get_mock_stats` — Gets hit/miss statistics for a mock.
+- `mocklet_list_templates` — Lists templates (`limit` default 20, maximum 100).
+- `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.
+- `mocklet_download_template_har` — Downloads the HAR document of a template.
+
+Changing data:
+
+- `mocklet_create_mock` — Creates a temporary mock server from a HAR file.
+- `mocklet_delete_mock` — Stops and deletes a mock.
+- `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry.
+- `mocklet_restart_mock` — Resets a mock's response sequences.
+- `mocklet_create_template` — Creates a reusable template from a HAR file.
+- `mocklet_spawn_mock` — Creates a mock from an existing template.
+- `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
+- `mocklet_update_template` — Changes a template's name or description.
+
+List and get tools also return `structuredContent` with an `outputSchema`. API errors are reported with the status, the API error code and a hint.
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 

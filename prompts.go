@@ -51,7 +51,7 @@ func registerPrompts() {
 					Role: "user",
 					Content: mcp.TextContent{
 						Type: "text",
-						Text: "I need a React dashboard for user analytics. Please generate a Mocklet template containing realistic user analytics data, spawn a mock, and build the React components that fetch and display this data from the mock URL.",
+						Text: "I need a React dashboard for user analytics. Find a Mocklet template that records the user analytics API (or create one from the HAR file I provide), spawn a mock from it, and build the React components that fetch and display data from the mock URL.",
 					},
 				},
 			},
