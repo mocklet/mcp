@@ -1,10 +1,12 @@
 package remote
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
@@ -29,6 +31,7 @@ type Server struct {
 	ipLimiter Limiter
 	logger    *slog.Logger
 	mux       *http.ServeMux
+	isWrite   func(string) bool
 }
 
 // Deps are the collaborators of a Server.
@@ -41,13 +44,16 @@ type Deps struct {
 	// IPLimiter limits requests without valid credentials by client IP.
 	IPLimiter Limiter
 	Logger    *slog.Logger
+	// IsWriteTool reports tools that change data; OAuth callers without
+	// mocklet:write get 403 insufficient_scope (step-up) for them.
+	IsWriteTool func(name string) bool
 }
 
 // New builds the server and its routes.
 func New(cfg Config, d Deps) *Server {
 	s := &Server{
 		cfg: cfg, auth: d.Auth, metrics: d.Metrics, limiter: d.Limiter, ipLimiter: d.IPLimiter,
-		logger: d.Logger, mux: http.NewServeMux(),
+		logger: d.Logger, mux: http.NewServeMux(), isWrite: d.IsWriteTool,
 	}
 	s.mcp = server.NewStreamableHTTPServer(d.MCP,
 		server.WithStateLess(true),
@@ -283,7 +289,17 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			s.tooManyRequests(w, wait)
 			return
 		}
+		if !p.CanWrite() && s.isWrite != nil && r.Method == http.MethodPost {
+			if tool := s.calledTool(r); tool != "" && s.isWrite(tool) {
+				s.metrics.AuthFailures.WithLabelValues("insufficient_scope").Inc()
+				s.unauthorized(w, &AuthError{Code: "insufficient_scope", Reason: "insufficient_scope",
+					Description: "This tool changes data and needs the mocklet:write scope."})
+				return
+			}
+		}
 		if keepAlive && rw != nil {
+			s.metrics.Inflight.Inc()
+			defer s.metrics.Inflight.Dec()
 			rw.enableKeepAlive(s.cfg.KeepAlive)
 			defer rw.stopKeepAlive()
 		}
@@ -291,8 +307,8 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 	})
 }
 
-// unauthorized answers 401 with the RFC 9728 challenge the MCP
-// authorization spec requires, or 403 for insufficient_scope (RFC 6750 §3.1).
+// unauthorized answers 401 (403 for insufficient_scope) with the RFC 9728
+// challenge the MCP authorization spec requires.
 func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 	w.Header().Set("WWW-Authenticate", s.challenge(authErr))
 	if authErr == nil {
@@ -304,6 +320,30 @@ func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 		status = http.StatusForbidden
 	}
 	writeJSONError(w, status, authErr.Code, authErr.Description)
+}
+
+// calledTool returns the tool a tools/call request names, reading the body
+// and putting it back for the MCP handler.
+func (s *Server) calledTool(r *http.Request) string {
+	limit := s.cfg.MaxBodyBytes
+	body, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
+	r.Body = struct {
+		io.Reader
+		io.Closer
+	}{io.MultiReader(bytes.NewReader(body), r.Body), r.Body}
+	if err != nil || int64(len(body)) > limit {
+		return ""
+	}
+	var msg struct {
+		Method string `json:"method"`
+		Params struct {
+			Name string `json:"name"`
+		} `json:"params"`
+	}
+	if json.Unmarshal(body, &msg) != nil || msg.Method != "tools/call" {
+		return ""
+	}
+	return msg.Params.Name
 }
 
 func (s *Server) challenge(authErr *AuthError) string {

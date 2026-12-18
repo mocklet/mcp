@@ -24,13 +24,17 @@ import (
 const goodToken = "mst_pub1_secret"
 
 type fixture struct {
+	as       *fakeAS
 	srv      *httptest.Server
 	api      *httptest.Server
 	apiCalls atomic.Int32
 	lastIP   atomic.Value
 	cfg      Config
 	metrics  *Metrics
+	oauth    *OAuthVerifier
 }
+
+func (f *fixture) srvAuth(*testing.T) *OAuthVerifier { return f.oauth }
 
 func newFixture(t *testing.T, mutate func(*Config)) *fixture {
 	t.Helper()
@@ -46,13 +50,17 @@ func newFixture(t *testing.T, mutate func(*Config)) *fixture {
 		_, _ = w.Write([]byte(`{"items":[]}`))
 	}))
 	t.Cleanup(f.api.Close)
+	f.as = newFakeAS(t)
 
 	cfg, err := LoadConfig(func(name string) string {
 		return map[string]string{
-			"MOCKLET_API_URL":     f.api.URL,
-			"MCP_PUBLIC_URL":      "https://mcp.example.test/mcp",
-			"OAUTH_ISSUER":        "https://auth.example.test",
-			"MCP_TRUSTED_PROXIES": "127.0.0.1/32",
+			"MOCKLET_API_URL":            f.api.URL,
+			"MCP_PUBLIC_URL":             "https://mcp.example.test/mcp",
+			"OAUTH_ISSUER":               "https://auth.example.test",
+			"OAUTH_JWKS_URL":             f.as.srv.URL + "/.well-known/jwks.json",
+			"MOCKLET_AUTH_INTERNAL_URL":  f.as.srv.URL,
+			"MOCKLET_MCP_INTERNAL_TOKEN": fakeInternalToken,
+			"MCP_TRUSTED_PROXIES":        "127.0.0.1/32",
 		}[name]
 	})
 	if err != nil {
@@ -72,17 +80,25 @@ func newFixture(t *testing.T, mutate func(*Config)) *fixture {
 		p := principal.From(ctx)
 		return mcp.NewToolResultText(p.Key + " " + p.ClientIP), nil
 	})
+	mcpSrv.AddTool(mcp.NewTool("write"), func(ctx context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		return mcp.NewToolResultText("written by " + principal.From(ctx).Key), nil
+	})
 	mcpSrv.AddTool(mcp.NewTool("slow"), func(ctx context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		<-ctx.Done()
 		return nil, nil
 	})
+	f.oauth = NewOAuthVerifier(cfg.OAuthIssuer, cfg.PublicURL.String(), cfg.OAuthJWKSURL, cfg.AuthInternalURL, cfg.InternalToken, f.as.srv.Client())
 	s := New(cfg, Deps{
-		MCP:       mcpSrv,
-		Auth:      &Authenticator{ServiceTokens: NewServiceTokenVerifier(f.api.URL, f.api.Client())},
-		Metrics:   f.metrics,
-		Limiter:   NewLimiter(nil, "p", 1000, 1000, logger),
-		IPLimiter: NewLimiter(nil, "ip", 1000, 1000, logger),
-		Logger:    logger,
+		MCP: mcpSrv,
+		Auth: &Authenticator{
+			ServiceTokens: NewServiceTokenVerifier(f.api.URL, f.api.Client()),
+			OAuth:         f.oauth,
+		},
+		Metrics:     f.metrics,
+		Limiter:     NewLimiter(nil, "p", 1000, 1000, logger),
+		IPLimiter:   NewLimiter(nil, "ip", 1000, 1000, logger),
+		Logger:      logger,
+		IsWriteTool: func(name string) bool { return name == "write" },
 	})
 	f.srv = httptest.NewServer(s.Handler())
 	t.Cleanup(f.srv.Close)
@@ -131,7 +147,7 @@ func TestUnauthorizedChallenge(t *testing.T) {
 	}
 	resp = f.post(t, "eyJhbGciOiJFUzI1NiJ9.e30.sig", initBody, nil)
 	if resp.StatusCode != http.StatusUnauthorized {
-		t.Fatalf("jwt without OAuth: %d", resp.StatusCode)
+		t.Fatalf("garbage jwt: %d", resp.StatusCode)
 	}
 }
 
