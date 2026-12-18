@@ -125,7 +125,18 @@ func spawnMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.Ca
 		return mcp.NewToolResultError("template_public_id must be a string"), nil
 	}
 
-	resp, err := apiClient.SpawnMockFromTemplateWithResponse(ctx, templateId, client.SpawnMockFromTemplateJSONRequestBody{})
+	sequenceMode, errResult := sequenceModeArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+
+	reqBody := client.SpawnMockFromTemplateJSONRequestBody{}
+	if sequenceMode != "" {
+		mode := client.TemplateSpawnRequestSequenceMode(sequenceMode)
+		reqBody.SequenceMode = &mode
+	}
+
+	resp, err := apiClient.SpawnMockFromTemplateWithResponse(ctx, templateId, reqBody)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
 	}
