@@ -1,6 +1,6 @@
 # Multi-architecture image published as docker.io/keystr0ke/mocklet-mcp.
 # Go cross-compiles for the target platform, so no emulation is needed.
-FROM --platform=$BUILDPLATFORM golang:1.25 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27 AS build
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
@@ -11,7 +11,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/mocklet-mcp .
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 # Proves ownership of this image to the official MCP Registry.
 LABEL io.modelcontextprotocol.server.name="io.mocklet/mcp"
 LABEL org.opencontainers.image.source="https://gitlab.com/keystr0ke/mocklet-mcp"
