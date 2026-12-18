@@ -60,7 +60,7 @@ For clients configured with JSON:
 ```
 
 ### Requirements (build from source)
-- [Go](https://go.dev/) version 1.22 or newer.
+- [Go](https://go.dev/) version 1.26 or newer.
 
 ### Build from source
 Clone the repository and build the binary:
