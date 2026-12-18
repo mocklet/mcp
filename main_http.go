@@ -55,7 +55,9 @@ func runHTTP(listen string) error {
 	}
 
 	mcp := newMCPServer(remote.MCPServerOptions(cfg, metrics)...)
-	auth := &remote.Authenticator{ServiceTokens: remote.NewServiceTokenVerifier(cfg.APIURL, &http.Client{Timeout: 10 * time.Second})}
+	serviceTokens := remote.NewServiceTokenVerifier(cfg.APIURL, &http.Client{Timeout: 10 * time.Second})
+	serviceTokens.Host = apiHost()
+	auth := &remote.Authenticator{ServiceTokens: serviceTokens}
 	srv := remote.New(cfg, remote.Deps{
 		MCP:       mcp,
 		Auth:      auth,

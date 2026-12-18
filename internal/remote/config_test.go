@@ -1,6 +1,9 @@
 package remote
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 )
@@ -28,5 +31,22 @@ func TestDefaultsFollowListen(t *testing.T) {
 	}
 	if cfg.PublicURL.String() != "http://127.0.0.1:9999/mcp" || cfg.AllowedHosts[0] != "127.0.0.1" {
 		t.Fatalf("got %s %v", cfg.PublicURL, cfg.AllowedHosts)
+	}
+}
+
+func TestServiceTokenVerifierHost(t *testing.T) {
+	var got string
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Host
+		_, _ = w.Write([]byte(`{"items":[]}`))
+	}))
+	defer api.Close()
+	v := NewServiceTokenVerifier(api.URL, api.Client())
+	v.Host = "mocklet.example.com"
+	if _, err := v.Verify(context.Background(), "mst_pub1_secret", ""); err != nil {
+		t.Fatal(err)
+	}
+	if got != "mocklet.example.com" {
+		t.Fatalf("Host = %q", got)
 	}
 }

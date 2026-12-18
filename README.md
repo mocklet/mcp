@@ -203,6 +203,7 @@ The same binary serves MCP over streamable HTTP with `--transport http` (stdio s
 
 ```bash
 MOCKLET_API_URL=http://mocklet:8080 \
+MOCKLET_API_HOST=mocklet.example.com \
 MCP_PUBLIC_URL=https://mocklet.example.com/mcp \
 mocklet-mcp --transport http --listen :8087
 ```
@@ -210,12 +211,13 @@ mocklet-mcp --transport http --listen :8087
 - The server is stateless: protocol `2026-07-28` (no sessions) and `2025-11-25` clients are served on the same endpoint.
 - Every request carries its own credentials in `Authorization: Bearer …`: a Mocklet service token (`mst_…`) or, once OAuth is configured, an OAuth access token. `MOCKLET_SERVICE_TOKEN` is ignored in HTTP mode. A token in the URL query is rejected with `400`.
 - Without valid credentials the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`; the protected resource metadata (RFC 9728) is served at that path and at `/.well-known/oauth-protected-resource`.
-- `GET /healthz` is the health check; `GET /metrics` serves Prometheus metrics (hidden from requests that came through a proxy setting `X-Real-IP`/`X-Forwarded-For`; use `MCP_METRICS_LISTEN` for a separate listener).
+- `GET /healthz` is the health check; `GET /metrics` serves Prometheus metrics (only for direct peers on loopback or private addresses, never through a trusted proxy or with forwarding headers; use `MCP_METRICS_LISTEN` for a separate listener).
 - Logs are JSON lines on stderr. Tokens, HAR content and signed URLs are never logged.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `MOCKLET_API_URL` | `https://mocklet.io` | Mocklet API the tools call |
+| `MOCKLET_API_HOST` | — | `Host` header sent with every API request (also in stdio mode). Set it when `MOCKLET_API_URL` is an internal address, e.g. `http://mocklet:8080` of a self-hosted all-in-one that serves the API only for its public domain |
 | `MCP_LISTEN` | `:8087` | Listen address (`--listen` overrides) |
 | `MCP_PUBLIC_URL` | `http://localhost:8087/mcp` | Public URL of the MCP endpoint; the OAuth resource identifier |
 | `MCP_PUBLIC` | `false` | When `false`, responses carry `X-Robots-Tag: noindex` and `robots.txt` disallows everything |
