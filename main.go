@@ -48,6 +48,7 @@ func main() {
 		version,
 		server.WithToolCapabilities(true),
 		server.WithPromptCapabilities(true),
+		server.WithInstructions(serverInstructions),
 	)
 
 	registerTools()
@@ -58,3 +59,10 @@ func main() {
 		log.Fatalf("Server error: %v", err)
 	}
 }
+
+// serverInstructions is sent to clients on initialize; it tells the assistant
+// what the tools are for and where the documentation lives.
+const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into live API mocks. " +
+	"Use these tools to create mocks and templates from HAR, spawn mocks from templates, extend their " +
+	"lifetime and inspect the requests they received. Documentation: https://docs.mocklet.io/integrations/mcp; " +
+	"tool reference: https://docs.mocklet.io/reference/mcp; troubleshooting: https://docs.mocklet.io/help/troubleshooting."
