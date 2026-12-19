@@ -134,6 +134,7 @@ release_binaries:
   image: alpine:3.22
   needs: [build]
   cache: []
+  interruptible: false
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
   variables:
@@ -165,7 +166,8 @@ release_binaries:
         file="${pair%%:*}"; label="${pair#*:}"
         url="$api/packages/generic/mocklet-mcp/${VERSION#v}/$file"
         curl -fsS -H "$auth" --upload-file "$file" "$url" >/dev/null
-        for id in $(curl -fsS -H "$auth" "$api/releases/$VERSION/assets/links" | jq -r --arg n "$label" '.[] | select(.name == $n) | .id'); do
+        links="$(curl -fsS -H "$auth" "$api/releases/$VERSION/assets/links")"
+        for id in $(printf '%s' "$links" | jq -r --arg n "$label" --arg p "/binaries/$file" '.[] | select(.name == $n or .direct_asset_path == $p) | .id'); do
           curl -fsS -X DELETE -H "$auth" "$api/releases/$VERSION/assets/links/$id" >/dev/null
         done
         jq -n --arg n "$label" --arg u "$url" --arg p "/binaries/$file" \
@@ -173,7 +175,7 @@ release_binaries:
           curl -fsS -X POST -H "$auth" -H 'Content-Type: application/json' --data @- "$api/releases/$VERSION/assets/links" >/dev/null
         echo "attached $file"
       done
-    - curl -fsS -H "$auth" "$api/releases/$VERSION" | jq -r '.description' > notes.md
+    - curl -fsS -H "$auth" "$api/releases/$VERSION" | jq -r '.description // ("Release " + .tag_name)' > notes.md
     - git push "https://x-access-token:${GITHUB_TOKEN}@github.com/mocklet/mcp.git" "${CI_COMMIT_SHA}:refs/tags/$VERSION"
     - export GH_TOKEN="$GITHUB_TOKEN"
     - |

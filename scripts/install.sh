@@ -71,24 +71,26 @@ detect_platform() {
 }
 
 fetch_latest_asset_url() {
-  local platform="$1" release_json
-  release_json="$(curl -fsSL "$PROJECT_API/releases/permalink/latest")"
+  # The newest release that already has the binary: a release is created a
+  # few minutes before the tag pipeline attaches its binaries.
+  local platform="$1" releases_json
+  releases_json="$(curl -fsSL "$PROJECT_API/releases?per_page=5&order_by=released_at&sort=desc")"
 
   if command -v jq >/dev/null 2>&1; then
-    printf '%s' "$release_json" | jq -r --arg suffix "mocklet-mcp-${platform}" \
-      '.assets.links[] | select(.direct_asset_url | endswith($suffix)) | .direct_asset_url' | head -1
+    printf '%s' "$releases_json" | jq -r --arg suffix "mocklet-mcp-${platform}" \
+      '.[].assets.links[] | select(.direct_asset_url | endswith($suffix)) | .direct_asset_url' | head -1
   elif command -v python3 >/dev/null 2>&1; then
-    printf '%s' "$release_json" | python3 -c '
+    printf '%s' "$releases_json" | python3 -c '
 import json, sys
-data = json.load(sys.stdin)
 suffix = "mocklet-mcp-" + sys.argv[1]
-for link in data["assets"]["links"]:
-    if link["direct_asset_url"].endswith(suffix):
-        print(link["direct_asset_url"])
+for release in json.load(sys.stdin):
+    urls = [l["direct_asset_url"] for l in release["assets"]["links"] if l["direct_asset_url"].endswith(suffix)]
+    if urls:
+        print(urls[0])
         break
 ' "$platform"
   else
-    printf '%s' "$release_json" | grep -oE '"direct_asset_url":"[^"]*mocklet-mcp-'"${platform}"'"' \
+    printf '%s' "$releases_json" | grep -oE '"direct_asset_url":"[^"]*mocklet-mcp-'"${platform}"'"' \
       | head -1 | sed -E 's/^"direct_asset_url":"//; s/"$//'
   fi
 }
