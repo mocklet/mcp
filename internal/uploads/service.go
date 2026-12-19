@@ -207,8 +207,17 @@ func (s *Service) HandlePut(w http.ResponseWriter, r *http.Request) {
 	// A used (or claimed) upload leaves a marker until the sweeper removes
 	// it, after the link expired: a link cannot be replayed after its upload
 	// was imported.
-	for _, marker := range []string{usedKey(id), claimKey(id)} {
-		_, err := s.markers().Get(r.Context(), marker)
+	type markerCheck struct {
+		m   Markers
+		key string
+	}
+	checks := []markerCheck{{s.markers(), usedKey(id)}, {s.markers(), claimKey(id)}}
+	if s.Markers != nil {
+		// Fallback used marker written when Redis failed during Consume.
+		checks = append(checks, markerCheck{StoreMarkers{Store: s.Store}, usedKey(id)})
+	}
+	for _, c := range checks {
+		_, err := c.m.Get(r.Context(), c.key)
 		if err == nil {
 			s.observe("upload_url", "reused", 0)
 			writeError(w, http.StatusConflict, "already_used", "This upload link was already used. Create a new one.")
@@ -283,6 +292,14 @@ func (s *Service) Claim(ctx context.Context, uploadID, principalKey string) ([]b
 		if old, gerr := m.Get(ctx, claimKey(id)); gerr == nil && s.claimStale(old) {
 			if derr := m.DeleteIf(ctx, claimKey(id), old); derr == nil {
 				err = m.Create(ctx, claimKey(id), []byte(token), s.claimTTL())
+				// Delete-then-create is not atomic on object stores: another
+				// caller may have replaced the stale claim too. Win only if
+				// the claim reads back as ours.
+				if err == nil {
+					if got, gerr := m.Get(ctx, claimKey(id)); gerr != nil || string(got) != token {
+						err = ErrExists
+					}
+				}
 			}
 		}
 	}
@@ -347,7 +364,19 @@ func (s *Service) Consume(ctx context.Context, uploadID, token string) {
 		s.Logger.Warn("upload delete failed", "error", err)
 	}
 	if markerErr != nil && !errors.Is(markerErr, ErrExists) {
+		// Fail closed: keep the claim, and make it outlive the upload link
+		// (a Redis claim would otherwise expire after ClaimTTL). Also try a
+		// used marker in the store, which PUT checks as well.
 		s.Logger.Error("upload used marker failed; keeping the claim", "error", markerErr)
+		if err := m.Extend(ctx, claimKey(id), []byte(token), max(s.usedTTL(), s.ttl())); err != nil {
+			s.Logger.Warn("upload claim extend failed", "error", err)
+		}
+		if s.Markers != nil {
+			fallback := StoreMarkers{Store: s.Store}
+			if err := fallback.Create(ctx, usedKey(id), []byte("used"), 0); err != nil && !errors.Is(err, ErrExists) {
+				s.Logger.Warn("upload fallback used marker failed", "error", err)
+			}
+		}
 		return
 	}
 	if err := m.DeleteIf(ctx, claimKey(id), []byte(token)); err != nil {

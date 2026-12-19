@@ -355,3 +355,84 @@ func TestFileStoreSweepStaysInItsDirectories(t *testing.T) {
 		t.Fatalf("sweep removed a foreign file: %v", err)
 	}
 }
+
+// failingRedisMarkers refuses to write the used marker in Redis.
+type failingRedisMarkers struct{ RedisMarkers }
+
+func (m failingRedisMarkers) Create(ctx context.Context, key string, value []byte, ttl time.Duration) error {
+	if strings.HasSuffix(key, ".used") {
+		return errors.New("redis down")
+	}
+	return m.RedisMarkers.Create(ctx, key, value, ttl)
+}
+
+func TestConsumeFailsClosedWithRedis(t *testing.T) {
+	mr := miniredis.RunT(t)
+	rdb := redis.NewClient(&redis.Options{Addr: mr.Addr()})
+	t.Cleanup(func() { _ = rdb.Close() })
+	s, _ := newService(t, NewMemoryStore())
+	s.Markers = failingRedisMarkers{RedisMarkers{RDB: rdb, Prefix: "t:"}}
+	s.ClaimTTL = time.Minute
+	s.UsedTTL = 24 * time.Hour
+	ctx := context.Background()
+	up := s.NewUpload("user:1")
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+		t.Fatalf("put: %d", code)
+	}
+	id := strings.TrimPrefix(up.UploadID, "upl_")
+	_, claim, err := s.Claim(ctx, up.UploadID, "user:1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.Consume(ctx, up.UploadID, claim)
+	if ttl := mr.TTL("t:" + claimKey(id)); ttl < time.Hour {
+		t.Fatalf("claim TTL not extended: %s", ttl)
+	}
+	// Even once the claim is gone, the store fallback marker blocks a replay.
+	mr.Del("t:" + claimKey(id))
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusConflict {
+		t.Fatalf("replayed put: %d", code)
+	}
+}
+
+func TestStoreTakeoverRequiresOwnClaim(t *testing.T) {
+	store := NewMemoryStore()
+	m := StoreMarkers{Store: store}
+	// Simulate a racing caller: after our create, the claim holds their token.
+	racing := &racingMarkers{StoreMarkers: m}
+	s, _ := newService(t, store)
+	s.Markers = racing
+	now := time.Now()
+	s.now = func() time.Time { return now }
+	s.ClaimTTL = time.Minute
+	ctx := context.Background()
+	up := s.NewUpload("user:1")
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+		t.Fatalf("put: %d", code)
+	}
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); err != nil {
+		t.Fatal(err)
+	}
+	now = now.Add(2 * time.Minute)
+	racing.steal = true
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUploadInUse) {
+		t.Fatalf("takeover that lost the race: %v", err)
+	}
+}
+
+// racingMarkers replaces a freshly created claim with another caller's.
+type racingMarkers struct {
+	StoreMarkers
+	steal bool
+}
+
+func (m *racingMarkers) Create(ctx context.Context, key string, value []byte, ttl time.Duration) error {
+	if err := m.StoreMarkers.Create(ctx, key, value, ttl); err != nil {
+		return err
+	}
+	if m.steal && strings.HasSuffix(key, ".claim") {
+		_ = m.Store.Delete(ctx, key)
+		return m.StoreMarkers.Create(ctx, key, []byte("1.other"), ttl)
+	}
+	return nil
+}

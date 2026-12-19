@@ -1,11 +1,13 @@
 package remote
 
 import (
+	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -281,5 +283,44 @@ func TestOAuthConcurrentRequestsShareFetches(t *testing.T) {
 	}
 	if n := f.as.exchanges.Load(); n != 1 {
 		t.Errorf("token exchanged %d times, want 1", n)
+	}
+}
+
+func TestUpstreamGateOnlyForUpstreamVerifications(t *testing.T) {
+	f := newFixture(t, nil)
+	v := f.srvAuth(t)
+	closed := func() *upstreamGate {
+		return &upstreamGate{check: func() (bool, time.Duration) { return false, time.Second }}
+	}
+
+	// Local JWT rejections never reach the gate.
+	for name, tok := range map[string]string{
+		"expired":   f.as.token(t, tokenOpts{exp: -time.Hour, grant: "31"}),
+		"wrong aud": f.as.token(t, tokenOpts{aud: "https://other.example/mcp", grant: "32"}),
+		"no typ":    f.as.token(t, tokenOpts{typ: "-", grant: "33"}),
+	} {
+		g := closed()
+		_, err := v.Verify(withUpstreamGate(context.Background(), g), tok, "")
+		var authErr *AuthError
+		if g.used || !errors.As(err, &authErr) {
+			t.Errorf("%s: used=%v err=%v", name, g.used, err)
+		}
+	}
+
+	// A locally valid token needs the exchange: refused while the bucket is empty.
+	good := f.as.token(t, tokenOpts{grant: "34"})
+	g := closed()
+	_, err := v.Verify(withUpstreamGate(context.Background(), g), good, "")
+	var limited *RateLimitedError
+	if !g.used || !errors.As(err, &limited) {
+		t.Fatalf("exchange: used=%v err=%v", g.used, err)
+	}
+	// Once exchanged, the cached token does not touch the gate.
+	if _, err := v.Verify(context.Background(), good, ""); err != nil {
+		t.Fatal(err)
+	}
+	g = closed()
+	if _, err := v.Verify(withUpstreamGate(context.Background(), g), good, ""); err != nil || g.used {
+		t.Fatalf("cached: used=%v err=%v", g.used, err)
 	}
 }

@@ -48,20 +48,42 @@ type Authenticator struct {
 	OAuth TokenVerifier
 }
 
-// cacheChecker is implemented by verifiers with a positive cache.
-type cacheChecker interface {
-	Cached(token string) bool
+// upstreamGate guards verifications that cost an upstream call (service
+// token check, OAuth token exchange). The server puts one in the request
+// context; verifiers pass it right before calling upstream, after every
+// cheap local check.
+type upstreamGate struct {
+	check func() (bool, time.Duration)
+	used  bool
 }
 
-// Cached reports a token that verified recently and is still cached: it
-// costs no upstream call.
-func (a *Authenticator) Cached(token string) bool {
-	v := a.OAuth
-	if _, ok := principal.ServiceTokenID(token); ok {
-		v = a.ServiceTokens
+type upstreamGateKey struct{}
+
+func withUpstreamGate(ctx context.Context, g *upstreamGate) context.Context {
+	return context.WithValue(ctx, upstreamGateKey{}, g)
+}
+
+// RateLimitedError refuses an upstream verification while the caller's IP
+// has no failed verifications left.
+type RateLimitedError struct{ Wait time.Duration }
+
+func (e *RateLimitedError) Error() string { return "too many failed verifications" }
+
+// passUpstreamGate records that the request needs an upstream call and
+// refuses it when the caller's failure bucket is empty.
+func passUpstreamGate(ctx context.Context) error {
+	g, _ := ctx.Value(upstreamGateKey{}).(*upstreamGate)
+	if g == nil {
+		return nil
 	}
-	c, ok := v.(cacheChecker)
-	return ok && c.Cached(token)
+	g.used = true
+	if g.check == nil {
+		return nil
+	}
+	if ok, wait := g.check(); !ok {
+		return &RateLimitedError{Wait: wait}
+	}
+	return nil
 }
 
 // Authenticate verifies token.
@@ -98,15 +120,6 @@ func NewServiceTokenVerifier(apiURL string, httpClient *http.Client) *ServiceTok
 	return &ServiceTokenVerifier{APIURL: apiURL, HTTP: httpClient, TTL: 60 * time.Second, cache: map[[32]byte]time.Time{}}
 }
 
-// Cached implements cacheChecker.
-func (v *ServiceTokenVerifier) Cached(token string) bool {
-	sum := sha256.Sum256([]byte(token))
-	v.mu.Lock()
-	exp, hit := v.cache[sum]
-	v.mu.Unlock()
-	return hit && time.Now().Before(exp)
-}
-
 // Verify implements TokenVerifier.
 func (v *ServiceTokenVerifier) Verify(ctx context.Context, token, clientIP string) (*principal.Principal, error) {
 	id, ok := principal.ServiceTokenID(token)
@@ -121,6 +134,9 @@ func (v *ServiceTokenVerifier) Verify(ctx context.Context, token, clientIP strin
 	v.mu.Unlock()
 	if hit && now.Before(exp) {
 		return p, nil
+	}
+	if err := passUpstreamGate(ctx); err != nil {
+		return nil, err
 	}
 
 	// GET /api/v1/workspaces works for every principal and is cheap. The
