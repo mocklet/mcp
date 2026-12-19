@@ -196,7 +196,7 @@ func registerTools() {
 // nor treats a redacted HAR as free of personal data.
 const secretsRedactedNote = "secrets_redacted: false means the HAR was stored as recorded and may contain cookies, tokens and personal data. " +
 	"HARs uploaded through the web app or the browser extension are redacted only when Settings → Privacy → Redact secrets before upload is on; " +
-	"uploads through this MCP server and the CLI are always redacted, and the API redacts unless the caller passes redact_secrets=false. " +
+	"uploads through this MCP server are always redacted; the API and the CLI redact unless told not to (redact_secrets=false, or mocklet import). " +
 	"Redaction matches field names, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain even when it is true."
 
 // harSourceOptions declares where HAR-consuming tools read the HAR from.
