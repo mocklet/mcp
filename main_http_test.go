@@ -73,7 +73,7 @@ func TestHTTPModeEndToEnd(t *testing.T) {
 			Tools []json.RawMessage `json:"tools"`
 		} `json:"result"`
 	}
-	if err := json.Unmarshal([]byte(list), &resp); err != nil || len(resp.Result.Tools) != 18 {
+	if err := json.Unmarshal([]byte(list), &resp); err != nil || len(resp.Result.Tools) != 19 {
 		t.Fatalf("tools/list: %v %s", err, list)
 	}
 	out := post(fakeapi.Token, `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"mocklet_get_mock","arguments":{"mock_id":"m_fake"}}}`)

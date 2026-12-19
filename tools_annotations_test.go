@@ -48,7 +48,7 @@ func listedTools(t *testing.T) []mcp.Tool {
 
 func TestToolAnnotations(t *testing.T) {
 	tools := listedTools(t)
-	if len(tools) != 17 {
+	if len(tools) != 18 {
 		t.Fatalf("got %d tools", len(tools))
 	}
 	for _, tool := range tools {
@@ -245,5 +245,40 @@ func TestRequestErrorHidesURL(t *testing.T) {
 	text, isErr := callToolResult(t, getMockHandler, map[string]any{"mock_id": "m1"})
 	if !isErr || strings.Contains(text, "127.0.0.1:1/api") || !strings.Contains(text, "Could not reach the Mocklet API") {
 		t.Fatalf("got %q", text)
+	}
+}
+
+func TestDeleteTemplateIsDestructiveWrite(t *testing.T) {
+	remoteMode = true
+	t.Cleanup(func() { remoteMode = false; newMCPServer() })
+	tool := newMCPServer().GetTool("mocklet_delete_template")
+	if tool == nil {
+		t.Fatal("mocklet_delete_template is not registered")
+	}
+	a := tool.Tool.Annotations
+	if *a.ReadOnlyHint || !*a.DestructiveHint || !*a.IdempotentHint || a.Title != "Delete template" {
+		t.Fatalf("annotations = %+v", a)
+	}
+	b, _ := json.Marshal(tool.Tool.Meta)
+	if !strings.Contains(string(b), "mocklet:write") {
+		t.Fatalf("no write scope: %s", b)
+	}
+	if strings.Join(tool.Tool.InputSchema.Required, ",") != "template_public_id" {
+		t.Fatalf("required = %v", tool.Tool.InputSchema.Required)
+	}
+}
+
+func TestSecretsRedactedIsDescribed(t *testing.T) {
+	newMCPServer()
+	for _, name := range []string{"mocklet_list_templates", "mocklet_download_template_har", "mocklet_list_mocks", "mocklet_get_mock"} {
+		desc := mcpServer.GetTool(name).Tool.Description
+		for _, want := range []string{"secrets_redacted: false", "Redact secrets before upload", "free-text values"} {
+			if !strings.Contains(desc, want) {
+				t.Errorf("%s: description lacks %q", name, want)
+			}
+		}
+	}
+	if !strings.Contains(serverInstructions, "secrets_redacted") {
+		t.Error("server instructions do not mention secrets_redacted")
 	}
 }
