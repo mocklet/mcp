@@ -17,6 +17,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/redis/go-redis/v9"
 	"mocklet-mcp/internal/principal"
 )
@@ -637,5 +638,66 @@ func TestAnonymousDiscovery(t *testing.T) {
 	}
 	if f.apiCalls.Load() != 1 { // only the bad-token verification
 		t.Fatalf("API calls = %d", f.apiCalls.Load())
+	}
+}
+
+// A cancel notification must not reach mcp-go: in stateless mode the
+// in-flight key is the JSON-RPC id alone, shared by all callers.
+func TestCancelNotificationsAreDropped(t *testing.T) {
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		req, _ := http.NewRequestWithContext(ctx, http.MethodPost, f.srv.URL+"/mcp", strings.NewReader(callBody("slow")))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json, text/event-stream")
+		req.Header.Set("Authorization", "Bearer "+goodToken)
+		if resp, err := http.DefaultClient.Do(req); err == nil {
+			_, _ = io.ReadAll(resp.Body)
+			_ = resp.Body.Close()
+		}
+	}()
+	time.Sleep(200 * time.Millisecond)
+
+	cancel := `{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}`
+	if resp := f.post(t, "", cancel, nil); resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("anonymous cancel: %d", resp.StatusCode)
+	}
+	if resp := f.post(t, goodToken, cancel, nil); resp.StatusCode != http.StatusAccepted {
+		t.Fatalf("authenticated cancel: %d", resp.StatusCode)
+	}
+	select {
+	case <-done:
+		t.Fatal("the slow call was cancelled by a notification")
+	case <-time.After(500 * time.Millisecond):
+	}
+	stop()
+	<-done
+}
+
+func TestAnonymousDiscoveryFailsClosed(t *testing.T) {
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	for name, body := range map[string]string{
+		"capitalised key":    `{"jsonrpc":"2.0","id":1,"Method":"tools/call","method":"tools/list","params":{"name":"whoami"}}`,
+		"response":           `{"jsonrpc":"2.0","id":1,"result":{}}`,
+		"other notification": `{"jsonrpc":"2.0","method":"notifications/roots/list_changed"}`,
+		"over 64 KiB":        `{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"x":"` + strings.Repeat("a", 70<<10) + `"}}}`,
+	} {
+		if resp := f.post(t, "", body, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("%s: %d", name, resp.StatusCode)
+		}
+	}
+	// Anonymous initialize does not add client-name labels.
+	body := strings.Replace(initBody, "test-client", "made-up-client", 1)
+	if resp := f.post(t, "", body, nil); resp.StatusCode != http.StatusOK {
+		t.Fatalf("initialize: %d", resp.StatusCode)
+	}
+	if got := testutil.ToFloat64(f.metrics.Clients.WithLabelValues("made-up-client")); got != 0 {
+		t.Fatalf("client label counted: %v", got)
+	}
+	if got := testutil.ToFloat64(f.metrics.AnonymousRequests); got != 1 {
+		t.Fatalf("anonymous requests = %v", got)
 	}
 }
