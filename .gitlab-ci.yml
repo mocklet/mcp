@@ -255,8 +255,8 @@ mcp_registry:
 # NOMAD_* and APP_NODE_ID variables are protected and scoped to production).
 # Prerequisites: the gateway route for mcp.<domain>, the firewall rule for
 # port 8087 on the app node and the Vault secrets in deploy/mocklet-mcp.nomad.hcl.
-# Verifies the release image signature against cosign.pub and records the
-# verified digest. Runs in a separate job because the Nomad image has no CA
+# Verifies the release image signature against cosign.pub and writes the
+# verified digest to a file artifact. Runs in a separate job because the Nomad image has no CA
 # bundle, so cosign there cannot reach the Sigstore TUF/Rekor endpoints.
 verify_mcp_image:
   stage: deploy
@@ -278,11 +278,13 @@ verify_mcp_image:
       digest="$(grep -o '"docker-manifest-digest":"sha256:[0-9a-f]\{64\}"' verify.json | head -n 1 | cut -d'"' -f4)"
       printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "cannot read the verified digest of $image" >&2; exit 1; }
       echo "Verified ${image} -> ${digest}"
-      echo "MCP_IMAGE_DIGEST=${digest}" > verified-image.env
+      printf '%s\n' "$digest" > verified-image.digest
+  # A file, not a dotenv report: pipeline or manual-job variables could
+  # override a dotenv variable and skip the verification.
   artifacts:
-    expire_in: 1 day
-    reports:
-      dotenv: verified-image.env
+    expire_in: 1 week
+    paths:
+      - verified-image.digest
 
 deploy_mcp_production:
   stage: deploy
@@ -312,10 +314,11 @@ deploy_mcp_production:
     # project registry is public, so Nomad needs no registry credentials.
     - |
       set -eu
-      printf %s "${MCP_IMAGE_DIGEST:-}" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "missing verified digest from verify_mcp_image" >&2; exit 1; }
-      echo "Deploying ${CI_REGISTRY_IMAGE}@${MCP_IMAGE_DIGEST}"
+      digest="$(cat verified-image.digest 2>/dev/null || true)"
+      printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "missing verified digest from verify_mcp_image" >&2; exit 1; }
+      echo "Deploying ${CI_REGISTRY_IMAGE}@${digest}"
       nomad job run -namespace=production \
-        -var "image=${CI_REGISTRY_IMAGE}@${MCP_IMAGE_DIGEST}" \
+        -var "image=${CI_REGISTRY_IMAGE}@${digest}" \
         -var "app_node_id=${APP_NODE_ID:?Configure APP_NODE_ID for this environment}" \
         deploy/mocklet-mcp.nomad.hcl
 
