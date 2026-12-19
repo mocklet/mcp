@@ -26,12 +26,24 @@ if [ -n "${AUTH_URL:-}" ]; then
     fail "authorization_servers does not list $AUTH_URL"
 fi
 
-echo "Request without a token"
+echo "Tool call without a token"
 code="$(curl -sS -o /dev/null -D "$tmp/h401" -w '%{http_code}' -X POST "$MCP_URL" \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')"
-[ "$code" = 401 ] || fail "request without a token answered $code, want 401"
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"mocklet_whoami","arguments":{}}}')"
+[ "$code" = 401 ] || fail "tool call without a token answered $code, want 401"
 grep -i '^www-authenticate:.*resource_metadata=' "$tmp/h401" >/dev/null || fail "401 without resource_metadata"
+
+# With MCP_ANONYMOUS_DISCOVERY the tool list is public; without it, 401.
+echo "Tool list without a token"
+code="$(curl -sS -o "$tmp/anon.json" -w '%{http_code}' -X POST "$MCP_URL" \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')"
+case "$code" in
+  200) jq -e '.result.tools | length > 0 and all(._meta.securitySchemes[0].type == "oauth2")' "$tmp/anon.json" >/dev/null ||
+    fail "anonymous tools/list has no tools or tools without securitySchemes" ;;
+  401) ;;
+  *) fail "tools/list without a token answered $code, want 200 or 401" ;;
+esac
 
 meta='"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"mocklet-smoke","version":"1"},"io.modelcontextprotocol/clientCapabilities":{}}'
 call() {
