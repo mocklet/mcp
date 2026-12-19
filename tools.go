@@ -83,11 +83,12 @@ func registerTools() {
 			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600)")),
 			workspaceOption(),
 			sequenceModeOption(),
+			matchingRulesOption(""),
 		}, harSourceOptions()...)...,
 	), createMockHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_mocks", "List mocks", readOnly, true,
-		mcp.WithDescription("List active mocks, newest first."),
+		mcp.WithDescription("List active mocks, newest first. "+secretsRedactedNote),
 		limitOption(),
 		mcp.WithString("cursor", mcp.Description("next_cursor from a previous call, to get the next page")),
 		workspaceOption(),
@@ -95,7 +96,7 @@ func registerTools() {
 	), listMocksHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_mock", "Get mock", readOnly, true,
-		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters."),
+		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters. "+secretsRedactedNote),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockHandler)
@@ -131,11 +132,12 @@ func registerTools() {
 			mcp.WithString("description", mcp.Description("Template description")),
 			mcp.WithInteger("default_ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Default lifetime in seconds of mocks spawned from the template")),
 			workspaceOption(),
+			matchingRulesOption("The rules are stored with the template and apply to every mock spawned from it."),
 		}, harSourceOptions()...)...,
 	), createTemplateHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_templates", "List templates", readOnly, true,
-		mcp.WithDescription("List templates you can spawn mocks from."),
+		mcp.WithDescription("List templates you can spawn mocks from. Each template's current_revision.secrets_redacted tells how its HAR was stored. "+secretsRedactedNote),
 		limitOption(),
 		workspaceOption(),
 		mcp.WithRawOutputSchema(itemsOutputSchema),
@@ -151,6 +153,7 @@ func registerTools() {
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Replace the recorded behavior of a template with a new HAR file, as a new revision. Existing mocks keep the revision they were created from."),
 			mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+			matchingRulesOption("Rules are not carried over: omit them and the new revision has no rules, even if the previous one had."),
 		}, harSourceOptions()...)...,
 	), uploadTemplateRevisionHandler)
 
@@ -167,6 +170,12 @@ func registerTools() {
 		mcp.WithString("description", mcp.Description("New description")),
 	), updateTemplateHandler)
 
+	mcpServer.AddTool(tool("mocklet_delete_template", "Delete template", mutating, true,
+		mcp.WithDescription("Delete a template with all its revisions. It disappears from template lists and no new mocks can be spawned from it; this cannot be undone. "+
+			"Deleting a workspace template requires the owner or editor role."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+	), deleteTemplateHandler)
+
 	if harUploads != nil {
 		mcpServer.AddTool(tool("mocklet_create_upload_url", "Create HAR upload link", mutating, false,
 			mcp.WithDescription(fmt.Sprintf("Create a single-use link for uploading a HAR file (at most %d bytes) with an HTTP PUT, for example with curl. "+
@@ -176,10 +185,19 @@ func registerTools() {
 	}
 
 	mcpServer.AddTool(tool("mocklet_download_template_har", "Download template HAR", readOnly, true,
-		mcp.WithDescription("Download the HAR document of a template's current revision."),
+		mcp.WithDescription("Download the HAR document of a template's current revision. "+
+			"mocklet_list_templates shows whether it was redacted (current_revision.secrets_redacted). "+secretsRedactedNote),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 	), downloadTemplateHarHandler)
 }
+
+// secretsRedactedNote explains the secrets_redacted flag of mocks and
+// template revisions to the model, so it neither misses unredacted secrets
+// nor treats a redacted HAR as free of personal data.
+const secretsRedactedNote = "secrets_redacted: false means the HAR was stored as recorded and may contain cookies, tokens and personal data. " +
+	"HARs uploaded through the web app or the browser extension are redacted only when Settings → Privacy → Redact secrets before upload is on; " +
+	"uploads through this MCP server and the CLI are always redacted, and the API redacts unless the caller passes redact_secrets=false. " +
+	"Redaction matches field names, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain even when it is true."
 
 // harSourceOptions declares where HAR-consuming tools read the HAR from.
 func harSourceOptions() []mcp.ToolOption {
@@ -264,7 +282,7 @@ func validateHarHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.
 		return errResult, nil
 	}
 
-	contentType, body, err := har.multipart(nil)
+	contentType, body, err := har.multipart(nil, nil)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}

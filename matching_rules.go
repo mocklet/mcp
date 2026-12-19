@@ -1,0 +1,112 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+
+	"github.com/mark3labs/mcp-go/mcp"
+)
+
+// matchingParameterKinds are the request parts a matching rule can ignore,
+// from MatchingParameters in the OpenAPI contract.
+var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "multipart_parameters"}
+
+// matchingRulesOption declares the optional matching_rules argument of the
+// tools that send a HAR to be stored.
+func matchingRulesOption(extra string) mcp.ToolOption {
+	names := map[string]any{"type": "array", "items": map[string]any{"type": "string"}}
+	params := map[string]any{"type": "object", "additionalProperties": false, "properties": map[string]any{}}
+	for _, kind := range matchingParameterKinds {
+		params["properties"].(map[string]any)[kind] = names
+	}
+	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
+		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
+		"the fields named here are left out when matching. " +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "multipart_parameters": [...]}}}. ` +
+		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a JSON or form body. " +
+		`Example: {"ignore": {"0": {"query_parameters": ["_ts"]}, "3": {"body_parameters": ["nonce"]}}}. ` +
+		"See https://docs.mocklet.io/concepts/matching."
+	if extra != "" {
+		desc += " " + extra
+	}
+	return mcp.WithObject("matching_rules",
+		mcp.Description(desc),
+		mcp.Properties(map[string]any{
+			"ignore": map[string]any{
+				"type":                 "object",
+				"description":          "HAR entry index (as a string, \"0\" for the first entry) to the request fields ignored for that entry",
+				"propertyNames":        map[string]any{"pattern": "^[0-9]+$"},
+				"additionalProperties": params,
+			},
+		}),
+		mcp.AdditionalProperties(false),
+	)
+}
+
+// matchingRulesArg reads and checks the optional matching_rules argument and
+// returns it as JSON for the API, or nil when it is absent. A JSON string
+// holding the object is accepted too, for clients that send objects as text.
+func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallToolResult) {
+	raw, ok := request.GetArguments()["matching_rules"]
+	if !ok || raw == nil {
+		return nil, nil
+	}
+	if text, isString := raw.(string); isString {
+		if strings.TrimSpace(text) == "" {
+			return nil, nil
+		}
+		var decoded any
+		if err := json.Unmarshal([]byte(text), &decoded); err != nil {
+			return nil, matchingRulesError("it is not valid JSON")
+		}
+		raw = decoded
+	}
+	rules, ok := raw.(map[string]any)
+	if !ok {
+		return nil, matchingRulesError("it must be an object")
+	}
+	for key := range rules {
+		if key != "ignore" {
+			return nil, matchingRulesError(fmt.Sprintf("unknown field %q; only \"ignore\" is supported", key))
+		}
+	}
+	ignore, ok := rules["ignore"].(map[string]any)
+	if !ok {
+		return nil, matchingRulesError("\"ignore\" must be an object keyed by HAR entry index")
+	}
+	for index, value := range ignore {
+		if n, err := strconv.Atoi(index); err != nil || n < 0 || strconv.Itoa(n) != index {
+			return nil, matchingRulesError(fmt.Sprintf("key %q in \"ignore\" is not a HAR entry index (0, 1, 2, ...)", index))
+		}
+		params, ok := value.(map[string]any)
+		if !ok {
+			return nil, matchingRulesError(fmt.Sprintf("ignore[%q] must be an object", index))
+		}
+		for kind, names := range params {
+			if !slices.Contains(matchingParameterKinds, kind) {
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s", index, kind, strings.Join(matchingParameterKinds, ", ")))
+			}
+			list, ok := names.([]any)
+			if !ok {
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q].%s must be an array of names", index, kind))
+			}
+			for _, name := range list {
+				if s, ok := name.(string); !ok || strings.TrimSpace(s) == "" {
+					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].%s must contain only non-empty strings", index, kind))
+				}
+			}
+		}
+	}
+	b, err := json.Marshal(rules)
+	if err != nil {
+		return nil, matchingRulesError(err.Error())
+	}
+	return b, nil
+}
+
+func matchingRulesError(reason string) *mcp.CallToolResult {
+	return mcp.NewToolResultError("matching_rules is invalid: " + reason + `. Expected {"ignore": {"0": {"query_parameters": ["timestamp"]}}}.`)
+}

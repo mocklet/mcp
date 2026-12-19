@@ -1,8 +1,13 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"mime"
+	"net/http"
 	"strconv"
 	"strings"
 
@@ -15,6 +20,10 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 	description := request.GetString("description", "")
 	if strings.TrimSpace(name) == "" {
 		return mcp.NewToolResultError("name must be a non-empty string"), nil
+	}
+	rules, errResult := matchingRulesArg(request)
+	if errResult != nil {
+		return errResult, nil
 	}
 	har, errResult := harSourceArg(ctx, request)
 	if errResult != nil {
@@ -37,7 +46,7 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 		fields["default_ttl_seconds"] = strconv.Itoa(int(ttlVal))
 	}
 
-	contentType, body, err := har.multipart(fields)
+	contentType, body, err := har.multipart(fields, rules)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
@@ -92,39 +101,38 @@ func getTemplateOpenApiHandler(ctx context.Context, request mcp.CallToolRequest)
 		Format: &format,
 	}
 
-	resp, err := apiClient.GetTemplateOpenAPIWithResponse(ctx, templateID, params)
+	// The generated WithResponse parser decodes a YAML body into a string and
+	// fails on every real document, so the raw response is read here.
+	resp, err := apiClient.GetTemplateOpenAPI(ctx, templateID, params)
 	if err != nil {
 		return requestError(err), nil
 	}
-
-	if resp.StatusCode() != 200 {
-		return formatError(resp.StatusCode(), resp.Body), nil
+	body, err := readBody(resp)
+	if err != nil {
+		return requestError(err), nil
 	}
-
-	contentType := resp.ContentType()
-	if contentType == "" {
-		contentType = "text/yaml"
+	if resp.StatusCode != http.StatusOK {
+		return formatError(resp.StatusCode, body), nil
 	}
 
 	formatLabel := format
-	switch contentType {
-	case "application/json":
+	mediaType, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+	switch {
+	case strings.Contains(mediaType, "json"):
 		formatLabel = "json"
-	case "application/yaml", "text/yaml":
+	case strings.Contains(mediaType, "yaml"):
 		formatLabel = "yaml"
 	}
 
 	msg := "OpenAPI Spec:\n"
-	if resp.Headers200 != nil {
-		if resp.Headers200.XSpecWarnings != nil && *resp.Headers200.XSpecWarnings != "" {
-			msg += fmt.Sprintf("Warnings: %s\n", *resp.Headers200.XSpecWarnings)
-		}
-		if resp.Headers200.XSpecCompleteness != nil && *resp.Headers200.XSpecCompleteness != "" {
-			msg += fmt.Sprintf("Completeness: %s\n", *resp.Headers200.XSpecCompleteness)
-		}
+	if warnings := resp.Header.Get("X-Spec-Warnings"); warnings != "" {
+		msg += fmt.Sprintf("Warnings: %s\n", warnings)
+	}
+	if completeness := resp.Header.Get("X-Spec-Completeness"); completeness != "" {
+		msg += fmt.Sprintf("Completeness: %s\n", completeness)
 	}
 
-	msg += fmt.Sprintf("```%s\n%s\n```", formatLabel, string(resp.Body))
+	msg += fmt.Sprintf("```%s\n%s\n```", formatLabel, strings.TrimRight(string(body), "\n"))
 	return mcp.NewToolResultText(msg), nil
 }
 
@@ -162,13 +170,17 @@ func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequ
 	if errResult != nil {
 		return errResult, nil
 	}
+	rules, errResult := matchingRulesArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
 	har, errResult := harSourceArg(ctx, request)
 	if errResult != nil {
 		return errResult, nil
 	}
 	defer har.release()
 
-	contentType, body, err := har.multipart(nil)
+	contentType, body, err := har.multipart(nil, rules)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
@@ -221,19 +233,54 @@ func downloadTemplateHarHandler(ctx context.Context, request mcp.CallToolRequest
 		return errResult, nil
 	}
 
-	resp, err := apiClient.DownloadTemplateHarWithResponse(ctx, templateID)
+	// The raw body is returned as stored: decoding it into the generated
+	// HarDocument type would drop log fields it does not declare (pages,
+	// browser, comment).
+	resp, err := apiClient.DownloadTemplateHar(ctx, templateID)
 	if err != nil {
 		return requestError(err), nil
 	}
-
-	if resp.StatusCode() != 200 {
-		return formatError(resp.StatusCode(), resp.Body), nil
+	body, err := readBody(resp)
+	if err != nil {
+		return requestError(err), nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		return formatError(resp.StatusCode, body), nil
 	}
 
-	if harUploads != nil && len(resp.Body) > inlineDownloadLimit {
-		return largeDownloadResult(ctx, templateID, resp.Body), nil
+	if harUploads != nil && len(body) > inlineDownloadLimit {
+		return largeDownloadResult(ctx, templateID, body), nil
 	}
-	return jsonResult("Template HAR", resp.JSON200), nil
+	var pretty bytes.Buffer
+	if err := json.Indent(&pretty, body, "", "  "); err != nil {
+		return requestError(fmt.Errorf("template HAR is not valid JSON: %w", err)), nil
+	}
+	return mcp.NewToolResultText(fmt.Sprintf("Template HAR:\n```json\n%s\n```", pretty.String())), nil
+}
+
+func deleteTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	templateID, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
+	}
+	resp, err := apiClient.DeleteTemplateWithResponse(ctx, templateID)
+	if err != nil {
+		return requestError(err), nil
+	}
+	switch resp.StatusCode() {
+	case http.StatusNoContent, http.StatusOK:
+		return mcp.NewToolResultText(fmt.Sprintf("Template %s deleted.", templateID)), nil
+	case http.StatusNotFound:
+		return mcp.NewToolResultError(fmt.Sprintf("Template %s was not found: it may already be deleted, or belong to a workspace you cannot access. "+
+			"mocklet_list_templates shows the templates you can see.", templateID)), nil
+	}
+	return formatError(resp.StatusCode(), resp.Body), nil
+}
+
+// readBody reads and closes an API response body.
+func readBody(resp *http.Response) ([]byte, error) {
+	defer resp.Body.Close() //nolint:errcheck
+	return io.ReadAll(resp.Body)
 }
 
 // templateListOutput is the structured result of mocklet_list_templates.

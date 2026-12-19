@@ -28,13 +28,17 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	if errResult != nil {
 		return errResult, nil
 	}
+	rules, errResult := matchingRulesArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
 	har, errResult := harSourceArg(ctx, request)
 	if errResult != nil {
 		return errResult, nil
 	}
 	defer har.release()
 
-	contentType, body, err := har.multipart(nil)
+	contentType, body, err := har.multipart(nil, rules)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}

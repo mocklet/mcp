@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/url"
 	"strings"
@@ -86,17 +88,27 @@ func errorHint(status int, code string) string {
 	return ""
 }
 
-// requestError describes a transport failure without leaking internal URLs.
 // hideTransportErrors replaces transport error details with a generic message.
 // The remote (HTTP) server sets it: its errors would reveal internal addresses.
 var hideTransportErrors bool
 
+// requestError describes a failed API call without leaking internal URLs.
+// Only transport failures (the API could not be reached, or the connection
+// broke) are reported as such; a response that arrived but could not be
+// decoded gets its own message, so it is not mistaken for an outage.
 func requestError(err error) *mcp.CallToolResult {
 	if errors.Is(err, context.DeadlineExceeded) {
 		return mcp.NewToolResultError("The Mocklet API did not answer in time. Try again; large HAR files take longer to process.")
 	}
 	if errors.Is(err, context.Canceled) {
 		return mcp.NewToolResultError("The request was cancelled.")
+	}
+	if !isTransportError(err) {
+		slog.Warn("mocklet api response could not be read", "error", err)
+		if hideTransportErrors {
+			return mcp.NewToolResultError(unreadableResponseMessage)
+		}
+		return mcp.NewToolResultError(fmt.Sprintf("%s Details: %v", unreadableResponseMessage, err))
 	}
 	var urlErr *url.Error
 	if errors.As(err, &urlErr) {
@@ -109,6 +121,19 @@ func requestError(err error) *mcp.CallToolResult {
 		return mcp.NewToolResultError("The Mocklet API is unreachable right now. Try again later.")
 	}
 	return mcp.NewToolResultError(fmt.Sprintf("Could not reach the Mocklet API: %v", err))
+}
+
+// unreadableResponseMessage is the tool error for an API response that
+// arrived but could not be decoded.
+const unreadableResponseMessage = "The Mocklet API returned a response the MCP server could not read. Try again later; if it persists, see https://docs.mocklet.io/help/troubleshooting."
+
+// isTransportError reports errors from sending the request or receiving the
+// response, as opposed to decoding a response that arrived.
+func isTransportError(err error) bool {
+	var urlErr *url.Error
+	var netErr net.Error
+	return errors.As(err, &urlErr) || errors.As(err, &netErr) ||
+		errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, io.EOF)
 }
 
 func deref(s *string) string {
