@@ -50,8 +50,39 @@ type Service struct {
 	// Observe records an upload attempt for metrics.
 	Observe func(source, result string, bytes int)
 	Logger  *slog.Logger
+	// Markers holds claim and used markers; nil means objects in Store.
+	Markers Markers
+	// ClaimTTL is how long a claim blocks other calls; an older claim (its
+	// call died) can be taken over. It must exceed the tool timeout.
+	ClaimTTL time.Duration
+	// UsedTTL is how long a used marker blocks replays (MCP_UPLOAD_TTL).
+	UsedTTL time.Duration
 
 	now func() time.Time
+}
+
+// DefaultClaimTTL covers the default tool timeout plus a margin.
+const DefaultClaimTTL = 3 * time.Minute
+
+func (s *Service) markers() Markers {
+	if s.Markers != nil {
+		return s.Markers
+	}
+	return StoreMarkers{Store: s.Store}
+}
+
+func (s *Service) claimTTL() time.Duration {
+	if s.ClaimTTL > 0 {
+		return s.ClaimTTL
+	}
+	return DefaultClaimTTL
+}
+
+func (s *Service) usedTTL() time.Duration {
+	if s.UsedTTL > 0 {
+		return s.UsedTTL
+	}
+	return 24 * time.Hour
 }
 
 // Upload is a signed upload link.
@@ -177,7 +208,7 @@ func (s *Service) HandlePut(w http.ResponseWriter, r *http.Request) {
 	// it, after the link expired: a link cannot be replayed after its upload
 	// was imported.
 	for _, marker := range []string{usedKey(id), claimKey(id)} {
-		_, _, err := s.Store.Get(r.Context(), marker)
+		_, err := s.markers().Get(r.Context(), marker)
 		if err == nil {
 			s.observe("upload_url", "reused", 0)
 			writeError(w, http.StatusConflict, "already_used", "This upload link was already used. Create a new one.")
@@ -234,58 +265,92 @@ func (s *Service) Take(ctx context.Context, uploadID, principalKey string) ([]by
 	return data, nil
 }
 
-// Claim reserves an upload for one tool call and returns its HAR. Exactly
-// one concurrent caller wins; the others get ErrUploadInUse. Call Consume
-// after the Mocklet API accepted the HAR, Release otherwise.
-func (s *Service) Claim(ctx context.Context, uploadID, principalKey string) ([]byte, error) {
+// Claim reserves an upload for one tool call and returns its HAR and the
+// claim token. Exactly one concurrent caller wins; the others get
+// ErrUploadInUse. A claim older than ClaimTTL (its call died) is taken over.
+// Call Consume after the Mocklet API accepted the HAR, Release otherwise.
+func (s *Service) Claim(ctx context.Context, uploadID, principalKey string) ([]byte, string, error) {
 	data, err := s.Take(ctx, uploadID, principalKey)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	id, _ := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
-	switch err := s.Store.Create(ctx, claimKey(id), []byte("claim"), Meta{Owner: s.OwnerTag(principalKey)}); {
+	m := s.markers()
+	token := strconv.FormatInt(s.clock().UnixNano(), 10) + "." + newID()
+	err = m.Create(ctx, claimKey(id), []byte(token), s.claimTTL())
+	if errors.Is(err, ErrExists) && !m.Expires() {
+		// Take over a claim whose call died (object stores do not expire it).
+		if old, gerr := m.Get(ctx, claimKey(id)); gerr == nil && s.claimStale(old) {
+			if derr := m.DeleteIf(ctx, claimKey(id), old); derr == nil {
+				err = m.Create(ctx, claimKey(id), []byte(token), s.claimTTL())
+			}
+		}
+	}
+	switch {
 	case errors.Is(err, ErrExists):
-		return nil, ErrUploadInUse
+		return nil, "", ErrUploadInUse
 	case err != nil:
-		return nil, err
+		return nil, "", err
 	}
 	// The upload may have been consumed between Take and the claim.
-	if _, _, err := s.Store.Get(ctx, harKey(id)); err != nil {
-		s.Release(ctx, uploadID)
-		if errors.Is(err, ErrNotFound) {
-			return nil, ErrUnknownUpload
+	if _, err := m.Get(ctx, usedKey(id)); !errors.Is(err, ErrNotFound) {
+		s.Release(ctx, uploadID, token)
+		if err == nil {
+			return nil, "", ErrUnknownUpload
 		}
-		return nil, err
+		return nil, "", err
 	}
-	return data, nil
+	if _, _, err := s.Store.Get(ctx, harKey(id)); err != nil {
+		s.Release(ctx, uploadID, token)
+		if errors.Is(err, ErrNotFound) {
+			return nil, "", ErrUnknownUpload
+		}
+		return nil, "", err
+	}
+	return data, token, nil
+}
+
+// claimStale reports a claim token (unix nanos "." random) older than ClaimTTL.
+func (s *Service) claimStale(token []byte) bool {
+	ts, _, _ := strings.Cut(string(token), ".")
+	n, err := strconv.ParseInt(ts, 10, 64)
+	if err != nil {
+		return true
+	}
+	return s.clock().Sub(time.Unix(0, n)) > s.claimTTL()
 }
 
 // Release gives a claimed upload back after a failed hand-off.
-func (s *Service) Release(ctx context.Context, uploadID string) {
+func (s *Service) Release(ctx context.Context, uploadID, token string) {
 	id, ok := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
 	if !ok {
 		return
 	}
-	if err := s.Store.Delete(context.WithoutCancel(ctx), claimKey(id)); err != nil {
+	if err := s.markers().DeleteIf(context.WithoutCancel(ctx), claimKey(id), []byte(token)); err != nil {
 		s.Logger.Warn("upload release failed", "error", err)
 	}
 }
 
-// Consume uses up a claimed upload after a successful hand-off: it leaves
-// a "used" marker (so the link cannot be replayed) and deletes the HAR.
-func (s *Service) Consume(ctx context.Context, uploadID string) {
+// Consume uses up a claimed upload after a successful hand-off: it writes a
+// "used" marker (so the link cannot be replayed), then deletes the HAR and
+// the claim. If the marker cannot be written the claim stays: PUT keeps
+// refusing the link (fail closed).
+func (s *Service) Consume(ctx context.Context, uploadID, token string) {
 	id, ok := trimID(strings.TrimSpace(uploadID), uploadIDPrefix)
 	if !ok {
 		return
 	}
 	ctx = context.WithoutCancel(ctx)
-	if err := s.Store.Create(ctx, usedKey(id), []byte("used"), Meta{}); err != nil && !errors.Is(err, ErrExists) {
-		s.Logger.Warn("upload marker failed", "error", err)
-	}
+	m := s.markers()
+	markerErr := m.Create(ctx, usedKey(id), []byte("used"), s.usedTTL())
 	if err := s.Store.Delete(ctx, harKey(id)); err != nil {
 		s.Logger.Warn("upload delete failed", "error", err)
 	}
-	if err := s.Store.Delete(ctx, claimKey(id)); err != nil {
+	if markerErr != nil && !errors.Is(markerErr, ErrExists) {
+		s.Logger.Error("upload used marker failed; keeping the claim", "error", markerErr)
+		return
+	}
+	if err := m.DeleteIf(ctx, claimKey(id), []byte(token)); err != nil {
 		s.Logger.Warn("upload claim delete failed", "error", err)
 	}
 }

@@ -15,6 +15,9 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/alicebob/miniredis/v2"
+	"github.com/redis/go-redis/v9"
 )
 
 func newService(t *testing.T, store Store) (*Service, *httptest.Server) {
@@ -70,7 +73,11 @@ func TestUploadLifecycle(t *testing.T) {
 			if err != nil || string(data) != `{"log":{}}` {
 				t.Fatalf("take: %q %v", data, err)
 			}
-			s.Consume(ctx, up.UploadID)
+			_, claim, err := s.Claim(ctx, up.UploadID, "user:1")
+			if err != nil {
+				t.Fatal(err)
+			}
+			s.Consume(ctx, up.UploadID, claim)
 			if _, err := s.Take(ctx, up.UploadID, "user:1"); err != ErrUnknownUpload {
 				t.Fatalf("after consume: %v", err)
 			}
@@ -195,57 +202,135 @@ func TestS3ConfigValidation(t *testing.T) {
 	}
 }
 
+// markerVariants runs a test with store-backed and Redis-backed markers.
+func markerVariants(t *testing.T) map[string]func(*Service) {
+	mr := miniredis.RunT(t)
+	rdb := redis.NewClient(&redis.Options{Addr: mr.Addr()})
+	t.Cleanup(func() { _ = rdb.Close() })
+	return map[string]func(*Service){
+		"store": func(*Service) {},
+		"redis": func(s *Service) { s.Markers = RedisMarkers{RDB: rdb, Prefix: "t:" + newID() + ":"} },
+	}
+}
+
 func TestUploadClaim(t *testing.T) {
+	variants := markerVariants(t)
 	for name, store := range stores(t) {
-		t.Run(name, func(t *testing.T) {
-			s, _ := newService(t, store)
-			ctx := context.Background()
-			up := s.NewUpload("user:1")
-			if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
-				t.Fatalf("put: %d", code)
-			}
+		for mname, setup := range variants {
+			t.Run(name+"/"+mname, func(t *testing.T) {
+				s, _ := newService(t, store)
+				setup(s)
+				ctx := context.Background()
+				up := s.NewUpload("user:1")
+				if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+					t.Fatalf("put: %d", code)
+				}
 
-			// Concurrent claims: exactly one wins.
-			var wins, inUse atomic.Int32
-			var wg sync.WaitGroup
-			for i := 0; i < 8; i++ {
-				wg.Add(1)
-				go func() {
-					defer wg.Done()
-					switch _, err := s.Claim(ctx, up.UploadID, "user:1"); {
-					case err == nil:
-						wins.Add(1)
-					case errors.Is(err, ErrUploadInUse):
-						inUse.Add(1)
-					default:
-						t.Errorf("claim: %v", err)
-					}
-				}()
-			}
-			wg.Wait()
-			if wins.Load() != 1 || inUse.Load() != 7 {
-				t.Fatalf("wins=%d inUse=%d", wins.Load(), inUse.Load())
-			}
+				// Concurrent claims: exactly one wins.
+				var wins, inUse atomic.Int32
+				var winner atomic.Value
+				var wg sync.WaitGroup
+				for i := 0; i < 8; i++ {
+					wg.Add(1)
+					go func() {
+						defer wg.Done()
+						switch _, claim, err := s.Claim(ctx, up.UploadID, "user:1"); {
+						case err == nil:
+							wins.Add(1)
+							winner.Store(claim)
+						case errors.Is(err, ErrUploadInUse):
+							inUse.Add(1)
+						default:
+							t.Errorf("claim: %v", err)
+						}
+					}()
+				}
+				wg.Wait()
+				if wins.Load() != 1 || inUse.Load() != 7 {
+					t.Fatalf("wins=%d inUse=%d", wins.Load(), inUse.Load())
+				}
 
-			// A failed hand-off releases the claim; the upload stays usable.
-			s.Release(ctx, " "+up.UploadID+" ")
-			if _, err := s.Claim(ctx, " "+up.UploadID, "user:1"); err != nil {
-				t.Fatalf("claim after release: %v", err)
-			}
-			// Peeking does not use the upload up.
-			if _, err := s.Take(ctx, up.UploadID, "user:1"); err != nil {
-				t.Fatalf("take while claimed: %v", err)
-			}
+				// Releasing with a wrong token keeps the claim.
+				s.Release(ctx, up.UploadID, "other")
+				if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUploadInUse) {
+					t.Fatalf("claim after foreign release: %v", err)
+				}
+				// A failed hand-off releases the claim; the upload stays usable.
+				s.Release(ctx, " "+up.UploadID+" ", winner.Load().(string))
+				_, claim, err := s.Claim(ctx, " "+up.UploadID, "user:1")
+				if err != nil {
+					t.Fatalf("claim after release: %v", err)
+				}
+				// Peeking does not use the upload up.
+				if _, err := s.Take(ctx, up.UploadID, "user:1"); err != nil {
+					t.Fatalf("take while claimed: %v", err)
+				}
 
-			s.Consume(ctx, up.UploadID+" ")
-			if _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUnknownUpload) {
-				t.Fatalf("claim after consume: %v", err)
-			}
-			// The link cannot be replayed after the upload was used.
-			if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusConflict {
-				t.Fatalf("replayed put: %d", code)
-			}
-		})
+				s.Consume(ctx, up.UploadID+" ", claim)
+				if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUnknownUpload) {
+					t.Fatalf("claim after consume: %v", err)
+				}
+				// The link cannot be replayed after the upload was used.
+				if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusConflict {
+					t.Fatalf("replayed put: %d", code)
+				}
+			})
+		}
+	}
+}
+
+func TestStaleClaimIsTakenOver(t *testing.T) {
+	s, _ := newService(t, NewMemoryStore())
+	now := time.Now()
+	s.now = func() time.Time { return now }
+	s.ClaimTTL = time.Minute
+	ctx := context.Background()
+	up := s.NewUpload("user:1")
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+		t.Fatalf("put: %d", code)
+	}
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); !errors.Is(err, ErrUploadInUse) {
+		t.Fatalf("fresh claim: %v", err)
+	}
+	now = now.Add(2 * time.Minute) // the first call died
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); err != nil {
+		t.Fatalf("stale claim not taken over: %v", err)
+	}
+}
+
+// failingMarkers refuses to write the used marker.
+type failingMarkers struct{ StoreMarkers }
+
+func (m failingMarkers) Create(ctx context.Context, key string, value []byte, ttl time.Duration) error {
+	if strings.HasSuffix(key, ".used") {
+		return errors.New("marker store down")
+	}
+	return m.StoreMarkers.Create(ctx, key, value, ttl)
+}
+
+func TestConsumeFailsClosed(t *testing.T) {
+	store := NewMemoryStore()
+	s, _ := newService(t, store)
+	s.Markers = failingMarkers{StoreMarkers{Store: store}}
+	ctx := context.Background()
+	up := s.NewUpload("user:1")
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusCreated {
+		t.Fatalf("put: %d", code)
+	}
+	_, claim, err := s.Claim(ctx, up.UploadID, "user:1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.Consume(ctx, up.UploadID, claim)
+	// The claim stays, so the link cannot be replayed.
+	if code := put(t, up.UploadURL, `{"log":{}}`); code != http.StatusConflict {
+		t.Fatalf("replayed put after marker failure: %d", code)
+	}
+	if _, _, err := s.Claim(ctx, up.UploadID, "user:1"); err == nil {
+		t.Fatal("upload reusable after marker failure")
 	}
 }
 

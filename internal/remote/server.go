@@ -29,6 +29,7 @@ type Server struct {
 	metrics   *Metrics
 	limiter   Limiter
 	ipLimiter Limiter
+	authFail  Limiter
 	logger    *slog.Logger
 	mux       *http.ServeMux
 	isWrite   func(string) bool
@@ -43,7 +44,11 @@ type Deps struct {
 	Limiter Limiter
 	// IPLimiter limits requests without valid credentials by client IP.
 	IPLimiter Limiter
-	Logger    *slog.Logger
+	// AuthFailLimiter limits failed token verifications per client IP. A
+	// token that is not in a positive cache is verified (an upstream call)
+	// only while the caller's IP has failures left. Optional.
+	AuthFailLimiter Limiter
+	Logger          *slog.Logger
 	// IsWriteTool reports tools that change data; OAuth callers without
 	// mocklet:write get 403 insufficient_scope (step-up) for them.
 	IsWriteTool func(name string) bool
@@ -52,7 +57,7 @@ type Deps struct {
 // New builds the server and its routes.
 func New(cfg Config, d Deps) *Server {
 	s := &Server{
-		cfg: cfg, auth: d.Auth, metrics: d.Metrics, limiter: d.Limiter, ipLimiter: d.IPLimiter,
+		cfg: cfg, auth: d.Auth, metrics: d.Metrics, limiter: d.Limiter, ipLimiter: d.IPLimiter, authFail: d.AuthFailLimiter,
 		logger: d.Logger, mux: http.NewServeMux(), isWrite: d.IsWriteTool,
 	}
 	s.mcp = server.NewStreamableHTTPServer(d.MCP,
@@ -265,7 +270,20 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			s.unauthorized(w, nil)
 			return
 		}
+		// Unknown tokens cost an upstream call: refuse them while this IP is
+		// out of failures. Cached valid tokens are never affected.
+		if s.authFail != nil && !s.auth.Cached(token) {
+			if ok, wait := s.authFail.Peek(r.Context(), "authfail:"+ip); !ok {
+				s.metrics.AuthFailures.WithLabelValues("too_many_failures").Inc()
+				s.tooManyRequests(w, wait)
+				return
+			}
+		}
 		p, err := s.auth.Authenticate(r.Context(), token, ip)
+		if err != nil && s.authFail != nil {
+			// Charge the failure (503s too); the bucket is checked on the next request.
+			_, _ = s.authFail.Allow(r.Context(), "authfail:"+ip)
+		}
 		if err != nil {
 			var authErr *AuthError
 			if errors.As(err, &authErr) {
