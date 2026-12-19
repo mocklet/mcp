@@ -661,12 +661,27 @@ func TestCancelNotificationsAreDropped(t *testing.T) {
 	}()
 	time.Sleep(200 * time.Millisecond)
 
-	cancel := `{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}`
-	if resp := f.post(t, "", cancel, nil); resp.StatusCode != http.StatusUnauthorized {
-		t.Fatalf("anonymous cancel: %d", resp.StatusCode)
+	for _, cancel := range []string{
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"name":5}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"name":{}}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"Name":"x"}}`,
+	} {
+		if resp := f.post(t, "", cancel, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("anonymous cancel %s: %d", cancel, resp.StatusCode)
+		}
+		if resp := f.post(t, goodToken, cancel, nil); resp.StatusCode != http.StatusAccepted {
+			t.Fatalf("authenticated cancel %s: %d", cancel, resp.StatusCode)
+		}
 	}
-	if resp := f.post(t, goodToken, cancel, nil); resp.StatusCode != http.StatusAccepted {
-		t.Fatalf("authenticated cancel: %d", resp.StatusCode)
+	for _, bad := range []string{
+		`{"jsonrpc":"2.0","method":5,"params":{"requestId":2}}`,
+		`[{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}]`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":5}}`,
+	} {
+		if resp := f.post(t, goodToken, bad, nil); resp.StatusCode != http.StatusBadRequest {
+			t.Fatalf("unparsable %s: %d", bad, resp.StatusCode)
+		}
 	}
 	select {
 	case <-done:

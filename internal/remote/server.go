@@ -269,7 +269,7 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 				return
 			}
 			if keepAlive && s.cfg.AnonymousDiscovery && r.Header.Get("Authorization") == "" &&
-				r.Method == http.MethodPost && anonymousMethod(s.peekMethod(r, anonymousBodyLimit).Method) {
+				r.Method == http.MethodPost && anonymousRequest(s.peekMethod(r, anonymousBodyLimit)) {
 				s.metrics.AnonymousRequests.Inc()
 				next.ServeHTTP(w, r)
 				return
@@ -324,6 +324,16 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 		}
 		if keepAlive && r.Method == http.MethodPost {
 			msg := s.peekMethod(r, s.cfg.MaxBodyBytes)
+			if msg.TooLarge {
+				writeJSONError(w, http.StatusRequestEntityTooLarge, "request_too_large", "The request body is too large.")
+				return
+			}
+			if !msg.Parsed {
+				// Fail closed: the checks below need the method. mcp-go
+				// would reject such a body too.
+				writeJSONError(w, http.StatusBadRequest, "invalid_request", "Send one JSON-RPC request object.")
+				return
+			}
 			// The server is stateless, so mcp-go keys in-flight requests by
 			// the JSON-RPC id alone, shared by every caller on the replica.
 			// A forwarded cancel could stop another user's call; a client
@@ -332,8 +342,7 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 				w.WriteHeader(http.StatusAccepted)
 				return
 			}
-			if tool := msg.Params.Name; msg.Method == "tools/call" && tool != "" &&
-				!p.CanWrite() && s.isWrite != nil && s.isWrite(tool) {
+			if msg.Method == "tools/call" && !p.CanWrite() && s.isWrite != nil && s.isWrite(msg.Tool) {
 				s.metrics.AuthFailures.WithLabelValues("insufficient_scope").Inc()
 				s.unauthorized(w, &AuthError{Code: "insufficient_scope", Reason: "insufficient_scope",
 					Description: "This tool changes data and needs the mocklet:write scope."})
@@ -369,70 +378,84 @@ func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 // discovery requests are small.
 const anonymousBodyLimit = 64 << 10
 
-// anonymousMethod reports whether a JSON-RPC method may run without a token
+// anonymousRequest reports whether a JSON-RPC request may run without a token
 // when AnonymousDiscovery is on. Batches and unparsable bodies never match.
 // Of the notifications only notifications/initialized is allowed: others,
 // such as notifications/cancelled, act on in-flight requests.
-func anonymousMethod(method string) bool {
-	switch method {
+func anonymousRequest(msg rpcRequest) bool {
+	if !msg.Parsed {
+		return false
+	}
+	switch msg.Method {
 	case "server/discover", "initialize", "notifications/initialized", "ping", "tools/list", "prompts/list":
 		return true
 	}
 	return false
 }
 
+// rpcRequest is what Protect needs to know about a JSON-RPC request.
 type rpcRequest struct {
-	Method string `json:"method"`
-	Params struct {
-		Name string `json:"name"`
-	} `json:"params"`
+	Method string
+	Tool   string // params.name of a tools/call
+	// Parsed is false when the body is over the limit or is not a single
+	// JSON-RPC object whose method (and, for tools/call, params.name) is a
+	// string under its canonical key. Callers must fail closed on it.
+	Parsed bool
+	// TooLarge is set when the body is over the limit.
+	TooLarge bool
 }
 
 // peekMethod decodes the JSON-RPC request, reading the body and putting it
-// back for the MCP handler. The MCP handler decodes the same bytes with
-// encoding/json, so both see the same method.
-// Bodies over limit decode as an empty request.
+// back for the MCP handler. Only the keys Protect relies on are decoded, each
+// on its own, so an odd value elsewhere cannot hide the method.
 func (s *Server) peekMethod(r *http.Request, limit int64) rpcRequest {
-	var msg rpcRequest
 	body, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
 	r.Body = struct {
 		io.Reader
 		io.Closer
 	}{io.MultiReader(bytes.NewReader(body), r.Body), r.Body}
-	if err != nil || int64(len(body)) > limit {
+	if err != nil {
 		return rpcRequest{}
 	}
-	if json.Unmarshal(body, &msg) != nil || !canonicalKeys(body, "method", "params") {
+	if int64(len(body)) > limit {
+		return rpcRequest{TooLarge: true}
+	}
+	top, ok := objectKeys(body, "method", "params")
+	if !ok {
+		return rpcRequest{}
+	}
+	var msg rpcRequest
+	if raw, has := top["method"]; has && json.Unmarshal(raw, &msg.Method) != nil {
 		return rpcRequest{}
 	}
 	if msg.Method == "tools/call" {
-		var call struct {
-			Params json.RawMessage `json:"params"`
-		}
-		if json.Unmarshal(body, &call) != nil || !canonicalKeys(call.Params, "name") {
+		params, ok := objectKeys(top["params"], "name")
+		if !ok || json.Unmarshal(params["name"], &msg.Tool) != nil {
 			return rpcRequest{}
 		}
 	}
+	msg.Parsed = true
 	return msg
 }
 
-// canonicalKeys reports whether the JSON object has no key that matches one
-// of names case-insensitively without being spelled exactly so.
-// encoding/json matches struct fields case-insensitively, so {"Method": …}
-// would otherwise be read differently here and in mcp-go.
-func canonicalKeys(obj json.RawMessage, names ...string) bool {
+// objectKeys decodes a JSON object's members. It fails when the value is not
+// an object or when a key matches one of names case-insensitively without
+// being spelled exactly so: encoding/json matches struct fields
+// case-insensitively, so {"Method": …} could otherwise be read differently
+// here and in mcp-go.
+func objectKeys(obj json.RawMessage, names ...string) (map[string]json.RawMessage, bool) {
 	var m map[string]json.RawMessage
-	if json.Unmarshal(obj, &m) != nil {
-		return false
+	if json.Unmarshal(obj, &m) != nil || m == nil {
+		return nil, false
 	}
 	for k := range m {
 		for _, n := range names {
 			if k != n && strings.EqualFold(k, n) {
-				return false
+				return nil, false
 			}
 		}
 	}
-	return true
+	return m, true
 }
 
 func (s *Server) challenge(authErr *AuthError) string {
