@@ -17,6 +17,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/redis/go-redis/v9"
 	"mocklet-mcp/internal/principal"
 )
@@ -573,5 +574,145 @@ func TestAuthFailureBucket(t *testing.T) {
 	// A valid cached token is not affected.
 	if code := do(goodToken); code != http.StatusOK {
 		t.Fatalf("cached token after failures: %d", code)
+	}
+}
+
+func TestAnonymousDiscovery(t *testing.T) {
+	discover := `{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"modern","version":"1"},"io.modelcontextprotocol/clientCapabilities":{}}}}`
+	list := `{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{}}`
+	ping := `{"jsonrpc":"2.0","id":4,"method":"ping"}`
+	note := `{"jsonrpc":"2.0","method":"notifications/initialized"}`
+
+	t.Run("off by default", func(t *testing.T) {
+		f := newFixture(t, nil)
+		if resp := f.post(t, "", list, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("tools/list without token: %d", resp.StatusCode)
+		}
+	})
+
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	for name, body := range map[string]string{"initialize": initBody, "tools/list": list, "ping": ping} {
+		resp := f.post(t, "", body, nil)
+		out, _ := io.ReadAll(resp.Body)
+		if resp.StatusCode != http.StatusOK || strings.Contains(string(out), `"error"`) {
+			t.Fatalf("%s without token: %d %s", name, resp.StatusCode, out)
+		}
+		if name == "tools/list" && !strings.Contains(string(out), `"whoami"`) {
+			t.Fatalf("tools/list: %s", out)
+		}
+	}
+	resp := f.post(t, "", discover, map[string]string{"Mcp-Protocol-Version": "2026-07-28", "Mcp-Method": "server/discover"})
+	if out, _ := io.ReadAll(resp.Body); resp.StatusCode != http.StatusOK || !strings.Contains(string(out), "2026-07-28") {
+		t.Fatalf("server/discover without token: %d %s", resp.StatusCode, out)
+	}
+	if resp := f.post(t, "", note, nil); resp.StatusCode != http.StatusAccepted {
+		t.Fatalf("notification without token: %d", resp.StatusCode)
+	}
+
+	want := `Bearer resource_metadata="https://mcp.example.test/.well-known/oauth-protected-resource/mcp", scope="mocklet:read mocklet:write"`
+	for name, body := range map[string]string{
+		"tools/call":     callBody("whoami"),
+		"resources/read": `{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"x"}}`,
+		"prompts/get":    `{"jsonrpc":"2.0","id":6,"method":"prompts/get","params":{"name":"x"}}`,
+		"batch":          "[" + list + "," + callBody("whoami") + "]",
+		"garbage":        `{"method":`,
+	} {
+		resp := f.post(t, "", body, nil)
+		if resp.StatusCode != http.StatusUnauthorized || resp.Header.Get("WWW-Authenticate") != want {
+			t.Fatalf("%s without token: %d %q", name, resp.StatusCode, resp.Header.Get("WWW-Authenticate"))
+		}
+	}
+	// A bad token is refused even for discovery, so clients refresh it.
+	if resp := f.post(t, "mst_pub1_wrong", list, nil); resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("tools/list with bad token: %d", resp.StatusCode)
+	}
+	// GET stays protected.
+	req, _ := http.NewRequest(http.MethodGet, f.srv.URL+"/mcp", nil)
+	getResp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = getResp.Body.Close()
+	if getResp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("GET without token: %d", getResp.StatusCode)
+	}
+	if f.apiCalls.Load() != 1 { // only the bad-token verification
+		t.Fatalf("API calls = %d", f.apiCalls.Load())
+	}
+}
+
+// A cancel notification must not reach mcp-go: in stateless mode the
+// in-flight key is the JSON-RPC id alone, shared by all callers.
+func TestCancelNotificationsAreDropped(t *testing.T) {
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		req, _ := http.NewRequestWithContext(ctx, http.MethodPost, f.srv.URL+"/mcp", strings.NewReader(callBody("slow")))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json, text/event-stream")
+		req.Header.Set("Authorization", "Bearer "+goodToken)
+		if resp, err := http.DefaultClient.Do(req); err == nil {
+			_, _ = io.ReadAll(resp.Body)
+			_ = resp.Body.Close()
+		}
+	}()
+	time.Sleep(200 * time.Millisecond)
+
+	for _, cancel := range []string{
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"name":5}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"name":{}}}`,
+		`{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2,"Name":"x"}}`,
+	} {
+		if resp := f.post(t, "", cancel, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("anonymous cancel %s: %d", cancel, resp.StatusCode)
+		}
+		if resp := f.post(t, goodToken, cancel, nil); resp.StatusCode != http.StatusAccepted {
+			t.Fatalf("authenticated cancel %s: %d", cancel, resp.StatusCode)
+		}
+	}
+	for _, bad := range []string{
+		`{"jsonrpc":"2.0","method":5,"params":{"requestId":2}}`,
+		`[{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}]`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":5}}`,
+	} {
+		if resp := f.post(t, goodToken, bad, nil); resp.StatusCode != http.StatusBadRequest {
+			t.Fatalf("unparsable %s: %d", bad, resp.StatusCode)
+		}
+	}
+	select {
+	case <-done:
+		t.Fatal("the slow call was cancelled by a notification")
+	case <-time.After(500 * time.Millisecond):
+	}
+	stop()
+	<-done
+}
+
+func TestAnonymousDiscoveryFailsClosed(t *testing.T) {
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	for name, body := range map[string]string{
+		"capitalised key":    `{"jsonrpc":"2.0","id":1,"Method":"tools/call","method":"tools/list","params":{"name":"whoami"}}`,
+		"response":           `{"jsonrpc":"2.0","id":1,"result":{}}`,
+		"other notification": `{"jsonrpc":"2.0","method":"notifications/roots/list_changed"}`,
+		"over 64 KiB":        `{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"x":"` + strings.Repeat("a", 70<<10) + `"}}}`,
+	} {
+		if resp := f.post(t, "", body, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("%s: %d", name, resp.StatusCode)
+		}
+	}
+	// Anonymous initialize does not add client-name labels.
+	body := strings.Replace(initBody, "test-client", "made-up-client", 1)
+	if resp := f.post(t, "", body, nil); resp.StatusCode != http.StatusOK {
+		t.Fatalf("initialize: %d", resp.StatusCode)
+	}
+	if got := testutil.ToFloat64(f.metrics.Clients.WithLabelValues("made-up-client")); got != 0 {
+		t.Fatalf("client label counted: %v", got)
+	}
+	if got := testutil.ToFloat64(f.metrics.AnonymousRequests); got != 1 {
+		t.Fatalf("anonymous requests = %v", got)
 	}
 }

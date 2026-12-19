@@ -221,6 +221,7 @@ mocklet-mcp --transport http --listen :8087
 | `MOCKLET_API_HOST` | — | `Host` header sent with every API request (also in stdio mode). Set it when `MOCKLET_API_URL` is an internal address, e.g. `http://mocklet:8080` of a self-hosted all-in-one that serves the API only for its public domain |
 | `MCP_LISTEN` | `:8087` | Listen address (`--listen` overrides) |
 | `MCP_PUBLIC_URL` | `http://localhost:8087/mcp` | Public URL of the MCP endpoint; the OAuth resource identifier |
+| `MCP_ANONYMOUS_DISCOVERY` | `false` | When `true`, requests without an `Authorization` header may run `server/discover`, `initialize`, `ping`, `tools/list`, `prompts/list` and notifications, so clients and directories can list the tools before sign-in. Every other method still answers `401` with the OAuth challenge; a request with an invalid token is always refused |
 | `MCP_PUBLIC` | `false` | When `false`, responses carry `X-Robots-Tag: noindex` and `robots.txt` disallows everything |
 | `OAUTH_ISSUER` | — | OAuth authorization server (`https://auth.mocklet.io`). Enables OAuth access tokens; announced in the resource metadata |
 | `OAUTH_JWKS_URL` | `{issuer}/.well-known/jwks.json` | Where the ES256 signing keys are fetched (refetched on an unknown `kid`) |

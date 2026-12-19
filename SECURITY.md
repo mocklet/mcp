@@ -39,6 +39,7 @@ Supported versions: the latest release of `mocklet-mcp` and the hosted server at
 | Prompt injection through tool metadata | Tool descriptions and server instructions state facts only and give the model no commands. Tool results are user data. |
 | Exposure of internal endpoints | `/metrics` is hidden from requests that came through the gateway (or served on `MCP_METRICS_LISTEN`); the token-exchange listener is not routed publicly and requires a constant-time-compared secret. |
 | Internal addresses in errors | Transport errors returned to clients omit the internal API URL. |
+| Anonymous discovery | `MCP_ANONYMOUS_DISCOVERY=true` serves only `server/discover`, `initialize`, `ping`, `tools/list`, `prompts/list` and notifications without a token, limited per client IP. These return static data and never call the Mocklet API. Tool calls, batches and anything else answer `401`. |
 | Testing shortcuts in production | `MCP_DEV_ANONYMOUS_SERVICE_TOKEN` is refused together with `MCP_PUBLIC=true` and logs a warning on start. |
 
 ### Out of scope

@@ -263,10 +263,18 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			token, ok = s.cfg.DevAnonymousToken, true
 		}
 		if !ok {
-			s.metrics.AuthFailures.WithLabelValues("missing").Inc()
+			// keepAlive is set only for the MCP endpoint, the one route
+			// where discovery applies.
 			if ipLimited() {
 				return
 			}
+			if keepAlive && s.cfg.AnonymousDiscovery && r.Header.Get("Authorization") == "" &&
+				r.Method == http.MethodPost && anonymousRequest(s.peekMethod(r, anonymousBodyLimit)) {
+				s.metrics.AnonymousRequests.Inc()
+				next.ServeHTTP(w, r)
+				return
+			}
+			s.metrics.AuthFailures.WithLabelValues("missing").Inc()
 			s.unauthorized(w, nil)
 			return
 		}
@@ -314,8 +322,27 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			s.tooManyRequests(w, wait)
 			return
 		}
-		if !p.CanWrite() && s.isWrite != nil && r.Method == http.MethodPost {
-			if tool := s.calledTool(r); tool != "" && s.isWrite(tool) {
+		if keepAlive && r.Method == http.MethodPost {
+			msg := s.peekMethod(r, s.cfg.MaxBodyBytes)
+			if msg.TooLarge {
+				writeRPCError(w, http.StatusRequestEntityTooLarge, -32600, "The request body is too large.")
+				return
+			}
+			if !msg.Parsed {
+				// Fail closed: the checks below need the method. mcp-go
+				// would reject such a body too.
+				writeRPCError(w, http.StatusBadRequest, -32600, "Send one JSON-RPC request object.")
+				return
+			}
+			// The server is stateless, so mcp-go keys in-flight requests by
+			// the JSON-RPC id alone, shared by every caller on the replica.
+			// A forwarded cancel could stop another user's call; a client
+			// cancels its own call by closing the HTTP request instead.
+			if msg.Method == "notifications/cancelled" {
+				w.WriteHeader(http.StatusAccepted)
+				return
+			}
+			if msg.Method == "tools/call" && !p.CanWrite() && s.isWrite != nil && s.isWrite(msg.Tool) {
 				s.metrics.AuthFailures.WithLabelValues("insufficient_scope").Inc()
 				s.unauthorized(w, &AuthError{Code: "insufficient_scope", Reason: "insufficient_scope",
 					Description: "This tool changes data and needs the mocklet:write scope."})
@@ -347,28 +374,88 @@ func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 	writeJSONError(w, status, authErr.Code, authErr.Description)
 }
 
-// calledTool returns the tool a tools/call request names, reading the body
-// and putting it back for the MCP handler.
-func (s *Server) calledTool(r *http.Request) string {
-	limit := s.cfg.MaxBodyBytes
+// anonymousBodyLimit bounds the body read for a request without a token:
+// discovery requests are small.
+const anonymousBodyLimit = 64 << 10
+
+// anonymousRequest reports whether a JSON-RPC request may run without a token
+// when AnonymousDiscovery is on. Batches and unparsable bodies never match.
+// Of the notifications only notifications/initialized is allowed: others,
+// such as notifications/cancelled, act on in-flight requests.
+func anonymousRequest(msg rpcRequest) bool {
+	if !msg.Parsed {
+		return false
+	}
+	switch msg.Method {
+	case "server/discover", "initialize", "notifications/initialized", "ping", "tools/list", "prompts/list":
+		return true
+	}
+	return false
+}
+
+// rpcRequest is what Protect needs to know about a JSON-RPC request.
+type rpcRequest struct {
+	Method string
+	Tool   string // params.name of a tools/call
+	// Parsed is false when the body is over the limit or is not a single
+	// JSON-RPC object whose method (and, for tools/call, params.name) is a
+	// string under its canonical key. Callers must fail closed on it.
+	Parsed bool
+	// TooLarge is set when the body is over the limit.
+	TooLarge bool
+}
+
+// peekMethod decodes the JSON-RPC request, reading the body and putting it
+// back for the MCP handler. Only the keys Protect relies on are decoded, each
+// on its own, so an odd value elsewhere cannot hide the method.
+func (s *Server) peekMethod(r *http.Request, limit int64) rpcRequest {
 	body, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
 	r.Body = struct {
 		io.Reader
 		io.Closer
 	}{io.MultiReader(bytes.NewReader(body), r.Body), r.Body}
-	if err != nil || int64(len(body)) > limit {
-		return ""
+	if err != nil {
+		return rpcRequest{}
 	}
-	var msg struct {
-		Method string `json:"method"`
-		Params struct {
-			Name string `json:"name"`
-		} `json:"params"`
+	if int64(len(body)) > limit {
+		return rpcRequest{TooLarge: true}
 	}
-	if json.Unmarshal(body, &msg) != nil || msg.Method != "tools/call" {
-		return ""
+	top, ok := objectKeys(body, "method", "params")
+	if !ok {
+		return rpcRequest{}
 	}
-	return msg.Params.Name
+	var msg rpcRequest
+	if raw, has := top["method"]; has && json.Unmarshal(raw, &msg.Method) != nil {
+		return rpcRequest{}
+	}
+	if msg.Method == "tools/call" {
+		params, ok := objectKeys(top["params"], "name")
+		if !ok || json.Unmarshal(params["name"], &msg.Tool) != nil {
+			return rpcRequest{}
+		}
+	}
+	msg.Parsed = true
+	return msg
+}
+
+// objectKeys decodes a JSON object's members. It fails when the value is not
+// an object or when a key matches one of names case-insensitively without
+// being spelled exactly so: encoding/json matches struct fields
+// case-insensitively, so {"Method": …} could otherwise be read differently
+// here and in mcp-go.
+func objectKeys(obj json.RawMessage, names ...string) (map[string]json.RawMessage, bool) {
+	var m map[string]json.RawMessage
+	if json.Unmarshal(obj, &m) != nil || m == nil {
+		return nil, false
+	}
+	for k := range m {
+		for _, n := range names {
+			if k != n && strings.EqualFold(k, n) {
+				return nil, false
+			}
+		}
+	}
+	return m, true
 }
 
 func (s *Server) challenge(authErr *AuthError) string {
@@ -563,6 +650,17 @@ func (s *Server) internalPeer(r *http.Request) bool {
 		}
 	}
 	return true
+}
+
+// writeRPCError answers with a JSON-RPC error without an id, as mcp-go does
+// for bodies it cannot read.
+func writeRPCError(w http.ResponseWriter, status, code int, message string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"jsonrpc": "2.0", "id": nil,
+		"error": map[string]any{"code": code, "message": message},
+	})
 }
 
 func writeJSONError(w http.ResponseWriter, status int, code, message string) {

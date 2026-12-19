@@ -81,15 +81,16 @@ job "mocklet-mcp" {
       }
 
       env {
-        MCP_LISTEN            = "0.0.0.0:8087"
-        MCP_PUBLIC_URL        = "https://mcp.${var.public_domain}/mcp"
-        MCP_ALLOWED_HOSTS     = "mcp.${var.public_domain}"
-        OAUTH_ISSUER          = "https://auth.${var.public_domain}"
-        MCP_PUBLIC            = var.mcp_public
-        MCP_TRUSTED_PROXIES   = var.trusted_proxies
-        MCP_UPLOAD_STORAGE    = "s3"
-        MCP_UPLOAD_PREFIX     = "mcp-uploads/"
-        MCP_DOCUMENTATION_URL = "https://docs.${var.public_domain}/integrations/mcp"
+        MCP_LISTEN              = "0.0.0.0:8087"
+        MCP_PUBLIC_URL          = "https://mcp.${var.public_domain}/mcp"
+        MCP_ALLOWED_HOSTS       = "mcp.${var.public_domain}"
+        OAUTH_ISSUER            = "https://auth.${var.public_domain}"
+        MCP_PUBLIC              = var.mcp_public
+        MCP_ANONYMOUS_DISCOVERY = var.anonymous_discovery
+        MCP_TRUSTED_PROXIES     = var.trusted_proxies
+        MCP_UPLOAD_STORAGE      = "s3"
+        MCP_UPLOAD_PREFIX       = "mcp-uploads/"
+        MCP_DOCUMENTATION_URL   = "https://docs.${var.public_domain}/integrations/mcp"
       }
 
       template {
@@ -160,6 +161,12 @@ variable "mcp_public" {
   type        = string
   default     = "false"
   description = "true once the endpoint is announced (Registry, docs); false keeps it unlisted"
+}
+
+variable "anonymous_discovery" {
+  type        = string
+  default     = "true"
+  description = "true lets clients and directories list tools without a token; tool calls still need one"
 }
 
 variable "trusted_proxies" {
