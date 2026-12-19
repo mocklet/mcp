@@ -373,3 +373,14 @@ secret_scan:
       fi
       echo "Scanning $RANGE"
       gitleaks git "$CI_PROJECT_DIR" --log-opts="$RANGE" --redact --no-banner --verbose --exit-code 1
+
+# The SAST template jobs do not need the Go module cache. Restored into
+# .go/pkg/mod, it made Semgrep scan ~7,500 dependency files (5-11 min) and
+# fail on an unparsable testdata file of golang.org/x/tools.
+semgrep-sast:
+  cache: []
+  variables:
+    SAST_EXCLUDED_PATHS: "spec, test, tests, tmp, .go"
+
+secret_detection:
+  cache: []
