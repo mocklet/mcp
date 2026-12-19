@@ -3,10 +3,12 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"mime/multipart"
+	"net/textproto"
 	"os"
 	"path/filepath"
 
@@ -58,8 +60,9 @@ var remoteMode bool
 // errHARTooLarge is returned when a HAR exceeds maxHARBytes.
 var errHARTooLarge = errors.New("the HAR file is too large")
 
-// multipart builds a multipart body with the HAR as "file" plus fields.
-func (h *harSource) multipart(fields map[string]string) (string, io.Reader, error) {
+// multipart builds a multipart body with the HAR as "file" plus fields, and
+// matchingRules (when not nil) as the JSON part "matching_rules".
+func (h *harSource) multipart(fields map[string]string, matchingRules json.RawMessage) (string, io.Reader, error) {
 	file, err := h.open()
 	if err != nil {
 		return "", nil, err
@@ -81,6 +84,19 @@ func (h *harSource) multipart(fields map[string]string) (string, io.Reader, erro
 	}
 	for k, v := range fields {
 		if err := writer.WriteField(k, v); err != nil {
+			return "", nil, err
+		}
+	}
+	if matchingRules != nil {
+		// The API accepts matching_rules only as an application/json part.
+		header := textproto.MIMEHeader{}
+		header.Set("Content-Disposition", `form-data; name="matching_rules"`)
+		header.Set("Content-Type", "application/json")
+		rulesPart, err := writer.CreatePart(header)
+		if err != nil {
+			return "", nil, err
+		}
+		if _, err := rulesPart.Write(matchingRules); err != nil {
 			return "", nil, err
 		}
 	}

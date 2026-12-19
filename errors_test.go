@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"net"
@@ -58,7 +59,7 @@ func TestHARFileReadsAreCapped(t *testing.T) {
 	h := &harSource{filename: "x.har", open: func() (io.ReadCloser, error) {
 		return io.NopCloser(strings.NewReader(strings.Repeat("y", 100))), nil
 	}}
-	if _, _, err := h.multipart(nil); !errors.Is(err, errHARTooLarge) {
+	if _, _, err := h.multipart(nil, nil); !errors.Is(err, errHARTooLarge) {
 		t.Fatalf("stream: %v", err)
 	}
 }
@@ -95,5 +96,35 @@ func TestAPIHostOverride(t *testing.T) {
 	}
 	if gotHost != "mocklet.example.com" {
 		t.Fatalf("Host = %q", gotHost)
+	}
+}
+
+func TestRequestErrorSeparatesUnreadableResponses(t *testing.T) {
+	useTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"mock_id": 42`))
+	})
+	for _, remote := range []bool{false, true} {
+		hideTransportErrors = remote
+		text, isErr := callToolResult(t, getMockHandler, map[string]any{"mock_id": "m1"})
+		if !isErr || !strings.Contains(text, "could not read") || strings.Contains(text, "unreachable") || strings.Contains(text, "Could not reach") {
+			t.Errorf("remote=%v: %q", remote, text)
+		}
+	}
+	hideTransportErrors = false
+
+	for _, err := range []error{
+		&url.Error{Op: "Get", URL: "http://x", Err: errors.New("connection refused")},
+		&net.OpError{Op: "read", Net: "tcp", Err: errors.New("connection reset by peer")},
+		io.ErrUnexpectedEOF,
+	} {
+		if !isTransportError(err) {
+			t.Errorf("%v should be a transport error", err)
+		}
+	}
+	for _, err := range []error{errors.New("yaml: unmarshal errors"), &json.SyntaxError{}} {
+		if isTransportError(err) {
+			t.Errorf("%v should not be a transport error", err)
+		}
 	}
 }

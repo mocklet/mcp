@@ -158,4 +158,6 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"A mock is a temporary HTTPS server with its own base URL that replays the recorded responses; it expires after its TTL (default 1 hour, at most 365 days) unless extended. " +
 	"A template is a stored HAR from which new mocks can be spawned; templates keep revisions. " +
 	"Mocks and templates belong to your personal scope or to a shared workspace, where your role (owner, editor or viewer) limits what you can change. " +
+	"Each mock and template revision reports secrets_redacted; false means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
+	"true means values were replaced by field name only, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain. " +
 	"Documentation: https://docs.mocklet.io/integrations/mcp"
