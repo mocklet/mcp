@@ -19,6 +19,8 @@ type Limiter interface {
 	// Allow takes one token for key. When none is left it returns false and
 	// how long to wait for the next one.
 	Allow(ctx context.Context, key string) (bool, time.Duration)
+	// Peek reports whether Allow would succeed, without taking a token.
+	Peek(ctx context.Context, key string) (bool, time.Duration)
 }
 
 // NewLimiter returns a Redis limiter when rdb is not nil (shared by all
@@ -91,11 +93,30 @@ func (l *memoryLimiter) Allow(_ context.Context, key string) (bool, time.Duratio
 	return true, 0
 }
 
+func (l *memoryLimiter) Peek(_ context.Context, key string) (bool, time.Duration) {
+	now := time.Now()
+	l.mu.Lock()
+	b, ok := l.buckets[key]
+	l.mu.Unlock()
+	if !ok {
+		return true, 0
+	}
+	tokens := b.limiter.TokensAt(now)
+	if tokens >= 1 {
+		return true, 0
+	}
+	if l.rate <= 0 {
+		return false, time.Minute
+	}
+	return false, time.Duration((1 - tokens) / float64(l.rate) * float64(time.Second))
+}
+
 // tokenBucketScript keeps {tokens, timestamp} in a hash. It reads the clock
 // with TIME so replicas with skewed clocks share one bucket correctly.
 var tokenBucketScript = redis.NewScript(`
 local rate = tonumber(ARGV[1])
 local burst = tonumber(ARGV[2])
+local cost = tonumber(ARGV[3])
 local t = redis.call('TIME')
 local now = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
 local data = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
@@ -110,13 +131,15 @@ tokens = math.min(burst, tokens + elapsed * rate / 1000)
 local allowed = 0
 local wait = 0
 if tokens >= 1 then
-  tokens = tokens - 1
+  tokens = tokens - cost
   allowed = 1
 else
   wait = math.ceil((1 - tokens) * 1000 / rate)
 end
-redis.call('HSET', KEYS[1], 'tokens', tostring(tokens), 'ts', tostring(now))
-redis.call('PEXPIRE', KEYS[1], math.ceil(burst * 1000 / rate) + 1000)
+if cost > 0 then
+  redis.call('HSET', KEYS[1], 'tokens', tostring(tokens), 'ts', tostring(now))
+  redis.call('PEXPIRE', KEYS[1], math.ceil(burst * 1000 / rate) + 1000)
+end
 return {allowed, wait}
 `)
 
@@ -133,7 +156,15 @@ type redisLimiter struct {
 }
 
 func (l *redisLimiter) Allow(ctx context.Context, key string) (bool, time.Duration) {
-	res, err := tokenBucketScript.Run(ctx, l.rdb, []string{l.prefix + key}, l.rate, l.burst).Int64Slice()
+	return l.run(ctx, key, 1)
+}
+
+func (l *redisLimiter) Peek(ctx context.Context, key string) (bool, time.Duration) {
+	return l.run(ctx, key, 0)
+}
+
+func (l *redisLimiter) run(ctx context.Context, key string, cost int) (bool, time.Duration) {
+	res, err := tokenBucketScript.Run(ctx, l.rdb, []string{l.prefix + key}, l.rate, l.burst, cost).Int64Slice()
 	if err != nil || len(res) != 2 {
 		// A Redis outage must not take the MCP server down: limit per replica
 		// until it is back.
@@ -144,6 +175,9 @@ func (l *redisLimiter) Allow(ctx context.Context, key string) (bool, time.Durati
 		last := l.lastLog.Load()
 		if now-last >= int64(redisErrorLogInterval) && l.lastLog.CompareAndSwap(last, now) {
 			l.logger.Warn("redis rate limiter unavailable, limiting per replica", "error", err)
+		}
+		if cost == 0 {
+			return l.fallback.Peek(ctx, key)
 		}
 		return l.fallback.Allow(ctx, key)
 	}

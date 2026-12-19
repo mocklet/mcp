@@ -62,15 +62,16 @@ func remoteHARSource(ctx context.Context, request mcp.CallToolRequest, use bool)
 	}
 	id = strings.TrimSpace(id)
 	var data []byte
+	var claim string
 	var err error
 	if use {
-		data, err = harUploads.Claim(ctx, id, p.Key)
+		data, claim, err = harUploads.Claim(ctx, id, p.Key)
 	} else {
 		data, err = harUploads.Take(ctx, id, p.Key)
 	}
 	switch {
 	case errors.Is(err, uploads.ErrUploadInUse):
-		return nil, mcp.NewToolResultError("This upload_id is being used by another tool call right now. Wait for it to finish; an upload can be imported only once.")
+		return nil, mcp.NewToolResultError("This upload is already being imported by another tool call. An upload can be imported only once: wait for that call to finish, or create a new upload link with mocklet_create_upload_url.")
 	case errors.Is(err, uploads.ErrUnknownUpload):
 		return nil, mcp.NewToolResultError("Unknown upload_id: it does not exist, expired, was already used, or belongs to other credentials. Create a new link with mocklet_create_upload_url.")
 	case errors.Is(err, uploads.ErrTooLarge):
@@ -83,8 +84,8 @@ func remoteHARSource(ctx context.Context, request mcp.CallToolRequest, use bool)
 		open:     func() (io.ReadCloser, error) { return io.NopCloser(strings.NewReader(string(data))), nil },
 	}
 	if use {
-		src.onConsumed = func() { harUploads.Consume(ctx, id) }
-		src.onRelease = func() { harUploads.Release(ctx, id) }
+		src.onConsumed = func() { harUploads.Consume(ctx, id, claim) }
+		src.onRelease = func() { harUploads.Release(ctx, id, claim) }
 	}
 	return src, nil
 }

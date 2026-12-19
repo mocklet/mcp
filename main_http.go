@@ -76,7 +76,10 @@ func runHTTP(listen string) error {
 		Metrics:   metrics,
 		Limiter:   remote.NewLimiter(rdb, "principal", float64(cfg.RateLimitRPS), 2*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
 		IPLimiter: remote.NewLimiter(rdb, "ip", float64(5*cfg.RateLimitRPS), 10*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
-		Logger:    logger,
+		// Failed verifications per IP: hosted clients share egress IPs, so
+		// this is generous; it only stops floods of made-up tokens.
+		AuthFailLimiter: remote.NewLimiter(rdb, "authfail", float64(cfg.RateLimitRPS), 2*cfg.RateLimitRPS, logger, remote.WithErrorCounter(metrics.LimiterErrors)),
+		Logger:          logger,
 		IsWriteTool: func(name string) bool {
 			t := mcp.GetTool(name)
 			return t != nil && (t.Tool.Annotations.ReadOnlyHint == nil || !*t.Tool.Annotations.ReadOnlyHint)
@@ -143,12 +146,21 @@ func newUploadService(cfg remote.Config, rdb redis.UniversalClient, metrics *rem
 	}
 
 	limiter := remote.NewLimiter(rdb, "upload", 10.0/60, 10, logger)
+	var markers uploads.Markers
+	if rdb != nil {
+		// Atomic SET NX shared by every replica; bytes stay in the store.
+		markers = uploads.RedisMarkers{RDB: rdb, Prefix: "mcp:upl:"}
+	}
 	return &uploads.Service{
 		Store:    store,
+		Markers:  markers,
 		Key:      key,
 		BaseURL:  strings.TrimSuffix(cfg.PublicURL.Scheme+"://"+cfg.PublicURL.Host, "/"),
 		MaxBytes: cfg.MaxHARBytes,
 		LinkTTL:  uploads.DefaultLinkTTL,
+		// A claim outlives the longest tool call; a dead call's claim is taken over.
+		ClaimTTL: cfg.ToolTimeout + time.Minute,
+		UsedTTL:  cfg.UploadTTL,
 		Allow:    limiter.Allow,
 		Observe: func(source, result string, n int) {
 			metrics.Uploads.WithLabelValues(source, result).Inc()

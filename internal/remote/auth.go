@@ -48,6 +48,22 @@ type Authenticator struct {
 	OAuth TokenVerifier
 }
 
+// cacheChecker is implemented by verifiers with a positive cache.
+type cacheChecker interface {
+	Cached(token string) bool
+}
+
+// Cached reports a token that verified recently and is still cached: it
+// costs no upstream call.
+func (a *Authenticator) Cached(token string) bool {
+	v := a.OAuth
+	if _, ok := principal.ServiceTokenID(token); ok {
+		v = a.ServiceTokens
+	}
+	c, ok := v.(cacheChecker)
+	return ok && c.Cached(token)
+}
+
 // Authenticate verifies token.
 func (a *Authenticator) Authenticate(ctx context.Context, token, clientIP string) (*principal.Principal, error) {
 	if _, ok := principal.ServiceTokenID(token); ok {
@@ -80,6 +96,15 @@ const maxCacheEntries = 10000
 // NewServiceTokenVerifier returns a verifier with a 60 s cache.
 func NewServiceTokenVerifier(apiURL string, httpClient *http.Client) *ServiceTokenVerifier {
 	return &ServiceTokenVerifier{APIURL: apiURL, HTTP: httpClient, TTL: 60 * time.Second, cache: map[[32]byte]time.Time{}}
+}
+
+// Cached implements cacheChecker.
+func (v *ServiceTokenVerifier) Cached(token string) bool {
+	sum := sha256.Sum256([]byte(token))
+	v.mu.Lock()
+	exp, hit := v.cache[sum]
+	v.mu.Unlock()
+	return hit && time.Now().Before(exp)
 }
 
 // Verify implements TokenVerifier.

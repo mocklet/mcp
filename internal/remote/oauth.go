@@ -88,6 +88,15 @@ func (v *OAuthVerifier) clock() time.Time {
 	return time.Now()
 }
 
+// Cached implements cacheChecker: the token was exchanged recently.
+func (v *OAuthVerifier) Cached(token string) bool {
+	sum := sha256.Sum256([]byte(token))
+	v.exMu.Lock()
+	e, ok := v.exchanged[sum]
+	v.exMu.Unlock()
+	return ok && v.clock().Before(e.expires)
+}
+
 // accessClaims are the claims of a Mocklet OAuth access token.
 type accessClaims struct {
 	jwt.RegisteredClaims

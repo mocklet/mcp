@@ -509,3 +509,69 @@ func TestInsufficientScopeIs403(t *testing.T) {
 		t.Fatalf("got %d %v", rec.Code, rec.Header())
 	}
 }
+
+func TestAuthFailureBucket(t *testing.T) {
+	cfg, err := LoadConfig(func(name string) string {
+		return map[string]string{"MCP_PUBLIC_URL": "http://localhost:8087/mcp"}[name]
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var upstream atomic.Int32
+	var down atomic.Bool
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		upstream.Add(1)
+		switch {
+		case down.Load():
+			w.WriteHeader(http.StatusBadGateway)
+		case r.Header.Get("Authorization") == "Bearer "+goodToken:
+			_, _ = w.Write([]byte(`{"items":[]}`))
+		default:
+			w.WriteHeader(http.StatusUnauthorized)
+		}
+	}))
+	defer api.Close()
+	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
+	s := New(cfg, Deps{
+		MCP:             server.NewMCPServer("test", "1"),
+		Auth:            &Authenticator{ServiceTokens: NewServiceTokenVerifier(api.URL, api.Client())},
+		Metrics:         NewMetrics(),
+		Limiter:         NewLimiter(nil, "p", 1000, 1000, logger),
+		IPLimiter:       NewLimiter(nil, "ip", 1000, 1000, logger),
+		AuthFailLimiter: NewLimiter(nil, "authfail", 0.001, 3, logger),
+		Logger:          logger,
+	})
+	h := s.Handler()
+	do := func(token string) int {
+		req := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(initBody))
+		req.Host = "localhost:8087"
+		req.Header.Set("Authorization", "Bearer "+token)
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json, text/event-stream")
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec.Code
+	}
+	if code := do(goodToken); code != http.StatusOK { // now cached
+		t.Fatalf("good token: %d", code)
+	}
+	// Two made-up tokens and one upstream outage use up the bucket.
+	codes := []int{do("mst_fake1_x"), do("mst_fake2_x")}
+	down.Store(true)
+	codes = append(codes, do("mst_fake3_x"))
+	down.Store(false)
+	if codes[0] != 401 || codes[1] != 401 || codes[2] != http.StatusServiceUnavailable {
+		t.Fatalf("failures: %v", codes)
+	}
+	calls := upstream.Load()
+	if code := do("mst_fake4_x"); code != http.StatusTooManyRequests {
+		t.Fatalf("exhausted bucket: %d", code)
+	}
+	if upstream.Load() != calls {
+		t.Fatal("a token was verified upstream while the bucket was exhausted")
+	}
+	// A valid cached token is not affected.
+	if code := do(goodToken); code != http.StatusOK {
+		t.Fatalf("cached token after failures: %d", code)
+	}
+}
