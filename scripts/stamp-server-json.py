@@ -1,4 +1,8 @@
-"""Set the release version in server.json: python3 scripts/stamp-server-json.py 1.3.0"""
+"""Set the release version in server.json: python3 scripts/stamp-server-json.py 1.3.0
+
+Only "version" and the OCI package tags change; "remotes" (the hosted
+streamable HTTP endpoint) carries no version and is kept as is.
+"""
 
 import json
 import re
@@ -16,6 +20,9 @@ for package in server["packages"]:
     if package["registryType"] == "oci":
         image = package["identifier"].rsplit(":", 1)[0]
         package["identifier"] = f"{image}:{version}"
+
+if "remotes" in server and not server["remotes"]:
+    sys.exit("server.json: remotes must not be empty")
 
 with open("server.json", "w", encoding="utf-8") as file:
     json.dump(server, file, indent=2)

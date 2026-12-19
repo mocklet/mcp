@@ -39,10 +39,10 @@ curl -fsSL https://gitlab.com/keystr0ke/mocklet-mcp/-/raw/main/scripts/install.s
 Supports Linux and macOS (amd64/arm64). It picks up `MOCKLET_API_URL`/`MOCKLET_SERVICE_TOKEN` from the environment too, and falls back to printing the manual config snippet if the target client's CLI isn't found on `PATH`. See the client-specific sections below if you'd rather configure things by hand, or need Windows/Cursor/Zed.
 
 ### MCP Registry and Docker
-The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as **`io.mocklet/mcp`**, so clients that install servers from the registry can add it by name. It ships as a multi-architecture image (linux/amd64, linux/arm64):
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as **`io.mocklet/mcp`**, so clients that install servers from the registry can add it by name. It ships as a multi-architecture image (linux/amd64, linux/arm64) on Docker Hub as `mocklet/mcp`, mirrored to `ghcr.io/mocklet/mcp` and signed with [cosign](https://github.com/sigstore/cosign) (`cosign verify --key cosign.pub mocklet/mcp:<version>`, with [`cosign.pub`](cosign.pub) from this repository):
 
 ```bash
-docker run -i --rm -e MOCKLET_SERVICE_TOKEN="your_service_token_here" keystr0ke/mocklet-mcp
+docker run -i --rm -e MOCKLET_SERVICE_TOKEN="your_service_token_here" mocklet/mcp
 ```
 
 For clients configured with JSON:
@@ -52,7 +52,7 @@ For clients configured with JSON:
   "mcpServers": {
     "mocklet": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "MOCKLET_SERVICE_TOKEN", "keystr0ke/mocklet-mcp"],
+      "args": ["run", "-i", "--rm", "-e", "MOCKLET_SERVICE_TOKEN", "mocklet/mcp"],
       "env": { "MOCKLET_SERVICE_TOKEN": "your_service_token_here" }
     }
   }
@@ -60,7 +60,7 @@ For clients configured with JSON:
 ```
 
 ### Requirements (build from source)
-- [Go](https://go.dev/) version 1.22 or newer.
+- [Go](https://go.dev/) version 1.26 or newer.
 
 ### Build from source
 Clone the repository and build the binary:
@@ -197,25 +197,83 @@ Alternatively, to configure the MCP server manually without the extension, open 
 
 ---
 
+## 🌐 Remote server (streamable HTTP)
+
+The same binary serves MCP over streamable HTTP with `--transport http` (stdio stays the default). The hosted endpoint will be `https://mcp.mocklet.io/mcp`; you can also run it next to a self-hosted Mocklet.
+
+```bash
+MOCKLET_API_URL=http://mocklet:8080 \
+MOCKLET_API_HOST=mocklet.example.com \
+MCP_PUBLIC_URL=https://mocklet.example.com/mcp \
+mocklet-mcp --transport http --listen :8087
+```
+
+- The server is stateless: protocol `2026-07-28` (no sessions) and `2025-11-25` clients are served on the same endpoint.
+- Every request carries its own credentials in `Authorization: Bearer …`: a Mocklet service token (`mst_…`) or an OAuth access token from the Mocklet authorization server (when `OAUTH_ISSUER` is set). OAuth tokens are verified (ES256, issuer, audience = `MCP_PUBLIC_URL`, expiry, scope) and exchanged for a short-lived Mocklet token; they never reach the API. Tools that change data need the `mocklet:write` scope, otherwise the server answers `403` with `error="insufficient_scope"`. `MOCKLET_SERVICE_TOKEN` is ignored in HTTP mode. A token in the URL query is rejected with `400`.
+- Without valid credentials the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`; the protected resource metadata (RFC 9728) is served at that path and at `/.well-known/oauth-protected-resource`.
+- `GET /healthz` is the health check; `GET /metrics` serves Prometheus metrics (only for direct peers on loopback or private addresses, never through a trusted proxy or with forwarding headers; use `MCP_METRICS_LISTEN` for a separate listener).
+- Logs are JSON lines on stderr. Tokens, HAR content and signed URLs are never logged.
+- HAR input: the remote server cannot read local files, so `har_file_path` exists only in stdio mode. HAR tools take exactly one of `har_content` (the HAR as a JSON string, up to `MCP_MAX_HAR_BYTES`) or `upload_id`. `mocklet_create_upload_url` returns a single-use link valid for 15 minutes (`curl -sS -T ./file.har "<upload_url>"`), bound to the credentials that created it; the upload is deleted once a tool hands it to Mocklet, and anything left is swept after `MCP_UPLOAD_TTL`. `mocklet_download_template_har` returns HAR files over 1 MB as a signed `/downloads/…` link.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `MOCKLET_API_URL` | `https://mocklet.io` | Mocklet API the tools call |
+| `MOCKLET_API_HOST` | — | `Host` header sent with every API request (also in stdio mode). Set it when `MOCKLET_API_URL` is an internal address, e.g. `http://mocklet:8080` of a self-hosted all-in-one that serves the API only for its public domain |
+| `MCP_LISTEN` | `:8087` | Listen address (`--listen` overrides) |
+| `MCP_PUBLIC_URL` | `http://localhost:8087/mcp` | Public URL of the MCP endpoint; the OAuth resource identifier |
+| `MCP_PUBLIC` | `false` | When `false`, responses carry `X-Robots-Tag: noindex` and `robots.txt` disallows everything |
+| `OAUTH_ISSUER` | — | OAuth authorization server (`https://auth.mocklet.io`). Enables OAuth access tokens; announced in the resource metadata |
+| `OAUTH_JWKS_URL` | `{issuer}/.well-known/jwks.json` | Where the ES256 signing keys are fetched (refetched on an unknown `kid`) |
+| `MOCKLET_AUTH_INTERNAL_URL`, `MOCKLET_MCP_INTERNAL_TOKEN` | — | Internal token-exchange endpoint of the Mocklet auth service and its shared secret; required with `OAUTH_ISSUER` |
+| `MCP_ALLOWED_HOSTS` | host of `MCP_PUBLIC_URL` | Accepted `Host` headers (loopback is always accepted); others get `403` |
+| `MCP_ALLOWED_ORIGINS` | `https://claude.ai,https://claude.com,https://chatgpt.com` | Browser origins allowed to call the server; others get `403` |
+| `MCP_TRUSTED_PROXIES` | — | Comma-separated CIDRs whose `X-Real-IP` is trusted as the client IP (forwarded to the API) |
+| `MCP_RATE_LIMIT_RPS` | `20` | Requests per second per caller (burst ×2); `429` with `Retry-After` above it |
+| `REDIS_ADDR`, `REDIS_PASSWORD` | — | Share rate limits between replicas; in-memory limits otherwise |
+| `MCP_MAX_BODY_BYTES` | `8388608` | Largest request body (`413` above it) |
+| `MCP_MAX_HAR_BYTES` | `5242880` | Largest HAR accepted through the remote server |
+| `MCP_TOOL_TIMEOUT` | `55s` | Tool call timeout |
+| `MCP_SSE_KEEPALIVE` | `25s` | Interval of `: ping` comments on streamed responses |
+| `MCP_METRICS_LISTEN` | — | Separate listener for `/metrics` |
+| `MCP_DOMAIN_VERIFICATION_PATH`, `MCP_DOMAIN_VERIFICATION_TOKEN` | — | Serve a plain-text domain verification token (ChatGPT) |
+| `MCP_UPLOAD_STORAGE` | `memory` | Where uploaded and large downloaded HAR files live: `s3`, `filesystem` or `memory` (single process, testing) |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | — | S3-compatible bucket for `MCP_UPLOAD_STORAGE=s3` (same names as the Mocklet server) |
+| `MCP_UPLOAD_PREFIX` | `mcp-uploads/` | Key prefix in the bucket; the sweeper only deletes under it, so it must not be empty |
+| `MCP_UPLOAD_DIR` | `/data/uploads` | Directory for `MCP_UPLOAD_STORAGE=filesystem` (one replica) |
+| `MCP_UPLOAD_TTL` | `24h` | Uploads and downloads older than this are deleted (sweep every 15 minutes) |
+| `MCP_UPLOAD_HMAC_KEY` | random | At least 32 bytes; signs upload/download links. Set it when running more than one replica |
+| `MCP_DEV_ANONYMOUS_SERVICE_TOKEN` | — | Testing only: token used for requests without credentials. Refused with `MCP_PUBLIC=true` |
+
+See [SECURITY.md](SECURITY.md) for the threat model and how to report vulnerabilities.
+
 ## 🧰 Available Tools
 
-Once connected, the AI assistant will have access to the following operations:
+Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`; tools that change data are annotated `destructiveHint: true`.
 
-- `mocklet_validate_har` — Validates a HAR file before deployment.
-- `mocklet_create_mock` — Creates a disposable mock server from a HAR file.
-- `mocklet_list_mocks` — Retrieves a list of active mocks.
-- `mocklet_get_mock_stats` — Retrieves statistics (hits/misses) for a specific mock.
-- `mocklet_delete_mock` — Stops and deletes a mock server.
-- `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry, not just the mock you pass.
-- `mocklet_create_template` — Uploads a HAR file to create a reusable template.
-- `mocklet_list_templates` — Searches for existing templates.
-- `mocklet_spawn_mock` — Quickly launches an ephemeral mock based on an existing template.
-- `mocklet_upload_template_revision` — Updates the logic of an existing template using a new HAR file.
-- `mocklet_get_template_openapi` — Generates and downloads an OpenAPI 3.0 specification for a template.
-- `mocklet_update_template` — Updates template metadata (name, description, visibility).
-- `mocklet_download_template_har` — Downloads the original HAR document of a template.
-- `mocklet_restart_mock` — Restarts an active mock to reset its sequence states.
+Read-only:
+
+- `mocklet_whoami` — Shows which credentials the server uses and the workspaces they can access.
 - `mocklet_list_workspaces` — Lists the shared workspaces you belong to and your role in each.
+- `mocklet_validate_har` — Checks a HAR file and reports problems; creates nothing.
+- `mocklet_list_mocks` — Lists active mocks (`limit` default 20, maximum 100; `cursor` for the next page).
+- `mocklet_get_mock` — Gets one mock: base URL, expiry, settings and counters.
+- `mocklet_get_mock_stats` — Gets hit/miss statistics for a mock.
+- `mocklet_list_templates` — Lists templates (`limit` default 20, maximum 100).
+- `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.
+- `mocklet_download_template_har` — Downloads the HAR document of a template.
+
+Changing data:
+
+- `mocklet_create_mock` — Creates a temporary mock server from a HAR file.
+- `mocklet_delete_mock` — Stops and deletes a mock.
+- `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry.
+- `mocklet_restart_mock` — Resets a mock's response sequences.
+- `mocklet_create_template` — Creates a reusable template from a HAR file.
+- `mocklet_spawn_mock` — Creates a mock from an existing template.
+- `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
+- `mocklet_update_template` — Changes a template's name or description.
+
+List and get tools also return `structuredContent` with an `outputSchema`. API errors are reported with the status, the API error code and a hint.
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 

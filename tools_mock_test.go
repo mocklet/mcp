@@ -13,7 +13,6 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
-	"mocklet-mcp/client"
 )
 
 // callToolResult invokes a handler and returns its text and error flag.
@@ -30,7 +29,7 @@ func useTestServer(t *testing.T, h http.HandlerFunc) {
 	t.Helper()
 	ts := httptest.NewServer(h)
 	t.Cleanup(ts.Close)
-	c, err := client.NewClientWithResponses(ts.URL)
+	c, err := newAPIClient(ts.URL, nil)
 	if err != nil {
 		t.Fatalf("client: %v", err)
 	}
@@ -115,14 +114,14 @@ func TestExtendMock(t *testing.T) {
 
 	t.Run("other conflict is passed through", func(t *testing.T) {
 		text, isErr := callToolResult(t, extendMockHandler, map[string]interface{}{"mock_id": "m_conflict", "ttl_seconds": float64(60)})
-		if !isErr || !strings.Contains(text, "API Error 409") || !strings.Contains(text, "something_else") {
+		if !isErr || !strings.Contains(text, "Mocklet API error 409") || !strings.Contains(text, "something_else") {
 			t.Fatalf("got isErr=%v text=%q", isErr, text)
 		}
 	})
 
 	t.Run("not found", func(t *testing.T) {
 		text, isErr := callToolResult(t, extendMockHandler, map[string]interface{}{"mock_id": "missing", "ttl_seconds": float64(60)})
-		if !isErr || !strings.Contains(text, "API Error 404") {
+		if !isErr || !strings.Contains(text, "Mocklet API error 404") {
 			t.Fatalf("got isErr=%v text=%q", isErr, text)
 		}
 	})

@@ -2,9 +2,9 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"mocklet-mcp/client"
@@ -13,10 +13,14 @@ import (
 func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	name := request.GetString("name", "")
 	description := request.GetString("description", "")
-	harPath, err := request.RequireString("har_file_path")
-	if err != nil {
-		return mcp.NewToolResultError("har_file_path must be a string"), nil
+	if strings.TrimSpace(name) == "" {
+		return mcp.NewToolResultError("name must be a non-empty string"), nil
 	}
+	har, errResult := harSourceArg(ctx, request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	defer har.release()
 
 	fields := map[string]string{}
 	if name != "" {
@@ -33,26 +37,26 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 		fields["default_ttl_seconds"] = strconv.Itoa(int(ttlVal))
 	}
 
-	contentType, body, err := createMultipartFileWithFields(harPath, fields)
+	contentType, body, err := har.multipart(fields)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Failed to prepare request: %v", err)), nil
+		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
 
 	resp, err := apiClient.CreateTemplateFileWithBodyWithResponse(ctx, contentType, body)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 201 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
-	b, _ := json.MarshalIndent(resp.JSON201, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Template created successfully:\n```json\n%s\n```", string(b))), nil
+	har.consumed()
+	return jsonResult("Template created", resp.JSON201), nil
 }
 
 func listTemplatesHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	limit := int(request.GetFloat("limit", 5))
+	limit := limitArg(request)
 
 	params := &client.ListTemplatesParams{
 		Limit:       &limit,
@@ -61,23 +65,28 @@ func listTemplatesHandler(ctx context.Context, request mcp.CallToolRequest) (*mc
 
 	resp, err := apiClient.ListTemplatesWithResponse(ctx, params)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
-	if resp.StatusCode() != 200 {
+	if resp.StatusCode() != 200 || resp.JSON200 == nil {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
-
-	b, _ := json.MarshalIndent(resp.JSON200, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Templates:\n```json\n%s\n```", string(b))), nil
+	out := templateListOutput{Items: []client.Template{}}
+	if resp.JSON200.Items != nil {
+		out.Items = *resp.JSON200.Items
+	}
+	return structuredResult(out), nil
 }
 
 func getTemplateOpenApiHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	templateID, err := request.RequireString("template_public_id")
-	if err != nil {
-		return mcp.NewToolResultError("template_public_id must be a string"), nil
+	templateID, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
 	}
 	format := request.GetString("format", "yaml")
+	if format != "yaml" && format != "json" {
+		return mcp.NewToolResultError("format must be yaml or json"), nil
+	}
 
 	params := &client.GetTemplateOpenAPIParams{
 		Format: &format,
@@ -85,7 +94,7 @@ func getTemplateOpenApiHandler(ctx context.Context, request mcp.CallToolRequest)
 
 	resp, err := apiClient.GetTemplateOpenAPIWithResponse(ctx, templateID, params)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 200 {
@@ -120,9 +129,9 @@ func getTemplateOpenApiHandler(ctx context.Context, request mcp.CallToolRequest)
 }
 
 func spawnMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	templateId, err := request.RequireString("template_public_id")
-	if err != nil {
-		return mcp.NewToolResultError("template_public_id must be a string"), nil
+	templateId, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
 	}
 
 	sequenceMode, errResult := sequenceModeArg(request)
@@ -138,49 +147,49 @@ func spawnMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.Ca
 
 	resp, err := apiClient.SpawnMockFromTemplateWithResponse(ctx, templateId, reqBody)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 201 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
-	b, _ := json.MarshalIndent(resp.JSON201, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Mock spawned successfully:\n```json\n%s\n```", string(b))), nil
+	return jsonResult("Mock spawned", resp.JSON201), nil
 }
 
 func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	templateId, err := request.RequireString("template_public_id")
-	if err != nil {
-		return mcp.NewToolResultError("template_public_id must be a string"), nil
+	templateId, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
 	}
-	harPath, err := request.RequireString("har_file_path")
-	if err != nil {
-		return mcp.NewToolResultError("har_file_path must be a string"), nil
+	har, errResult := harSourceArg(ctx, request)
+	if errResult != nil {
+		return errResult, nil
 	}
+	defer har.release()
 
-	contentType, body, err := createMultipartFileWithFields(harPath, nil)
+	contentType, body, err := har.multipart(nil)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Failed to prepare request: %v", err)), nil
+		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
 
 	resp, err := apiClient.UploadTemplateRevisionFileWithBodyWithResponse(ctx, templateId, contentType, body)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 201 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
-	b, _ := json.MarshalIndent(resp.JSON201, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Template updated successfully:\n```json\n%s\n```", string(b))), nil
+	har.consumed()
+	return jsonResult("Template revision uploaded", resp.JSON201), nil
 }
 
 func updateTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	templateID, err := request.RequireString("template_public_id")
-	if err != nil {
-		return mcp.NewToolResultError("template_public_id must be a string"), nil
+	templateID, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
 	}
 
 	reqBody := client.TemplateUpdateRequest{}
@@ -196,32 +205,38 @@ func updateTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 
 	resp, err := apiClient.UpdateTemplateWithResponse(ctx, templateID, reqBody)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 200 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
-	b, _ := json.MarshalIndent(resp.JSON200, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Template metadata updated:\n```json\n%s\n```", string(b))), nil
+	return jsonResult("Template details updated", resp.JSON200), nil
 }
 
 func downloadTemplateHarHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	templateID, err := request.RequireString("template_public_id")
-	if err != nil {
-		return mcp.NewToolResultError("template_public_id must be a string"), nil
+	templateID, errResult := requiredID(request, "template_public_id")
+	if errResult != nil {
+		return errResult, nil
 	}
 
 	resp, err := apiClient.DownloadTemplateHarWithResponse(ctx, templateID)
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("Request failed: %v", err)), nil
+		return requestError(err), nil
 	}
 
 	if resp.StatusCode() != 200 {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 
-	b, _ := json.MarshalIndent(resp.JSON200, "", "  ")
-	return mcp.NewToolResultText(fmt.Sprintf("Template HAR:\n```json\n%s\n```", string(b))), nil
+	if harUploads != nil && len(resp.Body) > inlineDownloadLimit {
+		return largeDownloadResult(ctx, templateID, resp.Body), nil
+	}
+	return jsonResult("Template HAR", resp.JSON200), nil
+}
+
+// templateListOutput is the structured result of mocklet_list_templates.
+type templateListOutput struct {
+	Items []client.Template `json:"items"`
 }

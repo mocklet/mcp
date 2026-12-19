@@ -1,0 +1,59 @@
+# Known failures of @modelcontextprotocol/conformance@0.2.0 against
+# mocklet-mcp (both 2026-07-28 and 2025-11-25). Every entry depends on the
+# suite's reference fixture ("everything" server): diagnostic tools such as
+# test_simple_text, sample prompts and resources, logging, completions,
+# sampling and elicitation, none of which a Mocklet server offers. The
+# protocol scenarios (lifecycle, stateless core, tools/list, prompts/list,
+# DNS rebinding, caching hints, SSE) must pass.
+server:
+  # 2026-07-28 stateless core: checks that need diagnostic tools.
+  - server-stateless:sep-2575-server-rejects-undeclared-capability
+  - server-stateless:sep-2575-missing-capability-http-400
+  - server-stateless:sep-2575-http-server-no-independent-requests-on-stream
+  - server-stateless:sep-2575-server-no-log-without-loglevel
+  # No resources capability.
+  - caching:sep-2549-resources-list-caching-hints
+  - caching:sep-2549-resources-templates-list-caching-hints
+  - resources-list
+  - resources-read-text
+  - resources-read-binary
+  - resources-templates-read
+  - resources-subscribe
+  - resources-unsubscribe
+  # Fixture tools, prompts and capabilities.
+  - completion-complete
+  - logging-set-level
+  - tools-call-simple-text
+  - tools-call-image
+  - tools-call-audio
+  - tools-call-embedded-resource
+  - tools-call-mixed-content
+  - tools-call-with-logging
+  - tools-call-error
+  - tools-call-with-progress
+  - tools-call-sampling
+  - tools-call-elicitation
+  - elicitation-sep1034-defaults
+  - elicitation-sep1330-enums
+  - prompts-get-simple
+  - prompts-get-with-args
+  - prompts-get-embedded-resource
+  - prompts-get-with-image
+  - input-required-result-basic-elicitation
+  - input-required-result-basic-sampling
+  - input-required-result-basic-list-roots
+  - input-required-result-request-state
+  - input-required-result-multiple-input-requests
+  - input-required-result-multi-round
+  - input-required-result-non-tool-request
+  - input-required-result-result-type
+  - input-required-result-tampered-state
+  - input-required-result-capability-check
+  # Warnings (SHOULD) that the runner counts against a baseline; all need
+  # fixture resources or tools.
+  - sep-2164-resource-not-found:sep-2164-error-code
+  - sep-2164-resource-not-found:sep-2164-data-uri
+  - input-required-result-missing-input-response:sep-2322-missing-response-rerequests
+  - input-required-result-ignore-extra-params:sep-2322-ignore-unexpected-params
+  # 2025-11-25 only: the stateless server still mints a session id header.
+  - server-sse-multiple-streams:server-sse-multiple-streams-session
