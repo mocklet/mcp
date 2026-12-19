@@ -35,7 +35,22 @@ func annotations(title string, kind toolKind, idempotent bool) []mcp.ToolOption 
 }
 
 func tool(name, title string, kind toolKind, idempotent bool, opts ...mcp.ToolOption) mcp.Tool {
-	return mcp.NewTool(name, append(annotations(title, kind, idempotent), opts...)...)
+	t := mcp.NewTool(name, append(annotations(title, kind, idempotent), opts...)...)
+	if remoteMode {
+		t.Meta = mcp.NewMetaFromMap(map[string]any{"securitySchemes": securitySchemes(kind)})
+	}
+	return t
+}
+
+// securitySchemes declares per tool that it needs OAuth (the ChatGPT Apps
+// SDK reads it from _meta). The remote server lists tools without a token
+// when MCP_ANONYMOUS_DISCOVERY is on, but runs none of them without one.
+func securitySchemes(kind toolKind) []map[string]any {
+	scopes := []string{"mocklet:read"}
+	if kind == mutating {
+		scopes = append(scopes, "mocklet:write")
+	}
+	return []map[string]any{{"type": "oauth2", "scopes": scopes}}
 }
 
 func workspaceOption() mcp.ToolOption {

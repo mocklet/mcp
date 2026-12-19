@@ -575,3 +575,67 @@ func TestAuthFailureBucket(t *testing.T) {
 		t.Fatalf("cached token after failures: %d", code)
 	}
 }
+
+func TestAnonymousDiscovery(t *testing.T) {
+	discover := `{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"modern","version":"1"},"io.modelcontextprotocol/clientCapabilities":{}}}}`
+	list := `{"jsonrpc":"2.0","id":3,"method":"tools/list","params":{}}`
+	ping := `{"jsonrpc":"2.0","id":4,"method":"ping"}`
+	note := `{"jsonrpc":"2.0","method":"notifications/initialized"}`
+
+	t.Run("off by default", func(t *testing.T) {
+		f := newFixture(t, nil)
+		if resp := f.post(t, "", list, nil); resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("tools/list without token: %d", resp.StatusCode)
+		}
+	})
+
+	f := newFixture(t, func(c *Config) { c.AnonymousDiscovery = true })
+	for name, body := range map[string]string{"initialize": initBody, "tools/list": list, "ping": ping} {
+		resp := f.post(t, "", body, nil)
+		out, _ := io.ReadAll(resp.Body)
+		if resp.StatusCode != http.StatusOK || strings.Contains(string(out), `"error"`) {
+			t.Fatalf("%s without token: %d %s", name, resp.StatusCode, out)
+		}
+		if name == "tools/list" && !strings.Contains(string(out), `"whoami"`) {
+			t.Fatalf("tools/list: %s", out)
+		}
+	}
+	resp := f.post(t, "", discover, map[string]string{"Mcp-Protocol-Version": "2026-07-28", "Mcp-Method": "server/discover"})
+	if out, _ := io.ReadAll(resp.Body); resp.StatusCode != http.StatusOK || !strings.Contains(string(out), "2026-07-28") {
+		t.Fatalf("server/discover without token: %d %s", resp.StatusCode, out)
+	}
+	if resp := f.post(t, "", note, nil); resp.StatusCode != http.StatusAccepted {
+		t.Fatalf("notification without token: %d", resp.StatusCode)
+	}
+
+	want := `Bearer resource_metadata="https://mcp.example.test/.well-known/oauth-protected-resource/mcp", scope="mocklet:read mocklet:write"`
+	for name, body := range map[string]string{
+		"tools/call":     callBody("whoami"),
+		"resources/read": `{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"x"}}`,
+		"prompts/get":    `{"jsonrpc":"2.0","id":6,"method":"prompts/get","params":{"name":"x"}}`,
+		"batch":          "[" + list + "," + callBody("whoami") + "]",
+		"garbage":        `{"method":`,
+	} {
+		resp := f.post(t, "", body, nil)
+		if resp.StatusCode != http.StatusUnauthorized || resp.Header.Get("WWW-Authenticate") != want {
+			t.Fatalf("%s without token: %d %q", name, resp.StatusCode, resp.Header.Get("WWW-Authenticate"))
+		}
+	}
+	// A bad token is refused even for discovery, so clients refresh it.
+	if resp := f.post(t, "mst_pub1_wrong", list, nil); resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("tools/list with bad token: %d", resp.StatusCode)
+	}
+	// GET stays protected.
+	req, _ := http.NewRequest(http.MethodGet, f.srv.URL+"/mcp", nil)
+	getResp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = getResp.Body.Close()
+	if getResp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("GET without token: %d", getResp.StatusCode)
+	}
+	if f.apiCalls.Load() != 1 { // only the bad-token verification
+		t.Fatalf("API calls = %d", f.apiCalls.Load())
+	}
+}
