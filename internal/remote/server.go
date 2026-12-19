@@ -270,18 +270,25 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			s.unauthorized(w, nil)
 			return
 		}
-		// Unknown tokens cost an upstream call: refuse them while this IP is
-		// out of failures. Cached valid tokens are never affected.
-		if s.authFail != nil && !s.auth.Cached(token) {
-			if ok, wait := s.authFail.Peek(r.Context(), "authfail:"+ip); !ok {
-				s.metrics.AuthFailures.WithLabelValues("too_many_failures").Inc()
-				s.tooManyRequests(w, wait)
-				return
-			}
+		// Verifications that cost an upstream call (a service token that is
+		// not cached, an OAuth token exchange after local JWT validation) are
+		// refused while this IP is out of failures, and charged when they
+		// fail, 503 included. Local rejections and cached tokens never touch
+		// the bucket, so clients sharing an egress IP are not locked out by
+		// made-up JWTs. Peek-then-charge lets a burst of concurrent failures
+		// overshoot by the number of in-flight requests; that is accepted.
+		gate := &upstreamGate{}
+		if s.authFail != nil {
+			gate.check = func() (bool, time.Duration) { return s.authFail.Peek(r.Context(), "authfail:"+ip) }
 		}
-		p, err := s.auth.Authenticate(r.Context(), token, ip)
-		if err != nil && s.authFail != nil {
-			// Charge the failure (503s too); the bucket is checked on the next request.
+		p, err := s.auth.Authenticate(withUpstreamGate(r.Context(), gate), token, ip)
+		var limited *RateLimitedError
+		if errors.As(err, &limited) {
+			s.metrics.AuthFailures.WithLabelValues("too_many_failures").Inc()
+			s.tooManyRequests(w, limited.Wait)
+			return
+		}
+		if err != nil && gate.used && s.authFail != nil {
 			_, _ = s.authFail.Allow(r.Context(), "authfail:"+ip)
 		}
 		if err != nil {

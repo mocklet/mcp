@@ -18,6 +18,8 @@ type Markers interface {
 	Get(ctx context.Context, key string) ([]byte, error)
 	// DeleteIf deletes key only while it still holds value.
 	DeleteIf(ctx context.Context, key string, value []byte) error
+	// Extend sets a new TTL on key while it still holds value.
+	Extend(ctx context.Context, key string, value []byte, ttl time.Duration) error
 	// Expires reports markers that expire on their own (no takeover needed).
 	Expires() bool
 }
@@ -49,6 +51,9 @@ func (m StoreMarkers) DeleteIf(ctx context.Context, key string, value []byte) er
 	}
 	return m.Store.Delete(ctx, key)
 }
+
+// Extend is a no-op: store markers live until the sweeper removes them.
+func (StoreMarkers) Extend(context.Context, string, []byte, time.Duration) error { return nil }
 
 func (StoreMarkers) Expires() bool { return false }
 
@@ -86,6 +91,17 @@ return 0
 
 func (m RedisMarkers) DeleteIf(ctx context.Context, key string, value []byte) error {
 	return deleteIfScript.Run(ctx, m.RDB, []string{m.Prefix + key}, value).Err()
+}
+
+var extendIfScript = redis.NewScript(`
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+  return redis.call('PEXPIRE', KEYS[1], ARGV[2])
+end
+return 0
+`)
+
+func (m RedisMarkers) Extend(ctx context.Context, key string, value []byte, ttl time.Duration) error {
+	return extendIfScript.Run(ctx, m.RDB, []string{m.Prefix + key}, value, ttl.Milliseconds()).Err()
 }
 
 func (RedisMarkers) Expires() bool { return true }

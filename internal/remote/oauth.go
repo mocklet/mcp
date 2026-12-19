@@ -88,15 +88,6 @@ func (v *OAuthVerifier) clock() time.Time {
 	return time.Now()
 }
 
-// Cached implements cacheChecker: the token was exchanged recently.
-func (v *OAuthVerifier) Cached(token string) bool {
-	sum := sha256.Sum256([]byte(token))
-	v.exMu.Lock()
-	e, ok := v.exchanged[sum]
-	v.exMu.Unlock()
-	return ok && v.clock().Before(e.expires)
-}
-
 // accessClaims are the claims of a Mocklet OAuth access token.
 type accessClaims struct {
 	jwt.RegisteredClaims
@@ -178,6 +169,11 @@ func (v *OAuthVerifier) exchange(ctx context.Context, token string, accessExp ti
 		return e.token, nil
 	}
 	v.exMu.Unlock()
+
+	// The token passed local validation; the exchange costs an upstream call.
+	if err := passUpstreamGate(ctx); err != nil {
+		return "", err
+	}
 
 	// Concurrent requests with the same token share one exchange.
 	res, err, _ := v.flight.Do("exchange:"+hex.EncodeToString(sum[:]), func() (any, error) {
