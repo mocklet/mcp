@@ -145,7 +145,7 @@ release_binaries:
     - chmod +x mocklet-mcp-linux-amd64
     - test "$(./mocklet-mcp-linux-amd64 --version)" = "$VERSION" || { echo "binary reports $(./mocklet-mcp-linux-amd64 --version), want $VERSION"; exit 1; }
     - api="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}"
-    - auth="PRIVATE-TOKEN: ${GITLAB_TOKEN}"
+    - 'auth="PRIVATE-TOKEN: ${GITLAB_TOKEN}"'
     - |
       # semantic-release creates the release right after pushing the tag;
       # give it a moment before stepping in.
