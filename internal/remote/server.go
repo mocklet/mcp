@@ -263,6 +263,17 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 			token, ok = s.cfg.DevAnonymousToken, true
 		}
 		if !ok {
+			// keepAlive is set only for the MCP endpoint, the one route
+			// where discovery applies.
+			if keepAlive && s.cfg.AnonymousDiscovery && r.Header.Get("Authorization") == "" &&
+				r.Method == http.MethodPost && anonymousMethod(s.peekMethod(r).Method) {
+				if ipLimited() {
+					return
+				}
+				s.metrics.AnonymousRequests.Inc()
+				next.ServeHTTP(w, r)
+				return
+			}
 			s.metrics.AuthFailures.WithLabelValues("missing").Inc()
 			if ipLimited() {
 				return
@@ -347,9 +358,37 @@ func (s *Server) unauthorized(w http.ResponseWriter, authErr *AuthError) {
 	writeJSONError(w, status, authErr.Code, authErr.Description)
 }
 
-// calledTool returns the tool a tools/call request names, reading the body
-// and putting it back for the MCP handler.
+// anonymousMethod reports whether a JSON-RPC method may run without a token
+// when AnonymousDiscovery is on. Batches and unparsable bodies never match.
+func anonymousMethod(method string) bool {
+	switch method {
+	case "server/discover", "initialize", "ping", "tools/list", "prompts/list":
+		return true
+	}
+	return strings.HasPrefix(method, "notifications/")
+}
+
+type rpcRequest struct {
+	Method string `json:"method"`
+	Params struct {
+		Name string `json:"name"`
+	} `json:"params"`
+}
+
+// calledTool returns the tool a tools/call request names.
 func (s *Server) calledTool(r *http.Request) string {
+	msg := s.peekMethod(r)
+	if msg.Method != "tools/call" {
+		return ""
+	}
+	return msg.Params.Name
+}
+
+// peekMethod decodes the JSON-RPC request, reading the body and putting it
+// back for the MCP handler. The MCP handler decodes the same bytes with
+// encoding/json, so both see the same method.
+func (s *Server) peekMethod(r *http.Request) rpcRequest {
+	var msg rpcRequest
 	limit := s.cfg.MaxBodyBytes
 	body, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
 	r.Body = struct {
@@ -357,18 +396,12 @@ func (s *Server) calledTool(r *http.Request) string {
 		io.Closer
 	}{io.MultiReader(bytes.NewReader(body), r.Body), r.Body}
 	if err != nil || int64(len(body)) > limit {
-		return ""
+		return rpcRequest{}
 	}
-	var msg struct {
-		Method string `json:"method"`
-		Params struct {
-			Name string `json:"name"`
-		} `json:"params"`
+	if json.Unmarshal(body, &msg) != nil {
+		return rpcRequest{}
 	}
-	if json.Unmarshal(body, &msg) != nil || msg.Method != "tools/call" {
-		return ""
-	}
-	return msg.Params.Name
+	return msg
 }
 
 func (s *Server) challenge(authErr *AuthError) string {

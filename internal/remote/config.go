@@ -68,6 +68,13 @@ type Config struct {
 	DomainVerificationPath  string
 	DomainVerificationToken string
 
+	// AnonymousDiscovery lets requests without an Authorization header run
+	// the discovery methods (server/discover, initialize, ping, tools/list,
+	// prompts/list and notifications), so directories and clients can list
+	// the tools before sign-in. Every other method still answers 401 with the
+	// RFC 9728 challenge. A request with a bad token is always refused.
+	AnonymousDiscovery bool
+
 	// DevAnonymousToken, for local testing and the CI conformance job only,
 	// is used as the bearer token of requests that carry none. It is refused
 	// together with MCP_PUBLIC=true.
@@ -152,6 +159,7 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 		KeepAlive:               durEnv("MCP_SSE_KEEPALIVE", DefaultKeepAlive),
 		AllowedOrigins:          splitList(env("MCP_ALLOWED_ORIGINS", strings.Join(DefaultAllowedOrigins, ","))),
 		Public:                  boolEnv("MCP_PUBLIC", false),
+		AnonymousDiscovery:      boolEnv("MCP_ANONYMOUS_DISCOVERY", false),
 		DomainVerificationPath:  env("MCP_DOMAIN_VERIFICATION_PATH", ""),
 		DomainVerificationToken: env("MCP_DOMAIN_VERIFICATION_TOKEN", ""),
 		DevAnonymousToken:       env("MCP_DEV_ANONYMOUS_SERVICE_TOKEN", ""),
