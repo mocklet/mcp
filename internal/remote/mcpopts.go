@@ -8,6 +8,8 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+
+	"mocklet-mcp/internal/principal"
 )
 
 // MCPServerOptions returns the MCP server options of HTTP mode: a tool
@@ -24,7 +26,11 @@ func MCPServerOptions(cfg Config, m *Metrics) []server.ServerOption {
 			}
 		}
 		m.Requests.WithLabelValues(string(method), tool, outcome).Inc()
-		m.Clients.WithLabelValues(m.ClientName(clientName(ctx, message))).Inc()
+		// Anonymous discovery requests do not count: made-up client names
+		// would fill the bounded label set.
+		if principal.From(ctx) != nil {
+			m.Clients.WithLabelValues(m.ClientName(clientName(ctx, message))).Inc()
+		}
 	})
 	hooks.AddOnError(func(ctx context.Context, _ any, method mcp.MCPMethod, message any, _ error) {
 		tool := ""
