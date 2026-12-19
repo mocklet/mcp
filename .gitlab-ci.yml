@@ -255,6 +255,37 @@ mcp_registry:
 # NOMAD_* and APP_NODE_ID variables are protected and scoped to production).
 # Prerequisites: the gateway route for mcp.<domain>, the firewall rule for
 # port 8087 on the app node and the Vault secrets in deploy/mocklet-mcp.nomad.hcl.
+# Verifies the release image signature against cosign.pub and writes the
+# verified digest to a file artifact. Runs in a separate job because the Nomad image has no CA
+# bundle, so cosign there cannot reach the Sigstore TUF/Rekor endpoints.
+verify_mcp_image:
+  stage: deploy
+  image: alpine:3.22
+  interruptible: false
+  needs: [publish_image]
+  dependencies: []
+  cache: []
+  variables:
+    GIT_DEPTH: "1"
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    - apk add --no-cache cosign >/dev/null
+    - |
+      set -eu
+      image="${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}"
+      cosign verify --key cosign.pub --output json "$image" > verify.json
+      digest="$(grep -o '"docker-manifest-digest":"sha256:[0-9a-f]\{64\}"' verify.json | head -n 1 | cut -d'"' -f4)"
+      printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "cannot read the verified digest of $image" >&2; exit 1; }
+      echo "Verified ${image} -> ${digest}"
+      printf '%s\n' "$digest" > verified-image.digest
+  # A file, not a dotenv report: pipeline or manual-job variables could
+  # override a dotenv variable and skip the verification.
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - verified-image.digest
+
 deploy_mcp_production:
   stage: deploy
   image:
@@ -263,16 +294,12 @@ deploy_mcp_production:
   tags:
     - nomad-deploy-x86
   interruptible: false
-  needs: [publish_image]
-  dependencies: []
+  needs:
+    - job: verify_mcp_image
+      artifacts: true
   cache: []
   variables:
     GIT_DEPTH: "1"
-    COSIGN_VERSION: v2.4.1
-    # sha256 of cosign-linux-amd64 v2.4.1 (busybox wget in this image does not
-    # validate TLS, so the binary is pinned rather than checked against a
-    # downloaded checksum file).
-    COSIGN_SHA256: 8b24b946dd5809c6bd93de08033bcf6bc0ed7d336b7785787c080f574b89249b
   environment:
     name: production
     url: https://mcp.mocklet.io/mcp
@@ -283,21 +310,13 @@ deploy_mcp_production:
   script:
     - 'case "${NOMAD_ADDR:-}" in https://*) ;; *) echo "NOMAD_ADDR must be the private HTTPS Nomad endpoint"; exit 1 ;; esac'
     - '[ -n "${NOMAD_TOKEN:-}" ] || (echo "NOMAD_TOKEN is required" && exit 1)'
+    # Deploy exactly the image whose signature verify_mcp_image checked. The
+    # project registry is public, so Nomad needs no registry credentials.
     - |
       set -eu
-      wget -qO /tmp/cosign "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
-      echo "${COSIGN_SHA256}  /tmp/cosign" | sha256sum -c -
-      chmod 0755 /tmp/cosign
-    # Deploy exactly the signed image: verify the release tag against
-    # cosign.pub and pin the verified digest. The project registry is public,
-    # so neither cosign nor Nomad needs registry credentials.
-    - |
-      set -eu
-      image="${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}"
-      /tmp/cosign verify --key cosign.pub --output json "$image" > /tmp/verify.json
-      digest="$(grep -o '"docker-manifest-digest":"sha256:[0-9a-f]\{64\}"' /tmp/verify.json | head -n 1 | cut -d'"' -f4)"
-      printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "cannot read the verified digest of $image" >&2; exit 1; }
-      echo "Deploying ${CI_REGISTRY_IMAGE}@${digest} (${image})"
+      digest="$(cat verified-image.digest 2>/dev/null || true)"
+      printf %s "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "missing verified digest from verify_mcp_image" >&2; exit 1; }
+      echo "Deploying ${CI_REGISTRY_IMAGE}@${digest}"
       nomad job run -namespace=production \
         -var "image=${CI_REGISTRY_IMAGE}@${digest}" \
         -var "app_node_id=${APP_NODE_ID:?Configure APP_NODE_ID for this environment}" \
