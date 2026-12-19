@@ -177,6 +177,14 @@ func (v *OAuthVerifier) exchange(ctx context.Context, token string, accessExp ti
 
 	// Concurrent requests with the same token share one exchange.
 	res, err, _ := v.flight.Do("exchange:"+hex.EncodeToString(sum[:]), func() (any, error) {
+		// A flight that finished between the cache check above and this
+		// call has already cached the result.
+		v.exMu.Lock()
+		e, ok := v.exchanged[sum]
+		v.exMu.Unlock()
+		if ok && v.clock().Before(e.expires) {
+			return e.token, nil
+		}
 		return v.doExchange(ctx, token, sum, accessExp)
 	})
 	if err != nil {
