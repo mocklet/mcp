@@ -38,7 +38,6 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 			"ignore": map[string]any{
 				"type":                 "object",
 				"description":          "HAR entry index (as a string, \"0\" for the first entry) to the request fields ignored for that entry",
-				"propertyNames":        map[string]any{"pattern": "^[0-9]+$"},
 				"additionalProperties": params,
 			},
 		}),

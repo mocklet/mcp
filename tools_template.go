@@ -278,9 +278,17 @@ func deleteTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 }
 
 // readBody reads and closes an API response body.
+// maxResponseBytes bounds API response bodies read whole (HAR downloads,
+// OpenAPI documents); the API caps stored HARs well below it.
+const maxResponseBytes = 256 << 20
+
 func readBody(resp *http.Response) ([]byte, error) {
 	defer resp.Body.Close() //nolint:errcheck
-	return io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes+1))
+	if err == nil && len(body) > maxResponseBytes {
+		return nil, fmt.Errorf("response larger than %d bytes", maxResponseBytes)
+	}
+	return body, err
 }
 
 // templateListOutput is the structured result of mocklet_list_templates.
