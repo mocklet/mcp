@@ -23,7 +23,9 @@ type Metrics struct {
 	Inflight       prometheus.Gauge
 	Clients        *prometheus.CounterVec
 	RateLimited    prometheus.Counter
-	LimiterErrors  prometheus.Counter
+	// AnonymousRequests counts discovery requests served without a token.
+	AnonymousRequests prometheus.Counter
+	LimiterErrors     prometheus.Counter
 
 	clientsMu sync.Mutex
 	clients   map[string]struct{}
@@ -67,10 +69,13 @@ func NewMetrics() *Metrics {
 		LimiterErrors: prometheus.NewCounter(prometheus.CounterOpts{
 			Name: "mocklet_mcp_rate_limiter_errors_total", Help: "Requests the Redis rate limiter could not check (limited per replica instead).",
 		}),
+		AnonymousRequests: prometheus.NewCounter(prometheus.CounterOpts{
+			Name: "mocklet_mcp_anonymous_requests_total", Help: "Discovery requests served without a token (MCP_ANONYMOUS_DISCOVERY).",
+		}),
 		clients: map[string]struct{}{},
 	}
 	m.Registry.MustRegister(m.Requests, m.ToolDuration, m.AuthFailures, m.UpstreamErrors, m.Uploads,
-		m.UploadBytes, m.Inflight, m.Clients, m.RateLimited, m.LimiterErrors,
+		m.UploadBytes, m.Inflight, m.Clients, m.RateLimited, m.LimiterErrors, m.AnonymousRequests,
 		collectors.NewGoCollector(), collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}))
 	return m
 }
