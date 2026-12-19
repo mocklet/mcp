@@ -273,12 +273,17 @@ Changing data:
 - `mocklet_spawn_mock` — Creates a mock from an existing template.
 - `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
 - `mocklet_update_template` — Changes a template's name or description.
+- `mocklet_delete_template` — Deletes a template with all its revisions.
 
 List and get tools also return `structuredContent` with an `outputSchema`. API errors are reported with the status, the API error code and a hint.
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 
 `mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants; without it the server default applies.
+
+`mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. See [Matching](https://docs.mocklet.io/concepts/matching). A new template revision keeps no rules from the previous one.
+
+Mocks and template revisions report `secrets_redacted`. HARs sent through the MCP server are always redacted, but redaction matches field names only, so personal data in free-text values can remain; `false` (for example, a template uploaded from the web app with redaction off) means the HAR was stored as recorded.
 
 ## 💬 Built-in Prompts
 
