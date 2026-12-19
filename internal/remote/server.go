@@ -325,13 +325,13 @@ func (s *Server) Protect(next http.Handler, keepAlive bool) http.Handler {
 		if keepAlive && r.Method == http.MethodPost {
 			msg := s.peekMethod(r, s.cfg.MaxBodyBytes)
 			if msg.TooLarge {
-				writeJSONError(w, http.StatusRequestEntityTooLarge, "request_too_large", "The request body is too large.")
+				writeRPCError(w, http.StatusRequestEntityTooLarge, -32600, "The request body is too large.")
 				return
 			}
 			if !msg.Parsed {
 				// Fail closed: the checks below need the method. mcp-go
 				// would reject such a body too.
-				writeJSONError(w, http.StatusBadRequest, "invalid_request", "Send one JSON-RPC request object.")
+				writeRPCError(w, http.StatusBadRequest, -32600, "Send one JSON-RPC request object.")
 				return
 			}
 			// The server is stateless, so mcp-go keys in-flight requests by
@@ -650,6 +650,17 @@ func (s *Server) internalPeer(r *http.Request) bool {
 		}
 	}
 	return true
+}
+
+// writeRPCError answers with a JSON-RPC error without an id, as mcp-go does
+// for bodies it cannot read.
+func writeRPCError(w http.ResponseWriter, status, code int, message string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"jsonrpc": "2.0", "id": nil,
+		"error": map[string]any{"code": code, "message": message},
+	})
 }
 
 func writeJSONError(w http.ResponseWriter, status int, code, message string) {
