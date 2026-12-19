@@ -23,3 +23,10 @@ condition = "AND"
 paths = ['''\.gen\.go$''']
 regexTarget = "line"
 regexes = ['''^\s*// Example: ''']
+
+[[allowlists]]
+description = "Obviously fake service tokens in Go tests and the fake API"
+condition = "AND"
+paths = ['''_test\.go$''', '''(^|/)internal/fakeapi/''']
+regexTarget = "secret"
+regexes = ['''^mst_(fake|pub[0-9]*|static|test|wrong)_''']

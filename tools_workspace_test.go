@@ -71,9 +71,9 @@ func TestWorkspaceScopedTools(t *testing.T) {
 
 	want := []string{
 		"GET /api/v1/workspaces?",
-		"GET /api/v1/mocks?limit=5&workspace_id=ws_1",
-		"GET /api/v1/mocks?limit=5",
-		"GET /api/v1/templates?limit=5&workspace_id=ws_1",
+		"GET /api/v1/mocks?limit=20&workspace_id=ws_1",
+		"GET /api/v1/mocks?limit=20",
+		"GET /api/v1/templates?limit=20&workspace_id=ws_1",
 		"POST /api/v1/mocks/file?ttl_seconds=3600&workspace_id=ws_1",
 		"POST /api/v1/templates/file? workspace_id=ws_1",
 	}
