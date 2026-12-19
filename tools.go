@@ -26,6 +26,9 @@ const (
 
 func annotations(title string, kind toolKind, idempotent bool) []mcp.ToolOption {
 	return []mcp.ToolOption{
+		// The top-level title is what most clients (ChatGPT included) show;
+		// annotations.title is kept for older clients and directory checks.
+		mcp.WithToolTitle(title),
 		mcp.WithTitleAnnotation(title),
 		mcp.WithReadOnlyHintAnnotation(kind == readOnly),
 		mcp.WithDestructiveHintAnnotation(kind == mutating),

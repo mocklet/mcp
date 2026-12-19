@@ -56,6 +56,9 @@ func TestToolAnnotations(t *testing.T) {
 		if a.Title == "" {
 			t.Errorf("%s: no title", tool.Name)
 		}
+		if tool.Title != a.Title {
+			t.Errorf("%s: top-level title %q differs from annotations.title %q", tool.Name, tool.Title, a.Title)
+		}
 		if a.ReadOnlyHint == nil || a.DestructiveHint == nil || a.IdempotentHint == nil || a.OpenWorldHint == nil {
 			t.Errorf("%s: missing hints %+v", tool.Name, a)
 			continue
