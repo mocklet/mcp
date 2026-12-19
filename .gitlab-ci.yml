@@ -43,7 +43,10 @@ lint:
   image: golangci/golangci-lint:v2.16.0
   stage: test
   script:
-    - golangci-lint run -v --timeout 5m
+    # Download modules first: on a busy runner the download alone can use
+    # up golangci-lint's package-loading timeout.
+    - go mod download
+    - golangci-lint run -v --timeout 10m
 
 build:
   stage: build
