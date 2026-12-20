@@ -20,8 +20,8 @@ type toolKind int
 
 const (
 	readOnly toolKind = iota
-	// additive tools only create new Mocklet data and change nothing that
-	// exists, so they are writes but not destructive.
+	// additive tools create new Mocklet data and do not modify or delete
+	// existing user data, so they are writes but not destructive.
 	additive
 	// mutating tools change, replace or delete existing Mocklet data.
 	mutating

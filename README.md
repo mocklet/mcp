@@ -249,7 +249,11 @@ See [SECURITY.md](SECURITY.md) for the threat model and how to report vulnerabil
 
 ## 🧰 Available Tools
 
-Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`. Tools that change, replace or delete existing data are annotated `destructiveHint: true`; tools that only create something new (`mocklet_create_mock`, `mocklet_create_template`, `mocklet_create_upload_url`, `mocklet_spawn_mock`) are writes with `destructiveHint: false`.
+Once connected, the AI assistant can use these tools. Every tool sets `readOnlyHint` and `destructiveHint` explicitly:
+
+- read-only tools: `readOnlyHint: true`;
+- tools that only create something new: `readOnlyHint: false`, `destructiveHint: false`;
+- tools that change, replace or delete existing data: `destructiveHint: true`.
 
 Read-only:
 
@@ -263,14 +267,18 @@ Read-only:
 - `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.
 - `mocklet_download_template_har` — Downloads the HAR document of a template.
 
-Changing data:
+Creating data:
 
 - `mocklet_create_mock` — Creates a temporary mock server from a HAR file.
+- `mocklet_create_template` — Creates a reusable template from a HAR file.
+- `mocklet_spawn_mock` — Creates a mock from an existing template.
+- `mocklet_create_upload_url` — Creates a one-time link for uploading a large HAR file (remote server only).
+
+Changing or deleting data:
+
 - `mocklet_delete_mock` — Stops and deletes a mock.
 - `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry.
 - `mocklet_restart_mock` — Resets a mock's response sequences.
-- `mocklet_create_template` — Creates a reusable template from a HAR file.
-- `mocklet_spawn_mock` — Creates a mock from an existing template.
 - `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
 - `mocklet_update_template` — Changes a template's name or description.
 - `mocklet_delete_template` — Deletes a template with all its revisions.
