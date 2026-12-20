@@ -15,12 +15,15 @@ const (
 )
 
 // toolKind sets the annotations the Claude and ChatGPT directories check:
-// every tool has a title and is either read-only or destructive.
+// every tool has a title and explicit read-only and destructive hints.
 type toolKind int
 
 const (
 	readOnly toolKind = iota
-	// mutating tools create, change or delete Mocklet data.
+	// additive tools create new Mocklet data and do not modify or delete
+	// existing user data, so they are writes but not destructive.
+	additive
+	// mutating tools change, replace or delete existing Mocklet data.
 	mutating
 )
 
@@ -50,7 +53,7 @@ func tool(name, title string, kind toolKind, idempotent bool, opts ...mcp.ToolOp
 // when MCP_ANONYMOUS_DISCOVERY is on, but runs none of them without one.
 func securitySchemes(kind toolKind) []map[string]any {
 	scopes := []string{"mocklet:read"}
-	if kind == mutating {
+	if kind != readOnly {
 		scopes = append(scopes, "mocklet:write")
 	}
 	return []map[string]any{{"type": "oauth2", "scopes": scopes}}
@@ -80,7 +83,7 @@ func registerTools() {
 		append([]mcp.ToolOption{mcp.WithDescription("Check that a HAR file can be turned into a mock and report problems. Creates nothing.")}, harSourceOptions()...)...,
 	), validateHarHandler)
 
-	mcpServer.AddTool(tool("mocklet_create_mock", "Create mock from HAR", mutating, false,
+	mcpServer.AddTool(tool("mocklet_create_mock", "Create mock from HAR", additive, false,
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Create a temporary mock server from a HAR file. Returns the mock ID and its base URL."),
 			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600)")),
@@ -128,7 +131,7 @@ func registerTools() {
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), restartMockHandler)
 
-	mcpServer.AddTool(tool("mocklet_create_template", "Create template from HAR", mutating, false,
+	mcpServer.AddTool(tool("mocklet_create_template", "Create template from HAR", additive, false,
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Create a reusable template from a HAR file. Mocks can then be spawned from it with mocklet_spawn_mock."),
 			mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
@@ -146,7 +149,7 @@ func registerTools() {
 		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listTemplatesHandler)
 
-	mcpServer.AddTool(tool("mocklet_spawn_mock", "Spawn mock from template", mutating, false,
+	mcpServer.AddTool(tool("mocklet_spawn_mock", "Spawn mock from template", additive, false,
 		mcp.WithDescription("Create a temporary mock from an existing template. Returns the mock ID and its base URL."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
@@ -180,7 +183,7 @@ func registerTools() {
 	), deleteTemplateHandler)
 
 	if harUploads != nil {
-		mcpServer.AddTool(tool("mocklet_create_upload_url", "Create HAR upload link", mutating, false,
+		mcpServer.AddTool(tool("mocklet_create_upload_url", "Create HAR upload link", additive, false,
 			mcp.WithDescription(fmt.Sprintf("Create a single-use link for uploading a HAR file (at most %d bytes) with an HTTP PUT, for example with curl. "+
 				"The link expires in 15 minutes. Pass the returned upload_id to a tool that takes a HAR.", harUploads.MaxBytes)),
 			mcp.WithRawOutputSchema(json.RawMessage(`{"type":"object","properties":{"upload_id":{"type":"string"},"upload_url":{"type":"string"},"method":{"type":"string"},"max_bytes":{"type":"integer"},"expires_at":{"type":"string"},"command":{"type":"string"}},"required":["upload_id","upload_url","method","max_bytes","expires_at"]}`)),
