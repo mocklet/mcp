@@ -116,6 +116,12 @@ conformance:
 release:
   stage: release
   image: node:26
+  # semantic-release runs `git fetch --tags`, which refuses to move tags that
+  # a runner's reused checkout holds with other values ("would clobber
+  # existing tag"). A fresh full clone has exactly the remote's tags.
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"
   before_script:
     - npm install -g semantic-release @semantic-release/gitlab @semantic-release/commit-analyzer @semantic-release/release-notes-generator
   script:
