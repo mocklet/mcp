@@ -1,11 +1,14 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/mark3labs/mcp-go/mcp"
@@ -97,8 +100,12 @@ func TestHandlers(t *testing.T) {
 		}
 
 		content := res.Content[0].(mcp.TextContent).Text
-		if content == "" {
-			t.Errorf("expected content in result")
+		if !strings.HasPrefix(content, "Mock created:") {
+			t.Errorf("expected the text fallback, got %q", content)
+		}
+		structured, _ := json.Marshal(res.StructuredContent)
+		if !bytes.HasPrefix(structured, []byte("{")) {
+			t.Errorf("expected an object as structured content, got %s", structured)
 		}
 	})
 

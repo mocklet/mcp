@@ -79,11 +79,11 @@ func registerTools() {
 		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listWorkspacesHandler)
 
-	mcpServer.AddTool(tool("mocklet_validate_har", "Validate HAR", readOnly, true,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_validate_har", "Validate HAR", readOnly, true,
 		append([]mcp.ToolOption{mcp.WithDescription("Check that a HAR file can be turned into a mock and report problems. Creates nothing.")}, harSourceOptions()...)...,
-	), validateHarHandler)
+	)), validateHarHandler)
 
-	mcpServer.AddTool(tool("mocklet_create_mock", "Create mock from HAR", additive, false,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_create_mock", "Create mock from HAR", additive, false,
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Create a temporary mock server from a HAR file. Returns the mock ID and its base URL."),
 			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600)")),
@@ -91,7 +91,7 @@ func registerTools() {
 			sequenceModeOption(),
 			matchingRulesOption(""),
 		}, harSourceOptions()...)...,
-	), createMockHandler)
+	)), createMockHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_mocks", "List mocks", readOnly, true,
 		mcp.WithDescription("List active mocks, newest first. "+secretsRedactedNote),
@@ -118,20 +118,20 @@ func registerTools() {
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), deleteMockHandler)
 
-	mcpServer.AddTool(tool("mocklet_extend_mock", "Change mock lifetime", mutating, false,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_extend_mock", "Change mock lifetime", mutating, false,
 		mcp.WithDescription("Set the remaining lifetime of an active mock to ttl_seconds from now, keeping its URL and behavior. "+
 			"The value replaces the remaining lifetime; it is not added to it. Expired or deleted mocks cannot be extended. "+
 			"For cross-domain and browser-replay groups the whole group gets the new expiry."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("ID of the active mock")),
 		mcp.WithInteger("ttl_seconds", mcp.Required(), mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("New lifetime in whole seconds counted from now (1 to 31536000 = 365 days)")),
-	), extendMockHandler)
+	)), extendMockHandler)
 
-	mcpServer.AddTool(tool("mocklet_restart_mock", "Restart mock", mutating, true,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_restart_mock", "Restart mock", mutating, true,
 		mcp.WithDescription("Restart a mock: reset its response sequences to the first recorded variant."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
-	), restartMockHandler)
+	)), restartMockHandler)
 
-	mcpServer.AddTool(tool("mocklet_create_template", "Create template from HAR", additive, false,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_create_template", "Create template from HAR", additive, false,
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Create a reusable template from a HAR file. Mocks can then be spawned from it with mocklet_spawn_mock."),
 			mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
@@ -140,7 +140,7 @@ func registerTools() {
 			workspaceOption(),
 			matchingRulesOption("The rules are stored with the template and apply to every mock spawned from it."),
 		}, harSourceOptions()...)...,
-	), createTemplateHandler)
+	)), createTemplateHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_templates", "List templates", readOnly, true,
 		mcp.WithDescription("List templates you can spawn mocks from. Each template's current_revision.secrets_redacted tells how its HAR was stored. "+secretsRedactedNote),
@@ -149,19 +149,19 @@ func registerTools() {
 		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listTemplatesHandler)
 
-	mcpServer.AddTool(tool("mocklet_spawn_mock", "Spawn mock from template", additive, false,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_spawn_mock", "Spawn mock from template", additive, false,
 		mcp.WithDescription("Create a temporary mock from an existing template. Returns the mock ID and its base URL."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
-	), spawnMockHandler)
+	)), spawnMockHandler)
 
-	mcpServer.AddTool(tool("mocklet_upload_template_revision", "Upload template revision", mutating, false,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_upload_template_revision", "Upload template revision", mutating, false,
 		append([]mcp.ToolOption{
 			mcp.WithDescription("Replace the recorded behavior of a template with a new HAR file, as a new revision. Existing mocks keep the revision they were created from."),
 			mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 			matchingRulesOption("Rules are not carried over: omit them and the new revision has no rules, even if the previous one had."),
 		}, harSourceOptions()...)...,
-	), uploadTemplateRevisionHandler)
+	)), uploadTemplateRevisionHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_template_openapi", "Get template OpenAPI", readOnly, true,
 		mcp.WithDescription("Generate an OpenAPI 3.0 document describing the endpoints recorded in a template."),
@@ -169,12 +169,12 @@ func registerTools() {
 		mcp.WithString("format", mcp.Enum("yaml", "json"), mcp.Description("Document format (default yaml)")),
 	), getTemplateOpenApiHandler)
 
-	mcpServer.AddTool(tool("mocklet_update_template", "Update template details", mutating, true,
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_update_template", "Update template details", mutating, true,
 		mcp.WithDescription("Change the name or description of a template. Its recorded behavior is not changed."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		mcp.WithString("name", mcp.Description("New name")),
 		mcp.WithString("description", mcp.Description("New description")),
-	), updateTemplateHandler)
+	)), updateTemplateHandler)
 
 	mcpServer.AddTool(tool("mocklet_delete_template", "Delete template", mutating, true,
 		mcp.WithDescription("Delete a template with all its revisions. It disappears from template lists and no new mocks can be spawned from it; this cannot be undone. "+
@@ -260,13 +260,30 @@ func structuredResult(v any) *mcp.CallToolResult {
 	return mcp.NewToolResultStructured(v, string(b))
 }
 
-// jsonResult returns v as a JSON code block after a short heading.
+// jsonResult returns v as structured content, and as a JSON code block after
+// a short heading for clients that read only text. The tools that return it
+// declare an object output schema (withObjectOutput).
 func jsonResult(heading string, v any) *mcp.CallToolResult {
 	b, err := json.MarshalIndent(v, "", "  ")
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not encode the result: %v", err))
 	}
-	return mcp.NewToolResultText(fmt.Sprintf("%s:\n```json\n%s\n```", heading, string(b)))
+	text := fmt.Sprintf("%s:\n```json\n%s\n```", heading, string(b))
+	if len(b) == 0 || b[0] != '{' {
+		// A body the client could not decode leaves v nil. The call still
+		// succeeded, so this is not an error (a retry could create a second
+		// mock), and structured content must still be an object.
+		note := heading + ", but the API response could not be read. Check with a list or get tool before retrying."
+		return mcp.NewToolResultStructured(map[string]string{"note": note}, note)
+	}
+	return mcp.NewToolResultStructured(v, text)
+}
+
+// withObjectOutput declares that a tool returns a JSON object as structured
+// content (jsonResult).
+func withObjectOutput(t mcp.Tool) mcp.Tool {
+	t.RawOutputSchema = objectOutputSchema
+	return t
 }
 
 // limitArg reads the optional limit argument, clamped to 1..maxListLimit.

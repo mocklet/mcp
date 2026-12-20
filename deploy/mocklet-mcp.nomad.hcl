@@ -32,6 +32,13 @@ job "mocklet-mcp" {
         static       = 8087
         to           = 8087
       }
+      # Prometheus on the monitoring node scrapes /metrics here; the same
+      # wg-guard rule that admits the gateway to 8087 covers 8088.
+      port "metrics" {
+        host_network = "wg"
+        static       = 8088
+        to           = 8088
+      }
     }
 
     service {
@@ -77,11 +84,12 @@ job "mocklet-mcp" {
       config {
         image = var.image
         args  = ["--transport", "http"]
-        ports = ["http"]
+        ports = ["http", "metrics"]
       }
 
       env {
         MCP_LISTEN              = "0.0.0.0:8087"
+        MCP_METRICS_LISTEN      = "0.0.0.0:8088"
         MCP_PUBLIC_URL          = "https://mcp.${var.public_domain}/mcp"
         MCP_ALLOWED_HOSTS       = "mcp.${var.public_domain}"
         OAUTH_ISSUER            = "https://auth.${var.public_domain}"
