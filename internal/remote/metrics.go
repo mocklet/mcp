@@ -77,6 +77,12 @@ func NewMetrics() *Metrics {
 	m.Registry.MustRegister(m.Requests, m.ToolDuration, m.AuthFailures, m.UpstreamErrors, m.Uploads,
 		m.UploadBytes, m.Inflight, m.Clients, m.RateLimited, m.LimiterErrors, m.AnonymousRequests,
 		collectors.NewGoCollector(), collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}))
+	// Create the series that alerts watch at zero, so increase() sees their
+	// first event (a series that appears with value 1 reads as no change).
+	// Other statuses still appear on first use.
+	for _, status := range []string{"error", "500", "502", "503", "504"} {
+		m.UpstreamErrors.WithLabelValues(status)
+	}
 	return m
 }
 

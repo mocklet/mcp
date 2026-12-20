@@ -158,6 +158,36 @@ func TestStructuredOutputMatchesSchema(t *testing.T) {
 	}
 }
 
+// TestObjectResultToolsDeclareOutputSchema: the tools that answer with
+// jsonResult send structured content, so they must declare an output schema.
+func TestObjectResultToolsDeclareOutputSchema(t *testing.T) {
+	newMCPServer()
+	for _, name := range []string{
+		"mocklet_validate_har", "mocklet_create_mock", "mocklet_extend_mock", "mocklet_restart_mock",
+		"mocklet_create_template", "mocklet_spawn_mock", "mocklet_upload_template_revision", "mocklet_update_template",
+	} {
+		tool := mcpServer.GetTool(name)
+		if tool == nil || tool.Tool.RawOutputSchema == nil {
+			t.Errorf("%s has no output schema", name)
+		}
+	}
+}
+
+// TestJSONResultWithoutBodyStaysAnObject: an undecodable success body leaves
+// the value nil; the result must still be a non-error object.
+func TestJSONResultWithoutBodyStaysAnObject(t *testing.T) {
+	var missing *struct{}
+	res := jsonResult("Mock created", missing)
+	if res.IsError {
+		t.Fatalf("expected a successful result")
+	}
+	got, _ := json.Marshal(res.StructuredContent)
+	validate(t, objectOutputSchema, got)
+	if !bytes.Contains(got, []byte("could not be read")) {
+		t.Fatalf("expected a note, got %s", got)
+	}
+}
+
 func validate(t *testing.T, schema, doc []byte) {
 	t.Helper()
 	c := jsonschema.NewCompiler()

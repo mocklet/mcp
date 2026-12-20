@@ -716,3 +716,22 @@ func TestAnonymousDiscoveryFailsClosed(t *testing.T) {
 		t.Fatalf("anonymous requests = %v", got)
 	}
 }
+
+// Alerts use increase() on upstream errors; the watched series must exist at
+// zero before the first error.
+func TestNewMetricsCreatesWatchedUpstreamSeries(t *testing.T) {
+	m := NewMetrics()
+	families, err := m.Registry.Gather()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, family := range families {
+		if family.GetName() == "mocklet_mcp_upstream_errors_total" {
+			if n := len(family.GetMetric()); n < 5 {
+				t.Fatalf("upstream error series = %d, want 5", n)
+			}
+			return
+		}
+	}
+	t.Fatal("mocklet_mcp_upstream_errors_total is not exported before the first error")
+}
