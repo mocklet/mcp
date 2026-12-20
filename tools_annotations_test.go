@@ -27,6 +27,15 @@ var readOnlyTools = []string{
 	"mocklet_whoami",
 }
 
+// additiveTools create new data and change nothing that exists, so they are
+// writes without destructiveHint (ChatGPT asks to confirm destructive calls).
+var additiveTools = []string{
+	"mocklet_create_mock",
+	"mocklet_create_template",
+	"mocklet_create_upload_url",
+	"mocklet_spawn_mock",
+}
+
 func listedTools(t *testing.T) []mcp.Tool {
 	t.Helper()
 	newMCPServer()
@@ -64,8 +73,10 @@ func TestToolAnnotations(t *testing.T) {
 			continue
 		}
 		wantRO := slices.Contains(readOnlyTools, tool.Name)
-		if *a.ReadOnlyHint != wantRO || *a.DestructiveHint == wantRO {
-			t.Errorf("%s: readOnly=%v destructive=%v, want readOnly=%v", tool.Name, *a.ReadOnlyHint, *a.DestructiveHint, wantRO)
+		wantDestructive := !wantRO && !slices.Contains(additiveTools, tool.Name)
+		if *a.ReadOnlyHint != wantRO || *a.DestructiveHint != wantDestructive {
+			t.Errorf("%s: readOnly=%v destructive=%v, want readOnly=%v destructive=%v",
+				tool.Name, *a.ReadOnlyHint, *a.DestructiveHint, wantRO, wantDestructive)
 		}
 		if *a.OpenWorldHint {
 			t.Errorf("%s: openWorldHint must be false", tool.Name)

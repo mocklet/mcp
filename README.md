@@ -249,7 +249,7 @@ See [SECURITY.md](SECURITY.md) for the threat model and how to report vulnerabil
 
 ## 🧰 Available Tools
 
-Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`; tools that change data are annotated `destructiveHint: true`.
+Once connected, the AI assistant can use these tools. Read-only tools are annotated `readOnlyHint: true`. Tools that change, replace or delete existing data are annotated `destructiveHint: true`; tools that only create something new (`mocklet_create_mock`, `mocklet_create_template`, `mocklet_create_upload_url`, `mocklet_spawn_mock`) are writes with `destructiveHint: false`.
 
 Read-only:
 
