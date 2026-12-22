@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -131,5 +132,22 @@ func TestFaultRulesOnCreateAndSpawn(t *testing.T) {
 	}
 	if text, isErr := callToolResult(t, spawnMockHandler, map[string]any{"template_public_id": "tpl_1", "fault_rules": []any{map[string]any{"action": map[string]any{"type": "tls_handshake_fail"}}}}); !isErr || !strings.Contains(text, "not available on Mocklet Cloud") {
 		t.Errorf("tls on spawn: %v %s", isErr, text)
+	}
+}
+
+func TestFaultRuleSchemaHasStall(t *testing.T) {
+	action := faultRuleItemSchema["properties"].(map[string]any)["action"].(map[string]any)["properties"].(map[string]any)
+	if types := action["type"].(map[string]any)["enum"].([]string); !slices.Contains(types, "stall") {
+		t.Fatalf("full schema types = %v", types)
+	}
+	if after := action["after_events"].(map[string]any); after["minimum"] != 1 || after["maximum"] != 10000 {
+		t.Errorf("after_events = %v", after)
+	}
+	if then := action["then"].(map[string]any)["enum"].([]string); !slices.Equal(then, []string{"close", "continue"}) {
+		t.Errorf("then = %v", then)
+	}
+	brief := faultRuleBriefSchema["properties"].(map[string]any)["action"].(map[string]any)["properties"].(map[string]any)
+	if types := brief["type"].(map[string]any)["enum"].([]string); !slices.Contains(types, "stall") {
+		t.Errorf("brief schema types = %v", types)
 	}
 }

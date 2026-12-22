@@ -64,7 +64,7 @@ var faultRuleItemSchema = map[string]any{
 				"duration_ms":         map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "hang, drip, delay; stall: length of the silence. To test a client timeout, make it longer than that timeout"},
 				"bytes":               map[string]any{"type": "integer", "minimum": 0, "description": "truncate: body bytes sent before closing (default half). stall: body bytes sent before the silence (default 0). Never the whole body: at most all but the last byte"},
 				"declare_full_length": map[string]any{"type": "boolean", "description": "truncate: send the full Content-Length (default) or false for chunked"},
-				"after_events":        map[string]any{"type": "integer", "minimum": 1, "maximum": 10000, "description": "stall, instead of bytes: send the body up to the end of this Server-Sent Event (a blank line ends an event), then go silent"},
+				"after_events":        map[string]any{"type": "integer", "minimum": 1, "maximum": 10000, "description": "stall, instead of bytes: send the body up to the end of this Server-Sent Event (a blank line ends an event), then go silent. Pick fewer events than recorded: the last byte of the body is always held back"},
 				"then":                map[string]any{"type": "string", "enum": []string{"close", "continue"}, "description": "stall: after the silence close the connection (default; the body stays short) or continue with the rest of the body"},
 				"chunk_bytes":         map[string]any{"type": "integer", "minimum": 1, "maximum": 65536, "description": "drip: bytes per write"},
 				"status":              map[string]any{"type": "integer", "minimum": 200, "maximum": 599, "description": "status: the status code (required)"},
