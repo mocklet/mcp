@@ -153,11 +153,34 @@ func newMCPServer(opts ...server.ServerOption) *server.MCPServer {
 }
 
 // serverInstructions is sent to clients on initialize and server/discover.
-// It states facts about Mocklet only; it gives the model no commands.
+// It states facts about Mocklet and which tool serves which task; it gives
+// the model no commands. Keep it short: clients put it into the model's context.
 const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into hosted API mocks. " +
-	"A mock is a temporary HTTPS server with its own base URL that replays the recorded responses; it expires after its TTL (default 1 hour, at most 365 days) unless extended. " +
-	"A template is a stored HAR from which new mocks can be spawned; templates keep revisions. " +
-	"Mocks and templates belong to your personal scope or to a shared workspace, where your role (owner, editor or viewer) limits what you can change. " +
-	"Each mock and template revision reports secrets_redacted; false means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
-	"true means values were replaced by field name only, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain. " +
+	"A mock is a temporary HTTPS server with its own base_url that replays the recorded responses; it expires after its TTL (default 1 hour, at most 365 days) unless extended. " +
+	"A template is a stored HAR with revisions from which new mocks are spawned. " +
+	"Mocks and templates belong to your personal scope or to a shared workspace, where your role (owner, editor or viewer) limits what you can change.\n\n" +
+	"Tools by task:\n" +
+	"- Replay a recording once: mocklet_create_mock. Unsure about a HAR: mocklet_validate_har (creates nothing; lists entries by index, with warnings).\n" +
+	"- Repeatable tests or CI: mocklet_create_template once (or reuse one from mocklet_list_templates), then mocklet_spawn_mock for each run.\n" +
+	"- Requests miss (the mock answers 404): mocklet_get_mock_stats; hints and unmatched_top name the cause and the fix, summary_only=true is the cheapest call; " +
+	"mocklet_get_unmatched_request shows the field-level diff of one miss. Fix with matching_rules on a new mock or template revision.\n" +
+	"- Change one recorded response (error status, broken body, slow answer): mocklet_patch_template_entry, then mocklet_spawn_mock; running mocks keep their revision. " +
+	"Replace the whole recording: mocklet_upload_template_revision.\n" +
+	"- Between test runs: mocklet_restart_mock resets response sequences to the first recorded variant. Keep a mock: mocklet_extend_mock. Clean up: mocklet_delete_mock.\n" +
+	"- Recorded latency: latency_emulation=true on create or spawn.\n" +
+	"- Network faults (dropped connections, hangs, cut or slow bodies, error statuses on chosen calls): fault_rules on create or spawn, or mocklet_set_fault_rules on a running mock; " +
+	"mocklet_reset_fault_counters between runs (mocklet_restart_mock does not reset them). Phase before_match = request never processed; on_response = matched and processed as usual, then the answer is lost. " +
+	"Through Mocklet Cloud, dropped connections and hangs are expected to reach clients as 502 (524 after about 100 s). " +
+	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); the local mocklet CLI (mock serve, replay) supports it.\n\n" +
+	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
+	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
+	"Bodies are compared byte for byte unless the entry has body_parameters ignore rules; such rules apply to any body that parses as a JSON object (not form or multipart), whatever its Content-Type. " +
+	"Identical requests recorded several times answer in recorded order (sequence_mode cycle or stick_last).\n" +
+	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
+	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
+	"Redaction: HARs are redacted by default (redact_secrets=true); create and upload results carry redaction_report with the replaced fields. " +
+	"secrets_redacted=false on a mock or revision means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
+	"true means values were replaced by field name only, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +
+	"Cost: results are read in full, so stats default here to 20 grouped history entries; include_body only when request bodies matter. " +
+	"mocklet_download_template_har returns the whole HAR. mocklet_list_mocks is paged with cursor; mocklet_list_templates returns at most 100.\n" +
 	"Documentation: https://docs.mocklet.io/integrations/mcp"

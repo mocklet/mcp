@@ -7,6 +7,7 @@ import (
 	"math"
 	"net/http"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"mocklet-mcp/client"
@@ -28,7 +29,19 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	if errResult != nil {
 		return errResult, nil
 	}
+	latency, errResult := optionalBoolArg(request, "latency_emulation")
+	if errResult != nil {
+		return errResult, nil
+	}
+	redact, errResult := optionalBoolArg(request, "redact_secrets")
+	if errResult != nil {
+		return errResult, nil
+	}
 	rules, errResult := matchingRulesArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	faults, errResult := faultRulesArg(request, false)
 	if errResult != nil {
 		return errResult, nil
 	}
@@ -38,14 +51,16 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	}
 	defer har.release()
 
-	contentType, body, err := har.multipart(nil, rules)
+	contentType, body, err := har.multipart(nil, map[string]json.RawMessage{"matching_rules": rules, "fault_rules": faults})
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
 
 	params := &client.CreateMockFileParams{
-		TtlSeconds:  int(ttl),
-		WorkspaceId: workspaceIDArg(request),
+		TtlSeconds:       int(ttl),
+		WorkspaceId:      workspaceIDArg(request),
+		LatencyEmulation: latency,
+		RedactSecrets:    redact,
 	}
 	if sequenceMode != "" {
 		mode := client.CreateMockFileParamsSequenceMode(sequenceMode)
@@ -60,7 +75,7 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 	har.consumed()
-	return jsonResult("Mock created", resp.JSON201), nil
+	return jsonResult(storeResultHeading("Mock created", resp.JSON201), resp.JSON201), nil
 }
 
 // listMocksOutput is the structured result of mocklet_list_mocks.
@@ -114,7 +129,11 @@ func getMockStatsHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp
 	if errResult != nil {
 		return errResult, nil
 	}
-	resp, err := apiClient.GetMockStatsWithResponse(ctx, mockID, &client.GetMockStatsParams{})
+	params, errResult := statsParamsArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	resp, err := apiClient.GetMockStatsWithResponse(ctx, mockID, params)
 	if err != nil {
 		return requestError(err), nil
 	}
@@ -122,6 +141,95 @@ func getMockStatsHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
 	return structuredResult(resp.JSON200), nil
+}
+
+// maxJSONInteger is the largest integer a JSON number carries exactly.
+const maxJSONInteger = 1<<53 - 1
+
+// Stats defaults of this server. They are smaller than the API's (100
+// ungrouped history entries) because a model reads every byte of the result.
+const (
+	defaultStatsHistoryLimit = 20
+	maxStatsHistoryLimit     = 500
+)
+
+// statsParamsArg reads the stats arguments and applies the compact defaults.
+func statsParamsArg(request mcp.CallToolRequest) (*client.GetMockStatsParams, *mcp.CallToolResult) {
+	summaryOnly, errResult := optionalBoolArg(request, "summary_only")
+	if errResult != nil {
+		return nil, errResult
+	}
+	limit, errResult := optionalIntArg(request, "history_limit", 1, maxStatsHistoryLimit)
+	if errResult != nil {
+		return nil, errResult
+	}
+	group, errResult := optionalBoolArg(request, "group_misses")
+	if errResult != nil {
+		return nil, errResult
+	}
+	includeBody, errResult := optionalBoolArg(request, "include_body")
+	if errResult != nil {
+		return nil, errResult
+	}
+	if limit == nil {
+		n := defaultStatsHistoryLimit
+		limit = &n
+	}
+	if group == nil {
+		t := true
+		group = &t
+	}
+	params := &client.GetMockStatsParams{HistoryLimit: limit, GroupMisses: group, IncludeBody: includeBody}
+	if summaryOnly != nil && *summaryOnly {
+		// History is not read at all; the other history options would only
+		// add query parameters.
+		params = &client.GetMockStatsParams{SummaryOnly: summaryOnly}
+	}
+	return params, nil
+}
+
+func getUnmatchedRequestHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	mockID, errResult := requiredID(request, "mock_id")
+	if errResult != nil {
+		return errResult, nil
+	}
+	id, errResult := optionalIntArg(request, "unmatched_request_id", 1, maxJSONInteger)
+	if errResult != nil {
+		return errResult, nil
+	}
+	if id == nil {
+		return mcp.NewToolResultError("unmatched_request_id is required: take it from a mocklet_get_mock_stats history entry"), nil
+	}
+	resp, err := apiClient.GetMockUnmatchedRequestWithResponse(ctx, mockID, int64(*id))
+	if err != nil {
+		return requestError(err), nil
+	}
+	if resp.StatusCode() == http.StatusNotFound {
+		return mcp.NewToolResultError(fmt.Sprintf("Unmatched request %d of mock %s was not found: each mock keeps only its 500 most recent misses, "+
+			"and they are removed with the mock. Call mocklet_get_mock_stats for current IDs.", *id, mockID)), nil
+	}
+	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
+		return formatError(resp.StatusCode(), resp.Body), nil
+	}
+	return structuredResult(unmatchedRequestOutput(resp.JSON200)), nil
+}
+
+// unmatchedRequestOutput adds body_text, the request body decoded as UTF-8,
+// so the model does not have to decode base64 itself.
+func unmatchedRequestOutput(u *client.UnmatchedRequest) any {
+	b, err := json.Marshal(u)
+	if err != nil {
+		return u
+	}
+	var out map[string]any
+	if json.Unmarshal(b, &out) != nil {
+		return u
+	}
+	if u.Body != nil && len(*u.Body) > 0 && utf8.Valid(*u.Body) {
+		out["body_text"] = string(*u.Body)
+		delete(out, "body")
+	}
+	return out
 }
 
 func deleteMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {

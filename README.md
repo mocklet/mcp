@@ -255,14 +255,28 @@ Once connected, the AI assistant can use these tools. Every tool sets `readOnlyH
 - tools that only create something new: `readOnlyHint: false`, `destructiveHint: false`;
 - tools that change, replace or delete existing data: `destructiveHint: true`.
 
+Which tool for which task:
+
+| Task | Tools |
+|---|---|
+| Replay a recording once | `mocklet_create_mock` (check the HAR first with `mocklet_validate_har`) |
+| Repeatable tests or CI | `mocklet_create_template` once, then `mocklet_spawn_mock` per run |
+| Requests miss (404 from the mock) | `mocklet_get_mock_stats` (`hints`, `unmatched_top`), then `mocklet_get_unmatched_request` for one miss |
+| Change one recorded response (503, broken body, slow) | `mocklet_patch_template_entry`, then `mocklet_spawn_mock` |
+| Replace the whole recording | `mocklet_upload_template_revision` |
+| Reset response sequences between runs | `mocklet_restart_mock` |
+| Keep or remove a mock | `mocklet_extend_mock`, `mocklet_delete_mock` |
+| Network faults (dropped connections, hangs, cut or slow bodies, error status on chosen calls) | `fault_rules` on create/spawn, `mocklet_set_fault_rules`, `mocklet_reset_fault_counters` between runs |
+
 Read-only:
 
 - `mocklet_whoami` — Shows which credentials the server uses and the workspaces they can access.
 - `mocklet_list_workspaces` — Lists the shared workspaces you belong to and your role in each.
-- `mocklet_validate_har` — Checks a HAR file and reports problems; creates nothing.
+- `mocklet_validate_har` — Checks a HAR file: entries (in `log.entries` order, so the position is the entry index), matching fields and warnings; creates nothing.
 - `mocklet_list_mocks` — Lists active mocks (`limit` default 20, maximum 100; `cursor` for the next page).
 - `mocklet_get_mock` — Gets one mock: base URL, expiry, settings and counters.
-- `mocklet_get_mock_stats` — Gets hit/miss statistics for a mock.
+- `mocklet_get_mock_stats` — Gets hit/miss statistics, the top unmatched reasons and fix `hints` for a mock. Takes `summary_only`, `history_limit`, `group_misses` and `include_body`. **Defaults differ from the API** to keep results small for a model: `history_limit` 20 (API: 100) and `group_misses` true (API: false).
+- `mocklet_get_unmatched_request` — Shows one unmatched request (by `unmatched_request_id` from stats history) with the field-level diff against the closest recorded entry; a UTF-8 body is returned as `body_text`.
 - `mocklet_list_templates` — Lists templates (`limit` default 20, maximum 100).
 - `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.
 - `mocklet_download_template_har` — Downloads the HAR document of a template.
@@ -278,7 +292,10 @@ Changing or deleting data:
 
 - `mocklet_delete_mock` — Stops and deletes a mock.
 - `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry.
-- `mocklet_restart_mock` — Resets a mock's response sequences.
+- `mocklet_restart_mock` — Resets a mock's response sequences to the first recorded variant (use it between test runs).
+- `mocklet_patch_template_entry` — Changes the response of one template entry (`status`, `status_text`, `headers`, `body` or `body_base64`, `mime_type`, `time_ms`) as a new revision; matching rules are carried over, running mocks are unchanged. `base_version` guards against concurrent changes.
+- `mocklet_set_fault_rules` — Replaces the network fault rules of a running mock (`[]` removes them) and resets their call counters. See below.
+- `mocklet_reset_fault_counters` — Sets the fault rule counters back to zero and keeps the rules (`mocklet_restart_mock` does not reset them).
 - `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
 - `mocklet_update_template` — Changes a template's name or description.
 - `mocklet_delete_template` — Deletes a template with all its revisions.
@@ -287,11 +304,17 @@ List and get tools also return `structuredContent` with an `outputSchema`. API e
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 
-`mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants; without it the server default applies.
+`mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants, and `latency_emulation` (replay the recorded `entry.time`); without them the server or template default applies. `mocklet_create_template` takes `default_latency_emulation`.
 
-`mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. See [Matching](https://docs.mocklet.io/concepts/matching). A new template revision keeps no rules from the previous one.
+`mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. See [Matching](https://docs.mocklet.io/concepts/matching). A new uploaded revision keeps no rules from the previous one; a patched entry keeps them.
 
-Mocks and template revisions report `secrets_redacted`. HARs sent through the MCP server are always redacted, but redaction matches field names only, so personal data in free-text values can remain; `false` (for example, a template uploaded from the web app with redaction off) means the HAR was stored as recorded.
+JSON-RPC upstreams: responses echo the request's JSON-RPC `id` automatically, but requests whose `id` differs from the recording still need `body_parameters: ["id"]` in the ignore rules of each entry.
+
+The same three tools take `redact_secrets` (default `true`): credentials, cookies and personal data are replaced with `[REDACTED]` before the HAR is stored, and the result carries a `redaction_report` (`total`, `entries_affected`, `response_values`, `fields` by location and name). Response values that are public identifiers, such as on-chain addresses under an `address` field, are kept. Pass `false` only when the replay needs the exact recorded values and the HAR holds no real secrets. Create results also list `warnings` (for example a `request.url` query that disagrees with `queryString`; matching uses `queryString`).
+
+`mocklet_create_mock` and `mocklet_spawn_mock` also take `fault_rules`, an ordered list of `{"match": {...}, "action": {...}}` rules (at most 50). The first rule whose `match` (method, `path`/`path_prefix`/`path_glob`, `query`) selects a request counts it and fires on the calls chosen by `nth` or `every`. `action.type` is `reset`, `close`, `hang`, `truncate`, `drip`, `delay` or `status`; `phase` is `before_match` (the request never reached the service) or `on_response` (processed, then the answer is lost or damaged). Through Mocklet Cloud, `reset`, `close` and `hang` reach clients as `502` from the edge (`524` after about 100 s). **`tls_handshake_fail` is not available on cloud mocks** (TLS ends at the edge); the tools refuse it and point to the local `mocklet` CLI (`mock serve`, `replay`), which supports it. Templates store no fault rules; `mocklet_get_mock` shows a mock's rules and `fault_rule_calls`.
+
+Mocks and template revisions report `secrets_redacted`. Redaction matches field names only, so personal data in free-text values can remain; `false` means the HAR was stored as recorded.
 
 ## 💬 Built-in Prompts
 

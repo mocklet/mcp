@@ -1,0 +1,251 @@
+package main
+
+import (
+	"encoding/base64"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestGetMockStatsCompactDefaults(t *testing.T) {
+	var gotQuery string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		gotQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"mock":{"mock_id":"m1"},"hints":[{"code":"authorization_presence","count":3,"message":"All 3 misses"}]}`))
+	})
+
+	cases := []struct {
+		name string
+		args map[string]any
+		want string
+	}{
+		{"defaults", map[string]any{"mock_id": "m1"}, "history_limit=20&group_misses=true"},
+		{"summary only drops history options", map[string]any{"mock_id": "m1", "summary_only": true, "include_body": true}, "summary_only=true"},
+		{"explicit", map[string]any{"mock_id": "m1", "history_limit": float64(100), "group_misses": false, "include_body": "true"}, "history_limit=100&group_misses=false&include_body=true"},
+		{"summary false keeps defaults", map[string]any{"mock_id": "m1", "summary_only": false}, "history_limit=20&group_misses=true"},
+	}
+	for _, c := range cases {
+		text := callTool(t, getMockStatsHandler, c.args)
+		if gotQuery != c.want {
+			t.Errorf("%s: query = %q, want %q", c.name, gotQuery, c.want)
+		}
+		if !strings.Contains(text, "authorization_presence") {
+			t.Errorf("%s: hints missing from %s", c.name, text)
+		}
+	}
+
+	for _, args := range []map[string]any{
+		{"mock_id": "m1", "history_limit": float64(0)},
+		{"mock_id": "m1", "history_limit": float64(501)},
+		{"mock_id": "m1", "history_limit": 2.5},
+		{"mock_id": "m1", "group_misses": "yes"},
+	} {
+		gotQuery = "unchanged"
+		if text, isErr := callToolResult(t, getMockStatsHandler, args); !isErr || gotQuery != "unchanged" {
+			t.Errorf("%v: want a tool error without a request, got %q (query %q)", args, text, gotQuery)
+		}
+	}
+}
+
+func TestCreateMockForwardsLatencyAndRedaction(t *testing.T) {
+	harPath := filepath.Join(t.TempDir(), "test.har")
+	if err := os.WriteFile(harPath, []byte(`{"log":{"entries":[]}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var gotQuery string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		gotQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"mock_id":"m1","warnings":["entries[0]: request.queryString (a=1) does not match the query in request.url (a=2); matching uses request.queryString"],` +
+			`"redaction_report":{"total":3,"entries_affected":2,"response_values":1,"fields":[{"location":"request_header","name":"Authorization","count":2}],"fields_truncated":false}}`))
+	})
+
+	text := callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "latency_emulation": true, "redact_secrets": false})
+	for _, want := range []string{"latency_emulation=true", "redact_secrets=false"} {
+		if !strings.Contains(gotQuery, want) {
+			t.Errorf("query %q lacks %s", gotQuery, want)
+		}
+	}
+	for _, want := range []string{"1 HAR warning in warnings", "redaction replaced 3 values in 2 entries, 1 of them in responses", `"request_header"`} {
+		if !strings.Contains(text, want) {
+			t.Errorf("result lacks %q:\n%s", want, text)
+		}
+	}
+
+	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath})
+	if strings.Contains(gotQuery, "latency_emulation") || strings.Contains(gotQuery, "redact_secrets") {
+		t.Errorf("optional params sent although not given: %q", gotQuery)
+	}
+}
+
+func TestTemplateUploadsForwardRedactSecrets(t *testing.T) {
+	harPath := filepath.Join(t.TempDir(), "test.har")
+	if err := os.WriteFile(harPath, []byte(`{"log":{"entries":[]}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]map[string][2]string{}
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		got[r.URL.Path] = multipartParts(t, r)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{}`))
+	})
+	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "RPC", "redact_secrets": false, "default_latency_emulation": true})
+	callTool(t, uploadTemplateRevisionHandler, map[string]any{"har_file_path": harPath, "template_public_id": "tpl_1", "redact_secrets": false})
+
+	if v := got["/api/v1/templates/file"]["redact_secrets"][1]; v != "false" {
+		t.Errorf("template redact_secrets = %q", v)
+	}
+	if v := got["/api/v1/templates/file"]["default_latency_emulation"][1]; v != "true" {
+		t.Errorf("template default_latency_emulation = %q", v)
+	}
+	if v := got["/api/v1/templates/tpl_1/revisions/file"]["redact_secrets"][1]; v != "false" {
+		t.Errorf("revision redact_secrets = %q", v)
+	}
+
+	callTool(t, uploadTemplateRevisionHandler, map[string]any{"har_file_path": harPath, "template_public_id": "tpl_1"})
+	if _, ok := got["/api/v1/templates/tpl_1/revisions/file"]["redact_secrets"]; ok {
+		t.Error("redact_secrets sent although not given")
+	}
+}
+
+func TestSpawnMockLatencyEmulation(t *testing.T) {
+	var gotBody string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		gotBody = string(b)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"mock_id":"m1"}`))
+	})
+	callTool(t, spawnMockHandler, map[string]any{"template_public_id": "tpl_1", "latency_emulation": false})
+	if gotBody != `{"latency_emulation":false}` {
+		t.Errorf("body = %s", gotBody)
+	}
+	callTool(t, spawnMockHandler, map[string]any{"template_public_id": "tpl_1"})
+	if gotBody != `{}` {
+		t.Errorf("body without latency = %s", gotBody)
+	}
+}
+
+func TestPatchTemplateEntry(t *testing.T) {
+	var gotMethod, gotPath, gotBody string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		gotMethod, gotPath, gotBody = r.Method, r.URL.Path, string(b)
+		w.Header().Set("Content-Type", "application/json")
+		if strings.HasSuffix(r.URL.Path, "/entries/9") {
+			w.WriteHeader(http.StatusConflict)
+			_, _ = w.Write([]byte(`{"code":"conflict","message":"base_version 1 is not the current version 2"}`))
+			return
+		}
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"id":"rev_2","version":4,"secrets_redacted":true}`))
+	})
+
+	text := callTool(t, patchTemplateEntryHandler, map[string]any{
+		"template_public_id": "tpl_1", "index": float64(2), "base_version": float64(3),
+		"status": float64(503), "status_text": "Service Unavailable",
+		"body": `{"error":"overloaded"}`, "mime_type": "application/json", "time_ms": float64(2500),
+		"headers": []any{map[string]any{"name": "Retry-After", "value": "1"}},
+	})
+	if gotMethod != http.MethodPatch || gotPath != "/api/v1/templates/tpl_1/entries/2" {
+		t.Fatalf("request = %s %s", gotMethod, gotPath)
+	}
+	var body map[string]any
+	if err := json.Unmarshal([]byte(gotBody), &body); err != nil {
+		t.Fatalf("body %q: %v", gotBody, err)
+	}
+	want := map[string]any{
+		"base_version": float64(3), "status": float64(503), "status_text": "Service Unavailable",
+		"body": `{"error":"overloaded"}`, "mime_type": "application/json", "time_ms": float64(2500),
+	}
+	for k, v := range want {
+		if body[k] != v {
+			t.Errorf("%s = %#v, want %#v", k, body[k], v)
+		}
+	}
+	if h, _ := json.Marshal(body["headers"]); string(h) != `[{"name":"Retry-After","value":"1"}]` {
+		t.Errorf("headers = %s", h)
+	}
+	if !strings.Contains(text, "spawn a new mock") || !strings.Contains(text, `"version": 4`) {
+		t.Errorf("result = %s", text)
+	}
+
+	callTool(t, patchTemplateEntryHandler, map[string]any{"template_public_id": "tpl_1", "index": float64(0), "body_base64": base64.StdEncoding.EncodeToString([]byte{0xff, 0x00})})
+	if gotBody != `{"body_base64":"/wA="}` {
+		t.Errorf("base64 body = %s", gotBody)
+	}
+
+	if text, isErr := callToolResult(t, patchTemplateEntryHandler, map[string]any{"template_public_id": "tpl_1", "index": float64(9), "status": float64(500)}); !isErr || !strings.Contains(text, "409") {
+		t.Errorf("conflict: %v %s", isErr, text)
+	}
+
+	gotPath = ""
+	for name, args := range map[string]map[string]any{
+		"no index":          {"template_public_id": "tpl_1", "status": float64(500)},
+		"negative index":    {"template_public_id": "tpl_1", "index": float64(-1), "status": float64(500)},
+		"nothing to change": {"template_public_id": "tpl_1", "index": float64(0), "base_version": float64(1)},
+		"both bodies":       {"template_public_id": "tpl_1", "index": float64(0), "body": "x", "body_base64": "eA=="},
+		"bad base64":        {"template_public_id": "tpl_1", "index": float64(0), "body_base64": "!!"},
+		"bad status":        {"template_public_id": "tpl_1", "index": float64(0), "status": float64(42)},
+		"bad header":        {"template_public_id": "tpl_1", "index": float64(0), "headers": []any{map[string]any{"name": ""}}},
+		"headers not list":  {"template_public_id": "tpl_1", "index": float64(0), "headers": "Retry-After: 1"},
+		"negative time":     {"template_public_id": "tpl_1", "index": float64(0), "time_ms": float64(-1)},
+	} {
+		if text, isErr := callToolResult(t, patchTemplateEntryHandler, args); !isErr {
+			t.Errorf("%s: want a tool error, got %s", name, text)
+		}
+	}
+	if gotPath != "" {
+		t.Errorf("an invalid patch reached the API: %s", gotPath)
+	}
+}
+
+func TestGetUnmatchedRequestDecodesBody(t *testing.T) {
+	var gotPath string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		gotPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		if strings.HasSuffix(r.URL.Path, "/404") {
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = w.Write([]byte(`{"code":"not_found","message":"nope"}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"id":42,"method":"POST","path":"/","body":"` + base64.StdEncoding.EncodeToString([]byte(`{"id":7}`)) + `",` +
+			`"diff":[{"location":"body","field":"id","expected":"1","actual":"7"}]}`))
+	})
+	text := callTool(t, getUnmatchedRequestHandler, map[string]any{"mock_id": "m1", "unmatched_request_id": float64(42)})
+	if gotPath != "/api/v1/mocks/m1/unmatched/42" {
+		t.Fatalf("path = %s", gotPath)
+	}
+	if !strings.Contains(text, `"body_text": "{\"id\":7}"`) || strings.Contains(text, `"body":`) {
+		t.Errorf("result = %s", text)
+	}
+	if text, isErr := callToolResult(t, getUnmatchedRequestHandler, map[string]any{"mock_id": "m1", "unmatched_request_id": float64(404)}); !isErr || !strings.Contains(text, "500 most recent") {
+		t.Errorf("not found: %v %s", isErr, text)
+	}
+	if _, isErr := callToolResult(t, getUnmatchedRequestHandler, map[string]any{"mock_id": "m1"}); !isErr {
+		t.Error("missing id accepted")
+	}
+}
+
+func TestStoreResultHeadingWithoutNotes(t *testing.T) {
+	if got := storeResultHeading("Mock created", map[string]any{"mock_id": "m1", "redaction_report": map[string]any{"total": 0}}); got != "Mock created" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestServerInstructionsCoverAgentTasks(t *testing.T) {
+	for _, want := range []string{"mocklet_get_mock_stats", "mocklet_patch_template_entry", "mocklet_restart_mock", "summary_only", "JSON-RPC", "redaction_report", "latency_emulation"} {
+		if !strings.Contains(serverInstructions, want) {
+			t.Errorf("server instructions lack %q", want)
+		}
+	}
+}

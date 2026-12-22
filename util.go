@@ -11,6 +11,7 @@ import (
 	"net/textproto"
 	"os"
 	"path/filepath"
+	"sort"
 
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -61,8 +62,9 @@ var remoteMode bool
 var errHARTooLarge = errors.New("the HAR file is too large")
 
 // multipart builds a multipart body with the HAR as "file" plus fields, and
-// matchingRules (when not nil) as the JSON part "matching_rules".
-func (h *harSource) multipart(fields map[string]string, matchingRules json.RawMessage) (string, io.Reader, error) {
+// each non-nil entry of jsonParts (matching_rules, fault_rules) as an
+// application/json part.
+func (h *harSource) multipart(fields map[string]string, jsonParts map[string]json.RawMessage) (string, io.Reader, error) {
 	file, err := h.open()
 	if err != nil {
 		return "", nil, err
@@ -87,16 +89,23 @@ func (h *harSource) multipart(fields map[string]string, matchingRules json.RawMe
 			return "", nil, err
 		}
 	}
-	if matchingRules != nil {
-		// The API accepts matching_rules only as an application/json part.
+	names := make([]string, 0, len(jsonParts))
+	for name, value := range jsonParts {
+		if value != nil {
+			names = append(names, name)
+		}
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		// The API accepts these parts only as application/json.
 		header := textproto.MIMEHeader{}
-		header.Set("Content-Disposition", `form-data; name="matching_rules"`)
+		header.Set("Content-Disposition", fmt.Sprintf(`form-data; name="%s"`, name))
 		header.Set("Content-Type", "application/json")
-		rulesPart, err := writer.CreatePart(header)
+		jsonPart, err := writer.CreatePart(header)
 		if err != nil {
 			return "", nil, err
 		}
-		if _, err := rulesPart.Write(matchingRules); err != nil {
+		if _, err := jsonPart.Write(jsonParts[name]); err != nil {
 			return "", nil, err
 		}
 	}
