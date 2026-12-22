@@ -304,7 +304,9 @@ List and get tools also return `structuredContent` with an `outputSchema`. API e
 
 `mocklet_create_mock`, `mocklet_list_mocks`, `mocklet_create_template` and `mocklet_list_templates` take an optional `workspace_id` (from `mocklet_list_workspaces`); without it they work in your personal scope.
 
-`mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants, and `latency_emulation` (replay the recorded `entry.time`); without them the server or template default applies. `mocklet_create_template` takes `default_latency_emulation`.
+`mocklet_create_mock` and `mocklet_spawn_mock` take an optional `sequence_mode` (`cycle` or `stick_last`) that controls how repeated identical requests walk through recorded response variants, and `latency_emulation` (replay the recorded `entry.time`); without them the server or template default applies. `mocklet_create_template` takes `default_latency_emulation`. The defaults differ: `mocklet_create_mock` replays without latency unless `latency_emulation=true`, while a template's `default_latency_emulation` is `true` unless set to `false`, so `mocklet_spawn_mock` replays recorded latency by default.
+
+Stats are written in batches (by design): a request appears in `mocklet_get_mock_stats` up to about 5 s after it was answered. Read stats about 5 s after the workload finishes, or poll, before asserting on counts.
 
 `mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. See [Matching](https://docs.mocklet.io/concepts/matching). A new uploaded revision keeps no rules from the previous one; a patched entry keeps them.
 

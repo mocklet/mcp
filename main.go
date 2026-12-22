@@ -163,18 +163,21 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"- Replay a recording once: mocklet_create_mock. Unsure about a HAR: mocklet_validate_har (creates nothing; lists entries by index, with warnings).\n" +
 	"- Repeatable tests or CI: mocklet_create_template once (or reuse one from mocklet_list_templates), then mocklet_spawn_mock for each run.\n" +
 	"- Requests miss (the mock answers 404): mocklet_get_mock_stats; hints and unmatched_top name the cause and the fix, summary_only=true is the cheapest call; " +
+	"stats are written in batches, so a request can take up to about 5 s to show up after it was answered: read them about 5 s after the workload ends, or poll; " +
 	"mocklet_get_unmatched_request shows the field-level diff of one miss. Fix with matching_rules on a new mock or template revision.\n" +
 	"- Change one recorded response (error status, broken body, slow answer): mocklet_patch_template_entry, then mocklet_spawn_mock; running mocks keep their revision. " +
 	"Replace the whole recording: mocklet_upload_template_revision.\n" +
 	"- Between test runs: mocklet_restart_mock resets response sequences to the first recorded variant. Keep a mock: mocklet_extend_mock. Clean up: mocklet_delete_mock.\n" +
-	"- Recorded latency: latency_emulation=true on create or spawn.\n" +
+	"- Recorded latency: latency_emulation on create or spawn. Defaults differ: mocklet_create_mock replays without latency unless latency_emulation=true; " +
+	"a template's default_latency_emulation is true unless set to false, and mocklet_spawn_mock uses it when latency_emulation is omitted.\n" +
 	"- Network faults (dropped connections, hangs, cut or slow bodies, error statuses on chosen calls): fault_rules on create or spawn, or mocklet_set_fault_rules on a running mock; " +
 	"mocklet_reset_fault_counters between runs (mocklet_restart_mock does not reset them). Phase before_match = request never processed; on_response = matched and processed as usual, then the answer is lost. " +
 	"Through Mocklet Cloud, dropped connections and hangs are expected to reach clients as 502 (524 after about 100 s). " +
 	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); use the local CLI (release after 0.12.0): mocklet mock serve --tls --fault-rules-file, or mocklet replay --fault-rules-file.\n\n" +
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
-	"Bodies are compared byte for byte unless the entry has body_parameters ignore rules; such rules apply to any body that parses as a JSON object (not form or multipart), whatever its Content-Type. " +
+	"Bodies are compared byte for byte unless the entry has body ignore rules: body_parameters apply to application/x-www-form-urlencoded bodies (parsed as a form) " +
+	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields. " +
 	"Identical requests recorded several times answer in recorded order (sequence_mode cycle or stick_last).\n" +
 	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
 	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +

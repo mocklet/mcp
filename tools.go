@@ -93,7 +93,7 @@ func registerTools() {
 			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600, at most 31536000)")),
 			workspaceOption(),
 			sequenceModeOption(),
-			latencyEmulationOption("Default false."),
+			latencyEmulationOption("Default false here (unlike templates, whose default_latency_emulation is true)."),
 			redactSecretsOption(),
 			matchingRulesOption(""),
 			faultRulesBriefOption(faultRulesCreateNote),
@@ -119,7 +119,9 @@ func registerTools() {
 			"fix suggestions (hints, for example authorization_presence or body_rules_skipped) and recent requests (history, newest first). "+
 			"Read hints and unmatched_top first. "+
 			fmt.Sprintf("Defaults here are compact: history_limit %d and group_misses true (the API itself defaults to 100 ungrouped entries). ", defaultStatsHistoryLimit)+
-			"summary_only=true is the cheapest call. A history entry's unmatched_request_id goes to mocklet_get_unmatched_request for the field-level diff."),
+			"summary_only=true is the cheapest call. A history entry's unmatched_request_id goes to mocklet_get_unmatched_request for the field-level diff. "+
+			"Stats are written in batches by design: a request appears here up to about 5 s after it was answered, "+
+			"so read stats about 5 s after the workload finishes (or poll) before asserting on counts."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		mcp.WithBoolean("summary_only", mcp.Description("Return no history, only counters, unmatched_top and hints (default false)")),
 		mcp.WithInteger("history_limit", mcp.Min(1), mcp.Max(maxStatsHistoryLimit),
@@ -195,7 +197,7 @@ func registerTools() {
 			mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
 			mcp.WithString("description", mcp.Description("Template description")),
 			mcp.WithInteger("default_ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Default lifetime in seconds of mocks spawned from the template")),
-			mcp.WithBoolean("default_latency_emulation", mcp.Description("Whether mocks spawned from the template replay recorded latency by default")),
+			mcp.WithBoolean("default_latency_emulation", mcp.Description("Whether mocks spawned from the template replay recorded latency by default (default true; mocklet_create_mock defaults to false)")),
 			workspaceOption(),
 			redactSecretsOption(),
 			matchingRulesOption("The rules are stored with the template and apply to every mock spawned from it."),
@@ -214,7 +216,7 @@ func registerTools() {
 			"Spawning per test run gives each run its own sequences and stats. Matching rules come from the template."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
-		latencyEmulationOption("Omit to use the template's default_latency_emulation."),
+		latencyEmulationOption("Omit to use the template's default_latency_emulation, which is true unless the template was created or updated with false."),
 		faultRulesBriefOption(faultRulesCreateNote+" Templates store no fault rules."),
 	)), spawnMockHandler)
 
