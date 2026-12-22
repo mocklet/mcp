@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/mark3labs/mcp-go/mcp"
 )
 
 func TestGetMockStatsCompactDefaults(t *testing.T) {
@@ -247,5 +249,40 @@ func TestServerInstructionsCoverAgentTasks(t *testing.T) {
 		if !strings.Contains(serverInstructions, want) {
 			t.Errorf("server instructions lack %q", want)
 		}
+	}
+}
+
+// Lab findings M07, M08, M17: body rules cover form bodies, the latency
+// defaults of create and spawn differ, and stats lag by one flush.
+func TestServerInstructionsStateFormRulesDefaultsAndStatsLag(t *testing.T) {
+	for _, want := range []string{"application/x-www-form-urlencoded", "multipart_parameters", "default_latency_emulation is true", "up to about 5 s"} {
+		if !strings.Contains(serverInstructions, want) {
+			t.Errorf("server instructions lack %q", want)
+		}
+	}
+	if strings.Contains(serverInstructions, "not form") {
+		t.Error("server instructions still say body rules skip form bodies")
+	}
+	newMCPServer()
+	tools := map[string]mcp.Tool{}
+	for _, name := range []string{"mocklet_get_mock_stats", "mocklet_create_mock", "mocklet_create_template", "mocklet_spawn_mock"} {
+		tools[name] = mcpServer.GetTool(name).Tool
+	}
+	if desc := tools["mocklet_get_mock_stats"].Description; !strings.Contains(desc, "up to about 5 s") {
+		t.Errorf("stats description lacks the flush lag: %q", desc)
+	}
+	latency := func(tool, param string) string {
+		prop, _ := tools[tool].InputSchema.Properties[param].(map[string]any)
+		desc, _ := prop["description"].(string)
+		return desc
+	}
+	if d := latency("mocklet_create_mock", "latency_emulation"); !strings.Contains(d, "Default false") {
+		t.Errorf("create_mock latency_emulation: %q", d)
+	}
+	if d := latency("mocklet_create_template", "default_latency_emulation"); !strings.Contains(d, "default true") {
+		t.Errorf("create_template default_latency_emulation: %q", d)
+	}
+	if d := latency("mocklet_spawn_mock", "latency_emulation"); !strings.Contains(d, "default_latency_emulation") {
+		t.Errorf("spawn_mock latency_emulation: %q", d)
 	}
 }
