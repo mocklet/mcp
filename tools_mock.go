@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"net/http"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -150,6 +151,14 @@ func getMockStatsHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp
 	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
+	if resp.JSON200.EndpointsFilter.Applied == "" {
+		// A server without the endpoints filter sends no endpoints_filter; pass
+		// its answer on as sent instead of a zero filter that misstates the total.
+		var raw map[string]any
+		if err := json.Unmarshal(resp.Body, &raw); err == nil {
+			return structuredResult(raw), nil
+		}
+	}
 	return structuredResult(resp.JSON200), nil
 }
 
@@ -189,13 +198,34 @@ func statsParamsArg(request mcp.CallToolRequest) (*client.GetMockStatsParams, *m
 		t := true
 		group = &t
 	}
-	params := &client.GetMockStatsParams{HistoryLimit: limit, GroupMisses: group, IncludeBody: includeBody}
+	endpoints, errResult := statsEndpointsArg(request)
+	if errResult != nil {
+		return nil, errResult
+	}
+	params := &client.GetMockStatsParams{HistoryLimit: limit, GroupMisses: group, IncludeBody: includeBody, Endpoints: endpoints}
 	if summaryOnly != nil && *summaryOnly {
 		// History is not read at all; the other history options would only
 		// add query parameters.
-		params = &client.GetMockStatsParams{SummaryOnly: summaryOnly}
+		params = &client.GetMockStatsParams{SummaryOnly: summaryOnly, Endpoints: endpoints}
 	}
 	return params, nil
+}
+
+// statsEndpoints are the values of the stats endpoints filter.
+var statsEndpoints = []string{"none", "problems", "all"}
+
+// statsEndpointsArg reads the optional endpoints filter; nil leaves the API
+// default (all).
+func statsEndpointsArg(request mcp.CallToolRequest) (*client.GetMockStatsParamsEndpoints, *mcp.CallToolResult) {
+	raw, ok := request.GetArguments()["endpoints"]
+	if !ok || raw == nil {
+		return nil, nil
+	}
+	if value, isString := raw.(string); isString && slices.Contains(statsEndpoints, value) {
+		filter := client.GetMockStatsParamsEndpoints(value)
+		return &filter, nil
+	}
+	return nil, mcp.NewToolResultError(fmt.Sprintf("endpoints must be one of: none, problems, all (got %#v)", raw))
 }
 
 func getUnmatchedRequestHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
