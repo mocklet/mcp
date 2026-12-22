@@ -37,6 +37,13 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	if errResult != nil {
 		return errResult, nil
 	}
+	redactHeaders, errResult := redactHeadersArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	if errResult := redactHeadersNeedRedaction(redact, redactHeaders); errResult != nil {
+		return errResult, nil
+	}
 	rules, errResult := matchingRulesArg(request)
 	if errResult != nil {
 		return errResult, nil
@@ -61,6 +68,9 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 		WorkspaceId:      workspaceIDArg(request),
 		LatencyEmulation: latency,
 		RedactSecrets:    redact,
+	}
+	if redactHeaders != nil {
+		params.RedactHeaders = &redactHeaders
 	}
 	if sequenceMode != "" {
 		mode := client.CreateMockFileParamsSequenceMode(sequenceMode)

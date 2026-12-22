@@ -120,3 +120,55 @@ func plural(n int, one, many string) string {
 	}
 	return fmt.Sprintf("%d %s", n, many)
 }
+
+// Limits of redact_headers, as the API checks them.
+const (
+	maxRedactHeaders       = 50
+	maxRedactHeaderNameLen = 256
+)
+
+// redactHeadersArg reads the optional redact_headers argument: a list of
+// header names. It refuses names with a comma, since the multipart uploads
+// send the list comma-separated.
+func redactHeadersArg(request mcp.CallToolRequest) ([]string, *mcp.CallToolResult) {
+	raw, ok := request.GetArguments()["redact_headers"]
+	if !ok || raw == nil {
+		return nil, nil
+	}
+	items, ok := raw.([]any)
+	if !ok || len(items) > maxRedactHeaders {
+		return nil, mcp.NewToolResultError(fmt.Sprintf("redact_headers must be a list of at most %d header names", maxRedactHeaders))
+	}
+	names := make([]string, 0, len(items))
+	for _, item := range items {
+		name, ok := item.(string)
+		name = strings.TrimSpace(name)
+		if !ok || name == "" || len(name) > maxRedactHeaderNameLen || strings.IndexFunc(name, isNotHeaderNameChar) >= 0 {
+			return nil, mcp.NewToolResultError(fmt.Sprintf("redact_headers items must be HTTP header names of 1 to %d characters (letters, digits and !#$%%&'*+-.^_`|~); got %#v", maxRedactHeaderNameLen, item))
+		}
+		names = append(names, name)
+	}
+	if len(names) == 0 {
+		return nil, nil
+	}
+	return names, nil
+}
+
+// isNotHeaderNameChar reports a rune that an HTTP header name (an RFC 9110
+// token) cannot hold; the API refuses such names.
+func isNotHeaderNameChar(char rune) bool {
+	switch {
+	case char >= 'a' && char <= 'z', char >= 'A' && char <= 'Z', char >= '0' && char <= '9':
+		return false
+	}
+	return !strings.ContainsRune("!#$%&'*+-.^_`|~", char)
+}
+
+// redactHeadersNeedRedaction refuses redact_headers with redact_secrets false,
+// as the API does.
+func redactHeadersNeedRedaction(redact *bool, names []string) *mcp.CallToolResult {
+	if redact != nil && !*redact && names != nil {
+		return mcp.NewToolResultError("redact_headers needs redact_secrets true")
+	}
+	return nil
+}
