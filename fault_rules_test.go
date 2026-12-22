@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"io"
 	"net/http"
 	"os"
@@ -8,6 +9,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"mocklet-mcp/client"
 )
 
 const resetOnFirstPay = `[{"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/pay"}}]`
@@ -149,5 +152,22 @@ func TestFaultRuleSchemaHasStall(t *testing.T) {
 	brief := faultRuleBriefSchema["properties"].(map[string]any)["action"].(map[string]any)["properties"].(map[string]any)
 	if types := brief["type"].(map[string]any)["enum"].([]string); !slices.Contains(types, "stall") {
 		t.Errorf("brief schema types = %v", types)
+	}
+}
+
+// mocklet_get_mock returns the mock through the generated client: stall
+// parameters must survive the round trip.
+func TestGeneratedClientKeepsStallParameters(t *testing.T) {
+	const rule = `{"action":{"after_events":2,"duration_ms":30000,"then":"continue","type":"stall"}}`
+	var decoded client.FaultRule
+	if err := json.Unmarshal([]byte(rule), &decoded); err != nil {
+		t.Fatal(err)
+	}
+	encoded, err := json.Marshal(decoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(encoded) != rule {
+		t.Fatalf("round trip = %s", encoded)
 	}
 }
