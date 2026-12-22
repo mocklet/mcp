@@ -67,6 +67,17 @@ func intArgError(name string, raw any, lo, hi int) *mcp.CallToolResult {
 // storeResultHeading summarizes the warnings and the redaction report of a
 // create or upload result in one line, so they are not missed in the JSON.
 func storeResultHeading(base string, v any) string {
+	return resultHeading(base, v, true)
+}
+
+// patchResultHeading is storeResultHeading for an entry patch, which takes
+// its redaction setting from the template revision and has no
+// redact_secrets argument.
+func patchResultHeading(base string, v any) string {
+	return resultHeading(base, v, false)
+}
+
+func resultHeading(base string, v any, suggestOptOut bool) string {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return base
@@ -91,7 +102,11 @@ func storeResultHeading(base string, v any) string {
 		if r.ResponseValues > 0 {
 			note += fmt.Sprintf(", %d of them in responses", r.ResponseValues)
 		}
-		notes = append(notes, note+" (redaction_report lists the fields; redact_secrets=false keeps recorded values)")
+		note += " (redaction_report lists the fields"
+		if suggestOptOut {
+			note += "; redact_secrets=false keeps recorded values"
+		}
+		notes = append(notes, note+")")
 	}
 	if len(notes) == 0 {
 		return base

@@ -266,6 +266,7 @@ Which tool for which task:
 | Replace the whole recording | `mocklet_upload_template_revision` |
 | Reset response sequences between runs | `mocklet_restart_mock` |
 | Keep or remove a mock | `mocklet_extend_mock`, `mocklet_delete_mock` |
+| Network faults (dropped connections, hangs, cut or slow bodies, error status on chosen calls) | `fault_rules` on create/spawn, `mocklet_set_fault_rules`, `mocklet_reset_fault_counters` between runs |
 
 Read-only:
 
@@ -293,6 +294,8 @@ Changing or deleting data:
 - `mocklet_extend_mock` — Sets an active mock's lifetime to `ttl_seconds` from now (replaces, does not add to, the remaining time). Expired or deleted mocks cannot be revived. If the mock belongs to a cross-domain or browser-replay group, every member of the group gets the new expiry.
 - `mocklet_restart_mock` — Resets a mock's response sequences to the first recorded variant (use it between test runs).
 - `mocklet_patch_template_entry` — Changes the response of one template entry (`status`, `status_text`, `headers`, `body` or `body_base64`, `mime_type`, `time_ms`) as a new revision; matching rules are carried over, running mocks are unchanged. `base_version` guards against concurrent changes.
+- `mocklet_set_fault_rules` — Replaces the network fault rules of a running mock (`[]` removes them) and resets their call counters. See below.
+- `mocklet_reset_fault_counters` — Sets the fault rule counters back to zero and keeps the rules (`mocklet_restart_mock` does not reset them).
 - `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
 - `mocklet_update_template` — Changes a template's name or description.
 - `mocklet_delete_template` — Deletes a template with all its revisions.
@@ -308,6 +311,8 @@ List and get tools also return `structuredContent` with an `outputSchema`. API e
 JSON-RPC upstreams: responses echo the request's JSON-RPC `id` automatically, but requests whose `id` differs from the recording still need `body_parameters: ["id"]` in the ignore rules of each entry.
 
 The same three tools take `redact_secrets` (default `true`): credentials, cookies and personal data are replaced with `[REDACTED]` before the HAR is stored, and the result carries a `redaction_report` (`total`, `entries_affected`, `response_values`, `fields` by location and name). Response values that are public identifiers, such as on-chain addresses under an `address` field, are kept. Pass `false` only when the replay needs the exact recorded values and the HAR holds no real secrets. Create results also list `warnings` (for example a `request.url` query that disagrees with `queryString`; matching uses `queryString`).
+
+`mocklet_create_mock` and `mocklet_spawn_mock` also take `fault_rules`, an ordered list of `{"match": {...}, "action": {...}}` rules (at most 50). The first rule whose `match` (method, `path`/`path_prefix`/`path_glob`, `query`) selects a request counts it and fires on the calls chosen by `nth` or `every`. `action.type` is `reset`, `close`, `hang`, `truncate`, `drip`, `delay` or `status`; `phase` is `before_match` (the request never reached the service) or `on_response` (processed, then the answer is lost or damaged). Through Mocklet Cloud, `reset`, `close` and `hang` reach clients as `502` from the edge (`524` after about 100 s). **`tls_handshake_fail` is not available on cloud mocks** (TLS ends at the edge); the tools refuse it and point to the local `mocklet` CLI (`mock serve`, `replay`), which supports it. Templates store no fault rules; `mocklet_get_mock` shows a mock's rules and `fault_rule_calls`.
 
 Mocks and template revisions report `secrets_redacted`. Redaction matches field names only, so personal data in free-text values can remain; `false` means the HAR was stored as recorded.
 

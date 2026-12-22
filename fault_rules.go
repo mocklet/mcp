@@ -1,0 +1,195 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"slices"
+	"strings"
+
+	"github.com/mark3labs/mcp-go/mcp"
+)
+
+// maxFaultRules is the most rules one mock takes (FaultRules in the contract).
+const maxFaultRules = 50
+
+// faultActionTypes are the actions the cloud accepts. tls_handshake_fail is
+// in the contract too but always rejected there, so it is answered locally.
+var faultActionTypes = []string{"reset", "close", "truncate", "drip", "hang", "delay", "status"}
+
+// tlsFaultNote is the one place that explains where TLS handshake faults work.
+const tlsFaultNote = "tls_handshake_fail is not available on Mocklet Cloud mocks: TLS ends at the edge before the mock runtime. " +
+	"It is available in the local mocklet CLI (mocklet mock serve and mocklet replay), see https://docs.mocklet.io/guides/testing/network-faults#tls-handshake-failures."
+
+// faultRuleItemSchema is the JSON Schema of one rule, with the parameters
+// each action takes, so a model can build rules without reading the docs.
+var faultRuleItemSchema = map[string]any{
+	"type":                 "object",
+	"additionalProperties": false,
+	"required":             []string{"action"},
+	"properties": map[string]any{
+		"match": map[string]any{
+			"type":                 "object",
+			"additionalProperties": false,
+			"description":          "Which requests the rule counts; omitted fields match any request. At most one of path, path_prefix, path_glob; nth or every, not both.",
+			"properties": map[string]any{
+				"method":      map[string]any{"type": "string", "description": "HTTP method, case-insensitive"},
+				"path":        map[string]any{"type": "string", "description": "Exact path without query, for example /api/pay"},
+				"path_prefix": map[string]any{"type": "string", "description": "Path prefix, for example /api/"},
+				"path_glob":   map[string]any{"type": "string", "description": "Path pattern; * matches within one segment, for example /api/*/tx"},
+				"query":       map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "Query parameters that must all be present with these values"},
+				"nth":         map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 1}, "description": "1-based calls (counted by this rule) on which it fires, for example [1] or [2,3]"},
+				"every":       map[string]any{"type": "integer", "minimum": 1, "description": "Fire on every Nth counted call: 3 fires on calls 3, 6, 9"},
+			},
+		},
+		"action": map[string]any{
+			"type":                 "object",
+			"additionalProperties": false,
+			"required":             []string{"type"},
+			"description":          "Parameters not listed for the action type are rejected.",
+			"properties": map[string]any{
+				"type": map[string]any{"type": "string", "enum": faultActionTypes,
+					"description": "reset/close: drop the connection. hang: send nothing (duration_ms, default until the 300 s cap). truncate: cut the body (bytes, declare_full_length). " +
+						"drip: send the body slowly (duration_ms default 10000, chunk_bytes default 1). delay: answer late (duration_ms required). status: answer with status, headers, body instead of the recording."},
+				"phase": map[string]any{"type": "string", "enum": []string{"before_match", "on_response"},
+					"description": "before_match: the request never reaches the service (no response chosen, sequence not advanced). on_response: the service handles it (sequence advances, counts as a hit), then the answer is lost or damaged. " +
+						"Default before_match for reset, close, hang; on_response for the others, which allow only on_response."},
+				"delay_ms":            map[string]any{"type": "integer", "minimum": 0, "description": "Wait before the action; delay_ms + duration_ms at most 300000"},
+				"duration_ms":         map[string]any{"type": "integer", "minimum": 0, "description": "hang, drip, delay: how long"},
+				"bytes":               map[string]any{"type": "integer", "minimum": 0, "description": "truncate: body bytes sent before closing (default half)"},
+				"declare_full_length": map[string]any{"type": "boolean", "description": "truncate: send the full Content-Length (default) or false for chunked"},
+				"chunk_bytes":         map[string]any{"type": "integer", "minimum": 1, "description": "drip: bytes per write"},
+				"status":              map[string]any{"type": "integer", "minimum": 200, "maximum": 599, "description": "status: the status code (required)"},
+				"headers":             map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "status: the only headers sent"},
+				"body":                map[string]any{"type": "string", "description": "status: response body (at most 64 KB)"},
+				"body_from":           map[string]any{"type": "string", "enum": []string{"literal", "base64"}, "description": "status: how body is encoded (default literal)"},
+			},
+		},
+	},
+}
+
+// faultRulesOption declares the fault_rules argument.
+func faultRulesOption(desc string, extra ...mcp.PropertyOption) mcp.ToolOption {
+	return mcp.WithArray("fault_rules", append([]mcp.PropertyOption{mcp.Description(desc), mcp.MaxItems(maxFaultRules), mcp.Items(faultRuleItemSchema)}, extra...)...)
+}
+
+// faultRulesCreateNote is the short fault_rules description of the tools that
+// create a mock; mocklet_set_fault_rules carries the full explanation.
+const faultRulesCreateNote = "Optional network faults for this mock, in the format of mocklet_set_fault_rules (which also changes them later). " +
+	"Example: the first POST /pay is processed but its answer is lost: " +
+	`[{"match":{"method":"POST","path":"/pay","nth":[1]},"action":{"type":"reset","phase":"on_response"}}].`
+
+// faultRulesArg reads the optional fault_rules argument and returns it as
+// JSON for the API, or nil when absent. A JSON string holding the array is
+// accepted too. The API validates the rules in full; this checks the shape
+// and answers tls_handshake_fail without a round trip.
+func faultRulesArg(request mcp.CallToolRequest, required bool) (json.RawMessage, *mcp.CallToolResult) {
+	raw, ok := request.GetArguments()["fault_rules"]
+	if !ok || raw == nil {
+		if required {
+			return nil, mcp.NewToolResultError("fault_rules is required: an array of rules, or [] to remove all rules")
+		}
+		return nil, nil
+	}
+	if text, isString := raw.(string); isString {
+		var decoded any
+		if err := json.Unmarshal([]byte(text), &decoded); err != nil {
+			return nil, faultRulesError("it is not valid JSON")
+		}
+		raw = decoded
+	}
+	rules, ok := raw.([]any)
+	if !ok {
+		return nil, faultRulesError("it must be an array of rules")
+	}
+	if len(rules) > maxFaultRules {
+		return nil, faultRulesError(fmt.Sprintf("at most %d rules are allowed (got %d)", maxFaultRules, len(rules)))
+	}
+	for i, r := range rules {
+		rule, ok := r.(map[string]any)
+		if !ok {
+			return nil, faultRulesError(fmt.Sprintf("rule %d must be an object", i))
+		}
+		action, ok := rule["action"].(map[string]any)
+		if !ok {
+			return nil, faultRulesError(fmt.Sprintf("rule %d has no action object", i))
+		}
+		kind, _ := action["type"].(string)
+		if kind == "tls_handshake_fail" {
+			return nil, mcp.NewToolResultError(fmt.Sprintf("fault_rules rule %d: %s", i, tlsFaultNote))
+		}
+		if !slices.Contains(faultActionTypes, kind) {
+			return nil, faultRulesError(fmt.Sprintf("rule %d: action.type must be one of %s", i, strings.Join(faultActionTypes, ", ")))
+		}
+	}
+	b, err := json.Marshal(rules)
+	if err != nil {
+		return nil, faultRulesError(err.Error())
+	}
+	return b, nil
+}
+
+func faultRulesError(reason string) *mcp.CallToolResult {
+	return mcp.NewToolResultError("fault_rules is invalid: " + reason +
+		`. Expected [{"match": {"method": "POST", "path": "/pay", "nth": [1]}, "action": {"type": "reset", "phase": "on_response"}}].`)
+}
+
+func setFaultRulesHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	mockID, errResult := requiredID(request, "mock_id")
+	if errResult != nil {
+		return errResult, nil
+	}
+	rules, errResult := faultRulesArg(request, true)
+	if errResult != nil {
+		return errResult, nil
+	}
+	body, err := json.Marshal(map[string]json.RawMessage{"fault_rules": rules})
+	if err != nil {
+		return requestError(err), nil
+	}
+	resp, err := apiClient.SetMockFaultRulesWithBodyWithResponse(ctx, mockID, "application/json", bytes.NewReader(body))
+	if err != nil {
+		return requestError(err), nil
+	}
+	if errResult := faultRulesStatusError(mockID, resp.StatusCode(), resp.Body); errResult != nil {
+		return errResult, nil
+	}
+	heading := "Fault rules replaced; call counters start at zero"
+	if string(rules) == "[]" {
+		heading = "Fault rules removed"
+	}
+	return jsonResult(heading, resp.JSON200), nil
+}
+
+func resetFaultCountersHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	mockID, errResult := requiredID(request, "mock_id")
+	if errResult != nil {
+		return errResult, nil
+	}
+	resp, err := apiClient.ResetMockFaultCountersWithResponse(ctx, mockID)
+	if err != nil {
+		return requestError(err), nil
+	}
+	if errResult := faultRulesStatusError(mockID, resp.StatusCode(), resp.Body); errResult != nil {
+		return errResult, nil
+	}
+	return jsonResult("Fault rule counters reset; nth and every count from the next request", resp.JSON200), nil
+}
+
+// faultRulesStatusError maps a non-200 answer of the fault rule endpoints.
+func faultRulesStatusError(mockID string, status int, body []byte) *mcp.CallToolResult {
+	if status == http.StatusOK {
+		return nil
+	}
+	if status == http.StatusConflict {
+		var apiErr struct {
+			Code string `json:"code"`
+		}
+		if json.Unmarshal(body, &apiErr) == nil && apiErr.Code == "mock_not_active" {
+			return mcp.NewToolResultError(fmt.Sprintf("mock %s is expired or deleted; create a new one", mockID))
+		}
+	}
+	return formatError(status, body)
+}

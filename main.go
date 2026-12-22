@@ -167,16 +167,20 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"- Change one recorded response (error status, broken body, slow answer): mocklet_patch_template_entry, then mocklet_spawn_mock; running mocks keep their revision. " +
 	"Replace the whole recording: mocklet_upload_template_revision.\n" +
 	"- Between test runs: mocklet_restart_mock resets response sequences to the first recorded variant. Keep a mock: mocklet_extend_mock. Clean up: mocklet_delete_mock.\n" +
-	"- Recorded latency: latency_emulation=true on create or spawn.\n\n" +
+	"- Recorded latency: latency_emulation=true on create or spawn.\n" +
+	"- Network faults (dropped connections, hangs, cut or slow bodies, error statuses on chosen calls): fault_rules on create or spawn, or mocklet_set_fault_rules on a running mock; " +
+	"mocklet_reset_fault_counters between runs (mocklet_restart_mock does not reset them). Phase before_match = request never processed; on_response = processed, answer lost. " +
+	"Through Mocklet Cloud, dropped connections and hangs reach clients as 502 (524 after about 100 s). " +
+	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); the local mocklet CLI (mock serve, replay) supports it.\n\n" +
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
-	"A body that parses as JSON is matched as JSON whatever its Content-Type. " +
+	"Bodies are compared byte for byte unless the entry has body_parameters ignore rules; such rules apply to any body that parses as a JSON object (not form or multipart), whatever its Content-Type. " +
 	"Identical requests recorded several times answer in recorded order (sequence_mode cycle or stick_last).\n" +
-	"JSON-RPC: every call is POST to one path and the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
+	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
 	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
 	"Redaction: HARs are redacted by default (redact_secrets=true); create and upload results carry redaction_report with the replaced fields. " +
 	"secrets_redacted=false on a mock or revision means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
 	"true means values were replaced by field name only, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +
 	"Cost: results are read in full, so stats default here to 20 grouped history entries; include_body only when request bodies matter. " +
-	"mocklet_download_template_har returns the whole HAR. List tools are paged.\n" +
+	"mocklet_download_template_har returns the whole HAR. mocklet_list_mocks is paged with cursor; mocklet_list_templates returns at most 100.\n" +
 	"Documentation: https://docs.mocklet.io/integrations/mcp"

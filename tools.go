@@ -93,9 +93,10 @@ func registerTools() {
 			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600, at most 31536000)")),
 			workspaceOption(),
 			sequenceModeOption(),
-			latencyEmulationOption(),
+			latencyEmulationOption("Default false."),
 			redactSecretsOption(),
 			matchingRulesOption(""),
+			faultRulesOption(faultRulesCreateNote),
 		}, harSourceOptions()...)...,
 	)), createMockHandler)
 
@@ -108,7 +109,7 @@ func registerTools() {
 	), listMocksHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_mock", "Get mock", readOnly, true,
-		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters. For why requests miss, use mocklet_get_mock_stats. "+secretsRedactedNote),
+		mcp.WithDescription("Get one mock: base URL, expiry, settings, request counters, and its fault_rules with fault_rule_calls (calls each rule has counted). For why requests miss, use mocklet_get_mock_stats. "+secretsRedactedNote),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockHandler)
@@ -124,16 +125,17 @@ func registerTools() {
 		mcp.WithInteger("history_limit", mcp.Min(1), mcp.Max(maxStatsHistoryLimit),
 			mcp.Description(fmt.Sprintf("Recent requests to read (default %d here, at most %d); counted before grouping", defaultStatsHistoryLimit, maxStatsHistoryLimit))),
 		mcp.WithBoolean("group_misses", mcp.Description("Merge identical misses into one entry with count and first_occurred_at (default true here)")),
-		mcp.WithBoolean("include_body", mcp.Description("Add request_body_snippet (first 256 bytes, redacted) to history entries, to see which request body got which response (default false)")),
+		mcp.WithBoolean("include_body", mcp.Description("Add request_body_snippet (first 256 bytes) to history entries, to see which request body got which response (default false). "+
+			"JSON and form bodies are redacted; other text is kept only for mocks with secrets_redacted false")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockStatsHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_unmatched_request", "Get unmatched request", readOnly, true,
-		mcp.WithDescription("Show one request the mock could not match: its method, path, query, headers (secrets masked), body "+
+		mcp.WithDescription("Show one request the mock could not match: its method, path, query, headers (credentials masked), body as sent (up to 64 KB) "+
 			"and the field-level diff against the closest recorded entry. Take unmatched_request_id from a mocklet_get_mock_stats history entry. "+
 			"Each mock keeps its 500 most recent misses."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
-		mcp.WithInteger("unmatched_request_id", mcp.Required(), mcp.Min(1), mcp.Description("unmatched_request_id from a stats history entry")),
+		mcp.WithInteger("unmatched_request_id", mcp.Required(), mcp.Min(1), mcp.Max(maxJSONInteger), mcp.Description("unmatched_request_id from a stats history entry")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getUnmatchedRequestHandler)
 
@@ -153,9 +155,35 @@ func registerTools() {
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_restart_mock", "Reset mock sequences", mutating, true,
 		mcp.WithDescription("Reset a mock's response sequences so every endpoint answers with its first recorded variant again; URL, rules and lifetime stay. "+
 			"Call it between test runs that expect a fixed order of answers (for example 503, 503, 200, or 200 then 503 forever with sequence_mode stick_last). "+
-			"Stats and counters are kept."),
+			"Stats, request counters and fault rule counters are kept (mocklet_reset_fault_counters resets those)."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	)), restartMockHandler)
+
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_set_fault_rules", "Set network faults", mutating, true,
+		mcp.WithDescription("Inject network faults into a running mock to test how a client handles retries, timeouts and broken answers. "+
+			"Replaces all fault rules of the mock ([] removes them) and starts their call counters at zero. "+
+			"For each request the first rule whose match selects it counts the call and fires on the calls chosen by nth or every (on every call when neither is set); later rules are not considered for that request. "+
+			"Choose the phase by what the test is about: before_match = the request never reached the service (nothing processed, safe to retry); "+
+			"on_response = the service processed the request (the response sequence advances) but the answer was lost or damaged, which tests idempotency, for example a payment that must not be made twice on retry. "+
+			"Through Mocklet Cloud, reset, close and hang reach the client as 502 from the edge, and waits longer than about 100 s as 524; truncate, drip, delay and status arrive as set. "+
+			tlsFaultNote+" "+
+			"Limits: 50 rules; delay_ms + duration_ms at most 300000. Hybrid runners and browser replay ignore fault rules. "+
+			"Examples: every 3rd call under /api/ gets 503: "+
+			`{"match":{"path_prefix":"/api/","every":3},"action":{"type":"status","status":503,"headers":{"Retry-After":"1"},"body":"{\"error\":\"busy\"}"}}; `+
+			"the 2nd and 3rd GET /quote time out: "+
+			`{"match":{"method":"GET","path":"/quote","nth":[2,3]},"action":{"type":"hang","duration_ms":30000}}; `+
+			"a cut body: "+
+			`{"match":{"path":"/report"},"action":{"type":"truncate","bytes":100}}. `+
+			"History entries in mocklet_get_mock_stats show fault and fault_phase."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+		faultRulesOption("Ordered fault rules; [] removes all rules", mcp.Required()),
+	)), setFaultRulesHandler)
+
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_reset_fault_counters", "Reset fault counters", mutating, true,
+		mcp.WithDescription("Set the call counters of a mock's fault rules back to zero and keep the rules, so nth: [1] fires again on the next matching request. "+
+			"Call it between test runs together with mocklet_restart_mock, which resets response sequences but not these counters."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+	)), resetFaultCountersHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_create_template", "Create template from HAR", additive, false,
 		append([]mcp.ToolOption{
@@ -184,7 +212,8 @@ func registerTools() {
 			"Spawning per test run gives each run its own sequences and stats. Matching rules come from the template."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
-		latencyEmulationOption(),
+		latencyEmulationOption("Omit to use the template's default_latency_emulation."),
+		faultRulesOption(faultRulesCreateNote+" Templates store no fault rules."),
 	)), spawnMockHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_patch_template_entry", "Patch one template response", mutating, false,
@@ -192,6 +221,7 @@ func registerTools() {
 			"for example to turn a 200 into a 503, return a malformed body or make one call slow. "+
 			"Creates a new template revision and carries the matching rules over; the request side of the entry and all other entries stay as they are. "+
 			"Running mocks are not changed: spawn a new mock to use the revision. Omitted fields keep the recorded value. "+
+			"A redacted template (secrets_redacted true) redacts the new response too and reports it in redaction_report. "+
 			"Find the entry index with mocklet_validate_har on the source HAR (it is the same index as in matching_rules)."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		mcp.WithInteger("index", mcp.Required(), mcp.Min(0), mcp.Description("Zero-based index of the entry in log.entries of the current revision")),
@@ -199,11 +229,12 @@ func registerTools() {
 		mcp.WithInteger("status", mcp.Min(100), mcp.Max(599), mcp.Description("New HTTP status code")),
 		mcp.WithString("status_text", mcp.Description("New status text, for example Service Unavailable")),
 		mcp.WithArray("headers", mcp.Description("Replaces all response headers of the entry; omit to keep them. Content-Length and Content-Encoding are never replayed, so they need no update."),
+			mcp.MaxItems(200),
 			mcp.Items(map[string]any{"type": "object", "properties": map[string]any{"name": map[string]any{"type": "string"}, "value": map[string]any{"type": "string"}}, "required": []string{"name", "value"}, "additionalProperties": false})),
 		mcp.WithString("body", mcp.Description("New response body as text. Give body or body_base64, not both.")),
 		mcp.WithString("body_base64", mcp.Description("New response body as standard base64, for binary or deliberately broken bytes")),
 		mcp.WithString("mime_type", mcp.Description("New response MIME type; also updates an existing Content-Type header when headers is omitted")),
-		mcp.WithNumber("time_ms", mcp.Min(0), mcp.Description("New recorded duration in milliseconds, replayed only by mocks with latency_emulation")),
+		mcp.WithNumber("time_ms", mcp.Min(0), mcp.Max(3600000), mcp.Description("New recorded duration in milliseconds, replayed only by mocks with latency_emulation")),
 	)), patchTemplateEntryHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_upload_template_revision", "Upload template revision", mutating, false,
@@ -270,9 +301,9 @@ func redactSecretsOption() mcp.ToolOption {
 
 // latencyEmulationOption declares the latency_emulation argument of the
 // mock-creating tools.
-func latencyEmulationOption() mcp.ToolOption {
+func latencyEmulationOption(defaultNote string) mcp.ToolOption {
 	return mcp.WithBoolean("latency_emulation",
-		mcp.Description("Replay each response after its recorded duration (HAR entry.time). Omit to use the default (the template's or your account's)."))
+		mcp.Description("Replay each response after its recorded duration (HAR entry.time). "+defaultNote))
 }
 
 // harSourceOptions declares where HAR-consuming tools read the HAR from.

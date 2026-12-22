@@ -58,7 +58,7 @@ func listedTools(t *testing.T) []mcp.Tool {
 
 func TestToolAnnotations(t *testing.T) {
 	tools := listedTools(t)
-	if len(tools) != 20 {
+	if len(tools) != 22 {
 		t.Fatalf("got %d tools", len(tools))
 	}
 	for _, tool := range tools {

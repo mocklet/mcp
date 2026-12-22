@@ -62,7 +62,7 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 		fields["default_ttl_seconds"] = strconv.Itoa(int(ttlVal))
 	}
 
-	contentType, body, err := har.multipart(fields, rules)
+	contentType, body, err := har.multipart(fields, map[string]json.RawMessage{"matching_rules": rules})
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
@@ -167,14 +167,31 @@ func spawnMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.Ca
 	if errResult != nil {
 		return errResult, nil
 	}
+	faults, errResult := faultRulesArg(request, false)
+	if errResult != nil {
+		return errResult, nil
+	}
 
 	reqBody := client.SpawnMockFromTemplateJSONRequestBody{LatencyEmulation: latency}
 	if sequenceMode != "" {
 		mode := client.TemplateSpawnRequestSequenceMode(sequenceMode)
 		reqBody.SequenceMode = &mode
 	}
+	// fault_rules is sent as given, so the API can reject parameters the
+	// generated types do not know instead of losing them.
+	body, err := json.Marshal(reqBody)
+	if err == nil && faults != nil {
+		var fields map[string]json.RawMessage
+		if err = json.Unmarshal(body, &fields); err == nil {
+			fields["fault_rules"] = faults
+			body, err = json.Marshal(fields)
+		}
+	}
+	if err != nil {
+		return requestError(err), nil
+	}
 
-	resp, err := apiClient.SpawnMockFromTemplateWithResponse(ctx, templateId, reqBody)
+	resp, err := apiClient.SpawnMockFromTemplateWithBodyWithResponse(ctx, templateId, "application/json", bytes.NewReader(body))
 	if err != nil {
 		return requestError(err), nil
 	}
@@ -209,7 +226,7 @@ func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequ
 	if redact != nil {
 		fields = map[string]string{"redact_secrets": strconv.FormatBool(*redact)}
 	}
-	contentType, body, err := har.multipart(fields, rules)
+	contentType, body, err := har.multipart(fields, map[string]json.RawMessage{"matching_rules": rules})
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
@@ -349,7 +366,7 @@ func patchTemplateEntryHandler(ctx context.Context, request mcp.CallToolRequest)
 	if resp.StatusCode() != http.StatusCreated {
 		return formatError(resp.StatusCode(), resp.Body), nil
 	}
-	return jsonResult(storeResultHeading("Template revision created; running mocks are unchanged, spawn a new mock to use it", resp.JSON201), resp.JSON201), nil
+	return jsonResult(patchResultHeading("Template revision created; running mocks are unchanged, spawn a new mock to use it", resp.JSON201), resp.JSON201), nil
 }
 
 // templateEntryPatchArg builds the patch body and checks what the API would

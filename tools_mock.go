@@ -41,13 +41,17 @@ func createMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 	if errResult != nil {
 		return errResult, nil
 	}
+	faults, errResult := faultRulesArg(request, false)
+	if errResult != nil {
+		return errResult, nil
+	}
 	har, errResult := harSourceArg(ctx, request)
 	if errResult != nil {
 		return errResult, nil
 	}
 	defer har.release()
 
-	contentType, body, err := har.multipart(nil, rules)
+	contentType, body, err := har.multipart(nil, map[string]json.RawMessage{"matching_rules": rules, "fault_rules": faults})
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Could not read the HAR file: %v", err)), nil
 	}
@@ -139,6 +143,9 @@ func getMockStatsHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp
 	return structuredResult(resp.JSON200), nil
 }
 
+// maxJSONInteger is the largest integer a JSON number carries exactly.
+const maxJSONInteger = 1<<53 - 1
+
 // Stats defaults of this server. They are smaller than the API's (100
 // ungrouped history entries) because a model reads every byte of the result.
 const (
@@ -186,7 +193,7 @@ func getUnmatchedRequestHandler(ctx context.Context, request mcp.CallToolRequest
 	if errResult != nil {
 		return errResult, nil
 	}
-	id, errResult := optionalIntArg(request, "unmatched_request_id", 1, math.MaxInt32)
+	id, errResult := optionalIntArg(request, "unmatched_request_id", 1, maxJSONInteger)
 	if errResult != nil {
 		return errResult, nil
 	}
