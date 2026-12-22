@@ -34,7 +34,9 @@ func registerPrompts() {
 					Role: "user",
 					Content: mcp.TextContent{
 						Type: "text",
-						Text: "Fetch the statistics for mock `mock_123` and analyze why my recent frontend requests resulted in 404s (check the missed routes and ignore rules).",
+						Text: "Find out why mock `mock_123` answers 404 to my recent requests. Start with mocklet_get_mock_stats with summary_only=true and read hints and unmatched_top; " +
+							"if the cause is still unclear, get the stats history and open one miss with mocklet_get_unmatched_request. " +
+							"Then explain the fix (usually ignore rules in matching_rules for fields that change on every call).",
 					},
 				},
 			},

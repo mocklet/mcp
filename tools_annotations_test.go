@@ -20,6 +20,7 @@ var readOnlyTools = []string{
 	"mocklet_get_mock",
 	"mocklet_get_mock_stats",
 	"mocklet_get_template_openapi",
+	"mocklet_get_unmatched_request",
 	"mocklet_list_mocks",
 	"mocklet_list_templates",
 	"mocklet_list_workspaces",
@@ -57,7 +58,7 @@ func listedTools(t *testing.T) []mcp.Tool {
 
 func TestToolAnnotations(t *testing.T) {
 	tools := listedTools(t)
-	if len(tools) != 18 {
+	if len(tools) != 20 {
 		t.Fatalf("got %d tools", len(tools))
 	}
 	for _, tool := range tools {

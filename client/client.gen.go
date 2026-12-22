@@ -218,6 +218,114 @@ func (e CreateMockResponseSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for FaultActionBodyFrom.
+const (
+	Base64  FaultActionBodyFrom = "base64"
+	Literal FaultActionBodyFrom = "literal"
+)
+
+// Valid indicates whether the value is a known member of the FaultActionBodyFrom enum.
+func (e FaultActionBodyFrom) Valid() bool {
+	switch e {
+	case Base64:
+		return true
+	case Literal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FaultActionMode.
+const (
+	FaultActionModeAlert FaultActionMode = "alert"
+	FaultActionModeClose FaultActionMode = "close"
+)
+
+// Valid indicates whether the value is a known member of the FaultActionMode enum.
+func (e FaultActionMode) Valid() bool {
+	switch e {
+	case FaultActionModeAlert:
+		return true
+	case FaultActionModeClose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FaultActionPhase.
+const (
+	FaultActionPhaseBeforeMatch FaultActionPhase = "before_match"
+	FaultActionPhaseOnResponse  FaultActionPhase = "on_response"
+)
+
+// Valid indicates whether the value is a known member of the FaultActionPhase enum.
+func (e FaultActionPhase) Valid() bool {
+	switch e {
+	case FaultActionPhaseBeforeMatch:
+		return true
+	case FaultActionPhaseOnResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FaultActionType.
+const (
+	FaultActionTypeClose            FaultActionType = "close"
+	FaultActionTypeDelay            FaultActionType = "delay"
+	FaultActionTypeDrip             FaultActionType = "drip"
+	FaultActionTypeHang             FaultActionType = "hang"
+	FaultActionTypeReset            FaultActionType = "reset"
+	FaultActionTypeStatus           FaultActionType = "status"
+	FaultActionTypeTlsHandshakeFail FaultActionType = "tls_handshake_fail"
+	FaultActionTypeTruncate         FaultActionType = "truncate"
+)
+
+// Valid indicates whether the value is a known member of the FaultActionType enum.
+func (e FaultActionType) Valid() bool {
+	switch e {
+	case FaultActionTypeClose:
+		return true
+	case FaultActionTypeDelay:
+		return true
+	case FaultActionTypeDrip:
+		return true
+	case FaultActionTypeHang:
+		return true
+	case FaultActionTypeReset:
+		return true
+	case FaultActionTypeStatus:
+		return true
+	case FaultActionTypeTlsHandshakeFail:
+		return true
+	case FaultActionTypeTruncate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HistoryItemFaultPhase.
+const (
+	HistoryItemFaultPhaseBeforeMatch HistoryItemFaultPhase = "before_match"
+	HistoryItemFaultPhaseOnResponse  HistoryItemFaultPhase = "on_response"
+)
+
+// Valid indicates whether the value is a known member of the HistoryItemFaultPhase enum.
+func (e HistoryItemFaultPhase) Valid() bool {
+	switch e {
+	case HistoryItemFaultPhaseBeforeMatch:
+		return true
+	case HistoryItemFaultPhaseOnResponse:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InstanceSettingSource.
 const (
 	InstanceSettingSourceDefault     InstanceSettingSource = "default"
@@ -251,6 +359,99 @@ func (e MockSummarySequenceMode) Valid() bool {
 	case MockSummarySequenceModeCycle:
 		return true
 	case MockSummarySequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OAuthAuthorizationRequestClientKind.
+const (
+	Cimd OAuthAuthorizationRequestClientKind = "cimd"
+	Dcr  OAuthAuthorizationRequestClientKind = "dcr"
+)
+
+// Valid indicates whether the value is a known member of the OAuthAuthorizationRequestClientKind enum.
+func (e OAuthAuthorizationRequestClientKind) Valid() bool {
+	switch e {
+	case Cimd:
+		return true
+	case Dcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OAuthConsentRequestDecision.
+const (
+	Approve OAuthConsentRequestDecision = "approve"
+	Deny    OAuthConsentRequestDecision = "deny"
+)
+
+// Valid indicates whether the value is a known member of the OAuthConsentRequestDecision enum.
+func (e OAuthConsentRequestDecision) Valid() bool {
+	switch e {
+	case Approve:
+		return true
+	case Deny:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OAuthScope.
+const (
+	MockletRead   OAuthScope = "mocklet:read"
+	MockletWrite  OAuthScope = "mocklet:write"
+	OfflineAccess OAuthScope = "offline_access"
+)
+
+// Valid indicates whether the value is a known member of the OAuthScope enum.
+func (e OAuthScope) Valid() bool {
+	switch e {
+	case MockletRead:
+		return true
+	case MockletWrite:
+		return true
+	case OfflineAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RedactionReportFieldLocation.
+const (
+	RedactionLocationRequestBody    RedactionReportFieldLocation = "request_body"
+	RedactionLocationRequestCookie  RedactionReportFieldLocation = "request_cookie"
+	RedactionLocationRequestHeader  RedactionReportFieldLocation = "request_header"
+	RedactionLocationRequestQuery   RedactionReportFieldLocation = "request_query"
+	RedactionLocationRequestURL     RedactionReportFieldLocation = "request_url"
+	RedactionLocationResponseBody   RedactionReportFieldLocation = "response_body"
+	RedactionLocationResponseCookie RedactionReportFieldLocation = "response_cookie"
+	RedactionLocationResponseHeader RedactionReportFieldLocation = "response_header"
+)
+
+// Valid indicates whether the value is a known member of the RedactionReportFieldLocation enum.
+func (e RedactionReportFieldLocation) Valid() bool {
+	switch e {
+	case RedactionLocationRequestBody:
+		return true
+	case RedactionLocationRequestCookie:
+		return true
+	case RedactionLocationRequestHeader:
+		return true
+	case RedactionLocationRequestQuery:
+		return true
+	case RedactionLocationRequestURL:
+		return true
+	case RedactionLocationResponseBody:
+		return true
+	case RedactionLocationResponseCookie:
+		return true
+	case RedactionLocationResponseHeader:
 		return true
 	default:
 		return false
@@ -1040,6 +1241,39 @@ type CreateMockResponse struct {
 	// Example: abc123
 	MockId *string `json:"mock_id,omitempty"`
 
+	// RedactionReport What redaction changed in the uploaded HAR. Returned only by the call
+	// that stores the HAR (mock creation, template creation, revision upload,
+	// template entry patch); it is not stored and list or get responses omit
+	// it. Absent when `redact_secrets=false`. Counts only values that were
+	// actually replaced: values that were already `[REDACTED]` are not
+	// counted again.
+	//
+	// Redaction matches field names. In response JSON bodies only, two
+	// ambiguous redacted names keep string values that are public
+	// identifiers, and everything else under them is still redacted:
+	//
+	// - `address`, and names containing `token` that end in `address`
+	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
+	//   bech32/bech32m string with a valid checksum, a base58check address
+	//   with a valid checksum, or a base58 32-byte public key (Solana). A
+	//   postal or e-mail address, free text, a number or an object is
+	//   redacted.
+	// - `token`, and names containing both `token` and `contract`, keep only
+	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   names (`reset_token`, `login_token`) are always redacted.
+	//
+	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
+	// `credential`, `session`, `csrf`, `xsrf`, `access`, `refresh`, `auth`,
+	// `bearer`, `jwt`, `idtoken`, `private`, `mnemonic` or `seed` (compared
+	// case-insensitively without separators, so `access_token` is
+	// `accesstoken`) is always redacted. Request bodies and queries keep the
+	// strict name-based profile, because live requests are redacted with the
+	// same profile before matching.
+	//
+	//
+	// Example: {"entries_affected":2,"fields":[{"count":2,"location":"request_header","name":"Authorization"},{"count":1,"location":"response_body","name":"email"}],"fields_truncated":false,"response_values":1,"total":3}
+	RedactionReport *RedactionReport `json:"redaction_report,omitempty"`
+
 	// SecretsRedacted True when secrets in the stored HAR were replaced with `[REDACTED]`
 	// at creation (`redact_secrets` defaults to true). For such mocks, the
 	// server redacts the live request query and body with the same profile
@@ -1067,6 +1301,13 @@ type CreateMockResponse struct {
 	// Example: 86400
 	TtlSeconds *int `json:"ttl_seconds,omitempty"`
 
+	// Warnings HAR normalization warnings, the same per-entry texts that
+	// `POST /api/v1/har/validate` returns, with sensitive query values
+	// redacted (for example
+	// `entries[3]: request.queryString (a=1) does not match the query in request.url (a=2); matching uses request.queryString`).
+	// At most 50; omitted when there are none.
+	Warnings *[]string `json:"warnings,omitempty"`
+
 	// WorkspaceId Workspace that owns the mock; null for a personal mock.
 	WorkspaceId *string `json:"workspace_id"`
 }
@@ -1080,6 +1321,44 @@ type CreateMockResponseSequenceMode string
 //
 // Example: {"har":{"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}},"matching_rules":{"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}}
 type CreateMockWrapped struct {
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules *FaultRules `json:"fault_rules,omitempty"`
+
 	// Har HAR payload as defined by the HTTP Archive format.
 	//
 	// Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
@@ -1207,6 +1486,312 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
+// FaultAction What the fault does. `phase` decides what the mock did before the fault:
+//
+//   - `before_match` — the request is not matched, no response is selected and
+//     the response sequence does not advance. Stats record it with
+//     `matched: false`, `fault` and `fault_phase`. Models a request that never
+//     reached the application.
+//   - `on_response` — the request is matched and its response selected as
+//     usual (the sequence advances, stats record a hit), then the delivery is
+//     impaired. A request without a recorded match gets the usual `404` error
+//     response, impaired the same way. Models a request that was processed
+//     but whose answer was lost.
+//
+// | type | default phase | allowed phases | parameters |
+// |---|---|---|---|
+// | `reset` | `before_match` | both | — |
+// | `close` | `before_match` | both | — |
+// | `hang` | `before_match` | both | `duration_ms` (optional; default: until the 300 s cap, the mock's expiry or the client leaving) |
+// | `truncate` | `on_response` | `on_response` | `bytes`, `declare_full_length` |
+// | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
+// | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
+// | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
+// | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
+//
+// Parameters not listed for an action are rejected with
+// `400 invalid_fault_rules`.
+//
+// `delay_ms` is allowed on every action and waits before the action runs.
+// `delay_ms` plus the effective `duration_ms` must not exceed 300000; the
+// effective duration of `drip` without `duration_ms` is its 10000 default.
+// `hang` without `duration_ms` holds for the rest of the 300 s budget after
+// `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
+// latency does not count toward the cap. Holds never outlive
+// the mock: when it expires, is deleted or the runtime shuts down, a held
+// connection is closed. A hold uses the expiry the mock had when the
+// request arrived; deletion is noticed within about 5 seconds. Each runtime instance holds at most 256 connections
+// per mock for `hang`, `drip`, `delay` and `delay_ms`; beyond that the
+// connection is closed at once. Recorded latency (`latency_emulation`) is
+// applied first; fault timing adds to it.
+type FaultAction struct {
+	// Body `status` only. Response body, empty when omitted. At most 65536 bytes after
+	// decoding (UTF-8 bytes for `literal`); invalid base64 is rejected. Sent as
+	// given: it is never redacted.
+	//
+	//
+	// Example: {"error":"unavailable"}
+	Body *string `json:"body,omitempty"`
+
+	// BodyFrom `status` only. How `body` is encoded.
+	BodyFrom *FaultActionBodyFrom `json:"body_from,omitempty"`
+
+	// Bytes `truncate` only. Body bytes sent before the connection is closed. Default:
+	// half of the body (at least 1). Values at or above the body length send
+	// all but the last byte, so a body of 0 or 1 bytes is cut to nothing.
+	//
+	//
+	// Example: 100
+	Bytes *int `json:"bytes,omitempty"`
+
+	// ChunkBytes `drip` only. Bytes per write. Default 1. A drip makes at most 10000
+	// writes, so for larger bodies the runtime raises the chunk size to
+	// `ceil(body length / 10000)`.
+	//
+	//
+	// Example: 1
+	ChunkBytes *int `json:"chunk_bytes,omitempty"`
+
+	// DeclareFullLength `truncate` only. Send `Content-Length` of the full body so the client
+	// detects a short read; `false` uses chunked encoding and stops mid-stream.
+	DeclareFullLength *bool `json:"declare_full_length,omitempty"`
+
+	// DelayMs Wait before the action runs.
+	//
+	// Example: 0
+	DelayMs *int `json:"delay_ms,omitempty"`
+
+	// DurationMs `drip`: time over which the body is sent. `hang`: hold time. `delay`: wait before the response.
+	//
+	// Example: 10000
+	DurationMs *int `json:"duration_ms,omitempty"`
+
+	// Headers `status` only. Response headers. The override replaces the recorded
+	// response entirely: only these headers are sent (the runtime adds
+	// `Content-Length`; framing headers such as `Transfer-Encoding` and
+	// `Connection` are rejected).
+	//
+	//
+	// Example: {"Retry-After":"1"}
+	Headers *map[string]string `json:"headers,omitempty"`
+
+	// Mode `tls_handshake_fail` only. Reserved; the action is not supported.
+	Mode *FaultActionMode `json:"mode,omitempty"`
+
+	// Phase When the fault runs; defaults per action (see above).
+	//
+	// Example: on_response
+	Phase *FaultActionPhase `json:"phase,omitempty"`
+
+	// Status `status` only, required. Status code sent instead of the recorded
+	// response. Informational codes (1xx) are rejected with
+	// `400 invalid_fault_rules`: a 1xx is not a final response.
+	//
+	//
+	// Example: 503
+	Status *int `json:"status,omitempty"`
+
+	// Type Fault action.
+	//
+	// Example: reset
+	Type FaultActionType `json:"type"`
+}
+
+// FaultActionBodyFrom `status` only. How `body` is encoded.
+type FaultActionBodyFrom string
+
+// FaultActionMode `tls_handshake_fail` only. Reserved; the action is not supported.
+type FaultActionMode string
+
+// FaultActionPhase When the fault runs; defaults per action (see above).
+//
+// Example: on_response
+type FaultActionPhase string
+
+// FaultActionType Fault action.
+//
+// Example: reset
+type FaultActionType string
+
+// FaultMatch Selector of a fault rule. Omitted fields match any request. At most one of
+// `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
+// mutually exclusive. Paths are compared with the decoded request path
+// (no query), as the runtime routes it; queries with the request's query
+// parameters as sent (before redaction and ignore rules). The server
+// rejects invalid combinations and malformed globs with
+// `400 invalid_fault_rules`.
+type FaultMatch struct {
+	// Every Fire on every Nth matching call (`2` fires on the 2nd, 4th, 6th call).
+	//
+	// Example: 2
+	Every *int `json:"every,omitempty"`
+
+	// Method HTTP method, case-insensitive.
+	//
+	// Example: POST
+	Method *string `json:"method,omitempty"`
+
+	// Nth 1-based ordinals of the calls matching this selector on which the rule fires.
+	//
+	// Example: [1,3]
+	Nth *[]int `json:"nth,omitempty"`
+
+	// Path Exact request path.
+	//
+	// Example: /api/v3/broadcast
+	Path *string `json:"path,omitempty"`
+
+	// PathGlob Path pattern where `*` matches one path segment part (Go `path.Match` syntax).
+	//
+	// Example: /api/*/tx
+	PathGlob *string `json:"path_glob,omitempty"`
+
+	// PathPrefix Path prefix, for example `/api/`.
+	//
+	// Example: /api/
+	PathPrefix *string `json:"path_prefix,omitempty"`
+
+	// Query Query parameters that must all be present with these exact values. For a
+	// repeated parameter, any of its values may match.
+	//
+	//
+	// Example: {"ids":"bitcoin"}
+	Query *map[string]string `json:"query,omitempty"`
+}
+
+// FaultRule One fault rule. See `FaultRules` for evaluation order.
+//
+// Example: {"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/api/v3/broadcast"}}
+type FaultRule struct {
+	// Action What the fault does. `phase` decides what the mock did before the fault:
+	//
+	// - `before_match` — the request is not matched, no response is selected and
+	//   the response sequence does not advance. Stats record it with
+	//   `matched: false`, `fault` and `fault_phase`. Models a request that never
+	//   reached the application.
+	// - `on_response` — the request is matched and its response selected as
+	//   usual (the sequence advances, stats record a hit), then the delivery is
+	//   impaired. A request without a recorded match gets the usual `404` error
+	//   response, impaired the same way. Models a request that was processed
+	//   but whose answer was lost.
+	//
+	// | type | default phase | allowed phases | parameters |
+	// |---|---|---|---|
+	// | `reset` | `before_match` | both | — |
+	// | `close` | `before_match` | both | — |
+	// | `hang` | `before_match` | both | `duration_ms` (optional; default: until the 300 s cap, the mock's expiry or the client leaving) |
+	// | `truncate` | `on_response` | `on_response` | `bytes`, `declare_full_length` |
+	// | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
+	// | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
+	// | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
+	// | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
+	//
+	// Parameters not listed for an action are rejected with
+	// `400 invalid_fault_rules`.
+	//
+	// `delay_ms` is allowed on every action and waits before the action runs.
+	// `delay_ms` plus the effective `duration_ms` must not exceed 300000; the
+	// effective duration of `drip` without `duration_ms` is its 10000 default.
+	// `hang` without `duration_ms` holds for the rest of the 300 s budget after
+	// `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
+	// latency does not count toward the cap. Holds never outlive
+	// the mock: when it expires, is deleted or the runtime shuts down, a held
+	// connection is closed. A hold uses the expiry the mock had when the
+	// request arrived; deletion is noticed within about 5 seconds. Each runtime instance holds at most 256 connections
+	// per mock for `hang`, `drip`, `delay` and `delay_ms`; beyond that the
+	// connection is closed at once. Recorded latency (`latency_emulation`) is
+	// applied first; fault timing adds to it.
+	Action FaultAction `json:"action"`
+
+	// Match Selector of a fault rule. Omitted fields match any request. At most one of
+	// `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
+	// mutually exclusive. Paths are compared with the decoded request path
+	// (no query), as the runtime routes it; queries with the request's query
+	// parameters as sent (before redaction and ignore rules). The server
+	// rejects invalid combinations and malformed globs with
+	// `400 invalid_fault_rules`.
+	Match *FaultMatch `json:"match,omitempty"`
+}
+
+// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+// rule whose `match` selector matches the method, path and query is taken;
+// its call counter is incremented, and the rule fires when `nth`/`every`
+// select that call (always, when neither is set). Later rules are not
+// considered for that request, even when the first one does not fire.
+// Without rules (the default) the mock behaves as before.
+//
+// Counters are per mock, shared by all runtime instances, and live as long
+// as the mock. Replacing the rules resets them; so does
+// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+//
+// Rules are per mock: they are not stored in templates, and a mock spawned
+// from a template has none unless the spawn request sets them. Hybrid runners
+// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+// are never faulted.
+//
+// **What a client observes.** Mocklet Cloud reaches the runtime through a
+// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+// faults reach a client as the proxies translate them. Self-hosted servers
+// reached directly (no proxy) show the raw behaviour:
+//
+// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+// |---|---|---|
+// | `reset` | TCP RST, no bytes | `502` from a proxy |
+// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+// | `status` | the given status, headers and body | the same |
+//
+// The cloud column is what the gateway configuration is set up for, not a
+// guarantee: CDN and proxy settings decide the exact status codes and
+// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+// failed request on another runtime instance, so each client request
+// counts once.
+type FaultRules = []FaultRule
+
+// FaultRulesUpdateRequest defines model for FaultRulesUpdateRequest.
+type FaultRulesUpdateRequest struct {
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules FaultRules `json:"fault_rules"`
+}
+
 // HarDocument HAR payload as defined by the HTTP Archive format.
 //
 // Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
@@ -1305,6 +1890,36 @@ type HistoryItem struct {
 	// Example: 9f86d081884c7d659a2feaa0c55ad015
 	ClosestRequestKeyHash *string `json:"closest_request_key_hash"`
 
+	// Count Number of requests this entry stands for. Present only with
+	// `group_misses=true`; `1` for entries that were not merged.
+	//
+	//
+	// Example: 1
+	Count *int `json:"count,omitempty"`
+
+	// Fault Fault action applied to this request by a fault rule (see `FaultAction.type`);
+	// absent when no fault fired. With `fault_phase: before_match` the request is
+	// recorded with `matched: false` and no `unmatched_reason` (the `fault` fields
+	// are the reason), and it does not appear in `unmatched_top`. An
+	// `on_response` fault on a request without a recorded match is recorded
+	// as the usual miss plus these fields.
+	//
+	//
+	// Example: reset
+	Fault *string `json:"fault,omitempty"`
+
+	// FaultPhase Phase of the applied fault; absent when no fault fired.
+	//
+	// Example: on_response
+	FaultPhase *HistoryItemFaultPhase `json:"fault_phase,omitempty"`
+
+	// FirstOccurredAt Timestamp of the oldest request merged into this entry. Present only
+	// with `group_misses=true`.
+	//
+	//
+	// Example: 2025-01-01T12:00:00Z
+	FirstOccurredAt *time.Time `json:"first_occurred_at,omitempty"`
+
 	// LatencyMs Measured response latency in milliseconds.
 	//
 	// Example: 12
@@ -1330,6 +1945,20 @@ type HistoryItem struct {
 	// Example: /users
 	Path *string `json:"path,omitempty"`
 
+	// RequestBodySnippet Present only with `include_body=true`. The first 256 bytes of the
+	// runtime request body as UTF-8 text, followed by `…` when the body is
+	// longer. JSON bodies (also when sent without a JSON `Content-Type`)
+	// and form bodies are redacted with the HAR redaction profile before
+	// truncation, whatever the mock's `secrets_redacted`. Other text
+	// cannot be redacted and is kept only for mocks with
+	// `secrets_redacted=false`. Omitted when the request had no body, the
+	// body is multipart, not valid UTF-8, larger than 64 KB or could not be
+	// redacted, or the request predates body snippets.
+	//
+	//
+	// Example: {"event":"paid","invoice_id":"inv_1"}
+	RequestBodySnippet *string `json:"request_body_snippet,omitempty"`
+
 	// RequestKeyHash SHA256 hash identifying a unique request pattern.
 	//
 	// Example: 9f86d081884c7d659a2feaa0c55ad015
@@ -1353,6 +1982,11 @@ type HistoryItem struct {
 	// Example: 42
 	UnmatchedRequestId *int64 `json:"unmatched_request_id"`
 }
+
+// HistoryItemFaultPhase Phase of the applied fault; absent when no fault fired.
+//
+// Example: on_response
+type HistoryItemFaultPhase string
 
 // IncomingWorkspaceInvitation defines model for IncomingWorkspaceInvitation.
 type IncomingWorkspaceInvitation struct {
@@ -1584,6 +2218,35 @@ type MatchingRules struct {
 	Ignore *map[string]MatchingParameters `json:"ignore,omitempty"`
 }
 
+// McpTokenExchangeRequest defines model for McpTokenExchangeRequest.
+type McpTokenExchangeRequest struct {
+	// AccessToken OAuth access token (ES256 JWT, `typ` at+jwt) that an AI client sent to the MCP server.
+	//
+	// Example: eyJhbGciOiJFUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiYXQrand0In0.e30.sig
+	AccessToken string `json:"access_token"`
+}
+
+// McpTokenExchangeResponse defines model for McpTokenExchangeResponse.
+type McpTokenExchangeResponse struct {
+	// ExpiresIn Lifetime of `token` in seconds.
+	//
+	// Example: 300
+	ExpiresIn int `json:"expires_in"`
+
+	// Scope Space-separated granted scopes.
+	//
+	// Example: mocklet:read mocklet:write
+	Scope string `json:"scope"`
+
+	// Token Short-lived user JWT for calls to the management API.
+	//
+	// Example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.sig
+	Token string `json:"token"`
+
+	// UserId Example: 123
+	UserId int64 `json:"user_id"`
+}
+
 // MeResponse Authenticated user profile summary.
 //
 // Example: {"email":"user@example.com","is_admin":false,"user_id":42}
@@ -1609,6 +2272,84 @@ type MeResponse struct {
 	UserId *int `json:"user_id,omitempty"`
 }
 
+// MockFaultRules Fault rules of a mock with their counters.
+//
+// Example: {"calls":[1],"fault_rules":[{"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/api/v3/broadcast"}}],"mock_id":"abc123"}
+type MockFaultRules struct {
+	// Calls Per rule, in rule order: runtime requests that matched the rule's selector
+	// since the rules were set or the counters were reset.
+	//
+	//
+	// Example: [1]
+	Calls []int64 `json:"calls"`
+
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules FaultRules `json:"fault_rules"`
+
+	// MockId Example: abc123
+	MockId string `json:"mock_id"`
+}
+
+// MockStatsHint One fix suggestion for frequent unmatched requests.
+type MockStatsHint struct {
+	// Code Stable machine-readable hint code.
+	//
+	// - `authorization_presence` — misses are `header_mismatch`; the fix is
+	//   an ignore rule for the `Authorization` header.
+	// - `body_rules_skipped` — misses are `body_rules_skipped`; the request
+	//   bodies are neither a JSON object nor a form, so `body_parameters`
+	//   ignore rules could not apply.
+	//
+	//
+	// Example: authorization_presence
+	Code string `json:"code"`
+
+	// Count Number of misses the hint explains.
+	//
+	// Example: 323
+	Count int `json:"count"`
+
+	// Message Human-readable explanation and fix.
+	//
+	// Example: All 323 misses are header_mismatch: the requests and the recorded entries differ in whether an Authorization header is present. Add an ignore rule for the Authorization header (matching_rules.ignore.<entry>.headers: [Authorization]).
+	Message string `json:"message"`
+}
+
 // MockStatsResponse Full statistics payload for one mock.
 //
 // Example: {"endpoints":[{"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
@@ -1616,7 +2357,17 @@ type MockStatsResponse struct {
 	// Endpoints Per-endpoint runtime statistics.
 	Endpoints *[]EndpointStats `json:"endpoints,omitempty"`
 
-	// History Most recent runtime request history entries.
+	// Hints Fix suggestions derived from `unmatched_top`, most frequent cause
+	// first. A message says "All N misses" only when N equals both the
+	// misses in history and `mock.requests_miss`. Omitted when there is
+	// nothing to suggest.
+	//
+	//
+	// Example: [{"code":"authorization_presence","count":323,"message":"All 323 misses are header_mismatch: the requests and the recorded entries differ in whether an Authorization header is present. Add an ignore rule for the Authorization header (matching_rules.ignore.\u003centry\u003e.headers: [Authorization])."}]
+	Hints *[]MockStatsHint `json:"hints,omitempty"`
+
+	// History Most recent runtime request history entries, newest first. Empty
+	// with `summary_only=true`.
 	History *[]HistoryItem `json:"history,omitempty"`
 
 	// Mock Summary details for a single mock.
@@ -1658,6 +2409,48 @@ type MockSummary struct {
 	//
 	// Example: 2025-01-01T00:00:00Z
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// FaultRuleCalls Returned with `fault_rules`: per rule, the runtime requests that matched its
+	// selector since the rules were set or the counters were reset.
+	FaultRuleCalls *[]int64 `json:"fault_rule_calls,omitempty"`
+
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules *FaultRules `json:"fault_rules,omitempty"`
 
 	// HarSizeBytes Size of the normalized HAR data in bytes.
 	//
@@ -1748,6 +2541,149 @@ type MockUpdateRequest struct {
 	TtlSeconds int `json:"ttl_seconds"`
 }
 
+// OAuthAuthorizationRequest A pending authorization request shown on the consent screen.
+type OAuthAuthorizationRequest struct {
+	// ClientId OAuth client identifier. For CIMD clients this is the HTTPS URL of the client metadata document.
+	//
+	// Example: https://claude.ai/oauth/mcp-oauth-client-metadata
+	ClientId string `json:"client_id"`
+
+	// ClientKind How the client identified itself. `cimd` — client ID metadata document (the client ID is an HTTPS URL); `dcr` — dynamic client registration.
+	//
+	// Example: cimd
+	ClientKind OAuthAuthorizationRequestClientKind `json:"client_kind"`
+
+	// ClientName Client name from the metadata document or registration. Untrusted text supplied by the client; render it as text.
+	//
+	// Example: Claude
+	ClientName string `json:"client_name"`
+
+	// ClientUri Client home page from the client metadata, if any.
+	//
+	// Example: https://claude.ai
+	ClientUri *string `json:"client_uri,omitempty"`
+
+	// ExpiresAt When the pending request expires.
+	//
+	// Example: 2026-12-18T10:10:00Z
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// LogoUri Client logo URL from the client metadata, if any.
+	//
+	// Example: https://claude.ai/logo.png
+	LogoUri *string `json:"logo_uri,omitempty"`
+
+	// Loopback True when `redirect_uri` points to the user's own machine (`http://localhost` or `http://127.0.0.1`); show a warning.
+	//
+	// Example: false
+	Loopback bool `json:"loopback"`
+
+	// RedirectHost Host of `redirect_uri`; show it prominently.
+	//
+	// Example: claude.ai
+	RedirectHost string `json:"redirect_host"`
+
+	// RedirectUri Exact redirect URI the browser returns to after the decision.
+	//
+	// Example: https://claude.ai/api/mcp/auth_callback
+	RedirectUri string `json:"redirect_uri"`
+
+	// RequestId Opaque request identifier from the consent URL.
+	//
+	// Example: 3q2-7wEXAMPLEu1Wb0kF2Q
+	RequestId string `json:"request_id"`
+
+	// Scopes Scopes the client will receive on approval.
+	//
+	// Example: ["mocklet:read","mocklet:write","offline_access"]
+	Scopes []OAuthScope `json:"scopes"`
+}
+
+// OAuthAuthorizationRequestClientKind How the client identified itself. `cimd` — client ID metadata document (the client ID is an HTTPS URL); `dcr` — dynamic client registration.
+//
+// Example: cimd
+type OAuthAuthorizationRequestClientKind string
+
+// OAuthConsentRequest defines model for OAuthConsentRequest.
+type OAuthConsentRequest struct {
+	// Decision The user's decision.
+	//
+	// Example: approve
+	Decision OAuthConsentRequestDecision `json:"decision"`
+
+	// RequestId Identifier of the pending request.
+	//
+	// Example: 3q2-7wEXAMPLEu1Wb0kF2Q
+	RequestId string `json:"request_id"`
+}
+
+// OAuthConsentRequestDecision The user's decision.
+//
+// Example: approve
+type OAuthConsentRequestDecision string
+
+// OAuthConsentResponse defines model for OAuthConsentResponse.
+type OAuthConsentResponse struct {
+	// RedirectUrl URL the browser must navigate to (the client's redirect URI with `code` or `error`, `state` and `iss`).
+	//
+	// Example: https://claude.ai/api/mcp/auth_callback?code=abc&state=xyz&iss=https%3A%2F%2Fauth.mocklet.io
+	RedirectUrl string `json:"redirect_url"`
+}
+
+// OAuthGrant An AI client the user authorized.
+type OAuthGrant struct {
+	// ClientId OAuth client identifier.
+	//
+	// Example: https://claude.ai/oauth/mcp-oauth-client-metadata
+	ClientId string `json:"client_id"`
+
+	// ClientName Client name at the time of the last approval. Untrusted text; render it as text.
+	//
+	// Example: Claude
+	ClientName string `json:"client_name"`
+
+	// CreatedAt Example: 2026-12-18T10:00:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Id Grant identifier (decimal string).
+	//
+	// Example: 42
+	Id string `json:"id"`
+
+	// LastUsedAt Last time the client used the grant (updated at most once per minute).
+	//
+	// Example: 2026-12-18T11:30:00Z
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+
+	// LogoUri Client logo URL, if the client supplied one.
+	//
+	// Example: https://claude.ai/logo.png
+	LogoUri *string `json:"logo_uri,omitempty"`
+
+	// Scopes Example: ["mocklet:read","mocklet:write","offline_access"]
+	Scopes []OAuthScope `json:"scopes"`
+}
+
+// OAuthGrantList defines model for OAuthGrantList.
+type OAuthGrantList struct {
+	Grants []OAuthGrant `json:"grants"`
+}
+
+// OAuthScope `mocklet:read` — read-only tools (list, get, stats, OpenAPI, download, HAR validation).
+// `mocklet:write` — everything else. `offline_access` — refresh tokens.
+//
+// Example: mocklet:read
+type OAuthScope string
+
+// OAuthTokenError OAuth error body (RFC 6749 section 5.2 shape).
+type OAuthTokenError struct {
+	// Error Example: invalid_token
+	Error string `json:"error"`
+
+	// ErrorDescription Example: The access token is expired.
+	ErrorDescription *string `json:"error_description,omitempty"`
+}
+
 // OriginBinding defines model for OriginBinding.
 type OriginBinding struct {
 	// LiveOrigin Origin the scenario is replayed on (`http` or `https`, no path).
@@ -1785,6 +2721,87 @@ type PasswordResetRequest struct {
 	// Example: user@example.com
 	Email openapi_types.Email `json:"email"`
 }
+
+// RedactionReport What redaction changed in the uploaded HAR. Returned only by the call
+// that stores the HAR (mock creation, template creation, revision upload,
+// template entry patch); it is not stored and list or get responses omit
+// it. Absent when `redact_secrets=false`. Counts only values that were
+// actually replaced: values that were already `[REDACTED]` are not
+// counted again.
+//
+// Redaction matches field names. In response JSON bodies only, two
+// ambiguous redacted names keep string values that are public
+// identifiers, and everything else under them is still redacted:
+//
+//   - `address`, and names containing `token` that end in `address`
+//     (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
+//     bech32/bech32m string with a valid checksum, a base58check address
+//     with a valid checksum, or a base58 32-byte public key (Solana). A
+//     postal or e-mail address, free text, a number or an object is
+//     redacted.
+//   - `token`, and names containing both `token` and `contract`, keep only
+//     `0x` + 40 hex digits (a token contract address). Other `*token*`
+//     names (`reset_token`, `login_token`) are always redacted.
+//
+// A name that also contains `password`, `passwd`, `secret`, `apikey`,
+// `credential`, `session`, `csrf`, `xsrf`, `access`, `refresh`, `auth`,
+// `bearer`, `jwt`, `idtoken`, `private`, `mnemonic` or `seed` (compared
+// case-insensitively without separators, so `access_token` is
+// `accesstoken`) is always redacted. Request bodies and queries keep the
+// strict name-based profile, because live requests are redacted with the
+// same profile before matching.
+//
+// Example: {"entries_affected":2,"fields":[{"count":2,"location":"request_header","name":"Authorization"},{"count":1,"location":"response_body","name":"email"}],"fields_truncated":false,"response_values":1,"total":3}
+type RedactionReport struct {
+	// EntriesAffected Number of HAR entries with at least one replaced value.
+	//
+	// Example: 2
+	EntriesAffected int `json:"entries_affected"`
+
+	// Fields Replaced values grouped by location and field name, sorted by location then name.
+	Fields []RedactionReportField `json:"fields"`
+
+	// FieldsTruncated True when `fields` was cut at 200 groups; `total` still counts every replaced value.
+	//
+	// Example: false
+	FieldsTruncated bool `json:"fields_truncated"`
+
+	// ResponseValues Number of replaced values in responses (headers, cookies and body),
+	// never truncated. Zero means the recorded responses are served as
+	// uploaded.
+	//
+	//
+	// Example: 1
+	ResponseValues int `json:"response_values"`
+
+	// Total Number of values replaced with `[REDACTED]`.
+	//
+	// Example: 3
+	Total int `json:"total"`
+}
+
+// RedactionReportField defines model for RedactionReportField.
+type RedactionReportField struct {
+	// Count Number of replaced values with this location and name.
+	//
+	// Example: 1
+	Count int `json:"count"`
+
+	// Location Where the values were replaced. `request_body` covers JSON bodies
+	// and form parameters; `request_url` covers query parameters inside
+	// `request.url`.
+	Location RedactionReportFieldLocation `json:"location"`
+
+	// Name Header, cookie, parameter or JSON field name exactly as written in the HAR; different spellings are separate groups.
+	//
+	// Example: email
+	Name string `json:"name"`
+}
+
+// RedactionReportFieldLocation Where the values were replaced. `request_body` covers JSON bodies
+// and form parameters; `request_url` covers query parameters inside
+// `request.url`.
+type RedactionReportFieldLocation string
 
 // RegisterRequest Payload to register a new user account.
 //
@@ -2577,6 +3594,39 @@ type Template struct {
 	// Name Example: My API
 	Name *string `json:"name,omitempty"`
 
+	// RedactionReport What redaction changed in the uploaded HAR. Returned only by the call
+	// that stores the HAR (mock creation, template creation, revision upload,
+	// template entry patch); it is not stored and list or get responses omit
+	// it. Absent when `redact_secrets=false`. Counts only values that were
+	// actually replaced: values that were already `[REDACTED]` are not
+	// counted again.
+	//
+	// Redaction matches field names. In response JSON bodies only, two
+	// ambiguous redacted names keep string values that are public
+	// identifiers, and everything else under them is still redacted:
+	//
+	// - `address`, and names containing `token` that end in `address`
+	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
+	//   bech32/bech32m string with a valid checksum, a base58check address
+	//   with a valid checksum, or a base58 32-byte public key (Solana). A
+	//   postal or e-mail address, free text, a number or an object is
+	//   redacted.
+	// - `token`, and names containing both `token` and `contract`, keep only
+	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   names (`reset_token`, `login_token`) are always redacted.
+	//
+	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
+	// `credential`, `session`, `csrf`, `xsrf`, `access`, `refresh`, `auth`,
+	// `bearer`, `jwt`, `idtoken`, `private`, `mnemonic` or `seed` (compared
+	// case-insensitively without separators, so `access_token` is
+	// `accesstoken`) is always redacted. Request bodies and queries keep the
+	// strict name-based profile, because live requests are redacted with the
+	// same profile before matching.
+	//
+	//
+	// Example: {"entries_affected":2,"fields":[{"count":2,"location":"request_header","name":"Authorization"},{"count":1,"location":"response_body","name":"email"}],"fields_truncated":false,"response_values":1,"total":3}
+	RedactionReport *RedactionReport `json:"redaction_report,omitempty"`
+
 	// Replay Browser replay behavior chosen by the scenario author.
 	Replay *TemplateReplaySettings `json:"replay,omitempty"`
 
@@ -2648,6 +3698,66 @@ type TemplateCurrentRevision struct {
 	Version *int `json:"version,omitempty"`
 }
 
+// TemplateEntryPatchRequest Changes to the response of one HAR entry. At least one field other than
+// `base_version` is required, and `body` and `body_base64` are mutually
+// exclusive; otherwise the call returns `400 bad_request`. Omitted fields
+// keep the recorded value. A new body also updates `content.size`; the
+// runtime never replays recorded `Content-Length` or `Content-Encoding`
+// headers, so they need no update.
+//
+// Example: {"base_version":3,"body":"{\"error\":\"overloaded\"}","mime_type":"application/json","status":503}
+type TemplateEntryPatchRequest struct {
+	// BaseVersion Current revision version the patch was prepared against. When set
+	// and the template's current revision has another version, the call
+	// returns `409 conflict` and creates nothing.
+	//
+	//
+	// Example: 3
+	BaseVersion *int `json:"base_version,omitempty"`
+
+	// Body New response body as text (HAR `response.content.text`, no
+	// encoding). Mutually exclusive with `body_base64`.
+	//
+	//
+	// Example: {"error":"overloaded"}
+	Body *string `json:"body,omitempty"`
+
+	// BodyBase64 New response body as standard base64 for binary or malformed
+	// content; stored as HAR `content.encoding: base64`. Mutually
+	// exclusive with `body`.
+	BodyBase64 *[]byte `json:"body_base64,omitempty"`
+
+	// Headers Replaces all response headers of the entry. Omit to keep the
+	// recorded headers.
+	Headers *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"headers,omitempty"`
+
+	// MimeType New `response.content.mimeType`. When `headers` is omitted, an
+	// existing `Content-Type` response header is updated to the same
+	// value.
+	//
+	//
+	// Example: application/json
+	MimeType *string `json:"mime_type,omitempty"`
+
+	// Status New response status code.
+	//
+	// Example: 503
+	Status *int `json:"status,omitempty"`
+
+	// StatusText New response status text (HAR `response.statusText`).
+	//
+	// Example: Service Unavailable
+	StatusText *string `json:"status_text,omitempty"`
+
+	// TimeMs New HAR `entry.time` in milliseconds, used by latency emulation.
+	//
+	// Example: 2500
+	TimeMs *float64 `json:"time_ms,omitempty"`
+}
+
 // TemplateListResponse List wrapper for templates.
 type TemplateListResponse struct {
 	Items *[]Template `json:"items,omitempty"`
@@ -2682,6 +3792,39 @@ type TemplateRevision struct {
 	// Example: 01habc...
 	Id *string `json:"id,omitempty"`
 
+	// RedactionReport What redaction changed in the uploaded HAR. Returned only by the call
+	// that stores the HAR (mock creation, template creation, revision upload,
+	// template entry patch); it is not stored and list or get responses omit
+	// it. Absent when `redact_secrets=false`. Counts only values that were
+	// actually replaced: values that were already `[REDACTED]` are not
+	// counted again.
+	//
+	// Redaction matches field names. In response JSON bodies only, two
+	// ambiguous redacted names keep string values that are public
+	// identifiers, and everything else under them is still redacted:
+	//
+	// - `address`, and names containing `token` that end in `address`
+	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
+	//   bech32/bech32m string with a valid checksum, a base58check address
+	//   with a valid checksum, or a base58 32-byte public key (Solana). A
+	//   postal or e-mail address, free text, a number or an object is
+	//   redacted.
+	// - `token`, and names containing both `token` and `contract`, keep only
+	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   names (`reset_token`, `login_token`) are always redacted.
+	//
+	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
+	// `credential`, `session`, `csrf`, `xsrf`, `access`, `refresh`, `auth`,
+	// `bearer`, `jwt`, `idtoken`, `private`, `mnemonic` or `seed` (compared
+	// case-insensitively without separators, so `access_token` is
+	// `accesstoken`) is always redacted. Request bodies and queries keep the
+	// strict name-based profile, because live requests are redacted with the
+	// same profile before matching.
+	//
+	//
+	// Example: {"entries_affected":2,"fields":[{"count":2,"location":"request_header","name":"Authorization"},{"count":1,"location":"response_body","name":"email"}],"fields_truncated":false,"response_values":1,"total":3}
+	RedactionReport *RedactionReport `json:"redaction_report,omitempty"`
+
 	// SecretsRedacted Whether credentials, cookies and PII were replaced with "[REDACTED]" when this revision was stored.
 	//
 	// Example: true
@@ -2698,6 +3841,44 @@ type TemplateRevisionListResponse struct {
 
 // TemplateSpawnRequest Optional overrides when spawning a mock from a template.
 type TemplateSpawnRequest struct {
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules *FaultRules `json:"fault_rules,omitempty"`
+
 	// LatencyEmulation Example: false
 	LatencyEmulation *bool `json:"latency_emulation,omitempty"`
 
@@ -2858,8 +4039,9 @@ type UnmatchedReason struct {
 	// - `query_extra_params` — the request has additional query parameter names.
 	// - `query_value_mismatch` — the query parameter names are the same, but values differ.
 	// - `header_mismatch` — `Authorization` presence differs.
-	// - `body_json_diff` — top-level JSON body fields differ.
+	// - `body_json_diff` — top-level JSON body fields differ. A body that parses as a JSON object counts as JSON unless its media type is a form or `multipart/*`.
 	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has no body rules, so raw bytes are hashed).
+	// - `body_rules_skipped` — the closest entry has `body_parameters` ignore rules, but the request body is neither a JSON object nor a form, so the rules were skipped and raw bytes were compared. The diff names the request `Content-Type`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//
 	//
@@ -3196,6 +4378,9 @@ type LatencyEmulation = bool
 // MockId Example: abc123
 type MockId = string
 
+// OAuthRequestIdPath Example: 3q2-7wEXAMPLEu1Wb0kF2Q
+type OAuthRequestIdPath = string
+
 // OpenAPIFormat Example: json
 type OpenAPIFormat = string
 
@@ -3373,7 +4558,7 @@ type CreateMockRawParams struct {
 	// CrossDomainMainDomain Enable cross-domain mode and choose which HAR host becomes the parent mock.
 	CrossDomainMainDomain *CrossDomainMainDomain `form:"cross_domain_main_domain,omitempty" json:"cross_domain_main_domain,omitempty"`
 
-	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
+	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses. The response reports what was replaced in `redaction_report`; see `RedactionReport` for the fields that keep identifier-like values.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
 
 	// SequenceMode How repeated identical requests walk through recorded response variants.
@@ -3387,6 +4572,44 @@ type CreateMockRawParamsSequenceMode string
 
 // CreateMockFileMultipartBody defines body for CreateMockFile for multipart/form-data ContentType.
 type CreateMockFileMultipartBody struct {
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches the method, path and query is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules *FaultRules `json:"fault_rules,omitempty"`
+
 	// File HAR file to normalize and persist.
 	File openapi_types.File `json:"file"`
 
@@ -3416,7 +4639,7 @@ type CreateMockFileParams struct {
 	// CrossDomainMainDomain Enable cross-domain mode and choose which HAR host becomes the parent mock.
 	CrossDomainMainDomain *CrossDomainMainDomain `form:"cross_domain_main_domain,omitempty" json:"cross_domain_main_domain,omitempty"`
 
-	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses.
+	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses. The response reports what was replaced in `redaction_report`; see `RedactionReport` for the fields that keep identifier-like values.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
 
 	// SequenceMode How repeated identical requests walk through recorded response variants.
@@ -3432,6 +4655,24 @@ type CreateMockFileParamsSequenceMode string
 type GetMockStatsParams struct {
 	// HistoryLimit Maximum number of recent request history entries to return.
 	HistoryLimit *int `form:"history_limit,omitempty" json:"history_limit,omitempty"`
+
+	// SummaryOnly When true, `history` is returned empty and is not read. `mock`,
+	// `endpoints`, `unmatched_top` and `hints` are unchanged. Use it when
+	// only the summary is needed.
+	SummaryOnly *bool `form:"summary_only,omitempty" json:"summary_only,omitempty"`
+
+	// GroupMisses When true, unmatched history entries with the same method, path,
+	// unmatched reason (kind and fields) and closest endpoint are merged
+	// into one entry carrying `count` and `first_occurred_at`. The merged
+	// entry keeps the position, `occurred_at` and `unmatched_request_id` of
+	// the most recent request. Matched entries are never merged.
+	// `history_limit` counts requests before merging.
+	GroupMisses *bool `form:"group_misses,omitempty" json:"group_misses,omitempty"`
+
+	// IncludeBody When true, history entries include `request_body_snippet` (see
+	// `HistoryItem`). With `group_misses=true`, misses with different
+	// snippets are not merged.
+	IncludeBody *bool `form:"include_body,omitempty" json:"include_body,omitempty"`
 }
 
 // ListRunnerMocksParams defines parameters for ListRunnerMocks.
@@ -3583,6 +4824,9 @@ type AuthCliGoogleExchangeJSONRequestBody = CliGoogleExchangeRequest
 // AuthLoginJSONRequestBody defines body for AuthLogin for application/json ContentType.
 type AuthLoginJSONRequestBody = LoginRequest
 
+// AuthOAuthConsentJSONRequestBody defines body for AuthOAuthConsent for application/json ContentType.
+type AuthOAuthConsentJSONRequestBody = OAuthConsentRequest
+
 // AuthPasswordResetCompleteJSONRequestBody defines body for AuthPasswordResetComplete for application/json ContentType.
 type AuthPasswordResetCompleteJSONRequestBody = PasswordResetCompleteRequest
 
@@ -3638,6 +4882,9 @@ type CreateMockFileMultipartRequestBody CreateMockFileMultipartBody
 // UpdateMockJSONRequestBody defines body for UpdateMock for application/json ContentType.
 type UpdateMockJSONRequestBody = MockUpdateRequest
 
+// SetMockFaultRulesJSONRequestBody defines body for SetMockFaultRules for application/json ContentType.
+type SetMockFaultRulesJSONRequestBody = FaultRulesUpdateRequest
+
 // CreateServiceUserJSONRequestBody defines body for CreateServiceUser for application/json ContentType.
 type CreateServiceUserJSONRequestBody = ServiceUserCreateRequest
 
@@ -3652,6 +4899,9 @@ type CreateTemplateFileMultipartRequestBody CreateTemplateFileMultipartBody
 
 // UpdateTemplateJSONRequestBody defines body for UpdateTemplate for application/json ContentType.
 type UpdateTemplateJSONRequestBody = TemplateUpdateRequest
+
+// PatchTemplateEntryJSONRequestBody defines body for PatchTemplateEntry for application/json ContentType.
+type PatchTemplateEntryJSONRequestBody = TemplateEntryPatchRequest
 
 // SpawnMockFromTemplateJSONRequestBody defines body for SpawnMockFromTemplate for application/json ContentType.
 type SpawnMockFromTemplateJSONRequestBody = TemplateSpawnRequest
@@ -3682,6 +4932,9 @@ type UpdateWorkspaceMemberRoleJSONRequestBody = WorkspaceMemberRoleUpdateRequest
 
 // CreateRunnerTokenJSONRequestBody defines body for CreateRunnerToken for application/json ContentType.
 type CreateRunnerTokenJSONRequestBody = RunnerTokenCreateRequest
+
+// InternalMcpTokenExchangeJSONRequestBody defines body for InternalMcpTokenExchange for application/json ContentType.
+type InternalMcpTokenExchangeJSONRequestBody = McpTokenExchangeRequest
 
 // Getter for additional properties for HarDocument. Returns the specified
 // element and whether it was found
@@ -4180,6 +5433,88 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AuthOAuthConsentWithBody Approve or deny a pending OAuth authorization request
+	//
+	// Records the user's decision and returns the URL the browser must
+	// navigate to. The request is consumed by the first decision.
+	//
+	// - `approve`: revokes the user's previous grant for the client (with
+	//   its refresh tokens), creates a new grant and returns
+	//   `redirect_uri?code=...&state=...&iss=...`. The code is single
+	//   use and expires after 60 seconds.
+	// - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+	//
+	// `state` is omitted when the client did not send one. `iss` is the
+	// authorization server issuer (RFC 9207).
+	//
+	// The JWT is sent in the `Authorization` header, never in a cookie, so
+	// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+	// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+	AuthOAuthConsentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthOAuthConsent Approve or deny a pending OAuth authorization request
+	//
+	// Records the user's decision and returns the URL the browser must
+	// navigate to. The request is consumed by the first decision.
+	//
+	// - `approve`: revokes the user's previous grant for the client (with
+	//   its refresh tokens), creates a new grant and returns
+	//   `redirect_uri?code=...&state=...&iss=...`. The code is single
+	//   use and expires after 60 seconds.
+	// - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+	//
+	// `state` is omitted when the client did not send one. `iss` is the
+	// authorization server issuer (RFC 9207).
+	//
+	// The JWT is sent in the `Authorization` header, never in a cookie, so
+	// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+	// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+	AuthOAuthConsent(ctx context.Context, body AuthOAuthConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthOAuthListGrants List the caller's connected AI apps
+	//
+	// Lists the active OAuth grants of the authenticated user
+	// (Settings → Connected apps), newest first. Revoked grants are not
+	// returned. A user JWT minted for an AI client (`via: mcp`) gets
+	// `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/auth/oauth/grants (the `AuthOAuthListGrants` operationId).
+	AuthOAuthListGrants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthOAuthRevokeGrant Revoke a connected AI app
+	//
+	// Revokes the grant and all its refresh tokens. Access tokens issued for
+	// the grant stop working within 5 minutes (the MCP server caches the
+	// exchanged user token for up to 4 minutes; the exchanged token lives 5).
+	// Revoking an already revoked grant returns `204`.
+	//
+	// Corresponds with DELETE /api/v1/auth/oauth/grants/{grant_id} (the `AuthOAuthRevokeGrant` operationId).
+	AuthOAuthRevokeGrant(ctx context.Context, grantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AuthOAuthGetRequest Get a pending OAuth authorization request
+	//
+	// Returns what the consent screen shows for a pending authorization
+	// request that `GET {issuer}/oauth/authorize` created. Requests expire
+	// 10 minutes after creation.
+	//
+	// The first user that loads the request (this call or
+	// `POST /api/v1/auth/oauth/consent`) owns it. For any other user the
+	// request does not exist (`404 oauth_request_not_found`).
+	//
+	// Only a web session JWT may call this endpoint. A user JWT minted for
+	// an AI client (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/auth/oauth/requests/{request_id} (the `AuthOAuthGetRequest` operationId).
+	AuthOAuthGetRequest(ctx context.Context, requestId OAuthRequestIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AuthPasswordResetCompleteWithBody Set a new password with a reset token
 	//
 	// Sets a new password using the token from the reset email. The token is
@@ -4496,6 +5831,12 @@ type ClientInterface interface {
 	// This endpoint does not create a mock and does not persist data.
 	// Use it before mock creation when checking payload quality in CI or tooling.
 	//
+	// Query matching uses `request.queryString` when it is non-empty and the
+	// query in `request.url` otherwise. When `request.queryString` is
+	// non-empty and differs from the query in `request.url` (also when the
+	// URL has none), the entry gets a warning that names both (sensitive
+	// values redacted) and says that `request.queryString` wins.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/har/validate (the `ValidateHarRaw` operationId).
@@ -4506,6 +5847,12 @@ type ClientInterface interface {
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
 	// This endpoint does not create a mock and does not persist data.
 	// Use it before mock creation when checking payload quality in CI or tooling.
+	//
+	// Query matching uses `request.queryString` when it is non-empty and the
+	// query in `request.url` otherwise. When `request.queryString` is
+	// non-empty and differs from the query in `request.url` (also when the
+	// URL has none), the entry gets a warning that names both (sensitive
+	// values redacted) and says that `request.queryString` wins.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4589,6 +5936,8 @@ type ClientInterface interface {
 	// This endpoint is useful when large payloads are easier to send as files,
 	// and it supports optional per-entry matching rules in the same form body.
 	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
+	// the mock, as in `CreateMockWrapped`.
 	// Creating a workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type.
@@ -4658,6 +6007,63 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
 	UpdateMock(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMockFaultRules Get the network fault rules of a mock
+	//
+	// Returns the mock's fault rules and, per rule, how many runtime requests
+	// matched its selector since the rules were set or the counters were reset.
+	// Any member who can read the mock can read its rules.
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/fault_rules (the `GetMockFaultRules` operationId).
+	GetMockFaultRules(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMockFaultRulesWithBody Replace the network fault rules of a running mock
+	//
+	// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+	// list removes all faults. Replacing the list resets every `nth`/`every`
+	// counter to zero. The change applies to the next runtime request on every
+	// runtime instance; requests already being delayed, dripped or held keep the
+	// rule they started with.
+	// Rules belong to the addressed mock only, not to the rest of its
+	// cross-domain group. Workspace mocks can be changed by owners and editors;
+	// viewers can change only the mocks they created.
+	// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+	// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+	// `400 fault_action_unsupported`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+	SetMockFaultRulesWithBody(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMockFaultRules Replace the network fault rules of a running mock
+	//
+	// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+	// list removes all faults. Replacing the list resets every `nth`/`every`
+	// counter to zero. The change applies to the next runtime request on every
+	// runtime instance; requests already being delayed, dripped or held keep the
+	// rule they started with.
+	// Rules belong to the addressed mock only, not to the rest of its
+	// cross-domain group. Workspace mocks can be changed by owners and editors;
+	// viewers can change only the mocks they created.
+	// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+	// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+	// `400 fault_action_unsupported`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+	SetMockFaultRules(ctx context.Context, mockId MockId, body SetMockFaultRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResetMockFaultCounters Reset the fault rule counters of a mock
+	//
+	// Sets every rule's `nth`/`every` counter back to zero and keeps the rules,
+	// so `nth: [1]` fires again on the next matching request. Response sequences
+	// are not touched; use `POST /api/v1/mocks/{mock_id}/restart` for those.
+	// Same permissions and `409 mock_not_active` as `PUT .../fault_rules`.
+	//
+	// Corresponds with POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters (the `ResetMockFaultCounters` operationId).
+	ResetMockFaultCounters(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetReplayManifest Get the browser replay manifest of a mock group
 	//
@@ -4892,6 +6298,54 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/templates/{template_id}/docs (the `GetTemplateDocs` operationId).
 	GetTemplateDocs(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchTemplateEntryWithBody Patch the response of one template entry
+	//
+	// Creates a new revision from the current one with the response of HAR
+	// entry `index` (zero-based, as in matching rules) changed: status,
+	// status text, headers, body and `entry.time`. The request of the entry
+	// and every other entry stay as stored, so the matching rules of the
+	// current revision are carried into the new revision unchanged (unlike
+	// revision uploads, which start without rules). The new revision keeps
+	// the current revision's `secrets_redacted`; a redacted revision redacts
+	// the patched response too and reports it in `redaction_report`.
+	// Patching a workspace template requires the owner or editor role.
+	// Running mocks are not changed; spawn a new mock to use the revision.
+	//
+	// Errors: `400 bad_request` for an invalid patch or an `index` that does
+	// not exist in the current revision; `404` for an unknown template or a
+	// template without a revision; `409 conflict` when `base_version` is not
+	// the current version or another revision was created concurrently;
+	// `422` when the patched HAR does not normalize.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+	PatchTemplateEntryWithBody(ctx context.Context, templateId TemplateId, index int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchTemplateEntry Patch the response of one template entry
+	//
+	// Creates a new revision from the current one with the response of HAR
+	// entry `index` (zero-based, as in matching rules) changed: status,
+	// status text, headers, body and `entry.time`. The request of the entry
+	// and every other entry stay as stored, so the matching rules of the
+	// current revision are carried into the new revision unchanged (unlike
+	// revision uploads, which start without rules). The new revision keeps
+	// the current revision's `secrets_redacted`; a redacted revision redacts
+	// the patched response too and reports it in `redaction_report`.
+	// Patching a workspace template requires the owner or editor role.
+	// Running mocks are not changed; spawn a new mock to use the revision.
+	//
+	// Errors: `400 bad_request` for an invalid patch or an `index` that does
+	// not exist in the current revision; `404` for an unknown template or a
+	// template without a revision; `409 conflict` when `base_version` is not
+	// the current version or another revision was created concurrently;
+	// `422` when the patched HAR does not normalize.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+	PatchTemplateEntry(ctx context.Context, templateId TemplateId, index int, body PatchTemplateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadTemplateHar Download current template HAR
 	//
@@ -5303,6 +6757,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /health (the `HealthCheck` operationId).
 	HealthCheck(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InternalMcpTokenExchangeWithBody Exchange an OAuth access token for a short-lived user JWT (Internal)
+	//
+	// Served only on the auth service's internal listener
+	// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+	// public gateway never routes it. Called by the remote MCP server, which
+	// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+	// secret is not configured the endpoint answers `404`.
+	//
+	// The server verifies the access token (ES256 signature, `iss`, `aud` =
+	// the MCP resource URL, `exp`), checks that its grant is not revoked and
+	// the user still exists, and returns an HS256 user JWT (the web session
+	// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+	// minutes. Management limits such tokens to the granted scope.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+	InternalMcpTokenExchangeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InternalMcpTokenExchange Exchange an OAuth access token for a short-lived user JWT (Internal)
+	//
+	// Served only on the auth service's internal listener
+	// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+	// public gateway never routes it. Called by the remote MCP server, which
+	// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+	// secret is not configured the endpoint answers `404`.
+	//
+	// The server verifies the access token (ES256 signature, `iss`, `aud` =
+	// the MCP resource URL, `exp`), checks that its grant is not revoked and
+	// the user still exists, and returns an HS256 user JWT (the web session
+	// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+	// minutes. Management limits such tokens to the granted scope.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+	InternalMcpTokenExchange(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListAuditEvents List audit events
@@ -5798,6 +7290,138 @@ func (c *Client) AuthLogin(ctx context.Context, body AuthLoginJSONRequestBody, r
 // Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 func (c *Client) AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAuthMeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthOAuthConsentWithBody Approve or deny a pending OAuth authorization request
+//
+// Records the user's decision and returns the URL the browser must
+// navigate to. The request is consumed by the first decision.
+//
+//   - `approve`: revokes the user's previous grant for the client (with
+//     its refresh tokens), creates a new grant and returns
+//     `redirect_uri?code=...&state=...&iss=...`. The code is single
+//     use and expires after 60 seconds.
+//   - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+//
+// `state` is omitted when the client did not send one. `iss` is the
+// authorization server issuer (RFC 9207).
+//
+// The JWT is sent in the `Authorization` header, never in a cookie, so
+// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+func (c *Client) AuthOAuthConsentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthOAuthConsentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthOAuthConsent Approve or deny a pending OAuth authorization request
+//
+// Records the user's decision and returns the URL the browser must
+// navigate to. The request is consumed by the first decision.
+//
+//   - `approve`: revokes the user's previous grant for the client (with
+//     its refresh tokens), creates a new grant and returns
+//     `redirect_uri?code=...&state=...&iss=...`. The code is single
+//     use and expires after 60 seconds.
+//   - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+//
+// `state` is omitted when the client did not send one. `iss` is the
+// authorization server issuer (RFC 9207).
+//
+// The JWT is sent in the `Authorization` header, never in a cookie, so
+// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+func (c *Client) AuthOAuthConsent(ctx context.Context, body AuthOAuthConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthOAuthConsentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthOAuthListGrants List the caller's connected AI apps
+//
+// Lists the active OAuth grants of the authenticated user
+// (Settings → Connected apps), newest first. Revoked grants are not
+// returned. A user JWT minted for an AI client (`via: mcp`) gets
+// `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/auth/oauth/grants (the `AuthOAuthListGrants` operationId).
+func (c *Client) AuthOAuthListGrants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthOAuthListGrantsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthOAuthRevokeGrant Revoke a connected AI app
+//
+// Revokes the grant and all its refresh tokens. Access tokens issued for
+// the grant stop working within 5 minutes (the MCP server caches the
+// exchanged user token for up to 4 minutes; the exchanged token lives 5).
+// Revoking an already revoked grant returns `204`.
+//
+// Corresponds with DELETE /api/v1/auth/oauth/grants/{grant_id} (the `AuthOAuthRevokeGrant` operationId).
+func (c *Client) AuthOAuthRevokeGrant(ctx context.Context, grantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthOAuthRevokeGrantRequest(c.Server, grantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AuthOAuthGetRequest Get a pending OAuth authorization request
+//
+// Returns what the consent screen shows for a pending authorization
+// request that `GET {issuer}/oauth/authorize` created. Requests expire
+// 10 minutes after creation.
+//
+// The first user that loads the request (this call or
+// `POST /api/v1/auth/oauth/consent`) owns it. For any other user the
+// request does not exist (`404 oauth_request_not_found`).
+//
+// Only a web session JWT may call this endpoint. A user JWT minted for
+// an AI client (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/auth/oauth/requests/{request_id} (the `AuthOAuthGetRequest` operationId).
+func (c *Client) AuthOAuthGetRequest(ctx context.Context, requestId OAuthRequestIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAuthOAuthGetRequestRequest(c.Server, requestId)
 	if err != nil {
 		return nil, err
 	}
@@ -6352,6 +7976,12 @@ func (c *Client) ApplyContractPatch(ctx context.Context, contractId ContractIdPa
 // This endpoint does not create a mock and does not persist data.
 // Use it before mock creation when checking payload quality in CI or tooling.
 //
+// Query matching uses `request.queryString` when it is non-empty and the
+// query in `request.url` otherwise. When `request.queryString` is
+// non-empty and differs from the query in `request.url` (also when the
+// URL has none), the entry gets a warning that names both (sensitive
+// values redacted) and says that `request.queryString` wins.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/har/validate (the `ValidateHarRaw` operationId).
@@ -6372,6 +8002,12 @@ func (c *Client) ValidateHarRawWithBody(ctx context.Context, contentType string,
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
 // This endpoint does not create a mock and does not persist data.
 // Use it before mock creation when checking payload quality in CI or tooling.
+//
+// Query matching uses `request.queryString` when it is non-empty and the
+// query in `request.url` otherwise. When `request.queryString` is
+// non-empty and differs from the query in `request.url` (also when the
+// URL has none), the entry gets a warning that names both (sensitive
+// values redacted) and says that `request.queryString` wins.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6535,6 +8171,8 @@ func (c *Client) CreateMockRaw(ctx context.Context, params *CreateMockRawParams,
 // This endpoint is useful when large payloads are easier to send as files,
 // and it supports optional per-entry matching rules in the same form body.
 // When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
+// the mock, as in `CreateMockWrapped`.
 // Creating a workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type.
@@ -6645,6 +8283,103 @@ func (c *Client) UpdateMockWithBody(ctx context.Context, mockId MockId, contentT
 // Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
 func (c *Client) UpdateMock(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateMockRequest(c.Server, mockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMockFaultRules Get the network fault rules of a mock
+//
+// Returns the mock's fault rules and, per rule, how many runtime requests
+// matched its selector since the rules were set or the counters were reset.
+// Any member who can read the mock can read its rules.
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/fault_rules (the `GetMockFaultRules` operationId).
+func (c *Client) GetMockFaultRules(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMockFaultRulesRequest(c.Server, mockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMockFaultRulesWithBody Replace the network fault rules of a running mock
+//
+// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+// list removes all faults. Replacing the list resets every `nth`/`every`
+// counter to zero. The change applies to the next runtime request on every
+// runtime instance; requests already being delayed, dripped or held keep the
+// rule they started with.
+// Rules belong to the addressed mock only, not to the rest of its
+// cross-domain group. Workspace mocks can be changed by owners and editors;
+// viewers can change only the mocks they created.
+// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+// `400 fault_action_unsupported`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+func (c *Client) SetMockFaultRulesWithBody(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMockFaultRulesRequestWithBody(c.Server, mockId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMockFaultRules Replace the network fault rules of a running mock
+//
+// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+// list removes all faults. Replacing the list resets every `nth`/`every`
+// counter to zero. The change applies to the next runtime request on every
+// runtime instance; requests already being delayed, dripped or held keep the
+// rule they started with.
+// Rules belong to the addressed mock only, not to the rest of its
+// cross-domain group. Workspace mocks can be changed by owners and editors;
+// viewers can change only the mocks they created.
+// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+// `400 fault_action_unsupported`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+func (c *Client) SetMockFaultRules(ctx context.Context, mockId MockId, body SetMockFaultRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMockFaultRulesRequest(c.Server, mockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResetMockFaultCounters Reset the fault rule counters of a mock
+//
+// Sets every rule's `nth`/`every` counter back to zero and keeps the rules,
+// so `nth: [1]` fires again on the next matching request. Response sequences
+// are not touched; use `POST /api/v1/mocks/{mock_id}/restart` for those.
+// Same permissions and `409 mock_not_active` as `PUT .../fault_rules`.
+//
+// Corresponds with POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters (the `ResetMockFaultCounters` operationId).
+func (c *Client) ResetMockFaultCounters(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResetMockFaultCountersRequest(c.Server, mockId)
 	if err != nil {
 		return nil, err
 	}
@@ -7099,6 +8834,74 @@ func (c *Client) UpdateTemplate(ctx context.Context, templateId TemplateId, body
 // Corresponds with GET /api/v1/templates/{template_id}/docs (the `GetTemplateDocs` operationId).
 func (c *Client) GetTemplateDocs(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTemplateDocsRequest(c.Server, templateId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchTemplateEntryWithBody Patch the response of one template entry
+//
+// Creates a new revision from the current one with the response of HAR
+// entry `index` (zero-based, as in matching rules) changed: status,
+// status text, headers, body and `entry.time`. The request of the entry
+// and every other entry stay as stored, so the matching rules of the
+// current revision are carried into the new revision unchanged (unlike
+// revision uploads, which start without rules). The new revision keeps
+// the current revision's `secrets_redacted`; a redacted revision redacts
+// the patched response too and reports it in `redaction_report`.
+// Patching a workspace template requires the owner or editor role.
+// Running mocks are not changed; spawn a new mock to use the revision.
+//
+// Errors: `400 bad_request` for an invalid patch or an `index` that does
+// not exist in the current revision; `404` for an unknown template or a
+// template without a revision; `409 conflict` when `base_version` is not
+// the current version or another revision was created concurrently;
+// `422` when the patched HAR does not normalize.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+func (c *Client) PatchTemplateEntryWithBody(ctx context.Context, templateId TemplateId, index int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTemplateEntryRequestWithBody(c.Server, templateId, index, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchTemplateEntry Patch the response of one template entry
+//
+// Creates a new revision from the current one with the response of HAR
+// entry `index` (zero-based, as in matching rules) changed: status,
+// status text, headers, body and `entry.time`. The request of the entry
+// and every other entry stay as stored, so the matching rules of the
+// current revision are carried into the new revision unchanged (unlike
+// revision uploads, which start without rules). The new revision keeps
+// the current revision's `secrets_redacted`; a redacted revision redacts
+// the patched response too and reports it in `redaction_report`.
+// Patching a workspace template requires the owner or editor role.
+// Running mocks are not changed; spawn a new mock to use the revision.
+//
+// Errors: `400 bad_request` for an invalid patch or an `index` that does
+// not exist in the current revision; `404` for an unknown template or a
+// template without a revision; `409 conflict` when `base_version` is not
+// the current version or another revision was created concurrently;
+// `422` when the patched HAR does not normalize.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+func (c *Client) PatchTemplateEntry(ctx context.Context, templateId TemplateId, index int, body PatchTemplateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTemplateEntryRequest(c.Server, templateId, index, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7940,6 +9743,64 @@ func (c *Client) HealthCheck(ctx context.Context, reqEditors ...RequestEditorFn)
 	return c.Client.Do(req)
 }
 
+// InternalMcpTokenExchangeWithBody Exchange an OAuth access token for a short-lived user JWT (Internal)
+//
+// Served only on the auth service's internal listener
+// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+// public gateway never routes it. Called by the remote MCP server, which
+// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+// secret is not configured the endpoint answers `404`.
+//
+// The server verifies the access token (ES256 signature, `iss`, `aud` =
+// the MCP resource URL, `exp`), checks that its grant is not revoked and
+// the user still exists, and returns an HS256 user JWT (the web session
+// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+// minutes. Management limits such tokens to the granted scope.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+func (c *Client) InternalMcpTokenExchangeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInternalMcpTokenExchangeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InternalMcpTokenExchange Exchange an OAuth access token for a short-lived user JWT (Internal)
+//
+// Served only on the auth service's internal listener
+// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+// public gateway never routes it. Called by the remote MCP server, which
+// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+// secret is not configured the endpoint answers `404`.
+//
+// The server verifies the access token (ES256 signature, `iss`, `aud` =
+// the MCP resource URL, `exp`), checks that its grant is not revoked and
+// the user still exists, and returns an HS256 user JWT (the web session
+// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+// minutes. Management limits such tokens to the granted scope.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+func (c *Client) InternalMcpTokenExchange(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInternalMcpTokenExchangeRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // NewListAuditEventsRequest constructs an http.Request for the ListAuditEvents method
 func NewListAuditEventsRequest(server string, params *ListAuditEventsParams) (*http.Request, error) {
 	var err error
@@ -8550,6 +10411,141 @@ func NewAuthMeRequest(server string) (*http.Request, error) {
 	}
 
 	operationPath := "/api/v1/auth/me"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAuthOAuthConsentRequest calls the generic AuthOAuthConsent builder with application/json body
+func NewAuthOAuthConsentRequest(server string, body AuthOAuthConsentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAuthOAuthConsentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAuthOAuthConsentRequestWithBody constructs an http.Request for the AuthOAuthConsent method, with any body, and a specified content type
+func NewAuthOAuthConsentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/auth/oauth/consent"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAuthOAuthListGrantsRequest constructs an http.Request for the AuthOAuthListGrants method
+func NewAuthOAuthListGrantsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/auth/oauth/grants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAuthOAuthRevokeGrantRequest constructs an http.Request for the AuthOAuthRevokeGrant method
+func NewAuthOAuthRevokeGrantRequest(server string, grantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "grant_id", grantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/auth/oauth/grants/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAuthOAuthGetRequestRequest constructs an http.Request for the AuthOAuthGetRequest method
+func NewAuthOAuthGetRequestRequest(server string, requestId OAuthRequestIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "request_id", requestId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/auth/oauth/requests/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -9744,6 +11740,121 @@ func NewUpdateMockRequestWithBody(server string, mockId MockId, contentType stri
 	return req, nil
 }
 
+// NewGetMockFaultRulesRequest constructs an http.Request for the GetMockFaultRules method
+func NewGetMockFaultRulesRequest(server string, mockId MockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/mocks/" + pathParam0 + "/fault_rules"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetMockFaultRulesRequest calls the generic SetMockFaultRules builder with application/json body
+func NewSetMockFaultRulesRequest(server string, mockId MockId, body SetMockFaultRulesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetMockFaultRulesRequestWithBody(server, mockId, "application/json", bodyReader)
+}
+
+// NewSetMockFaultRulesRequestWithBody constructs an http.Request for the SetMockFaultRules method, with any body, and a specified content type
+func NewSetMockFaultRulesRequestWithBody(server string, mockId MockId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/mocks/" + pathParam0 + "/fault_rules"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewResetMockFaultCountersRequest constructs an http.Request for the ResetMockFaultCounters method
+func NewResetMockFaultCountersRequest(server string, mockId MockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/mocks/" + pathParam0 + "/fault_rules/reset_counters"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetReplayManifestRequest constructs an http.Request for the GetReplayManifest method
 func NewGetReplayManifestRequest(server string, mockId MockId) (*http.Request, error) {
 	var err error
@@ -9850,6 +11961,42 @@ func NewGetMockStatsRequest(server string, mockId MockId, params *GetMockStatsPa
 		if params.HistoryLimit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "history_limit", *params.HistoryLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SummaryOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "summary_only", *params.SummaryOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GroupMisses != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_misses", *params.GroupMisses, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeBody != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_body", *params.IncludeBody, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -10552,6 +12699,60 @@ func NewGetTemplateDocsRequest(server string, templateId TemplateId) (*http.Requ
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPatchTemplateEntryRequest calls the generic PatchTemplateEntry builder with application/json body
+func NewPatchTemplateEntryRequest(server string, templateId TemplateId, index int, body PatchTemplateEntryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchTemplateEntryRequestWithBody(server, templateId, index, "application/json", bodyReader)
+}
+
+// NewPatchTemplateEntryRequestWithBody constructs an http.Request for the PatchTemplateEntry method, with any body, and a specified content type
+func NewPatchTemplateEntryRequestWithBody(server string, templateId TemplateId, index int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "index", index, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/templates/" + pathParam0 + "/entries/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -11927,6 +14128,46 @@ func NewHealthCheckRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewInternalMcpTokenExchangeRequest calls the generic InternalMcpTokenExchange builder with application/json body
+func NewInternalMcpTokenExchangeRequest(server string, body InternalMcpTokenExchangeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInternalMcpTokenExchangeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewInternalMcpTokenExchangeRequestWithBody constructs an http.Request for the InternalMcpTokenExchange method, with any body, and a specified content type
+func NewInternalMcpTokenExchangeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/mcp/token-exchange"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -12286,6 +14527,94 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthMeWrapper, error)
 
+	// AuthOAuthConsentWithBodyWithResponse Approve or deny a pending OAuth authorization request
+	//
+	// Records the user's decision and returns the URL the browser must
+	// navigate to. The request is consumed by the first decision.
+	//
+	// - `approve`: revokes the user's previous grant for the client (with
+	//   its refresh tokens), creates a new grant and returns
+	//   `redirect_uri?code=...&state=...&iss=...`. The code is single
+	//   use and expires after 60 seconds.
+	// - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+	//
+	// `state` is omitted when the client did not send one. `iss` is the
+	// authorization server issuer (RFC 9207).
+	//
+	// The JWT is sent in the `Authorization` header, never in a cookie, so
+	// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+	// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+	AuthOAuthConsentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthOAuthConsentWrapper, error)
+
+	// AuthOAuthConsentWithResponse Approve or deny a pending OAuth authorization request
+	//
+	// Records the user's decision and returns the URL the browser must
+	// navigate to. The request is consumed by the first decision.
+	//
+	// - `approve`: revokes the user's previous grant for the client (with
+	//   its refresh tokens), creates a new grant and returns
+	//   `redirect_uri?code=...&state=...&iss=...`. The code is single
+	//   use and expires after 60 seconds.
+	// - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+	//
+	// `state` is omitted when the client did not send one. `iss` is the
+	// authorization server issuer (RFC 9207).
+	//
+	// The JWT is sent in the `Authorization` header, never in a cookie, so
+	// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+	// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+	AuthOAuthConsentWithResponse(ctx context.Context, body AuthOAuthConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthOAuthConsentWrapper, error)
+
+	// AuthOAuthListGrantsWithResponse List the caller's connected AI apps
+	//
+	// Lists the active OAuth grants of the authenticated user
+	// (Settings → Connected apps), newest first. Revoked grants are not
+	// returned. A user JWT minted for an AI client (`via: mcp`) gets
+	// `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/auth/oauth/grants (the `AuthOAuthListGrants` operationId).
+	AuthOAuthListGrantsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthOAuthListGrantsWrapper, error)
+
+	// AuthOAuthRevokeGrantWithResponse Revoke a connected AI app
+	//
+	// Revokes the grant and all its refresh tokens. Access tokens issued for
+	// the grant stop working within 5 minutes (the MCP server caches the
+	// exchanged user token for up to 4 minutes; the exchanged token lives 5).
+	// Revoking an already revoked grant returns `204`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/auth/oauth/grants/{grant_id} (the `AuthOAuthRevokeGrant` operationId).
+	AuthOAuthRevokeGrantWithResponse(ctx context.Context, grantId string, reqEditors ...RequestEditorFn) (*AuthOAuthRevokeGrantWrapper, error)
+
+	// AuthOAuthGetRequestWithResponse Get a pending OAuth authorization request
+	//
+	// Returns what the consent screen shows for a pending authorization
+	// request that `GET {issuer}/oauth/authorize` created. Requests expire
+	// 10 minutes after creation.
+	//
+	// The first user that loads the request (this call or
+	// `POST /api/v1/auth/oauth/consent`) owns it. For any other user the
+	// request does not exist (`404 oauth_request_not_found`).
+	//
+	// Only a web session JWT may call this endpoint. A user JWT minted for
+	// an AI client (`via: mcp`) gets `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/auth/oauth/requests/{request_id} (the `AuthOAuthGetRequest` operationId).
+	AuthOAuthGetRequestWithResponse(ctx context.Context, requestId OAuthRequestIdPath, reqEditors ...RequestEditorFn) (*AuthOAuthGetRequestWrapper, error)
+
 	// AuthPasswordResetCompleteWithBodyWithResponse Set a new password with a reset token
 	//
 	// Sets a new password using the token from the reset email. The token is
@@ -12608,6 +14937,12 @@ type ClientWithResponsesInterface interface {
 	// This endpoint does not create a mock and does not persist data.
 	// Use it before mock creation when checking payload quality in CI or tooling.
 	//
+	// Query matching uses `request.queryString` when it is non-empty and the
+	// query in `request.url` otherwise. When `request.queryString` is
+	// non-empty and differs from the query in `request.url` (also when the
+	// URL has none), the entry gets a warning that names both (sensitive
+	// values redacted) and says that `request.queryString` wins.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/har/validate (the `ValidateHarRaw` operationId).
@@ -12618,6 +14953,12 @@ type ClientWithResponsesInterface interface {
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
 	// This endpoint does not create a mock and does not persist data.
 	// Use it before mock creation when checking payload quality in CI or tooling.
+	//
+	// Query matching uses `request.queryString` when it is non-empty and the
+	// query in `request.url` otherwise. When `request.queryString` is
+	// non-empty and differs from the query in `request.url` (also when the
+	// URL has none), the entry gets a warning that names both (sensitive
+	// values redacted) and says that `request.queryString` wins.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12709,6 +15050,8 @@ type ClientWithResponsesInterface interface {
 	// This endpoint is useful when large payloads are easier to send as files,
 	// and it supports optional per-entry matching rules in the same form body.
 	// When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+	// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
+	// the mock, as in `CreateMockWrapped`.
 	// Creating a workspace mock requires the owner or editor role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -12782,6 +15125,67 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
 	UpdateMockWithResponse(ctx context.Context, mockId MockId, body UpdateMockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error)
+
+	// GetMockFaultRulesWithResponse Get the network fault rules of a mock
+	//
+	// Returns the mock's fault rules and, per rule, how many runtime requests
+	// matched its selector since the rules were set or the counters were reset.
+	// Any member who can read the mock can read its rules.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/mocks/{mock_id}/fault_rules (the `GetMockFaultRules` operationId).
+	GetMockFaultRulesWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetMockFaultRulesWrapper, error)
+
+	// SetMockFaultRulesWithBodyWithResponse Replace the network fault rules of a running mock
+	//
+	// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+	// list removes all faults. Replacing the list resets every `nth`/`every`
+	// counter to zero. The change applies to the next runtime request on every
+	// runtime instance; requests already being delayed, dripped or held keep the
+	// rule they started with.
+	// Rules belong to the addressed mock only, not to the rest of its
+	// cross-domain group. Workspace mocks can be changed by owners and editors;
+	// viewers can change only the mocks they created.
+	// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+	// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+	// `400 fault_action_unsupported`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+	SetMockFaultRulesWithBodyWithResponse(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMockFaultRulesWrapper, error)
+
+	// SetMockFaultRulesWithResponse Replace the network fault rules of a running mock
+	//
+	// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+	// list removes all faults. Replacing the list resets every `nth`/`every`
+	// counter to zero. The change applies to the next runtime request on every
+	// runtime instance; requests already being delayed, dripped or held keep the
+	// rule they started with.
+	// Rules belong to the addressed mock only, not to the rest of its
+	// cross-domain group. Workspace mocks can be changed by owners and editors;
+	// viewers can change only the mocks they created.
+	// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+	// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+	// `400 fault_action_unsupported`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+	SetMockFaultRulesWithResponse(ctx context.Context, mockId MockId, body SetMockFaultRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMockFaultRulesWrapper, error)
+
+	// ResetMockFaultCountersWithResponse Reset the fault rule counters of a mock
+	//
+	// Sets every rule's `nth`/`every` counter back to zero and keeps the rules,
+	// so `nth: [1]` fires again on the next matching request. Response sequences
+	// are not touched; use `POST /api/v1/mocks/{mock_id}/restart` for those.
+	// Same permissions and `409 mock_not_active` as `PUT .../fault_rules`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters (the `ResetMockFaultCounters` operationId).
+	ResetMockFaultCountersWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*ResetMockFaultCountersWrapper, error)
 
 	// GetReplayManifestWithResponse Get the browser replay manifest of a mock group
 	//
@@ -13042,6 +15446,54 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/templates/{template_id}/docs (the `GetTemplateDocs` operationId).
 	GetTemplateDocsWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*GetTemplateDocsWrapper, error)
+
+	// PatchTemplateEntryWithBodyWithResponse Patch the response of one template entry
+	//
+	// Creates a new revision from the current one with the response of HAR
+	// entry `index` (zero-based, as in matching rules) changed: status,
+	// status text, headers, body and `entry.time`. The request of the entry
+	// and every other entry stay as stored, so the matching rules of the
+	// current revision are carried into the new revision unchanged (unlike
+	// revision uploads, which start without rules). The new revision keeps
+	// the current revision's `secrets_redacted`; a redacted revision redacts
+	// the patched response too and reports it in `redaction_report`.
+	// Patching a workspace template requires the owner or editor role.
+	// Running mocks are not changed; spawn a new mock to use the revision.
+	//
+	// Errors: `400 bad_request` for an invalid patch or an `index` that does
+	// not exist in the current revision; `404` for an unknown template or a
+	// template without a revision; `409 conflict` when `base_version` is not
+	// the current version or another revision was created concurrently;
+	// `422` when the patched HAR does not normalize.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+	PatchTemplateEntryWithBodyWithResponse(ctx context.Context, templateId TemplateId, index int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTemplateEntryWrapper, error)
+
+	// PatchTemplateEntryWithResponse Patch the response of one template entry
+	//
+	// Creates a new revision from the current one with the response of HAR
+	// entry `index` (zero-based, as in matching rules) changed: status,
+	// status text, headers, body and `entry.time`. The request of the entry
+	// and every other entry stay as stored, so the matching rules of the
+	// current revision are carried into the new revision unchanged (unlike
+	// revision uploads, which start without rules). The new revision keeps
+	// the current revision's `secrets_redacted`; a redacted revision redacts
+	// the patched response too and reports it in `redaction_report`.
+	// Patching a workspace template requires the owner or editor role.
+	// Running mocks are not changed; spawn a new mock to use the revision.
+	//
+	// Errors: `400 bad_request` for an invalid patch or an `index` that does
+	// not exist in the current revision; `404` for an unknown template or a
+	// template without a revision; `409 conflict` when `base_version` is not
+	// the current version or another revision was created concurrently;
+	// `422` when the patched HAR does not normalize.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+	PatchTemplateEntryWithResponse(ctx context.Context, templateId TemplateId, index int, body PatchTemplateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTemplateEntryWrapper, error)
 
 	// DownloadTemplateHarWithResponse Download current template HAR
 	//
@@ -13501,6 +15953,44 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /health (the `HealthCheck` operationId).
 	HealthCheckWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HealthCheckWrapper, error)
+
+	// InternalMcpTokenExchangeWithBodyWithResponse Exchange an OAuth access token for a short-lived user JWT (Internal)
+	//
+	// Served only on the auth service's internal listener
+	// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+	// public gateway never routes it. Called by the remote MCP server, which
+	// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+	// secret is not configured the endpoint answers `404`.
+	//
+	// The server verifies the access token (ES256 signature, `iss`, `aud` =
+	// the MCP resource URL, `exp`), checks that its grant is not revoked and
+	// the user still exists, and returns an HS256 user JWT (the web session
+	// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+	// minutes. Management limits such tokens to the granted scope.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+	InternalMcpTokenExchangeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InternalMcpTokenExchangeWrapper, error)
+
+	// InternalMcpTokenExchangeWithResponse Exchange an OAuth access token for a short-lived user JWT (Internal)
+	//
+	// Served only on the auth service's internal listener
+	// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+	// public gateway never routes it. Called by the remote MCP server, which
+	// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+	// secret is not configured the endpoint answers `404`.
+	//
+	// The server verifies the access token (ES256 signature, `iss`, `aud` =
+	// the MCP resource URL, `exp`), checks that its grant is not revoked and
+	// the user still exists, and returns an HS256 user JWT (the web session
+	// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+	// minutes. Management limits such tokens to the granted scope.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+	InternalMcpTokenExchangeWithResponse(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*InternalMcpTokenExchangeWrapper, error)
 }
 
 type ListAuditEventsWrapper struct {
@@ -14489,6 +16979,275 @@ func (r AuthMeWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AuthMeWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthOAuthConsentWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OAuthConsentResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON200() *OAuthConsentResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthOAuthConsentWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthOAuthConsentWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthOAuthConsentWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthOAuthConsentWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthOAuthConsentWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthOAuthListGrantsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OAuthGrantList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AuthOAuthListGrantsWrapper) GetJSON200() *OAuthGrantList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AuthOAuthListGrantsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthOAuthListGrantsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthOAuthListGrantsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthOAuthListGrantsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthOAuthListGrantsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthOAuthListGrantsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthOAuthListGrantsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthOAuthRevokeGrantWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AuthOAuthRevokeGrantWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthOAuthRevokeGrantWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthOAuthRevokeGrantWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthOAuthRevokeGrantWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthOAuthRevokeGrantWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthOAuthRevokeGrantWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthOAuthRevokeGrantWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthOAuthRevokeGrantWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AuthOAuthGetRequestWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OAuthAuthorizationRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AuthOAuthGetRequestWrapper) GetJSON200() *OAuthAuthorizationRequest {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AuthOAuthGetRequestWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthOAuthGetRequestWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AuthOAuthGetRequestWrapper) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AuthOAuthGetRequestWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AuthOAuthGetRequestWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AuthOAuthGetRequestWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AuthOAuthGetRequestWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AuthOAuthGetRequestWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16291,6 +19050,234 @@ func (r UpdateMockWrapper) ContentType() string {
 	return ""
 }
 
+type GetMockFaultRulesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MockFaultRules
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMockFaultRulesWrapper) GetJSON200() *MockFaultRules {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMockFaultRulesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMockFaultRulesWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMockFaultRulesWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMockFaultRulesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMockFaultRulesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMockFaultRulesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMockFaultRulesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMockFaultRulesWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetMockFaultRulesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MockFaultRules
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON200() *MockFaultRules {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SetMockFaultRulesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SetMockFaultRulesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetMockFaultRulesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetMockFaultRulesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetMockFaultRulesWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResetMockFaultCountersWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MockFaultRules
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON200() *MockFaultRules {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResetMockFaultCountersWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResetMockFaultCountersWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResetMockFaultCountersWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResetMockFaultCountersWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResetMockFaultCountersWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetReplayManifestWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -17535,6 +20522,96 @@ func (r GetTemplateDocsWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetTemplateDocsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchTemplateEntryWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TemplateRevision
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON201() *TemplateRevision {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PatchTemplateEntryWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchTemplateEntryWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchTemplateEntryWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchTemplateEntryWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchTemplateEntryWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -19949,6 +23026,68 @@ func (r HealthCheckWrapper) ContentType() string {
 	return ""
 }
 
+type InternalMcpTokenExchangeWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *McpTokenExchangeResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *OAuthTokenError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *OAuthTokenError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *OAuthTokenError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r InternalMcpTokenExchangeWrapper) GetJSON200() *McpTokenExchangeResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r InternalMcpTokenExchangeWrapper) GetJSON400() *OAuthTokenError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r InternalMcpTokenExchangeWrapper) GetJSON401() *OAuthTokenError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r InternalMcpTokenExchangeWrapper) GetJSON403() *OAuthTokenError {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r InternalMcpTokenExchangeWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InternalMcpTokenExchangeWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InternalMcpTokenExchangeWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InternalMcpTokenExchangeWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ListAuditEventsWithResponse List audit events
 //
 // Self-hosted only; instance admins only (`403 not_instance_admin`
@@ -20388,6 +23527,124 @@ func (c *ClientWithResponses) AuthMeWithResponse(ctx context.Context, reqEditors
 		return nil, err
 	}
 	return ParseAuthMeWrapper(rsp)
+}
+
+// AuthOAuthConsentWithBodyWithResponse Approve or deny a pending OAuth authorization request
+//
+// Records the user's decision and returns the URL the browser must
+// navigate to. The request is consumed by the first decision.
+//
+//   - `approve`: revokes the user's previous grant for the client (with
+//     its refresh tokens), creates a new grant and returns
+//     `redirect_uri?code=...&state=...&iss=...`. The code is single
+//     use and expires after 60 seconds.
+//   - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+//
+// `state` is omitted when the client did not send one. `iss` is the
+// authorization server issuer (RFC 9207).
+//
+// The JWT is sent in the `Authorization` header, never in a cookie, so
+// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+func (c *ClientWithResponses) AuthOAuthConsentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AuthOAuthConsentWrapper, error) {
+	rsp, err := c.AuthOAuthConsentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthOAuthConsentWrapper(rsp)
+}
+
+// AuthOAuthConsentWithResponse Approve or deny a pending OAuth authorization request
+//
+// Records the user's decision and returns the URL the browser must
+// navigate to. The request is consumed by the first decision.
+//
+//   - `approve`: revokes the user's previous grant for the client (with
+//     its refresh tokens), creates a new grant and returns
+//     `redirect_uri?code=...&state=...&iss=...`. The code is single
+//     use and expires after 60 seconds.
+//   - `deny`: returns `redirect_uri?error=access_denied&state=...&iss=...`.
+//
+// `state` is omitted when the client did not send one. `iss` is the
+// authorization server issuer (RFC 9207).
+//
+// The JWT is sent in the `Authorization` header, never in a cookie, so
+// the endpoint is not exposed to CSRF. A user JWT minted for an AI client
+// (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/auth/oauth/consent (the `AuthOAuthConsent` operationId).
+func (c *ClientWithResponses) AuthOAuthConsentWithResponse(ctx context.Context, body AuthOAuthConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*AuthOAuthConsentWrapper, error) {
+	rsp, err := c.AuthOAuthConsent(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthOAuthConsentWrapper(rsp)
+}
+
+// AuthOAuthListGrantsWithResponse List the caller's connected AI apps
+//
+// Lists the active OAuth grants of the authenticated user
+// (Settings → Connected apps), newest first. Revoked grants are not
+// returned. A user JWT minted for an AI client (`via: mcp`) gets
+// `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/auth/oauth/grants (the `AuthOAuthListGrants` operationId).
+func (c *ClientWithResponses) AuthOAuthListGrantsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthOAuthListGrantsWrapper, error) {
+	rsp, err := c.AuthOAuthListGrants(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthOAuthListGrantsWrapper(rsp)
+}
+
+// AuthOAuthRevokeGrantWithResponse Revoke a connected AI app
+//
+// Revokes the grant and all its refresh tokens. Access tokens issued for
+// the grant stop working within 5 minutes (the MCP server caches the
+// exchanged user token for up to 4 minutes; the exchanged token lives 5).
+// Revoking an already revoked grant returns `204`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/auth/oauth/grants/{grant_id} (the `AuthOAuthRevokeGrant` operationId).
+func (c *ClientWithResponses) AuthOAuthRevokeGrantWithResponse(ctx context.Context, grantId string, reqEditors ...RequestEditorFn) (*AuthOAuthRevokeGrantWrapper, error) {
+	rsp, err := c.AuthOAuthRevokeGrant(ctx, grantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthOAuthRevokeGrantWrapper(rsp)
+}
+
+// AuthOAuthGetRequestWithResponse Get a pending OAuth authorization request
+//
+// Returns what the consent screen shows for a pending authorization
+// request that `GET {issuer}/oauth/authorize` created. Requests expire
+// 10 minutes after creation.
+//
+// The first user that loads the request (this call or
+// `POST /api/v1/auth/oauth/consent`) owns it. For any other user the
+// request does not exist (`404 oauth_request_not_found`).
+//
+// Only a web session JWT may call this endpoint. A user JWT minted for
+// an AI client (`via: mcp`) gets `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/auth/oauth/requests/{request_id} (the `AuthOAuthGetRequest` operationId).
+func (c *ClientWithResponses) AuthOAuthGetRequestWithResponse(ctx context.Context, requestId OAuthRequestIdPath, reqEditors ...RequestEditorFn) (*AuthOAuthGetRequestWrapper, error) {
+	rsp, err := c.AuthOAuthGetRequest(ctx, requestId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAuthOAuthGetRequestWrapper(rsp)
 }
 
 // AuthPasswordResetCompleteWithBodyWithResponse Set a new password with a reset token
@@ -20849,6 +24106,12 @@ func (c *ClientWithResponses) ApplyContractPatchWithResponse(ctx context.Context
 // This endpoint does not create a mock and does not persist data.
 // Use it before mock creation when checking payload quality in CI or tooling.
 //
+// Query matching uses `request.queryString` when it is non-empty and the
+// query in `request.url` otherwise. When `request.queryString` is
+// non-empty and differs from the query in `request.url` (also when the
+// URL has none), the entry gets a warning that names both (sensitive
+// values redacted) and says that `request.queryString` wins.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/har/validate (the `ValidateHarRaw` operationId).
@@ -20865,6 +24128,12 @@ func (c *ClientWithResponses) ValidateHarRawWithBodyWithResponse(ctx context.Con
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
 // This endpoint does not create a mock and does not persist data.
 // Use it before mock creation when checking payload quality in CI or tooling.
+//
+// Query matching uses `request.queryString` when it is non-empty and the
+// query in `request.url` otherwise. When `request.queryString` is
+// non-empty and differs from the query in `request.url` (also when the
+// URL has none), the entry gets a warning that names both (sensitive
+// values redacted) and says that `request.queryString` wins.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21004,6 +24273,8 @@ func (c *ClientWithResponses) CreateMockRawWithResponse(ctx context.Context, par
 // This endpoint is useful when large payloads are easier to send as files,
 // and it supports optional per-entry matching rules in the same form body.
 // When provided, `matching_rules` must be a JSON part (`Content-Type: application/json`).
+// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
+// the mock, as in `CreateMockWrapped`.
 // Creating a workspace mock requires the owner or editor role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -21106,6 +24377,91 @@ func (c *ClientWithResponses) UpdateMockWithResponse(ctx context.Context, mockId
 		return nil, err
 	}
 	return ParseUpdateMockWrapper(rsp)
+}
+
+// GetMockFaultRulesWithResponse Get the network fault rules of a mock
+//
+// Returns the mock's fault rules and, per rule, how many runtime requests
+// matched its selector since the rules were set or the counters were reset.
+// Any member who can read the mock can read its rules.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/mocks/{mock_id}/fault_rules (the `GetMockFaultRules` operationId).
+func (c *ClientWithResponses) GetMockFaultRulesWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetMockFaultRulesWrapper, error) {
+	rsp, err := c.GetMockFaultRules(ctx, mockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMockFaultRulesWrapper(rsp)
+}
+
+// SetMockFaultRulesWithBodyWithResponse Replace the network fault rules of a running mock
+//
+// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+// list removes all faults. Replacing the list resets every `nth`/`every`
+// counter to zero. The change applies to the next runtime request on every
+// runtime instance; requests already being delayed, dripped or held keep the
+// rule they started with.
+// Rules belong to the addressed mock only, not to the rest of its
+// cross-domain group. Workspace mocks can be changed by owners and editors;
+// viewers can change only the mocks they created.
+// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+// `400 fault_action_unsupported`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+func (c *ClientWithResponses) SetMockFaultRulesWithBodyWithResponse(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMockFaultRulesWrapper, error) {
+	rsp, err := c.SetMockFaultRulesWithBody(ctx, mockId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMockFaultRulesWrapper(rsp)
+}
+
+// SetMockFaultRulesWithResponse Replace the network fault rules of a running mock
+//
+// Replaces the whole ordered list of fault rules (see `FaultRule`). An empty
+// list removes all faults. Replacing the list resets every `nth`/`every`
+// counter to zero. The change applies to the next runtime request on every
+// runtime instance; requests already being delayed, dripped or held keep the
+// rule they started with.
+// Rules belong to the addressed mock only, not to the rest of its
+// cross-domain group. Workspace mocks can be changed by owners and editors;
+// viewers can change only the mocks they created.
+// Only `active` mocks can be changed (`409 mock_not_active`). Invalid rules
+// return `400 invalid_fault_rules`; `tls_handshake_fail` returns
+// `400 fault_action_unsupported`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/mocks/{mock_id}/fault_rules (the `SetMockFaultRules` operationId).
+func (c *ClientWithResponses) SetMockFaultRulesWithResponse(ctx context.Context, mockId MockId, body SetMockFaultRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMockFaultRulesWrapper, error) {
+	rsp, err := c.SetMockFaultRules(ctx, mockId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMockFaultRulesWrapper(rsp)
+}
+
+// ResetMockFaultCountersWithResponse Reset the fault rule counters of a mock
+//
+// Sets every rule's `nth`/`every` counter back to zero and keeps the rules,
+// so `nth: [1]` fires again on the next matching request. Response sequences
+// are not touched; use `POST /api/v1/mocks/{mock_id}/restart` for those.
+// Same permissions and `409 mock_not_active` as `PUT .../fault_rules`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters (the `ResetMockFaultCounters` operationId).
+func (c *ClientWithResponses) ResetMockFaultCountersWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*ResetMockFaultCountersWrapper, error) {
+	rsp, err := c.ResetMockFaultCounters(ctx, mockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResetMockFaultCountersWrapper(rsp)
 }
 
 // GetReplayManifestWithResponse Get the browser replay manifest of a mock group
@@ -21498,6 +24854,66 @@ func (c *ClientWithResponses) GetTemplateDocsWithResponse(ctx context.Context, t
 		return nil, err
 	}
 	return ParseGetTemplateDocsWrapper(rsp)
+}
+
+// PatchTemplateEntryWithBodyWithResponse Patch the response of one template entry
+//
+// Creates a new revision from the current one with the response of HAR
+// entry `index` (zero-based, as in matching rules) changed: status,
+// status text, headers, body and `entry.time`. The request of the entry
+// and every other entry stay as stored, so the matching rules of the
+// current revision are carried into the new revision unchanged (unlike
+// revision uploads, which start without rules). The new revision keeps
+// the current revision's `secrets_redacted`; a redacted revision redacts
+// the patched response too and reports it in `redaction_report`.
+// Patching a workspace template requires the owner or editor role.
+// Running mocks are not changed; spawn a new mock to use the revision.
+//
+// Errors: `400 bad_request` for an invalid patch or an `index` that does
+// not exist in the current revision; `404` for an unknown template or a
+// template without a revision; `409 conflict` when `base_version` is not
+// the current version or another revision was created concurrently;
+// `422` when the patched HAR does not normalize.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+func (c *ClientWithResponses) PatchTemplateEntryWithBodyWithResponse(ctx context.Context, templateId TemplateId, index int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTemplateEntryWrapper, error) {
+	rsp, err := c.PatchTemplateEntryWithBody(ctx, templateId, index, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTemplateEntryWrapper(rsp)
+}
+
+// PatchTemplateEntryWithResponse Patch the response of one template entry
+//
+// Creates a new revision from the current one with the response of HAR
+// entry `index` (zero-based, as in matching rules) changed: status,
+// status text, headers, body and `entry.time`. The request of the entry
+// and every other entry stay as stored, so the matching rules of the
+// current revision are carried into the new revision unchanged (unlike
+// revision uploads, which start without rules). The new revision keeps
+// the current revision's `secrets_redacted`; a redacted revision redacts
+// the patched response too and reports it in `redaction_report`.
+// Patching a workspace template requires the owner or editor role.
+// Running mocks are not changed; spawn a new mock to use the revision.
+//
+// Errors: `400 bad_request` for an invalid patch or an `index` that does
+// not exist in the current revision; `404` for an unknown template or a
+// template without a revision; `409 conflict` when `base_version` is not
+// the current version or another revision was created concurrently;
+// `422` when the patched HAR does not normalize.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/entries/{index} (the `PatchTemplateEntry` operationId).
+func (c *ClientWithResponses) PatchTemplateEntryWithResponse(ctx context.Context, templateId TemplateId, index int, body PatchTemplateEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTemplateEntryWrapper, error) {
+	rsp, err := c.PatchTemplateEntry(ctx, templateId, index, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTemplateEntryWrapper(rsp)
 }
 
 // DownloadTemplateHarWithResponse Download current template HAR
@@ -22209,6 +25625,56 @@ func (c *ClientWithResponses) HealthCheckWithResponse(ctx context.Context, reqEd
 		return nil, err
 	}
 	return ParseHealthCheckWrapper(rsp)
+}
+
+// InternalMcpTokenExchangeWithBodyWithResponse Exchange an OAuth access token for a short-lived user JWT (Internal)
+//
+// Served only on the auth service's internal listener
+// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+// public gateway never routes it. Called by the remote MCP server, which
+// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+// secret is not configured the endpoint answers `404`.
+//
+// The server verifies the access token (ES256 signature, `iss`, `aud` =
+// the MCP resource URL, `exp`), checks that its grant is not revoked and
+// the user still exists, and returns an HS256 user JWT (the web session
+// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+// minutes. Management limits such tokens to the granted scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+func (c *ClientWithResponses) InternalMcpTokenExchangeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InternalMcpTokenExchangeWrapper, error) {
+	rsp, err := c.InternalMcpTokenExchangeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInternalMcpTokenExchangeWrapper(rsp)
+}
+
+// InternalMcpTokenExchangeWithResponse Exchange an OAuth access token for a short-lived user JWT (Internal)
+//
+// Served only on the auth service's internal listener
+// (`AUTH_INTERNAL_ADDR`, or `MOCKLET_INTERNAL_ADDR` in `--role=all`); the
+// public gateway never routes it. Called by the remote MCP server, which
+// authenticates with the shared `MOCKLET_MCP_INTERNAL_TOKEN`. When that
+// secret is not configured the endpoint answers `404`.
+//
+// The server verifies the access token (ES256 signature, `iss`, `aud` =
+// the MCP resource URL, `exp`), checks that its grant is not revoked and
+// the user still exists, and returns an HS256 user JWT (the web session
+// format plus `via: "mcp"`, `client_id` and `scope` claims) that lives 5
+// minutes. Management limits such tokens to the granted scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
+func (c *ClientWithResponses) InternalMcpTokenExchangeWithResponse(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*InternalMcpTokenExchangeWrapper, error) {
+	rsp, err := c.InternalMcpTokenExchange(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInternalMcpTokenExchangeWrapper(rsp)
 }
 
 // ParseListAuditEventsWrapper parses an HTTP response from a ListAuditEventsWithResponse call
@@ -22962,6 +26428,218 @@ func ParseAuthMeWrapper(rsp *http.Response) (*AuthMeWrapper, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthOAuthConsentWrapper parses an HTTP response from a AuthOAuthConsentWithResponse call
+func ParseAuthOAuthConsentWrapper(rsp *http.Response) (*AuthOAuthConsentWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthOAuthConsentWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OAuthConsentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthOAuthListGrantsWrapper parses an HTTP response from a AuthOAuthListGrantsWithResponse call
+func ParseAuthOAuthListGrantsWrapper(rsp *http.Response) (*AuthOAuthListGrantsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthOAuthListGrantsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OAuthGrantList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthOAuthRevokeGrantWrapper parses an HTTP response from a AuthOAuthRevokeGrantWithResponse call
+func ParseAuthOAuthRevokeGrantWrapper(rsp *http.Response) (*AuthOAuthRevokeGrantWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthOAuthRevokeGrantWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAuthOAuthGetRequestWrapper parses an HTTP response from a AuthOAuthGetRequestWithResponse call
+func ParseAuthOAuthGetRequestWrapper(rsp *http.Response) (*AuthOAuthGetRequestWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AuthOAuthGetRequestWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OAuthAuthorizationRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -24423,6 +28101,189 @@ func ParseUpdateMockWrapper(rsp *http.Response) (*UpdateMockWrapper, error) {
 	return response, nil
 }
 
+// ParseGetMockFaultRulesWrapper parses an HTTP response from a GetMockFaultRulesWithResponse call
+func ParseGetMockFaultRulesWrapper(rsp *http.Response) (*GetMockFaultRulesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMockFaultRulesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MockFaultRules
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetMockFaultRulesWrapper parses an HTTP response from a SetMockFaultRulesWithResponse call
+func ParseSetMockFaultRulesWrapper(rsp *http.Response) (*SetMockFaultRulesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetMockFaultRulesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MockFaultRules
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResetMockFaultCountersWrapper parses an HTTP response from a ResetMockFaultCountersWithResponse call
+func ParseResetMockFaultCountersWrapper(rsp *http.Response) (*ResetMockFaultCountersWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResetMockFaultCountersWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MockFaultRules
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetReplayManifestWrapper parses an HTTP response from a GetReplayManifestWithResponse call
 func ParseGetReplayManifestWrapper(rsp *http.Response) (*GetReplayManifestWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -25403,6 +29264,81 @@ func ParseGetTemplateDocsWrapper(rsp *http.Response) (*GetTemplateDocsWrapper, e
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchTemplateEntryWrapper parses an HTTP response from a PatchTemplateEntryWithResponse call
+func ParsePatchTemplateEntryWrapper(rsp *http.Response) (*PatchTemplateEntryWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchTemplateEntryWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TemplateRevision
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -27353,6 +31289,56 @@ func ParseHealthCheckWrapper(rsp *http.Response) (*HealthCheckWrapper, error) {
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseInternalMcpTokenExchangeWrapper parses an HTTP response from a InternalMcpTokenExchangeWithResponse call
+func ParseInternalMcpTokenExchangeWrapper(rsp *http.Response) (*InternalMcpTokenExchangeWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InternalMcpTokenExchangeWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest McpTokenExchangeResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest OAuthTokenError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest OAuthTokenError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest OAuthTokenError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
 
 	}
 

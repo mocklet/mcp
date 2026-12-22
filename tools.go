@@ -70,31 +70,37 @@ func limitOption() mcp.ToolOption {
 
 func registerTools() {
 	mcpServer.AddTool(tool("mocklet_whoami", "Show current identity", readOnly, true,
-		mcp.WithDescription("Show which Mocklet credentials this server uses and the workspaces they can access."),
+		mcp.WithDescription("Show which Mocklet credentials this server uses, whether they can write, and the workspaces they can access. Use it when a call fails with 401/403 or to check write access."),
 		mcp.WithRawOutputSchema(whoamiOutputSchema),
 	), whoamiHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_workspaces", "List workspaces", readOnly, true,
-		mcp.WithDescription("List the shared workspaces you belong to and your role in each (owner, editor or viewer). Workspace IDs are accepted as workspace_id by other tools."),
+		mcp.WithDescription("List the shared workspaces you belong to and your role in each (owner, editor or viewer). Pass a workspace ID as workspace_id to other tools; omit it for your personal scope."),
 		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listWorkspacesHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_validate_har", "Validate HAR", readOnly, true,
-		append([]mcp.ToolOption{mcp.WithDescription("Check that a HAR file can be turned into a mock and report problems. Creates nothing.")}, harSourceOptions()...)...,
+		append([]mcp.ToolOption{mcp.WithDescription("Check a HAR before creating anything: lists each entry's method and path in log.entries order " +
+			"(the position is the zero-based index used by matching_rules and mocklet_patch_template_entry), the request fields that take part in matching, and warnings " +
+			"(for example a request.url query that disagrees with queryString; matching uses queryString). Creates nothing.")}, harSourceOptions()...)...,
 	)), validateHarHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_create_mock", "Create mock from HAR", additive, false,
 		append([]mcp.ToolOption{
-			mcp.WithDescription("Create a temporary mock server from a HAR file. Returns the mock ID and its base URL."),
-			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600)")),
+			mcp.WithDescription("Create a temporary mock server from a HAR and return its mock_id and base_url; point the client at base_url. " +
+				"For a one-off replay. To reuse a recording across runs, create a template once and spawn a mock per run. " +
+				"The result lists warnings (entries that may not match as expected) and redaction_report (what redaction replaced)."),
+			mcp.WithInteger("ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Lifetime in seconds (default 3600, at most 31536000)")),
 			workspaceOption(),
 			sequenceModeOption(),
+			latencyEmulationOption(),
+			redactSecretsOption(),
 			matchingRulesOption(""),
 		}, harSourceOptions()...)...,
 	)), createMockHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_mocks", "List mocks", readOnly, true,
-		mcp.WithDescription("List active mocks, newest first. "+secretsRedactedNote),
+		mcp.WithDescription("List active mocks, newest first, with base URL, expiry and hit/miss counters. "+secretsRedactedNote),
 		limitOption(),
 		mcp.WithString("cursor", mcp.Description("next_cursor from a previous call, to get the next page")),
 		workspaceOption(),
@@ -102,19 +108,37 @@ func registerTools() {
 	), listMocksHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_mock", "Get mock", readOnly, true,
-		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters. "+secretsRedactedNote),
+		mcp.WithDescription("Get one mock: base URL, expiry, settings and request counters. For why requests miss, use mocklet_get_mock_stats. "+secretsRedactedNote),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_mock_stats", "Get mock statistics", readOnly, true,
-		mcp.WithDescription("Get request statistics for a mock: hits and misses per endpoint, recent requests and the most common reasons for unmatched requests."),
+		mcp.WithDescription("Debug a mock: hits and misses per endpoint, the top reasons for unmatched requests (unmatched_top), "+
+			"fix suggestions (hints, for example authorization_presence or body_rules_skipped) and recent requests (history, newest first). "+
+			"Read hints and unmatched_top first. "+
+			fmt.Sprintf("Defaults here are compact: history_limit %d and group_misses true (the API itself defaults to 100 ungrouped entries). ", defaultStatsHistoryLimit)+
+			"summary_only=true is the cheapest call. A history entry's unmatched_request_id goes to mocklet_get_unmatched_request for the field-level diff."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+		mcp.WithBoolean("summary_only", mcp.Description("Return no history, only counters, unmatched_top and hints (default false)")),
+		mcp.WithInteger("history_limit", mcp.Min(1), mcp.Max(maxStatsHistoryLimit),
+			mcp.Description(fmt.Sprintf("Recent requests to read (default %d here, at most %d); counted before grouping", defaultStatsHistoryLimit, maxStatsHistoryLimit))),
+		mcp.WithBoolean("group_misses", mcp.Description("Merge identical misses into one entry with count and first_occurred_at (default true here)")),
+		mcp.WithBoolean("include_body", mcp.Description("Add request_body_snippet (first 256 bytes, redacted) to history entries, to see which request body got which response (default false)")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockStatsHandler)
 
+	mcpServer.AddTool(tool("mocklet_get_unmatched_request", "Get unmatched request", readOnly, true,
+		mcp.WithDescription("Show one request the mock could not match: its method, path, query, headers (secrets masked), body "+
+			"and the field-level diff against the closest recorded entry. Take unmatched_request_id from a mocklet_get_mock_stats history entry. "+
+			"Each mock keeps its 500 most recent misses."),
+		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
+		mcp.WithInteger("unmatched_request_id", mcp.Required(), mcp.Min(1), mcp.Description("unmatched_request_id from a stats history entry")),
+		mcp.WithRawOutputSchema(objectOutputSchema),
+	), getUnmatchedRequestHandler)
+
 	mcpServer.AddTool(tool("mocklet_delete_mock", "Delete mock", mutating, true,
-		mcp.WithDescription("Stop and delete a mock. Its URL stops working immediately; this cannot be undone."),
+		mcp.WithDescription("Stop and delete a mock when it is no longer needed. Its URL stops working immediately; this cannot be undone."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	), deleteMockHandler)
 
@@ -126,45 +150,74 @@ func registerTools() {
 		mcp.WithInteger("ttl_seconds", mcp.Required(), mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("New lifetime in whole seconds counted from now (1 to 31536000 = 365 days)")),
 	)), extendMockHandler)
 
-	mcpServer.AddTool(withObjectOutput(tool("mocklet_restart_mock", "Restart mock", mutating, true,
-		mcp.WithDescription("Restart a mock: reset its response sequences to the first recorded variant."),
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_restart_mock", "Reset mock sequences", mutating, true,
+		mcp.WithDescription("Reset a mock's response sequences so every endpoint answers with its first recorded variant again; URL, rules and lifetime stay. "+
+			"Call it between test runs that expect a fixed order of answers (for example 503, 503, 200, or 200 then 503 forever with sequence_mode stick_last). "+
+			"Stats and counters are kept."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 	)), restartMockHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_create_template", "Create template from HAR", additive, false,
 		append([]mcp.ToolOption{
-			mcp.WithDescription("Create a reusable template from a HAR file. Mocks can then be spawned from it with mocklet_spawn_mock."),
+			mcp.WithDescription("Store a HAR as a reusable template, then spawn a fresh mock from it per test run with mocklet_spawn_mock. " +
+				"Templates keep revisions; single responses can be changed later with mocklet_patch_template_entry. " +
+				"The result reports redaction_report (what redaction replaced)."),
 			mcp.WithString("name", mcp.Required(), mcp.Description("Template name")),
 			mcp.WithString("description", mcp.Description("Template description")),
 			mcp.WithInteger("default_ttl_seconds", mcp.Min(minMockTTLSeconds), mcp.Max(maxMockTTLSeconds), mcp.Description("Default lifetime in seconds of mocks spawned from the template")),
+			mcp.WithBoolean("default_latency_emulation", mcp.Description("Whether mocks spawned from the template replay recorded latency by default")),
 			workspaceOption(),
+			redactSecretsOption(),
 			matchingRulesOption("The rules are stored with the template and apply to every mock spawned from it."),
 		}, harSourceOptions()...)...,
 	)), createTemplateHandler)
 
 	mcpServer.AddTool(tool("mocklet_list_templates", "List templates", readOnly, true,
-		mcp.WithDescription("List templates you can spawn mocks from. Each template's current_revision.secrets_redacted tells how its HAR was stored. "+secretsRedactedNote),
+		mcp.WithDescription("List templates you can spawn mocks from, with their current revision version. Look here before uploading a HAR again. "+secretsRedactedNote),
 		limitOption(),
 		workspaceOption(),
 		mcp.WithRawOutputSchema(itemsOutputSchema),
 	), listTemplatesHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_spawn_mock", "Spawn mock from template", additive, false,
-		mcp.WithDescription("Create a temporary mock from an existing template. Returns the mock ID and its base URL."),
+		mcp.WithDescription("Create a fresh mock from a template's current revision and return its mock_id and base_url. "+
+			"Spawning per test run gives each run its own sequences and stats. Matching rules come from the template."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
+		latencyEmulationOption(),
 	)), spawnMockHandler)
+
+	mcpServer.AddTool(withObjectOutput(tool("mocklet_patch_template_entry", "Patch one template response", mutating, false,
+		mcp.WithDescription("Change the recorded response of one HAR entry in a template (status, headers, body, recorded time) in one call, "+
+			"for example to turn a 200 into a 503, return a malformed body or make one call slow. "+
+			"Creates a new template revision and carries the matching rules over; the request side of the entry and all other entries stay as they are. "+
+			"Running mocks are not changed: spawn a new mock to use the revision. Omitted fields keep the recorded value. "+
+			"Find the entry index with mocklet_validate_har on the source HAR (it is the same index as in matching_rules)."),
+		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+		mcp.WithInteger("index", mcp.Required(), mcp.Min(0), mcp.Description("Zero-based index of the entry in log.entries of the current revision")),
+		mcp.WithInteger("base_version", mcp.Min(1), mcp.Description("Current revision version (from mocklet_list_templates); when set and the template has moved on, nothing is changed and the call fails with a conflict")),
+		mcp.WithInteger("status", mcp.Min(100), mcp.Max(599), mcp.Description("New HTTP status code")),
+		mcp.WithString("status_text", mcp.Description("New status text, for example Service Unavailable")),
+		mcp.WithArray("headers", mcp.Description("Replaces all response headers of the entry; omit to keep them. Content-Length and Content-Encoding are never replayed, so they need no update."),
+			mcp.Items(map[string]any{"type": "object", "properties": map[string]any{"name": map[string]any{"type": "string"}, "value": map[string]any{"type": "string"}}, "required": []string{"name", "value"}, "additionalProperties": false})),
+		mcp.WithString("body", mcp.Description("New response body as text. Give body or body_base64, not both.")),
+		mcp.WithString("body_base64", mcp.Description("New response body as standard base64, for binary or deliberately broken bytes")),
+		mcp.WithString("mime_type", mcp.Description("New response MIME type; also updates an existing Content-Type header when headers is omitted")),
+		mcp.WithNumber("time_ms", mcp.Min(0), mcp.Description("New recorded duration in milliseconds, replayed only by mocks with latency_emulation")),
+	)), patchTemplateEntryHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_upload_template_revision", "Upload template revision", mutating, false,
 		append([]mcp.ToolOption{
-			mcp.WithDescription("Replace the recorded behavior of a template with a new HAR file, as a new revision. Existing mocks keep the revision they were created from."),
+			mcp.WithDescription("Replace all recorded traffic of a template with a new HAR, as a new revision. To change one response, mocklet_patch_template_entry is cheaper. " +
+				"Existing mocks keep the revision they were created from. The result reports redaction_report."),
 			mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
+			redactSecretsOption(),
 			matchingRulesOption("Rules are not carried over: omit them and the new revision has no rules, even if the previous one had."),
 		}, harSourceOptions()...)...,
 	)), uploadTemplateRevisionHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_template_openapi", "Get template OpenAPI", readOnly, true,
-		mcp.WithDescription("Generate an OpenAPI 3.0 document describing the endpoints recorded in a template."),
+		mcp.WithDescription("Generate an OpenAPI 3.0 document describing the endpoints recorded in a template, for example to write a typed client against a mock."),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		mcp.WithString("format", mcp.Enum("yaml", "json"), mcp.Description("Document format (default yaml)")),
 	), getTemplateOpenApiHandler)
@@ -185,14 +238,15 @@ func registerTools() {
 	if harUploads != nil {
 		mcpServer.AddTool(tool("mocklet_create_upload_url", "Create HAR upload link", additive, false,
 			mcp.WithDescription(fmt.Sprintf("Create a single-use link for uploading a HAR file (at most %d bytes) with an HTTP PUT, for example with curl. "+
+				"Use it for HARs too large to pass as har_content; it also keeps the HAR out of the conversation. "+
 				"The link expires in 15 minutes. Pass the returned upload_id to a tool that takes a HAR.", harUploads.MaxBytes)),
 			mcp.WithRawOutputSchema(json.RawMessage(`{"type":"object","properties":{"upload_id":{"type":"string"},"upload_url":{"type":"string"},"method":{"type":"string"},"max_bytes":{"type":"integer"},"expires_at":{"type":"string"},"command":{"type":"string"}},"required":["upload_id","upload_url","method","max_bytes","expires_at"]}`)),
 		), createUploadURLHandler)
 	}
 
 	mcpServer.AddTool(tool("mocklet_download_template_har", "Download template HAR", readOnly, true,
-		mcp.WithDescription("Download the HAR document of a template's current revision. "+
-			"mocklet_list_templates shows whether it was redacted (current_revision.secrets_redacted). "+secretsRedactedNote),
+		mcp.WithDescription("Download the full HAR of a template's current revision. It can be large: prefer mocklet_validate_har on a local copy, "+
+			"or the original file, when only entry indexes or paths are needed. "+secretsRedactedNote),
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 	), downloadTemplateHarHandler)
 }
@@ -200,10 +254,26 @@ func registerTools() {
 // secretsRedactedNote explains the secrets_redacted flag of mocks and
 // template revisions to the model, so it neither misses unredacted secrets
 // nor treats a redacted HAR as free of personal data.
-const secretsRedactedNote = "secrets_redacted: false means the HAR was stored as recorded and may contain cookies, tokens and personal data. " +
-	"HARs uploaded through the web app or the browser extension are redacted only when Settings → Privacy → Redact secrets before upload is on; " +
-	"uploads through this MCP server are always redacted; the API and the CLI redact unless told not to (redact_secrets=false, or mocklet import). " +
-	"Redaction matches field names, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain even when it is true."
+const secretsRedactedNote = "secrets_redacted: false means the HAR was stored as recorded (redact_secrets=false, or the web app or extension setting Redact secrets before upload was off) " +
+	"and may contain cookies, tokens and personal data; " +
+	"true means values were replaced by field name, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain."
+
+// redactSecretsOption declares the redact_secrets argument of the tools that
+// store a HAR.
+func redactSecretsOption() mcp.ToolOption {
+	return mcp.WithBoolean("redact_secrets",
+		mcp.Description("Replace credentials, cookies and personal data in the HAR with [REDACTED] before storing it (default true). "+
+			"The result's redaction_report lists the replaced fields by location and name. "+
+			"Response values that are public identifiers, such as on-chain addresses under an address field, are kept. "+
+			"Set false only when the replayed values must stay exactly as recorded and the HAR holds no real secrets."))
+}
+
+// latencyEmulationOption declares the latency_emulation argument of the
+// mock-creating tools.
+func latencyEmulationOption() mcp.ToolOption {
+	return mcp.WithBoolean("latency_emulation",
+		mcp.Description("Replay each response after its recorded duration (HAR entry.time). Omit to use the default (the template's or your account's)."))
+}
 
 // harSourceOptions declares where HAR-consuming tools read the HAR from.
 func harSourceOptions() []mcp.ToolOption {
