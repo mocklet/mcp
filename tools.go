@@ -168,7 +168,7 @@ func registerTools() {
 			"Choose the phase by what the test is about: before_match = the request never reached the service (nothing processed, safe to retry); "+
 			"on_response = the request is matched as usual and, when it matches a recording, the service counts as having processed it (the sequence advances) but the answer is lost or damaged; "+
 			"this tests idempotency, for example a payment that must not be made twice on retry (check matched with fault_phase in stats: an unmatched request only gets its 404 damaged). "+
-			"Through Mocklet Cloud, reset, close and hang are expected to reach the client as 502 from the edge, and hang or delay longer than about 100 s as 524; truncate, drip, delay and status arrive as set. "+
+			"Through Mocklet Cloud, reset, close and hang are expected to reach the client as 502 from the edge, and hang or delay longer than about 100 s as 524; truncate, drip, stall, delay and status arrive as set (a stall silence longer than about 100 s may end the answer early). "+
 			"To test a client timeout, make duration_ms longer than that timeout. "+
 			tlsFaultNote+" "+
 			"Limits: 50 rules; delay_ms + duration_ms at most 300000. Hybrid runners and browser replay ignore fault rules. "+
@@ -177,7 +177,9 @@ func registerTools() {
 			"the 2nd and 3rd GET /quote get no answer for 30 s: "+
 			`{"match":{"method":"GET","path":"/quote","nth":[2,3]},"action":{"type":"hang","duration_ms":30000}}; `+
 			"a cut body: "+
-			`{"match":{"path":"/report"},"action":{"type":"truncate","bytes":100}}. `+
+			`{"match":{"path":"/report"},"action":{"type":"truncate","bytes":100}}; `+
+			"an event stream that sends 2 events, then goes silent for 30 s and closes: "+
+			`{"match":{"path":"/v1/chat/completions"},"action":{"type":"stall","after_events":2,"duration_ms":30000}}. `+
 			"History entries in mocklet_get_mock_stats show fault and fault_phase."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		faultRulesOption("Ordered fault rules; [] removes all rules", mcp.Required()),

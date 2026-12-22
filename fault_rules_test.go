@@ -1,12 +1,16 @@
 package main
 
 import (
+	"encoding/json"
 	"io"
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+
+	"mocklet-mcp/client"
 )
 
 const resetOnFirstPay = `[{"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/pay"}}]`
@@ -33,6 +37,13 @@ func TestSetFaultRules(t *testing.T) {
 	}
 	if !strings.Contains(text, "counters start at zero") {
 		t.Errorf("result = %s", text)
+	}
+
+	// stall and its parameters reach the API as given.
+	const stall = `[{"action":{"after_events":2,"duration_ms":30000,"then":"continue","type":"stall"}}]`
+	callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": stall})
+	if gotBody != `{"fault_rules":`+stall+`}` {
+		t.Fatalf("stall request = %s", gotBody)
 	}
 
 	text = callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": []any{}})
@@ -124,5 +135,39 @@ func TestFaultRulesOnCreateAndSpawn(t *testing.T) {
 	}
 	if text, isErr := callToolResult(t, spawnMockHandler, map[string]any{"template_public_id": "tpl_1", "fault_rules": []any{map[string]any{"action": map[string]any{"type": "tls_handshake_fail"}}}}); !isErr || !strings.Contains(text, "not available on Mocklet Cloud") {
 		t.Errorf("tls on spawn: %v %s", isErr, text)
+	}
+}
+
+func TestFaultRuleSchemaHasStall(t *testing.T) {
+	action := faultRuleItemSchema["properties"].(map[string]any)["action"].(map[string]any)["properties"].(map[string]any)
+	if types := action["type"].(map[string]any)["enum"].([]string); !slices.Contains(types, "stall") {
+		t.Fatalf("full schema types = %v", types)
+	}
+	if after := action["after_events"].(map[string]any); after["minimum"] != 1 || after["maximum"] != 10000 {
+		t.Errorf("after_events = %v", after)
+	}
+	if then := action["then"].(map[string]any)["enum"].([]string); !slices.Equal(then, []string{"close", "continue"}) {
+		t.Errorf("then = %v", then)
+	}
+	brief := faultRuleBriefSchema["properties"].(map[string]any)["action"].(map[string]any)["properties"].(map[string]any)
+	if types := brief["type"].(map[string]any)["enum"].([]string); !slices.Contains(types, "stall") {
+		t.Errorf("brief schema types = %v", types)
+	}
+}
+
+// mocklet_get_mock returns the mock through the generated client: stall
+// parameters must survive the round trip.
+func TestGeneratedClientKeepsStallParameters(t *testing.T) {
+	const rule = `{"action":{"after_events":2,"duration_ms":30000,"then":"continue","type":"stall"}}`
+	var decoded client.FaultRule
+	if err := json.Unmarshal([]byte(rule), &decoded); err != nil {
+		t.Fatal(err)
+	}
+	encoded, err := json.Marshal(decoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(encoded) != rule {
+		t.Fatalf("round trip = %s", encoded)
 	}
 }
