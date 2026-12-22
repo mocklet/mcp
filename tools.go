@@ -96,7 +96,7 @@ func registerTools() {
 			latencyEmulationOption("Default false."),
 			redactSecretsOption(),
 			matchingRulesOption(""),
-			faultRulesOption(faultRulesCreateNote),
+			faultRulesBriefOption(faultRulesCreateNote),
 		}, harSourceOptions()...)...,
 	)), createMockHandler)
 
@@ -164,13 +164,15 @@ func registerTools() {
 			"Replaces all fault rules of the mock ([] removes them) and starts their call counters at zero. "+
 			"For each request the first rule whose match selects it counts the call and fires on the calls chosen by nth or every (on every call when neither is set); later rules are not considered for that request. "+
 			"Choose the phase by what the test is about: before_match = the request never reached the service (nothing processed, safe to retry); "+
-			"on_response = the service processed the request (the response sequence advances) but the answer was lost or damaged, which tests idempotency, for example a payment that must not be made twice on retry. "+
-			"Through Mocklet Cloud, reset, close and hang reach the client as 502 from the edge, and waits longer than about 100 s as 524; truncate, drip, delay and status arrive as set. "+
+			"on_response = the request is matched as usual and, when it matches a recording, the service counts as having processed it (the sequence advances) but the answer is lost or damaged; "+
+			"this tests idempotency, for example a payment that must not be made twice on retry (check matched with fault_phase in stats: an unmatched request only gets its 404 damaged). "+
+			"Through Mocklet Cloud, reset, close and hang are expected to reach the client as 502 from the edge, and hang or delay longer than about 100 s as 524; truncate, drip, delay and status arrive as set. "+
+			"To test a client timeout, make duration_ms longer than that timeout. "+
 			tlsFaultNote+" "+
 			"Limits: 50 rules; delay_ms + duration_ms at most 300000. Hybrid runners and browser replay ignore fault rules. "+
 			"Examples: every 3rd call under /api/ gets 503: "+
 			`{"match":{"path_prefix":"/api/","every":3},"action":{"type":"status","status":503,"headers":{"Retry-After":"1"},"body":"{\"error\":\"busy\"}"}}; `+
-			"the 2nd and 3rd GET /quote time out: "+
+			"the 2nd and 3rd GET /quote get no answer for 30 s: "+
 			`{"match":{"method":"GET","path":"/quote","nth":[2,3]},"action":{"type":"hang","duration_ms":30000}}; `+
 			"a cut body: "+
 			`{"match":{"path":"/report"},"action":{"type":"truncate","bytes":100}}. `+
@@ -213,7 +215,7 @@ func registerTools() {
 		mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 		sequenceModeOption(),
 		latencyEmulationOption("Omit to use the template's default_latency_emulation."),
-		faultRulesOption(faultRulesCreateNote+" Templates store no fault rules."),
+		faultRulesBriefOption(faultRulesCreateNote+" Templates store no fault rules."),
 	)), spawnMockHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_patch_template_entry", "Patch one template response", mutating, false,
