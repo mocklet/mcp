@@ -171,7 +171,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"- Network faults (dropped connections, hangs, cut or slow bodies, error statuses on chosen calls): fault_rules on create or spawn, or mocklet_set_fault_rules on a running mock; " +
 	"mocklet_reset_fault_counters between runs (mocklet_restart_mock does not reset them). Phase before_match = request never processed; on_response = matched and processed as usual, then the answer is lost. " +
 	"Through Mocklet Cloud, dropped connections and hangs are expected to reach clients as 502 (524 after about 100 s). " +
-	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); the local mocklet CLI (mock serve, replay) supports it.\n\n" +
+	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); use the local CLI (release after 0.12.0): mocklet mock serve --tls --fault-rules-file, or mocklet replay --fault-rules-file.\n\n" +
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
 	"Bodies are compared byte for byte unless the entry has body_parameters ignore rules; such rules apply to any body that parses as a JSON object (not form or multipart), whatever its Content-Type. " +
