@@ -27,6 +27,13 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 	if errResult != nil {
 		return errResult, nil
 	}
+	redactHeaders, errResult := redactHeadersArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	if errResult := redactHeadersNeedRedaction(redact, redactHeaders); errResult != nil {
+		return errResult, nil
+	}
 	defaultLatency, errResult := optionalBoolArg(request, "default_latency_emulation")
 	if errResult != nil {
 		return errResult, nil
@@ -44,6 +51,9 @@ func createTemplateHandler(ctx context.Context, request mcp.CallToolRequest) (*m
 	fields := map[string]string{}
 	if redact != nil {
 		fields["redact_secrets"] = strconv.FormatBool(*redact)
+	}
+	if redactHeaders != nil {
+		fields["redact_headers"] = strings.Join(redactHeaders, ",")
 	}
 	if defaultLatency != nil {
 		fields["default_latency_emulation"] = strconv.FormatBool(*defaultLatency)
@@ -212,6 +222,13 @@ func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequ
 	if errResult != nil {
 		return errResult, nil
 	}
+	redactHeaders, errResult := redactHeadersArg(request)
+	if errResult != nil {
+		return errResult, nil
+	}
+	if errResult := redactHeadersNeedRedaction(redact, redactHeaders); errResult != nil {
+		return errResult, nil
+	}
 	rules, errResult := matchingRulesArg(request)
 	if errResult != nil {
 		return errResult, nil
@@ -222,9 +239,12 @@ func uploadTemplateRevisionHandler(ctx context.Context, request mcp.CallToolRequ
 	}
 	defer har.release()
 
-	var fields map[string]string
+	fields := map[string]string{}
 	if redact != nil {
-		fields = map[string]string{"redact_secrets": strconv.FormatBool(*redact)}
+		fields["redact_secrets"] = strconv.FormatBool(*redact)
+	}
+	if redactHeaders != nil {
+		fields["redact_headers"] = strings.Join(redactHeaders, ",")
 	}
 	contentType, body, err := har.multipart(fields, map[string]json.RawMessage{"matching_rules": rules})
 	if err != nil {

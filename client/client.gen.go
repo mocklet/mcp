@@ -1311,18 +1311,33 @@ type CreateMockResponse struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In response JSON bodies only, two
-	// ambiguous redacted names keep string values that are public
-	// identifiers, and everything else under them is still redacted:
+	// Redaction matches field names. In JSON bodies only string values are
+	// replaced because of a name: numbers, booleans and null are kept,
+	// objects and arrays under a sensitive name keep their structure while
+	// every string value in them is replaced. Token counts and prices
+	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
+	// duration values, and the standard CORS header names
+	// (`Access-Control-Allow-Credentials`) are not sensitive.
+	// Values shaped like a JSON Web Token (`eyJ….….…`) are replaced in every
+	// header, query value, form parameter and JSON string, whatever the
+	// name, and reported under the name that held them (the nearest JSON
+	// key for a body string, an empty name for a string outside any
+	// object). A value that holds several tokens counts once. Header names given in `redact_headers` are redacted and
+	// reported like the standard ones. The full rules and the shared test
+	// vectors are in `vectors/README.md` and `vectors/redaction-vectors.json`.
+	//
+	// In response JSON bodies only, two ambiguous redacted names keep string
+	// values that are public identifiers, and everything else under them is
+	// still redacted:
 	//
 	// - `address`, and names containing `token` that end in `address`
 	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
 	//   bech32/bech32m string with a valid checksum, a base58check address
 	//   with a valid checksum, or a base58 32-byte public key (Solana). A
-	//   postal or e-mail address, free text, a number or an object is
+	//   postal or e-mail address or free text is
 	//   redacted.
 	// - `token`, and names containing both `token` and `contract`, keep only
-	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   `0x` + 40 hex digits (a token contract address). Other sensitive `*token*`
 	//   names (`reset_token`, `login_token`) are always redacted.
 	//
 	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
@@ -2978,6 +2993,11 @@ type PasswordResetRequest struct {
 	Email openapi_types.Email `json:"email"`
 }
 
+// RedactHeaderNames More header names to redact: request and response headers with these names (compared case-insensitively) are stored as "[REDACTED]", in addition to the standard profile, and reported in `redaction_report`. Requires `redact_secrets=true` (the default); with `redact_secrets=false` the call returns `400 bad_request`. The revision does not keep the list: a later entry patch redacts with the standard profile only.
+//
+// Example: ["X-Grafana-Id"]
+type RedactHeaderNames = []string
+
 // RedactionReport What redaction changed in the uploaded HAR. Returned only by the call
 // that stores the HAR (mock creation, template creation, revision upload,
 // template entry patch); it is not stored and list or get responses omit
@@ -2985,18 +3005,33 @@ type PasswordResetRequest struct {
 // actually replaced: values that were already `[REDACTED]` are not
 // counted again.
 //
-// Redaction matches field names. In response JSON bodies only, two
-// ambiguous redacted names keep string values that are public
-// identifiers, and everything else under them is still redacted:
+// Redaction matches field names. In JSON bodies only string values are
+// replaced because of a name: numbers, booleans and null are kept,
+// objects and arrays under a sensitive name keep their structure while
+// every string value in them is replaced. Token counts and prices
+// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
+// duration values, and the standard CORS header names
+// (`Access-Control-Allow-Credentials`) are not sensitive.
+// Values shaped like a JSON Web Token (`eyJ….….…`) are replaced in every
+// header, query value, form parameter and JSON string, whatever the
+// name, and reported under the name that held them (the nearest JSON
+// key for a body string, an empty name for a string outside any
+// object). A value that holds several tokens counts once. Header names given in `redact_headers` are redacted and
+// reported like the standard ones. The full rules and the shared test
+// vectors are in `vectors/README.md` and `vectors/redaction-vectors.json`.
+//
+// In response JSON bodies only, two ambiguous redacted names keep string
+// values that are public identifiers, and everything else under them is
+// still redacted:
 //
 //   - `address`, and names containing `token` that end in `address`
 //     (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
 //     bech32/bech32m string with a valid checksum, a base58check address
 //     with a valid checksum, or a base58 32-byte public key (Solana). A
-//     postal or e-mail address, free text, a number or an object is
+//     postal or e-mail address or free text is
 //     redacted.
 //   - `token`, and names containing both `token` and `contract`, keep only
-//     `0x` + 40 hex digits (a token contract address). Other `*token*`
+//     `0x` + 40 hex digits (a token contract address). Other sensitive `*token*`
 //     names (`reset_token`, `login_token`) are always redacted.
 //
 // A name that also contains `password`, `passwd`, `secret`, `apikey`,
@@ -3857,18 +3892,33 @@ type Template struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In response JSON bodies only, two
-	// ambiguous redacted names keep string values that are public
-	// identifiers, and everything else under them is still redacted:
+	// Redaction matches field names. In JSON bodies only string values are
+	// replaced because of a name: numbers, booleans and null are kept,
+	// objects and arrays under a sensitive name keep their structure while
+	// every string value in them is replaced. Token counts and prices
+	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
+	// duration values, and the standard CORS header names
+	// (`Access-Control-Allow-Credentials`) are not sensitive.
+	// Values shaped like a JSON Web Token (`eyJ….….…`) are replaced in every
+	// header, query value, form parameter and JSON string, whatever the
+	// name, and reported under the name that held them (the nearest JSON
+	// key for a body string, an empty name for a string outside any
+	// object). A value that holds several tokens counts once. Header names given in `redact_headers` are redacted and
+	// reported like the standard ones. The full rules and the shared test
+	// vectors are in `vectors/README.md` and `vectors/redaction-vectors.json`.
+	//
+	// In response JSON bodies only, two ambiguous redacted names keep string
+	// values that are public identifiers, and everything else under them is
+	// still redacted:
 	//
 	// - `address`, and names containing `token` that end in `address`
 	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
 	//   bech32/bech32m string with a valid checksum, a base58check address
 	//   with a valid checksum, or a base58 32-byte public key (Solana). A
-	//   postal or e-mail address, free text, a number or an object is
+	//   postal or e-mail address or free text is
 	//   redacted.
 	// - `token`, and names containing both `token` and `contract`, keep only
-	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   `0x` + 40 hex digits (a token contract address). Other sensitive `*token*`
 	//   names (`reset_token`, `login_token`) are always redacted.
 	//
 	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
@@ -3919,6 +3969,11 @@ type TemplateCreateRequest struct {
 
 	// Name Example: My API
 	Name string `json:"name"`
+
+	// RedactHeaders More header names to redact: request and response headers with these names (compared case-insensitively) are stored as "[REDACTED]", in addition to the standard profile, and reported in `redaction_report`. Requires `redact_secrets=true` (the default); with `redact_secrets=false` the call returns `400 bad_request`. The revision does not keep the list: a later entry patch redacts with the standard profile only.
+	//
+	// Example: ["X-Grafana-Id"]
+	RedactHeaders *RedactHeaderNames `json:"redact_headers,omitempty"`
 
 	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before it is stored. Set to false to store the HAR as uploaded; the revision then reports secrets_redacted=false and its HAR, mocks and browser replay keep the real values.
 	RedactSecrets *bool `json:"redact_secrets,omitempty"`
@@ -4055,18 +4110,33 @@ type TemplateRevision struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In response JSON bodies only, two
-	// ambiguous redacted names keep string values that are public
-	// identifiers, and everything else under them is still redacted:
+	// Redaction matches field names. In JSON bodies only string values are
+	// replaced because of a name: numbers, booleans and null are kept,
+	// objects and arrays under a sensitive name keep their structure while
+	// every string value in them is replaced. Token counts and prices
+	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
+	// duration values, and the standard CORS header names
+	// (`Access-Control-Allow-Credentials`) are not sensitive.
+	// Values shaped like a JSON Web Token (`eyJ….….…`) are replaced in every
+	// header, query value, form parameter and JSON string, whatever the
+	// name, and reported under the name that held them (the nearest JSON
+	// key for a body string, an empty name for a string outside any
+	// object). A value that holds several tokens counts once. Header names given in `redact_headers` are redacted and
+	// reported like the standard ones. The full rules and the shared test
+	// vectors are in `vectors/README.md` and `vectors/redaction-vectors.json`.
+	//
+	// In response JSON bodies only, two ambiguous redacted names keep string
+	// values that are public identifiers, and everything else under them is
+	// still redacted:
 	//
 	// - `address`, and names containing `token` that end in `address`
 	//   (`token_address`), keep an on-chain address: `0x` + 40 hex digits, a
 	//   bech32/bech32m string with a valid checksum, a base58check address
 	//   with a valid checksum, or a base58 32-byte public key (Solana). A
-	//   postal or e-mail address, free text, a number or an object is
+	//   postal or e-mail address or free text is
 	//   redacted.
 	// - `token`, and names containing both `token` and `contract`, keep only
-	//   `0x` + 40 hex digits (a token contract address). Other `*token*`
+	//   `0x` + 40 hex digits (a token contract address). Other sensitive `*token*`
 	//   names (`reset_token`, `login_token`) are always redacted.
 	//
 	// A name that also contains `password`, `passwd`, `secret`, `apikey`,
@@ -4642,6 +4712,9 @@ type OAuthRequestIdPath = string
 // OpenAPIFormat Example: json
 type OpenAPIFormat = string
 
+// RedactHeaders Example: ["X-Grafana-Id"]
+type RedactHeaders = []string
+
 // RedactSecrets Example: true
 type RedactSecrets = bool
 
@@ -4819,6 +4892,9 @@ type CreateMockRawParams struct {
 	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses. The response reports what was replaced in `redaction_report`; see `RedactionReport` for the fields that keep identifier-like values.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
 
+	// RedactHeaders More header names to redact, comma-separated (`X-Grafana-Id,X-Tenant`): request and response headers with these names (compared case-insensitively) are stored as "[REDACTED]", in addition to the standard profile. At most 50 names of at most 256 characters. Requires `redact_secrets=true` (the default); with `redact_secrets=false` the call returns `400 bad_request`.
+	RedactHeaders *RedactHeaders `form:"redact_headers,omitempty" json:"redact_headers,omitempty"`
+
 	// SequenceMode How repeated identical requests walk through recorded response variants.
 	// `cycle` starts again from the first variant after the last one; `stick_last`
 	// keeps returning the last variant once it is reached.
@@ -4901,6 +4977,9 @@ type CreateMockFileParams struct {
 
 	// RedactSecrets Replace credentials, cookies and PII in the HAR with "[REDACTED]" before the mock is built. Set to false to keep the recorded values in the mock's requests and responses. The response reports what was replaced in `redaction_report`; see `RedactionReport` for the fields that keep identifier-like values.
 	RedactSecrets *RedactSecrets `form:"redact_secrets,omitempty" json:"redact_secrets,omitempty"`
+
+	// RedactHeaders More header names to redact, comma-separated (`X-Grafana-Id,X-Tenant`): request and response headers with these names (compared case-insensitively) are stored as "[REDACTED]", in addition to the standard profile. At most 50 names of at most 256 characters. Requires `redact_secrets=true` (the default); with `redact_secrets=false` the call returns `400 bad_request`.
+	RedactHeaders *RedactHeaders `form:"redact_headers,omitempty" json:"redact_headers,omitempty"`
 
 	// SequenceMode How repeated identical requests walk through recorded response variants.
 	// `cycle` starts again from the first variant after the last one; `stick_last`
@@ -5000,6 +5079,11 @@ type CreateTemplateFileMultipartBody struct {
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
 	Name          string         `json:"name"`
 
+	// RedactHeaders Comma-separated header names (at most 50, each 1 to 256 characters), same as redact_headers in TemplateCreateRequest.
+	//
+	// Example: X-Grafana-Id,X-Tenant
+	RedactHeaders *string `json:"redact_headers,omitempty"`
+
 	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
 	RedactSecrets *bool `json:"redact_secrets,omitempty"`
 
@@ -5031,6 +5115,11 @@ type UploadTemplateRevisionJSONBody struct {
 	// Example: {"ignore":{"0":{"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
 
+	// RedactHeaders More header names to redact: request and response headers with these names (compared case-insensitively) are stored as "[REDACTED]", in addition to the standard profile, and reported in `redaction_report`. Requires `redact_secrets=true` (the default); with `redact_secrets=false` the call returns `400 bad_request`. The revision does not keep the list: a later entry patch redacts with the standard profile only.
+	//
+	// Example: ["X-Grafana-Id"]
+	RedactHeaders *RedactHeaderNames `json:"redact_headers,omitempty"`
+
 	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
 	RedactSecrets *bool `json:"redact_secrets,omitempty"`
 }
@@ -5043,6 +5132,11 @@ type UploadTemplateRevisionFileMultipartBody struct {
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+
+	// RedactHeaders Comma-separated header names (at most 50, each 1 to 256 characters), same as redact_headers in TemplateCreateRequest.
+	//
+	// Example: X-Grafana-Id,X-Tenant
+	RedactHeaders *string `json:"redact_headers,omitempty"`
 
 	// RedactSecrets Same as redact_secrets in TemplateCreateRequest.
 	RedactSecrets *bool `json:"redact_secrets,omitempty"`
@@ -11738,6 +11832,18 @@ func NewCreateMockRawRequestWithBody(server string, params *CreateMockRawParams,
 
 		}
 
+		if params.RedactHeaders != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "redact_headers", *params.RedactHeaders, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.SequenceMode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sequence_mode", *params.SequenceMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -11865,6 +11971,18 @@ func NewCreateMockFileRequestWithBody(server string, params *CreateMockFileParam
 		if params.RedactSecrets != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redact_secrets", *params.RedactSecrets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RedactHeaders != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "redact_headers", *params.RedactHeaders, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

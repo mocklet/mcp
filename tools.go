@@ -95,6 +95,7 @@ func registerTools() {
 			sequenceModeOption(),
 			latencyEmulationOption("Default false here (unlike templates, whose default_latency_emulation is true)."),
 			redactSecretsOption(),
+			redactHeadersOption(),
 			matchingRulesOption(""),
 			faultRulesBriefOption(faultRulesCreateNote),
 		}, harSourceOptions()...)...,
@@ -204,6 +205,7 @@ func registerTools() {
 			mcp.WithBoolean("default_latency_emulation", mcp.Description("Whether mocks spawned from the template replay recorded latency by default (default true; mocklet_create_mock defaults to false)")),
 			workspaceOption(),
 			redactSecretsOption(),
+			redactHeadersOption(),
 			matchingRulesOption("The rules are stored with the template and apply to every mock spawned from it."),
 		}, harSourceOptions()...)...,
 	)), createTemplateHandler)
@@ -251,6 +253,7 @@ func registerTools() {
 				"Existing mocks keep the revision they were created from. The result reports redaction_report."),
 			mcp.WithString("template_public_id", mcp.Required(), mcp.Description("Template public ID")),
 			redactSecretsOption(),
+			redactHeadersOption(),
 			matchingRulesOption("Rules are not carried over: omit them and the new revision has no rules, even if the previous one had."),
 		}, harSourceOptions()...)...,
 	)), uploadTemplateRevisionHandler)
@@ -305,6 +308,17 @@ func redactSecretsOption() mcp.ToolOption {
 			"The result's redaction_report lists the replaced fields by location and name. "+
 			"Response values that are public identifiers, such as on-chain addresses under an address field, are kept. "+
 			"Set false only when the replayed values must stay exactly as recorded and the HAR holds no real secrets."))
+}
+
+// redactHeadersOption declares the redact_headers argument of the tools that
+// take redact_secrets.
+func redactHeadersOption() mcp.ToolOption {
+	return mcp.WithArray("redact_headers",
+		mcp.Description("More header names whose values are redacted, besides the standard credential and personal-data names "+
+			"(exact names, case-insensitive, e.g. [\"X-Grafana-Id\",\"X-Tenant\"]). Values shaped like a JSON Web Token are redacted whatever the name. "+
+			"Needs redact_secrets true (the default). Not kept with a template revision."),
+		mcp.MaxItems(maxRedactHeaders),
+		mcp.Items(map[string]any{"type": "string", "minLength": 1, "maxLength": maxRedactHeaderNameLen}))
 }
 
 // latencyEmulationOption declares the latency_emulation argument of the

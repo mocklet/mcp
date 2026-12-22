@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"io"
@@ -284,5 +285,63 @@ func TestServerInstructionsStateFormRulesDefaultsAndStatsLag(t *testing.T) {
 	}
 	if d := latency("mocklet_spawn_mock", "latency_emulation"); !strings.Contains(d, "default_latency_emulation") {
 		t.Errorf("spawn_mock latency_emulation: %q", d)
+	}
+}
+
+func TestStoringToolsForwardRedactHeaders(t *testing.T) {
+	harPath := filepath.Join(t.TempDir(), "test.har")
+	if err := os.WriteFile(harPath, []byte(`{"log":{"entries":[]}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]map[string][2]string{}
+	var gotQuery string
+	useTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/v1/mocks/file" {
+			gotQuery = r.URL.RawQuery
+		} else {
+			got[r.URL.Path] = multipartParts(t, r)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{}`))
+	})
+	headers := []any{"X-Grafana-Id", " X-Tenant "}
+	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "redact_headers": headers})
+	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "T", "redact_headers": headers})
+	callTool(t, uploadTemplateRevisionHandler, map[string]any{"har_file_path": harPath, "template_public_id": "tpl_1", "redact_headers": headers})
+
+	if !strings.Contains(gotQuery, "redact_headers=X-Grafana-Id%2CX-Tenant") && !strings.Contains(gotQuery, "redact_headers=X-Grafana-Id,X-Tenant") {
+		t.Errorf("mock query = %q", gotQuery)
+	}
+	for _, path := range []string{"/api/v1/templates/file", "/api/v1/templates/tpl_1/revisions/file"} {
+		if v := got[path]["redact_headers"][1]; v != "X-Grafana-Id,X-Tenant" {
+			t.Errorf("%s redact_headers = %q", path, v)
+		}
+	}
+
+	gotQuery = "unset"
+	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "redact_headers": []any{}})
+	callTool(t, uploadTemplateRevisionHandler, map[string]any{"har_file_path": harPath, "template_public_id": "tpl_1"})
+	if strings.Contains(gotQuery, "redact_headers") {
+		t.Errorf("empty redact_headers sent: %q", gotQuery)
+	}
+	if _, ok := got["/api/v1/templates/tpl_1/revisions/file"]["redact_headers"]; ok {
+		t.Error("redact_headers sent although not given")
+	}
+
+	many := make([]any, 51)
+	for index := range many {
+		many[index] = "X-A"
+	}
+	// The parser is shared by the three tools.
+	for _, bad := range []any{[]any{"X-A,X-B"}, []any{""}, "X-A", []any{1}, []any{"X A"}, []any{strings.Repeat("a", 257)}, many} {
+		result, err := createTemplateHandler(context.Background(), mcp.CallToolRequest{Params: mcp.CallToolParams{Arguments: map[string]any{"har_file_path": harPath, "name": "T", "redact_headers": bad}}})
+		if err != nil || !result.IsError {
+			t.Errorf("redact_headers %#v accepted", bad)
+		}
+	}
+	result, err := createTemplateHandler(context.Background(), mcp.CallToolRequest{Params: mcp.CallToolParams{Arguments: map[string]any{"har_file_path": harPath, "name": "T", "redact_secrets": false, "redact_headers": []any{"X-A"}}}})
+	if err != nil || !result.IsError {
+		t.Error("redact_headers with redact_secrets false accepted")
 	}
 }
