@@ -178,6 +178,8 @@ func registerTools() {
 			`{"match":{"method":"GET","path":"/quote","nth":[2,3]},"action":{"type":"hang","duration_ms":30000}}; `+
 			"a cut body: "+
 			`{"match":{"path":"/report"},"action":{"type":"truncate","bytes":100}}; `+
+			"only the Checkout operation of a GraphQL endpoint gets 503: "+
+			`{"match":{"path":"/graphql","body_parameters":{"operationName":"Checkout"}},"action":{"type":"status","status":503}}; `+
 			"an event stream that sends 2 events, then goes silent for 30 s and closes: "+
 			`{"match":{"path":"/v1/chat/completions"},"action":{"type":"stall","after_events":2,"duration_ms":30000}}. `+
 			"History entries in mocklet_get_mock_stats show fault and fault_phase."),
