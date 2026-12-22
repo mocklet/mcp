@@ -35,15 +35,18 @@ var faultRuleItemSchema = map[string]any{
 		"match": map[string]any{
 			"type":                 "object",
 			"additionalProperties": false,
-			"description":          "Which requests the rule counts; omitted fields match any request. At most one of path, path_prefix, path_glob; nth or every, not both.",
+			"description":          "Which requests the rule counts; omitted fields match any request, and every field that is set must match. At most one of path, path_prefix, path_glob; nth or every, not both.",
 			"properties": map[string]any{
 				"method":      map[string]any{"type": "string", "description": "HTTP method, case-insensitive"},
 				"path":        map[string]any{"type": "string", "description": "Exact path without query, for example /api/pay"},
 				"path_prefix": map[string]any{"type": "string", "description": "Path prefix, for example /api/"},
 				"path_glob":   map[string]any{"type": "string", "description": "Path pattern; * matches within one segment, for example /api/*/tx"},
 				"query":       map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "Query parameters that must all be present with these values"},
-				"nth":         map[string]any{"type": "array", "minItems": 1, "maxItems": 100, "items": map[string]any{"type": "integer", "minimum": 1}, "description": "1-based calls (counted by this rule) on which it fires, for example [1] or [2,3]"},
-				"every":       map[string]any{"type": "integer", "minimum": 1, "description": "Fire on every Nth counted call: 3 fires on calls 3, 6, 9"},
+				"entry_index": map[string]any{"type": "integer", "minimum": 0, "maximum": 1000000, "description": "Zero-based HAR entry index, as in matching_rules and mocklet_validate_har: selects requests that match the request key recorded at this entry (every call of that key, whichever variant it gets; a miss never). For several operations on one path (GraphQL, JSON-RPC). Mocks created before entry indexes were stored refuse it: create the mock again"},
+				"body_parameters": map[string]any{"type": "object", "maxProperties": 20, "additionalProperties": map[string]any{"type": "string"}, "propertyNames": map[string]any{"minLength": 1},
+					"description": `Top-level body fields that must all have these values. A form body (application/x-www-form-urlencoded) is compared by field (any value of a repeated field may match); any other body must be a JSON object, whose members compare as a string by its value, a number/true/false/null by its JSON text ({"id":"1"} matches 1 and "1"); object and array members never match. Multipart, empty and over 10 MiB bodies never match. Example: {"operationName":"Checkout"}`},
+				"nth":   map[string]any{"type": "array", "minItems": 1, "maxItems": 100, "items": map[string]any{"type": "integer", "minimum": 1}, "description": "1-based calls (counted by this rule) on which it fires, for example [1] or [2,3]"},
+				"every": map[string]any{"type": "integer", "minimum": 1, "description": "Fire on every Nth counted call: 3 fires on calls 3, 6, 9"},
 			},
 		},
 		"action": map[string]any{

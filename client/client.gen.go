@@ -218,6 +218,27 @@ func (e CreateMockResponseSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for EndpointsFilterApplied.
+const (
+	EndpointsFilterAppliedAll      EndpointsFilterApplied = "all"
+	EndpointsFilterAppliedNone     EndpointsFilterApplied = "none"
+	EndpointsFilterAppliedProblems EndpointsFilterApplied = "problems"
+)
+
+// Valid indicates whether the value is a known member of the EndpointsFilterApplied enum.
+func (e EndpointsFilterApplied) Valid() bool {
+	switch e {
+	case EndpointsFilterAppliedAll:
+		return true
+	case EndpointsFilterAppliedNone:
+		return true
+	case EndpointsFilterAppliedProblems:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FaultActionBodyFrom.
 const (
 	Base64  FaultActionBodyFrom = "base64"
@@ -881,6 +902,27 @@ func (e CreateMockFileParamsSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for GetMockStatsParamsEndpoints.
+const (
+	GetMockStatsParamsEndpointsAll      GetMockStatsParamsEndpoints = "all"
+	GetMockStatsParamsEndpointsNone     GetMockStatsParamsEndpoints = "none"
+	GetMockStatsParamsEndpointsProblems GetMockStatsParamsEndpoints = "problems"
+)
+
+// Valid indicates whether the value is a known member of the GetMockStatsParamsEndpoints enum.
+func (e GetMockStatsParamsEndpoints) Valid() bool {
+	switch e {
+	case GetMockStatsParamsEndpointsAll:
+		return true
+	case GetMockStatsParamsEndpointsNone:
+		return true
+	case GetMockStatsParamsEndpointsProblems:
+		return true
+	default:
+		return false
+	}
+}
+
 // AuditActor Who performed the action. Fields that do not apply are omitted.
 //
 // Example: {"email":"admin@example.com","type":"user","user_id":42}
@@ -1343,7 +1385,8 @@ type CreateMockResponseSequenceMode string
 // Example: {"har":{"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}},"matching_rules":{"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}}
 type CreateMockWrapped struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -1437,12 +1480,30 @@ type EndpointKey struct {
 
 // EndpointStats Runtime statistics for a single endpoint signature.
 //
-// Example: {"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}
+// Example: {"avg_latency_ms":18.5,"errors":0,"faults":3,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}
 type EndpointStats struct {
 	// AvgLatencyMs Average response latency in milliseconds.
 	//
 	// Example: 18.5
 	AvgLatencyMs *float32 `json:"avg_latency_ms,omitempty"`
+
+	// Errors Number of matched requests to this endpoint whose selected
+	// recorded response has a status of 500 or above, counted whatever
+	// a fault rule then did with the answer. A request can count in both
+	// `faults` and `errors`; a `status` fault alone counts only in
+	// `faults`.
+	//
+	//
+	// Example: 0
+	Errors *int `json:"errors,omitempty"`
+
+	// Faults Number of matched requests to this endpoint on which a fault rule
+	// fired (phase `on_response`). `before_match` faults happen before
+	// matching and count for no endpoint.
+	//
+	//
+	// Example: 3
+	Faults *int `json:"faults,omitempty"`
 
 	// Hits Number of matched requests for this endpoint.
 	//
@@ -1459,7 +1520,11 @@ type EndpointStats struct {
 	// Example: 2025-01-01T12:00:00Z
 	LastSeenAt *time.Time `json:"last_seen_at,omitempty"`
 
-	// Misses Number of unmatched requests for this endpoint.
+	// Misses Number of unmatched requests whose closest recorded entry is this
+	// endpoint. Misses with no close entry, such as an unknown path,
+	// increment no endpoint's `misses`; they still count in
+	// `mock.requests_miss`, `unmatched_top` and history.
+	//
 	//
 	// Example: 12
 	Misses *int `json:"misses,omitempty"`
@@ -1479,6 +1544,35 @@ type EndpointStats struct {
 	// Example: 8
 	SequenceCompletedTotal *int `json:"sequence_completed_total,omitempty"`
 }
+
+// EndpointsFilter The `endpoints` filter applied to `MockStatsResponse.endpoints`.
+// `total - omitted` endpoints are listed.
+//
+// Example: {"applied":"problems","omitted":40,"total":42}
+type EndpointsFilter struct {
+	// Applied The filter that was applied (`all` when the request named none).
+	//
+	// Example: problems
+	Applied EndpointsFilterApplied `json:"applied"`
+
+	// Omitted Number of endpoints left out of `endpoints` by the filter. With
+	// `problems` they had no misses, faults or errors; they may still
+	// have hits.
+	//
+	//
+	// Example: 40
+	Omitted int `json:"omitted"`
+
+	// Total Number of recorded endpoints of the mock.
+	//
+	// Example: 42
+	Total int `json:"total"`
+}
+
+// EndpointsFilterApplied The filter that was applied (`all` when the request named none).
+//
+// Example: problems
+type EndpointsFilterApplied string
 
 // ErrorResponse Standard API error envelope.
 //
@@ -1510,8 +1604,10 @@ type ErrorResponse struct {
 
 // FaultAction What the fault does. `phase` decides what the mock did before the fault:
 //
-//   - `before_match` — the request is not matched, no response is selected and
-//     the response sequence does not advance. Stats record it with
+//   - `before_match` — the request is not matched (a rule with
+//     `match.entry_index` only looks its request key up, see there), no
+//     response is selected and the response sequence does not advance.
+//     Stats record it with
 //     `matched: false`, `fault` and `fault_phase`. Models a request that never
 //     reached the application.
 //   - `on_response` — the request is matched and its response selected as
@@ -1689,8 +1785,55 @@ type FaultActionType string
 // (no query), as the runtime routes it; queries with the request's query
 // parameters as sent (before redaction and ignore rules). The server
 // rejects invalid combinations and malformed globs with
-// `400 invalid_fault_rules`.
+// `400 invalid_fault_rules`. All fields that are set must match.
+// `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
+// `body_parameters` select requests.
 type FaultMatch struct {
+	// BodyParameters Top-level request body fields that must all be present with these
+	// values; an empty object is the same as omitting the field. The body
+	// is read as sent (before redaction and ignore rules), at most its first
+	// 10 MiB; a longer body never matches. Field names are compared exactly
+	// (case-sensitive) and must not be empty.
+	//
+	// - `application/x-www-form-urlencoded` (by the `Content-Type` media
+	//   type): decoded like a query string (`+` is a space); any value of a
+	//   repeated field may match, and a bare name has the value `""`. A body
+	//   that does not decode (a bad `%` escape, an unescaped `;`) never
+	//   matches.
+	// - Any other media type except `multipart/*` (also none): the body must
+	//   be a JSON object. A string member compares by its decoded value; a
+	//   number, `true`, `false` or `null` by its JSON text as sent (`1` and
+	//   `1.0` differ); an object or array member never matches. Of repeated
+	//   keys the last one counts.
+	// - `multipart/*` and empty bodies never match, nor does a body of any
+	//   other non-form media type that is not a JSON object.
+	//
+	//
+	// Example: {"query":"up"}
+	BodyParameters *map[string]string `json:"body_parameters,omitempty"`
+
+	// EntryIndex Zero-based index of a recorded HAR entry, as in `matching_rules.ignore`
+	// (for a spawned mock, an entry of the template revision; in cross-domain
+	// mode, of the uploaded HAR). The request is matched as usual (the first
+	// request key that matches, in the normal precedence of ignore rules),
+	// and the rule selects it when that request key was recorded by this
+	// entry, whichever response of the sequence would answer. Entries
+	// recorded with the same request key share their requests, so the index
+	// of any of them selects all; an entry whose key loses to another one's
+	// for a request does not select it. A request that matches no recorded
+	// entry, and an index the recording does not have, never match. With
+	// `entry_index` this lookup happens before the rule is evaluated, also
+	// for `before_match` faults: it selects no response, advances no
+	// sequence and counts no hit (stats still record a `before_match`
+	// request with `matched: false`). Mocks whose recording was
+	// stored before entry indexes were kept reject rules with
+	// `entry_index` (`400 invalid_fault_rules`); create the mock again, or
+	// upload a new template revision and spawn from it.
+	//
+	//
+	// Example: 2
+	EntryIndex *int `json:"entry_index,omitempty"`
+
 	// Every Fire on every Nth matching call (`2` fires on the 2nd, 4th, 6th call).
 	//
 	// Example: 2
@@ -1735,8 +1878,10 @@ type FaultMatch struct {
 type FaultRule struct {
 	// Action What the fault does. `phase` decides what the mock did before the fault:
 	//
-	// - `before_match` — the request is not matched, no response is selected and
-	//   the response sequence does not advance. Stats record it with
+	// - `before_match` — the request is not matched (a rule with
+	//   `match.entry_index` only looks its request key up, see there), no
+	//   response is selected and the response sequence does not advance.
+	//   Stats record it with
 	//   `matched: false`, `fault` and `fault_phase`. Models a request that never
 	//   reached the application.
 	// - `on_response` — the request is matched and its response selected as
@@ -1802,12 +1947,15 @@ type FaultRule struct {
 	// (no query), as the runtime routes it; queries with the request's query
 	// parameters as sent (before redaction and ignore rules). The server
 	// rejects invalid combinations and malformed globs with
-	// `400 invalid_fault_rules`.
+	// `400 invalid_fault_rules`. All fields that are set must match.
+	// `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
+	// `body_parameters` select requests.
 	Match *FaultMatch `json:"match,omitempty"`
 }
 
 // FaultRules Ordered network fault rules of a mock. For each runtime request the first
-// rule whose `match` selector matches the method, path and query is taken;
+// rule whose `match` selector matches (method, path, query, recorded entry,
+// body fields) is taken;
 // its call counter is incremented, and the rule fires when `nth`/`every`
 // select that call (always, when neither is set). Later rules are not
 // considered for that request, even when the first one does not fire.
@@ -1848,7 +1996,8 @@ type FaultRules = []FaultRule
 // FaultRulesUpdateRequest defines model for FaultRulesUpdateRequest.
 type FaultRulesUpdateRequest struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -2379,7 +2528,8 @@ type MockFaultRules struct {
 	Calls []int64 `json:"calls"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -2448,10 +2598,18 @@ type MockStatsHint struct {
 
 // MockStatsResponse Full statistics payload for one mock.
 //
-// Example: {"endpoints":[{"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
+// Example: {"endpoints":[{"avg_latency_ms":18.5,"errors":0,"faults":3,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"endpoints_filter":{"applied":"problems","omitted":2,"total":3},"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
 type MockStatsResponse struct {
-	// Endpoints Per-endpoint runtime statistics.
+	// Endpoints Per-endpoint runtime statistics, after the `endpoints` filter of
+	// the request (see `endpoints_filter`).
 	Endpoints *[]EndpointStats `json:"endpoints,omitempty"`
+
+	// EndpointsFilter The `endpoints` filter applied to `MockStatsResponse.endpoints`.
+	// `total - omitted` endpoints are listed.
+	//
+	//
+	// Example: {"applied":"problems","omitted":40,"total":42}
+	EndpointsFilter EndpointsFilter `json:"endpoints_filter"`
 
 	// Hints Fix suggestions derived from `unmatched_top`, most frequent cause
 	// first. A message says "All N misses" only when N equals both the
@@ -2511,7 +2669,8 @@ type MockSummary struct {
 	FaultRuleCalls *[]int64 `json:"fault_rule_calls,omitempty"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -3939,7 +4098,8 @@ type TemplateRevisionListResponse struct {
 // TemplateSpawnRequest Optional overrides when spawning a mock from a template.
 type TemplateSpawnRequest struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -4671,7 +4831,8 @@ type CreateMockRawParamsSequenceMode string
 // CreateMockFileMultipartBody defines body for CreateMockFile for multipart/form-data ContentType.
 type CreateMockFileMultipartBody struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches the method, path and query is taken;
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
 	// considered for that request, even when the first one does not fire.
@@ -4772,7 +4933,24 @@ type GetMockStatsParams struct {
 	// `HistoryItem`). With `group_misses=true`, misses with different
 	// snippets are not merged.
 	IncludeBody *bool `form:"include_body,omitempty" json:"include_body,omitempty"`
+
+	// Endpoints Which per-endpoint entries `endpoints` lists:
+	//
+	// - `all` (default) — every recorded endpoint.
+	// - `problems` — only endpoints with `misses`, `faults` or `errors`
+	//   above zero.
+	// - `none` — no endpoints.
+	//
+	// Counters in `mock`, `unmatched_top` and `hints` are not affected.
+	// `endpoints_filter` in the response names the filter and how many
+	// endpoints were left out, so a left-out endpoint is not read as
+	// "not called". `summary_only=true&endpoints=problems` is the
+	// smallest response that still shows what went wrong.
+	Endpoints *GetMockStatsParamsEndpoints `form:"endpoints,omitempty" json:"endpoints,omitempty"`
 }
+
+// GetMockStatsParamsEndpoints defines parameters for GetMockStats.
+type GetMockStatsParamsEndpoints string
 
 // ListRunnerMocksParams defines parameters for ListRunnerMocks.
 type ListRunnerMocksParams struct {
@@ -12096,6 +12274,18 @@ func NewGetMockStatsRequest(server string, mockId MockId, params *GetMockStatsPa
 		if params.IncludeBody != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_body", *params.IncludeBody, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Endpoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endpoints", *params.Endpoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
