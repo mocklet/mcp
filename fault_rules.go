@@ -18,7 +18,7 @@ const maxFaultRules = 50
 
 // faultActionTypes are the actions the cloud accepts. tls_handshake_fail is
 // in the contract too but always rejected there, so it is answered locally.
-var faultActionTypes = []string{"reset", "close", "truncate", "drip", "hang", "delay", "status"}
+var faultActionTypes = []string{"reset", "close", "truncate", "drip", "stall", "hang", "delay", "status"}
 
 // tlsFaultNote is the one place that explains where TLS handshake faults work.
 const tlsFaultNote = "tls_handshake_fail is not available on Mocklet Cloud mocks: TLS ends at the edge before the mock runtime. " +
@@ -54,14 +54,18 @@ var faultRuleItemSchema = map[string]any{
 			"properties": map[string]any{
 				"type": map[string]any{"type": "string", "enum": faultActionTypes,
 					"description": "reset/close: drop the connection. hang: send nothing (duration_ms, default until the 300 s cap). truncate: cut the body (bytes, declare_full_length). " +
-						"drip: send the body slowly (duration_ms default 10000, chunk_bytes default 1). delay: answer late (duration_ms required). status: answer with status, headers, body instead of the recording."},
+						"drip: send the body slowly (duration_ms default 10000, chunk_bytes default 1; the first chunk comes after duration_ms divided by the number of chunks, not at once). " +
+						"stall: send status, headers and the first bytes (bytes, default 0) or the first Server-Sent Events (after_events) at once, then nothing for duration_ms (default until the 300 s cap), then close (default) or continue with the rest (then). " +
+						"delay: answer late (duration_ms required). status: answer with status, headers, body instead of the recording."},
 				"phase": map[string]any{"type": "string", "enum": []string{"before_match", "on_response"},
 					"description": "before_match: the request never reaches the service (no response chosen, sequence not advanced). on_response: the request is matched as usual (when it matches a recording, the sequence advances and it counts as a hit; a miss keeps its 404), then the answer is lost or damaged. " +
 						"Default before_match for reset, close, hang; on_response for the others, which allow only on_response."},
 				"delay_ms":            map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "Wait before the action; delay_ms + duration_ms at most 300000"},
-				"duration_ms":         map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "hang, drip, delay: how long; to test a client timeout, make it longer than that timeout"},
-				"bytes":               map[string]any{"type": "integer", "minimum": 0, "description": "truncate: body bytes sent before closing (default half)"},
+				"duration_ms":         map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "hang, drip, delay; stall: length of the silence. To test a client timeout, make it longer than that timeout"},
+				"bytes":               map[string]any{"type": "integer", "minimum": 0, "description": "truncate: body bytes sent before closing (default half). stall: body bytes sent before the silence (default 0). Never the whole body: at most all but the last byte"},
 				"declare_full_length": map[string]any{"type": "boolean", "description": "truncate: send the full Content-Length (default) or false for chunked"},
+				"after_events":        map[string]any{"type": "integer", "minimum": 1, "maximum": 10000, "description": "stall, instead of bytes: send the body up to the end of this Server-Sent Event (a blank line ends an event), then go silent"},
+				"then":                map[string]any{"type": "string", "enum": []string{"close", "continue"}, "description": "stall: after the silence close the connection (default; the body stays short) or continue with the rest of the body"},
 				"chunk_bytes":         map[string]any{"type": "integer", "minimum": 1, "maximum": 65536, "description": "drip: bytes per write"},
 				"status":              map[string]any{"type": "integer", "minimum": 200, "maximum": 599, "description": "status: the status code (required)"},
 				"headers":             map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "status: the only headers sent"},

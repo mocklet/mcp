@@ -35,6 +35,13 @@ func TestSetFaultRules(t *testing.T) {
 		t.Errorf("result = %s", text)
 	}
 
+	// stall and its parameters reach the API as given.
+	const stall = `[{"action":{"after_events":2,"duration_ms":30000,"then":"continue","type":"stall"}}]`
+	callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": stall})
+	if gotBody != `{"fault_rules":`+stall+`}` {
+		t.Fatalf("stall request = %s", gotBody)
+	}
+
 	text = callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": []any{}})
 	if gotBody != `{"fault_rules":[]}` || !strings.HasPrefix(text, "Fault rules removed") {
 		t.Errorf("clear: body %s, result %s", gotBody, text)
