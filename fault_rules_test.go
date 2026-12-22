@@ -177,13 +177,24 @@ func TestFaultRuleSchemaHasSelectors(t *testing.T) {
 	if entry := match["entry_index"].(map[string]any); entry["minimum"] != 0 || entry["maximum"] != 1000000 {
 		t.Errorf("entry_index = %v", entry)
 	}
-	if body := match["body_parameters"].(map[string]any); body["maxProperties"] != 20 {
+	if entry := match["entry_index"].(map[string]any); entry["type"] != "integer" {
+		t.Errorf("entry_index type = %v", entry["type"])
+	}
+	body := match["body_parameters"].(map[string]any)
+	if body["type"] != "object" || body["maxProperties"] != 20 {
 		t.Errorf("body_parameters = %v", body)
+	}
+	if values := body["additionalProperties"].(map[string]any); values["type"] != "string" {
+		t.Errorf("body_parameters values = %v", values)
+	}
+	if names := body["propertyNames"].(map[string]any); names["minLength"] != 1 {
+		t.Errorf("body_parameters names = %v", names)
 	}
 }
 
 func TestGeneratedClientKeepsSelectors(t *testing.T) {
-	const rule = `{"action":{"type":"reset"},"match":{"body_parameters":{"operationName":"Checkout"},"entry_index":3}}`
+	// entry_index 0 is a real entry and must not be dropped as empty.
+	const rule = `{"action":{"type":"reset"},"match":{"body_parameters":{"operationName":"Checkout"},"entry_index":0}}`
 	var decoded client.FaultRule
 	if err := json.Unmarshal([]byte(rule), &decoded); err != nil {
 		t.Fatal(err)
