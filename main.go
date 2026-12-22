@@ -162,7 +162,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"Tools by task:\n" +
 	"- Replay a recording once: mocklet_create_mock. Unsure about a HAR: mocklet_validate_har (creates nothing; lists entries by index, with warnings).\n" +
 	"- Repeatable tests or CI: mocklet_create_template once (or reuse one from mocklet_list_templates), then mocklet_spawn_mock for each run.\n" +
-	"- Requests miss (the mock answers 404): mocklet_get_mock_stats; hints and unmatched_top name the cause and the fix, summary_only=true is the cheapest call; " +
+	"- Requests miss (the mock answers 404): mocklet_get_mock_stats; hints and unmatched_top name the cause and the fix, summary_only=true with endpoints=problems is the cheapest call; " +
 	"stats are written in batches, so a request can take up to about 5 s to show up after it was answered: read them about 5 s after the workload ends, or poll; " +
 	"mocklet_get_unmatched_request shows the field-level diff of one miss. Fix with matching_rules on a new mock or template revision.\n" +
 	"- Change one recorded response (error status, broken body, slow answer): mocklet_patch_template_entry, then mocklet_spawn_mock; running mocks keep their revision. " +

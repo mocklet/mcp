@@ -275,7 +275,7 @@ Read-only:
 - `mocklet_validate_har` — Checks a HAR file: entries (in `log.entries` order, so the position is the entry index), matching fields and warnings; creates nothing.
 - `mocklet_list_mocks` — Lists active mocks (`limit` default 20, maximum 100; `cursor` for the next page).
 - `mocklet_get_mock` — Gets one mock: base URL, expiry, settings and counters.
-- `mocklet_get_mock_stats` — Gets hit/miss statistics, the top unmatched reasons and fix `hints` for a mock. Takes `summary_only`, `history_limit`, `group_misses` and `include_body`. **Defaults differ from the API** to keep results small for a model: `history_limit` 20 (API: 100) and `group_misses` true (API: false).
+- `mocklet_get_mock_stats` — Gets hit/miss statistics, the top unmatched reasons and fix `hints` for a mock. Takes `summary_only`, `history_limit`, `group_misses`, `include_body` and `endpoints` (`all` by default, `problems` lists only endpoints with misses, faults or errors, `none` lists none; `endpoints_filter` in the result says how many were left out). `summary_only=true, endpoints=problems` is the cheapest call. **Defaults differ from the API** to keep results small for a model: `history_limit` 20 (API: 100) and `group_misses` true (API: false).
 - `mocklet_get_unmatched_request` — Shows one unmatched request (by `unmatched_request_id` from stats history) with the field-level diff against the closest recorded entry; a UTF-8 body is returned as `body_text`.
 - `mocklet_list_templates` — Lists templates (`limit` default 20, maximum 100).
 - `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.

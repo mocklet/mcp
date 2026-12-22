@@ -218,6 +218,27 @@ func (e CreateMockResponseSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for EndpointsFilterApplied.
+const (
+	EndpointsFilterAppliedAll      EndpointsFilterApplied = "all"
+	EndpointsFilterAppliedNone     EndpointsFilterApplied = "none"
+	EndpointsFilterAppliedProblems EndpointsFilterApplied = "problems"
+)
+
+// Valid indicates whether the value is a known member of the EndpointsFilterApplied enum.
+func (e EndpointsFilterApplied) Valid() bool {
+	switch e {
+	case EndpointsFilterAppliedAll:
+		return true
+	case EndpointsFilterAppliedNone:
+		return true
+	case EndpointsFilterAppliedProblems:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FaultActionBodyFrom.
 const (
 	Base64  FaultActionBodyFrom = "base64"
@@ -272,6 +293,24 @@ func (e FaultActionPhase) Valid() bool {
 	}
 }
 
+// Defines values for FaultActionThen.
+const (
+	FaultActionThenClose    FaultActionThen = "close"
+	FaultActionThenContinue FaultActionThen = "continue"
+)
+
+// Valid indicates whether the value is a known member of the FaultActionThen enum.
+func (e FaultActionThen) Valid() bool {
+	switch e {
+	case FaultActionThenClose:
+		return true
+	case FaultActionThenContinue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FaultActionType.
 const (
 	FaultActionTypeClose            FaultActionType = "close"
@@ -279,6 +318,7 @@ const (
 	FaultActionTypeDrip             FaultActionType = "drip"
 	FaultActionTypeHang             FaultActionType = "hang"
 	FaultActionTypeReset            FaultActionType = "reset"
+	FaultActionTypeStall            FaultActionType = "stall"
 	FaultActionTypeStatus           FaultActionType = "status"
 	FaultActionTypeTlsHandshakeFail FaultActionType = "tls_handshake_fail"
 	FaultActionTypeTruncate         FaultActionType = "truncate"
@@ -296,6 +336,8 @@ func (e FaultActionType) Valid() bool {
 	case FaultActionTypeHang:
 		return true
 	case FaultActionTypeReset:
+		return true
+	case FaultActionTypeStall:
 		return true
 	case FaultActionTypeStatus:
 		return true
@@ -860,6 +902,27 @@ func (e CreateMockFileParamsSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for GetMockStatsParamsEndpoints.
+const (
+	GetMockStatsParamsEndpointsAll      GetMockStatsParamsEndpoints = "all"
+	GetMockStatsParamsEndpointsNone     GetMockStatsParamsEndpoints = "none"
+	GetMockStatsParamsEndpointsProblems GetMockStatsParamsEndpoints = "problems"
+)
+
+// Valid indicates whether the value is a known member of the GetMockStatsParamsEndpoints enum.
+func (e GetMockStatsParamsEndpoints) Valid() bool {
+	switch e {
+	case GetMockStatsParamsEndpointsAll:
+		return true
+	case GetMockStatsParamsEndpointsNone:
+		return true
+	case GetMockStatsParamsEndpointsProblems:
+		return true
+	default:
+		return false
+	}
+}
+
 // AuditActor Who performed the action. Fields that do not apply are omitted.
 //
 // Example: {"email":"admin@example.com","type":"user","user_id":42}
@@ -1348,6 +1411,7 @@ type CreateMockWrapped struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -1415,12 +1479,30 @@ type EndpointKey struct {
 
 // EndpointStats Runtime statistics for a single endpoint signature.
 //
-// Example: {"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}
+// Example: {"avg_latency_ms":18.5,"errors":0,"faults":3,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}
 type EndpointStats struct {
 	// AvgLatencyMs Average response latency in milliseconds.
 	//
 	// Example: 18.5
 	AvgLatencyMs *float32 `json:"avg_latency_ms,omitempty"`
+
+	// Errors Number of matched requests to this endpoint whose selected
+	// recorded response has a status of 500 or above, counted whatever
+	// a fault rule then did with the answer. A request can count in both
+	// `faults` and `errors`; a `status` fault alone counts only in
+	// `faults`.
+	//
+	//
+	// Example: 0
+	Errors *int `json:"errors,omitempty"`
+
+	// Faults Number of matched requests to this endpoint on which a fault rule
+	// fired (phase `on_response`). `before_match` faults happen before
+	// matching and count for no endpoint.
+	//
+	//
+	// Example: 3
+	Faults *int `json:"faults,omitempty"`
 
 	// Hits Number of matched requests for this endpoint.
 	//
@@ -1437,7 +1519,11 @@ type EndpointStats struct {
 	// Example: 2025-01-01T12:00:00Z
 	LastSeenAt *time.Time `json:"last_seen_at,omitempty"`
 
-	// Misses Number of unmatched requests for this endpoint.
+	// Misses Number of unmatched requests whose closest recorded entry is this
+	// endpoint. Misses with no close entry, such as an unknown path,
+	// increment no endpoint's `misses`; they still count in
+	// `mock.requests_miss`, `unmatched_top` and history.
+	//
 	//
 	// Example: 12
 	Misses *int `json:"misses,omitempty"`
@@ -1457,6 +1543,35 @@ type EndpointStats struct {
 	// Example: 8
 	SequenceCompletedTotal *int `json:"sequence_completed_total,omitempty"`
 }
+
+// EndpointsFilter The `endpoints` filter applied to `MockStatsResponse.endpoints`.
+// `total - omitted` endpoints are listed.
+//
+// Example: {"applied":"problems","omitted":40,"total":42}
+type EndpointsFilter struct {
+	// Applied The filter that was applied (`all` when the request named none).
+	//
+	// Example: problems
+	Applied EndpointsFilterApplied `json:"applied"`
+
+	// Omitted Number of endpoints left out of `endpoints` by the filter. With
+	// `problems` they had no misses, faults or errors; they may still
+	// have hits.
+	//
+	//
+	// Example: 40
+	Omitted int `json:"omitted"`
+
+	// Total Number of recorded endpoints of the mock.
+	//
+	// Example: 42
+	Total int `json:"total"`
+}
+
+// EndpointsFilterApplied The filter that was applied (`all` when the request named none).
+//
+// Example: problems
+type EndpointsFilterApplied string
 
 // ErrorResponse Standard API error envelope.
 //
@@ -1505,6 +1620,7 @@ type ErrorResponse struct {
 // | `hang` | `before_match` | both | `duration_ms` (optional; default: until the 300 s cap, the mock's expiry or the client leaving) |
 // | `truncate` | `on_response` | `on_response` | `bytes`, `declare_full_length` |
 // | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
+// | `stall` | `on_response` | `on_response` | `bytes` (default 0) or `after_events`, `duration_ms` (optional; default: until the 300 s cap), `then` (default `close`) |
 // | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
 // | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
 // | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
@@ -1512,19 +1628,49 @@ type ErrorResponse struct {
 // Parameters not listed for an action are rejected with
 // `400 invalid_fault_rules`.
 //
+// `drip` writes the body on a fixed schedule: write `i` of `n` goes out
+// `duration_ms * i / n` after the headers, so the first body bytes come
+// after `duration_ms / n`, not at once, and the last at `duration_ms`.
+//
+// `stall` sends the status, the headers (with `Content-Length` of the full
+// body) and a prefix of the body at once, then sends nothing for
+// `duration_ms`. Then `then: close` closes the connection, so the client
+// sees a short body; `then: continue` sends the rest of the body and ends
+// the response normally. The prefix is `bytes` long, or, with
+// `after_events`, ends after the `after_events`-th Server-Sent Event: an
+// event is a run of non-blank lines ended by a blank line (lines end at
+// CRLF, LF or CR), and the prefix includes that blank line. The prefix
+// never holds the whole body: it is cut to all but the last byte, so a
+// body of 0 or 1 bytes sends only the status and headers. `after_events`
+// counts events this way in any body, whatever its `Content-Type`; when
+// the body has fewer events the prefix is all but the last byte. A
+// response with an empty body has nothing to hold back: it is sent at
+// once and unchanged (the rule still counts as fired). Clients read no
+// body after `HEAD` requests or `204`/`304` responses, so a stall is not
+// observable there either.
+// `vectors/fault-vectors.json` pins the prefix and the validation rules.
+//
 // `delay_ms` is allowed on every action and waits before the action runs.
 // `delay_ms` plus the effective `duration_ms` must not exceed 300000; the
 // effective duration of `drip` without `duration_ms` is its 10000 default.
-// `hang` without `duration_ms` holds for the rest of the 300 s budget after
-// `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
+// `hang` and `stall` without `duration_ms` hold for the rest of the 300 s
+// budget after `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
 // latency does not count toward the cap. Holds never outlive
 // the mock: when it expires, is deleted or the runtime shuts down, a held
 // connection is closed. A hold uses the expiry the mock had when the
 // request arrived; deletion is noticed within about 5 seconds. Each runtime instance holds at most 256 connections
-// per mock for `hang`, `drip`, `delay` and `delay_ms`; beyond that the
+// per mock for `hang`, `drip`, `stall`, `delay` and `delay_ms`; beyond that the
 // connection is closed at once. Recorded latency (`latency_emulation`) is
 // applied first; fault timing adds to it.
 type FaultAction struct {
+	// AfterEvents `stall` only, instead of `bytes`. Send the body up to the end of this
+	// Server-Sent Event (1-based; see the `stall` description above), then
+	// go silent. Meant for `text/event-stream` responses.
+	//
+	//
+	// Example: 3
+	AfterEvents *int `json:"after_events,omitempty"`
+
 	// Body `status` only. Response body, empty when omitted. At most 65536 bytes after
 	// decoding (UTF-8 bytes for `literal`); invalid base64 is rejected. Sent as
 	// given: it is never redacted.
@@ -1536,9 +1682,11 @@ type FaultAction struct {
 	// BodyFrom `status` only. How `body` is encoded.
 	BodyFrom *FaultActionBodyFrom `json:"body_from,omitempty"`
 
-	// Bytes `truncate` only. Body bytes sent before the connection is closed. Default:
-	// half of the body (at least 1). Values at or above the body length send
-	// all but the last byte, so a body of 0 or 1 bytes is cut to nothing.
+	// Bytes `truncate`: body bytes sent before the connection is closed. Default:
+	// half of the body (at least 1). `stall`: body bytes sent before the
+	// silence; default 0 (status and headers only); not with `after_events`.
+	// For both, values at or above the body length send all but the last
+	// byte, so a body of 0 or 1 bytes is cut to nothing.
 	//
 	//
 	// Example: 100
@@ -1561,7 +1709,7 @@ type FaultAction struct {
 	// Example: 0
 	DelayMs *int `json:"delay_ms,omitempty"`
 
-	// DurationMs `drip`: time over which the body is sent. `hang`: hold time. `delay`: wait before the response.
+	// DurationMs `drip`: time over which the body is sent. `hang`: hold time. `delay`: wait before the response. `stall`: length of the silence.
 	//
 	// Example: 10000
 	DurationMs *int `json:"duration_ms,omitempty"`
@@ -1591,6 +1739,14 @@ type FaultAction struct {
 	// Example: 503
 	Status *int `json:"status,omitempty"`
 
+	// Then `stall` only. After the silence, `close` (the default) closes the
+	// connection, so the body stays short; `continue` sends the rest of the
+	// body.
+	//
+	//
+	// Example: close
+	Then *FaultActionThen `json:"then,omitempty"`
+
 	// Type Fault action.
 	//
 	// Example: reset
@@ -1607,6 +1763,13 @@ type FaultActionMode string
 //
 // Example: on_response
 type FaultActionPhase string
+
+// FaultActionThen `stall` only. After the silence, `close` (the default) closes the
+// connection, so the body stays short; `continue` sends the rest of the
+// body.
+//
+// Example: close
+type FaultActionThen string
 
 // FaultActionType Fault action.
 //
@@ -1682,6 +1845,7 @@ type FaultRule struct {
 	// | `hang` | `before_match` | both | `duration_ms` (optional; default: until the 300 s cap, the mock's expiry or the client leaving) |
 	// | `truncate` | `on_response` | `on_response` | `bytes`, `declare_full_length` |
 	// | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
+	// | `stall` | `on_response` | `on_response` | `bytes` (default 0) or `after_events`, `duration_ms` (optional; default: until the 300 s cap), `then` (default `close`) |
 	// | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
 	// | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
 	// | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
@@ -1689,16 +1853,38 @@ type FaultRule struct {
 	// Parameters not listed for an action are rejected with
 	// `400 invalid_fault_rules`.
 	//
+	// `drip` writes the body on a fixed schedule: write `i` of `n` goes out
+	// `duration_ms * i / n` after the headers, so the first body bytes come
+	// after `duration_ms / n`, not at once, and the last at `duration_ms`.
+	//
+	// `stall` sends the status, the headers (with `Content-Length` of the full
+	// body) and a prefix of the body at once, then sends nothing for
+	// `duration_ms`. Then `then: close` closes the connection, so the client
+	// sees a short body; `then: continue` sends the rest of the body and ends
+	// the response normally. The prefix is `bytes` long, or, with
+	// `after_events`, ends after the `after_events`-th Server-Sent Event: an
+	// event is a run of non-blank lines ended by a blank line (lines end at
+	// CRLF, LF or CR), and the prefix includes that blank line. The prefix
+	// never holds the whole body: it is cut to all but the last byte, so a
+	// body of 0 or 1 bytes sends only the status and headers. `after_events`
+	// counts events this way in any body, whatever its `Content-Type`; when
+	// the body has fewer events the prefix is all but the last byte. A
+	// response with an empty body has nothing to hold back: it is sent at
+	// once and unchanged (the rule still counts as fired). Clients read no
+	// body after `HEAD` requests or `204`/`304` responses, so a stall is not
+	// observable there either.
+	// `vectors/fault-vectors.json` pins the prefix and the validation rules.
+	//
 	// `delay_ms` is allowed on every action and waits before the action runs.
 	// `delay_ms` plus the effective `duration_ms` must not exceed 300000; the
 	// effective duration of `drip` without `duration_ms` is its 10000 default.
-	// `hang` without `duration_ms` holds for the rest of the 300 s budget after
-	// `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
+	// `hang` and `stall` without `duration_ms` hold for the rest of the 300 s
+	// budget after `delay_ms`; `hang` with `duration_ms: 0` closes right away. Recorded
 	// latency does not count toward the cap. Holds never outlive
 	// the mock: when it expires, is deleted or the runtime shuts down, a held
 	// connection is closed. A hold uses the expiry the mock had when the
 	// request arrived; deletion is noticed within about 5 seconds. Each runtime instance holds at most 256 connections
-	// per mock for `hang`, `drip`, `delay` and `delay_ms`; beyond that the
+	// per mock for `hang`, `drip`, `stall`, `delay` and `delay_ms`; beyond that the
 	// connection is closed at once. Recorded latency (`latency_emulation`) is
 	// applied first; fault timing adds to it.
 	Action FaultAction `json:"action"`
@@ -1740,6 +1926,7 @@ type FaultRule struct {
 // | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 // | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 // | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 // | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 // | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 // | `status` | the given status, headers and body | the same |
@@ -1780,6 +1967,7 @@ type FaultRulesUpdateRequest struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -2310,6 +2498,7 @@ type MockFaultRules struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -2352,10 +2541,18 @@ type MockStatsHint struct {
 
 // MockStatsResponse Full statistics payload for one mock.
 //
-// Example: {"endpoints":[{"avg_latency_ms":18.5,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
+// Example: {"endpoints":[{"avg_latency_ms":18.5,"errors":0,"faults":3,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"endpoints_filter":{"applied":"problems","omitted":2,"total":3},"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
 type MockStatsResponse struct {
-	// Endpoints Per-endpoint runtime statistics.
+	// Endpoints Per-endpoint runtime statistics, after the `endpoints` filter of
+	// the request (see `endpoints_filter`).
 	Endpoints *[]EndpointStats `json:"endpoints,omitempty"`
+
+	// EndpointsFilter The `endpoints` filter applied to `MockStatsResponse.endpoints`.
+	// `total - omitted` endpoints are listed.
+	//
+	//
+	// Example: {"applied":"problems","omitted":40,"total":42}
+	EndpointsFilter EndpointsFilter `json:"endpoints_filter"`
 
 	// Hints Fix suggestions derived from `unmatched_top`, most frequent cause
 	// first. A message says "All N misses" only when N equals both the
@@ -2441,6 +2638,7 @@ type MockSummary struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -3868,6 +4066,7 @@ type TemplateSpawnRequest struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -4599,6 +4798,7 @@ type CreateMockFileMultipartBody struct {
 	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
 	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
 	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
 	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
 	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
 	// | `status` | the given status, headers and body | the same |
@@ -4673,7 +4873,24 @@ type GetMockStatsParams struct {
 	// `HistoryItem`). With `group_misses=true`, misses with different
 	// snippets are not merged.
 	IncludeBody *bool `form:"include_body,omitempty" json:"include_body,omitempty"`
+
+	// Endpoints Which per-endpoint entries `endpoints` lists:
+	//
+	// - `all` (default) — every recorded endpoint.
+	// - `problems` — only endpoints with `misses`, `faults` or `errors`
+	//   above zero.
+	// - `none` — no endpoints.
+	//
+	// Counters in `mock`, `unmatched_top` and `hints` are not affected.
+	// `endpoints_filter` in the response names the filter and how many
+	// endpoints were left out, so a left-out endpoint is not read as
+	// "not called". `summary_only=true&endpoints=problems` is the
+	// smallest response that still shows what went wrong.
+	Endpoints *GetMockStatsParamsEndpoints `form:"endpoints,omitempty" json:"endpoints,omitempty"`
 }
+
+// GetMockStatsParamsEndpoints defines parameters for GetMockStats.
+type GetMockStatsParamsEndpoints string
 
 // ListRunnerMocksParams defines parameters for ListRunnerMocks.
 type ListRunnerMocksParams struct {
@@ -11997,6 +12214,18 @@ func NewGetMockStatsRequest(server string, mockId MockId, params *GetMockStatsPa
 		if params.IncludeBody != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_body", *params.IncludeBody, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Endpoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endpoints", *params.Endpoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

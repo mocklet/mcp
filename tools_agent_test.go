@@ -30,6 +30,8 @@ func TestGetMockStatsCompactDefaults(t *testing.T) {
 		{"summary only drops history options", map[string]any{"mock_id": "m1", "summary_only": true, "include_body": true}, "summary_only=true"},
 		{"explicit", map[string]any{"mock_id": "m1", "history_limit": float64(100), "group_misses": false, "include_body": "true"}, "history_limit=100&group_misses=false&include_body=true"},
 		{"summary false keeps defaults", map[string]any{"mock_id": "m1", "summary_only": false}, "history_limit=20&group_misses=true"},
+		{"cheapest call", map[string]any{"mock_id": "m1", "summary_only": true, "endpoints": "problems"}, "summary_only=true&endpoints=problems"},
+		{"endpoints with history", map[string]any{"mock_id": "m1", "endpoints": "none"}, "history_limit=20&group_misses=true&endpoints=none"},
 	}
 	for _, c := range cases {
 		text := callTool(t, getMockStatsHandler, c.args)
@@ -46,6 +48,8 @@ func TestGetMockStatsCompactDefaults(t *testing.T) {
 		{"mock_id": "m1", "history_limit": float64(501)},
 		{"mock_id": "m1", "history_limit": 2.5},
 		{"mock_id": "m1", "group_misses": "yes"},
+		{"mock_id": "m1", "endpoints": "some"},
+		{"mock_id": "m1", "endpoints": true},
 	} {
 		gotQuery = "unchanged"
 		if text, isErr := callToolResult(t, getMockStatsHandler, args); !isErr || gotQuery != "unchanged" {
@@ -241,6 +245,23 @@ func TestGetUnmatchedRequestDecodesBody(t *testing.T) {
 func TestStoreResultHeadingWithoutNotes(t *testing.T) {
 	if got := storeResultHeading("Mock created", map[string]any{"mock_id": "m1", "redaction_report": map[string]any{"total": 0}}); got != "Mock created" {
 		t.Errorf("got %q", got)
+	}
+}
+
+func TestGetMockStatsEndpointsFilter(t *testing.T) {
+	body := `{"mock":{"mock_id":"m1"},"endpoints":[{"hits":1}]}`
+	useTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(body))
+	})
+	// An older server sends no endpoints_filter: no zero filter is made up.
+	if text := callTool(t, getMockStatsHandler, map[string]any{"mock_id": "m1"}); strings.Contains(text, "endpoints_filter") {
+		t.Errorf("legacy result gained endpoints_filter: %s", text)
+	}
+	body = `{"mock":{"mock_id":"m1"},"endpoints":[],"endpoints_filter":{"applied":"problems","total":42,"omitted":42}}`
+	text := callTool(t, getMockStatsHandler, map[string]any{"mock_id": "m1", "summary_only": true, "endpoints": "problems"})
+	if !strings.Contains(text, `"omitted": 42`) || !strings.Contains(text, `"applied": "problems"`) {
+		t.Errorf("endpoints_filter missing from %s", text)
 	}
 }
 

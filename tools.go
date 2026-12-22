@@ -119,7 +119,9 @@ func registerTools() {
 			"fix suggestions (hints, for example authorization_presence or body_rules_skipped) and recent requests (history, newest first). "+
 			"Read hints and unmatched_top first. "+
 			fmt.Sprintf("Defaults here are compact: history_limit %d and group_misses true (the API itself defaults to 100 ungrouped entries). ", defaultStatsHistoryLimit)+
-			"summary_only=true is the cheapest call. A history entry's unmatched_request_id goes to mocklet_get_unmatched_request for the field-level diff. "+
+			"summary_only=true with endpoints=problems is the cheapest call: counters, unmatched_top, hints and only the endpoints with misses, faults or errors; "+
+			"endpoints_filter in the result says how many endpoints were left out, so an endpoint that is not listed was not necessarily left uncalled. "+
+			"A history entry's unmatched_request_id goes to mocklet_get_unmatched_request for the field-level diff. "+
 			"Stats are written in batches by design: a request appears here up to about 5 s after it was answered, "+
 			"so read stats about 5 s after the workload finishes (or poll) before asserting on counts."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
@@ -127,6 +129,9 @@ func registerTools() {
 		mcp.WithInteger("history_limit", mcp.Min(1), mcp.Max(maxStatsHistoryLimit),
 			mcp.Description(fmt.Sprintf("Recent requests to read (default %d here, at most %d); counted before grouping", defaultStatsHistoryLimit, maxStatsHistoryLimit))),
 		mcp.WithBoolean("group_misses", mcp.Description("Merge identical misses into one entry with count and first_occurred_at (default true here)")),
+		mcp.WithString("endpoints", mcp.Enum(statsEndpoints...),
+			mcp.Description("Which endpoints to list: all (default), problems (only endpoints with misses, faults or errors) or none. "+
+				"Counters, unmatched_top and hints are always complete.")),
 		mcp.WithBoolean("include_body", mcp.Description("Add request_body_snippet (first 256 bytes) to history entries, to see which request body got which response (default false). "+
 			"JSON and form bodies are redacted; other text is kept only for mocks with secrets_redacted false")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
