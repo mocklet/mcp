@@ -183,7 +183,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
 	"Redaction: HARs are redacted by default (redact_secrets=true); create and upload results carry redaction_report with the replaced fields. " +
 	"secrets_redacted=false on a mock or revision means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
-	"true means values were replaced by field name only, so personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +
+	"true means values were replaced by field name, along with JSON Web Tokens and further copies of a replaced credential of 8 or more characters in the same body; personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +
 	"Cost: results are read in full, so stats default here to 20 grouped history entries; include_body only when request bodies matter. " +
 	"mocklet_download_template_har returns the whole HAR. mocklet_list_mocks is paged with cursor; mocklet_list_templates returns at most 100.\n" +
 	"Documentation: https://docs.mocklet.io/integrations/mcp"

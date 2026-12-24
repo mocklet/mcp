@@ -38,7 +38,7 @@ var faultRuleItemSchema = map[string]any{
 			"description":          "Which requests the rule counts; omitted fields match any request, and every field that is set must match. At most one of path, path_prefix, path_glob; nth or every, not both.",
 			"properties": map[string]any{
 				"method":      map[string]any{"type": "string", "description": "HTTP method, case-insensitive"},
-				"path":        map[string]any{"type": "string", "description": "Exact path without query, for example /api/pay"},
+				"path":        map[string]any{"type": "string", "description": "Exact path without query, starting with / (also path_prefix and path_glob), for example /api/pay"},
 				"path_prefix": map[string]any{"type": "string", "description": "Path prefix, for example /api/"},
 				"path_glob":   map[string]any{"type": "string", "description": "Path pattern; * matches within one segment, for example /api/*/tx"},
 				"query":       map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "Query parameters that must all be present with these values"},
@@ -62,7 +62,7 @@ var faultRuleItemSchema = map[string]any{
 						"delay: answer late (duration_ms required). status: answer with status, headers, body instead of the recording."},
 				"phase": map[string]any{"type": "string", "enum": []string{"before_match", "on_response"},
 					"description": "before_match: the request never reaches the service (no response chosen, sequence not advanced). on_response: the request is matched as usual (when it matches a recording, the sequence advances and it counts as a hit; a miss keeps its 404), then the answer is lost or damaged. " +
-						"Default before_match for reset, close, hang; on_response for the others, which allow only on_response."},
+						"Default before_match for reset, close, hang; on_response for the others. status takes both: with before_match the service refuses the call without processing it (a 503 that is safe to retry); truncate, drip, stall and delay allow only on_response."},
 				"delay_ms":            map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "Wait before the action; delay_ms + duration_ms at most 300000"},
 				"duration_ms":         map[string]any{"type": "integer", "minimum": 0, "maximum": 300000, "description": "hang, drip, delay; stall: length of the silence. To test a client timeout, make it longer than that timeout"},
 				"bytes":               map[string]any{"type": "integer", "minimum": 0, "description": "truncate: body bytes sent before closing (default half). stall: body bytes sent before the silence (default 0). Never the whole body: at most all but the last byte"},
@@ -106,6 +106,8 @@ type faultRulesSummary struct {
 	MockID string  `json:"mock_id"`
 	Rules  int     `json:"rules"`
 	Calls  []int64 `json:"calls"`
+	// Fired is absent when the server does not report it.
+	Fired []int64 `json:"fired,omitempty"`
 }
 
 func summarizeFaultRules(mockID string, r *client.MockFaultRules) any {
@@ -116,7 +118,7 @@ func summarizeFaultRules(mockID string, r *client.MockFaultRules) any {
 	if calls == nil {
 		calls = []int64{}
 	}
-	return faultRulesSummary{MockID: r.MockId, Rules: len(r.FaultRules), Calls: calls}
+	return faultRulesSummary{MockID: r.MockId, Rules: len(r.FaultRules), Calls: calls, Fired: r.Fired}
 }
 
 // faultRulesCreateNote is the short fault_rules description of the tools that

@@ -539,12 +539,15 @@ func (e RunnerMockSequenceMode) Valid() bool {
 // Defines values for RunnerMockSnapshotFormat.
 const (
 	MockletRunnerSnapshotv1 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v1"
+	MockletRunnerSnapshotv2 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v2"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
 func (e RunnerMockSnapshotFormat) Valid() bool {
 	switch e {
 	case MockletRunnerSnapshotv1:
+		return true
+	case MockletRunnerSnapshotv2:
 		return true
 	default:
 		return false
@@ -650,6 +653,60 @@ func (e TelemetryStatusResponseModeSource) Valid() bool {
 	case TelemetryStatusResponseModeSourceEnvironment:
 		return true
 	case TelemetryStatusResponseModeSourceSettings:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateShareSequenceMode.
+const (
+	TemplateShareSequenceModeCycle     TemplateShareSequenceMode = "cycle"
+	TemplateShareSequenceModeStickLast TemplateShareSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the TemplateShareSequenceMode enum.
+func (e TemplateShareSequenceMode) Valid() bool {
+	switch e {
+	case TemplateShareSequenceModeCycle:
+		return true
+	case TemplateShareSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateShareCreateRequestSequenceMode.
+const (
+	TemplateShareCreateRequestSequenceModeCycle     TemplateShareCreateRequestSequenceMode = "cycle"
+	TemplateShareCreateRequestSequenceModeStickLast TemplateShareCreateRequestSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the TemplateShareCreateRequestSequenceMode enum.
+func (e TemplateShareCreateRequestSequenceMode) Valid() bool {
+	switch e {
+	case TemplateShareCreateRequestSequenceModeCycle:
+		return true
+	case TemplateShareCreateRequestSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateShareStatus.
+const (
+	TemplateShareStatusActive  TemplateShareStatus = "active"
+	TemplateShareStatusExpired TemplateShareStatus = "expired"
+)
+
+// Valid indicates whether the value is a known member of the TemplateShareStatus enum.
+func (e TemplateShareStatus) Valid() bool {
+	switch e {
+	case TemplateShareStatusActive:
+		return true
+	case TemplateShareStatusExpired:
 		return true
 	default:
 		return false
@@ -917,6 +974,27 @@ func (e GetMockStatsParamsEndpoints) Valid() bool {
 	case GetMockStatsParamsEndpointsNone:
 		return true
 	case GetMockStatsParamsEndpointsProblems:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetRunStatsParamsEndpoints.
+const (
+	GetRunStatsParamsEndpointsAll      GetRunStatsParamsEndpoints = "all"
+	GetRunStatsParamsEndpointsNone     GetRunStatsParamsEndpoints = "none"
+	GetRunStatsParamsEndpointsProblems GetRunStatsParamsEndpoints = "problems"
+)
+
+// Valid indicates whether the value is a known member of the GetRunStatsParamsEndpoints enum.
+func (e GetRunStatsParamsEndpoints) Valid() bool {
+	switch e {
+	case GetRunStatsParamsEndpointsAll:
+		return true
+	case GetRunStatsParamsEndpointsNone:
+		return true
+	case GetRunStatsParamsEndpointsProblems:
 		return true
 	default:
 		return false
@@ -1311,8 +1389,11 @@ type CreateMockResponse struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In JSON bodies only string values are
-	// replaced because of a name: numbers, booleans and null are kept,
+	// Redaction matches field names. A credential that was replaced under its
+	// name is also replaced where the same body repeats it, in plain text or
+	// in base64 (`vectors/README.md`, Repeated credentials). In JSON bodies
+	// only string values are replaced because of a name: numbers, booleans and
+	// null are kept,
 	// objects and arrays under a sensitive name keep their structure while
 	// every string value in them is replaced. Token counts and prices
 	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
@@ -1412,7 +1493,8 @@ type CreateMockWrapped struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -1624,12 +1706,14 @@ type ErrorResponse struct {
 //     response is selected and the response sequence does not advance.
 //     Stats record it with
 //     `matched: false`, `fault` and `fault_phase`. Models a request that never
-//     reached the application.
+//     reached the application. A `status` action in this phase models a
+//     gateway that answers for a service that is down: the client gets the
+//     error, and nothing was processed.
 //   - `on_response` — the request is matched and its response selected as
 //     usual (the sequence advances, stats record a hit), then the delivery is
 //     impaired. A request without a recorded match gets the usual `404` error
 //     response, impaired the same way. Models a request that was processed
-//     but whose answer was lost.
+//     but whose answer was lost or, with `status`, replaced by an error.
 //
 // | type | default phase | allowed phases | parameters |
 // |---|---|---|---|
@@ -1640,7 +1724,7 @@ type ErrorResponse struct {
 // | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
 // | `stall` | `on_response` | `on_response` | `bytes` (default 0) or `after_events`, `duration_ms` (optional; default: until the 300 s cap), `then` (default `close`) |
 // | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
-// | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
+// | `status` | `on_response` | both | `status` (required), `headers`, `body`, `body_from` |
 // | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
 //
 // Parameters not listed for an action are rejected with
@@ -1798,9 +1882,11 @@ type FaultActionType string
 // `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
 // mutually exclusive. Paths are compared with the decoded request path
 // (no query), as the runtime routes it; queries with the request's query
-// parameters as sent (before redaction and ignore rules). The server
-// rejects invalid combinations and malformed globs with
-// `400 invalid_fault_rules`. All fields that are set must match.
+// parameters as sent (before redaction and ignore rules). `path`,
+// `path_prefix` and `path_glob` must start with `/`, as every request path
+// does. The server rejects other values,
+// invalid combinations and malformed globs with `400 invalid_fault_rules`.
+// Rules stored before this check keep working. All fields that are set must match.
 // `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
 // `body_parameters` select requests.
 type FaultMatch struct {
@@ -1898,12 +1984,14 @@ type FaultRule struct {
 	//   response is selected and the response sequence does not advance.
 	//   Stats record it with
 	//   `matched: false`, `fault` and `fault_phase`. Models a request that never
-	//   reached the application.
+	//   reached the application. A `status` action in this phase models a
+	//   gateway that answers for a service that is down: the client gets the
+	//   error, and nothing was processed.
 	// - `on_response` — the request is matched and its response selected as
 	//   usual (the sequence advances, stats record a hit), then the delivery is
 	//   impaired. A request without a recorded match gets the usual `404` error
 	//   response, impaired the same way. Models a request that was processed
-	//   but whose answer was lost.
+	//   but whose answer was lost or, with `status`, replaced by an error.
 	//
 	// | type | default phase | allowed phases | parameters |
 	// |---|---|---|---|
@@ -1914,7 +2002,7 @@ type FaultRule struct {
 	// | `drip` | `on_response` | `on_response` | `duration_ms` (default 10000), `chunk_bytes` (default 1) |
 	// | `stall` | `on_response` | `on_response` | `bytes` (default 0) or `after_events`, `duration_ms` (optional; default: until the 300 s cap), `then` (default `close`) |
 	// | `delay` | `on_response` | `on_response` | `duration_ms` (required) |
-	// | `status` | `on_response` | `on_response` | `status` (required), `headers`, `body`, `body_from` |
+	// | `status` | `on_response` | both | `status` (required), `headers`, `body`, `body_from` |
 	// | `tls_handshake_fail` | — | — | rejected with `400 fault_action_unsupported`: TLS is terminated before the runtime in every current deployment |
 	//
 	// Parameters not listed for an action are rejected with
@@ -1960,9 +2048,11 @@ type FaultRule struct {
 	// `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
 	// mutually exclusive. Paths are compared with the decoded request path
 	// (no query), as the runtime routes it; queries with the request's query
-	// parameters as sent (before redaction and ignore rules). The server
-	// rejects invalid combinations and malformed globs with
-	// `400 invalid_fault_rules`. All fields that are set must match.
+	// parameters as sent (before redaction and ignore rules). `path`,
+	// `path_prefix` and `path_glob` must start with `/`, as every request path
+	// does. The server rejects other values,
+	// invalid combinations and malformed globs with `400 invalid_fault_rules`.
+	// Rules stored before this check keep working. All fields that are set must match.
 	// `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
 	// `body_parameters` select requests.
 	Match *FaultMatch `json:"match,omitempty"`
@@ -1981,7 +2071,8 @@ type FaultRule struct {
 // `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 //
 // Rules are per mock: they are not stored in templates, and a mock spawned
-// from a template has none unless the spawn request sets them. Hybrid runners
+// from a template has none unless the spawn request sets them. A share link
+// stores its own rules and applies them to every mock it starts. Hybrid runners
 // do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 // are never faulted.
 //
@@ -2023,7 +2114,8 @@ type FaultRulesUpdateRequest struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -2533,7 +2625,7 @@ type MeResponse struct {
 
 // MockFaultRules Fault rules of a mock with their counters.
 //
-// Example: {"calls":[1],"fault_rules":[{"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/api/v3/broadcast"}}],"mock_id":"abc123"}
+// Example: {"calls":[1],"fault_rules":[{"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/api/v3/broadcast"}}],"fired":[1],"mock_id":"abc123"}
 type MockFaultRules struct {
 	// Calls Per rule, in rule order: runtime requests that matched the rule's selector
 	// since the rules were set or the counters were reset.
@@ -2555,7 +2647,8 @@ type MockFaultRules struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -2581,6 +2674,15 @@ type MockFaultRules struct {
 	// failed request on another runtime instance, so each client request
 	// counts once.
 	FaultRules FaultRules `json:"fault_rules"`
+
+	// Fired Per rule, in rule order: on how many of its `calls` the rule fired, by its
+	// `nth` or `every` (on every call when neither is set). `0` means that the
+	// fault has not happened: no request matched the selector, or the chosen
+	// call was not reached.
+	//
+	//
+	// Example: [1]
+	Fired []int64 `json:"fired"`
 
 	// MockId Example: abc123
 	MockId string `json:"mock_id"`
@@ -2683,6 +2785,10 @@ type MockSummary struct {
 	// selector since the rules were set or the counters were reset.
 	FaultRuleCalls *[]int64 `json:"fault_rule_calls,omitempty"`
 
+	// FaultRuleFired Returned with `fault_rules`: per rule, on how many of its `fault_rule_calls`
+	// it fired. `0` means that the fault has not happened.
+	FaultRuleFired *[]int64 `json:"fault_rule_fired,omitempty"`
+
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
 	// rule whose `match` selector matches (method, path, query, recorded entry,
 	// body fields) is taken;
@@ -2696,7 +2802,8 @@ type MockSummary struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -3005,8 +3112,11 @@ type RedactHeaderNames = []string
 // actually replaced: values that were already `[REDACTED]` are not
 // counted again.
 //
-// Redaction matches field names. In JSON bodies only string values are
-// replaced because of a name: numbers, booleans and null are kept,
+// Redaction matches field names. A credential that was replaced under its
+// name is also replaced where the same body repeats it, in plain text or
+// in base64 (`vectors/README.md`, Repeated credentials). In JSON bodies
+// only string values are replaced because of a name: numbers, booleans and
+// null are kept,
 // objects and arrays under a sensitive name keep their structure while
 // every string value in them is replaced. Token counts and prices
 // (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
@@ -3364,12 +3474,38 @@ type RunnerMockSnapshot struct {
 	// method and path, the cloud runtime and the runner try distinct
 	// `ignore_rules` sets in the order of their first appearance in
 	// this array.
-	Endpoints []RunnerEndpoint         `json:"endpoints"`
-	Format    RunnerMockSnapshotFormat `json:"format"`
-	MockId    string                   `json:"mock_id"`
+	Endpoints []RunnerEndpoint `json:"endpoints"`
+
+	// Format `v2` has the same structure as `v1`. The server uses it for a mock whose
+	// recorded requests were redacted by rules that a runner released before
+	// these rules does not know (`vectors/README.md`: names that end with
+	// `authorization`, `key` next to `value`, codes of OAuth token requests,
+	// repeated credentials). Such a runner would miss these requests without a
+	// reason; it refuses the unknown format instead and keeps serving its
+	// other mocks. All other mocks stay on `v1`. The format does not
+	// say which rules redacted a recording: for both formats a runner matches
+	// a request redacted by the current rules first, then by the
+	// rules used until 2026-12-24, then by those used until 2026-12-22, as the
+	// server does; each step tries all ignore rules of the
+	// route before the next one begins. `format` can follow `endpoints` in the
+	// response.
+	Format RunnerMockSnapshotFormat `json:"format"`
+	MockId string                   `json:"mock_id"`
 }
 
-// RunnerMockSnapshotFormat defines model for RunnerMockSnapshot.Format.
+// RunnerMockSnapshotFormat `v2` has the same structure as `v1`. The server uses it for a mock whose
+// recorded requests were redacted by rules that a runner released before
+// these rules does not know (`vectors/README.md`: names that end with
+// `authorization`, `key` next to `value`, codes of OAuth token requests,
+// repeated credentials). Such a runner would miss these requests without a
+// reason; it refuses the unknown format instead and keeps serving its
+// other mocks. All other mocks stay on `v1`. The format does not
+// say which rules redacted a recording: for both formats a runner matches
+// a request redacted by the current rules first, then by the
+// rules used until 2026-12-24, then by those used until 2026-12-22, as the
+// server does; each step tries all ignore rules of the
+// route before the next one begins. `format` can follow `endpoints` in the
+// response.
 type RunnerMockSnapshotFormat string
 
 // RunnerResponseVariant defines model for RunnerResponseVariant.
@@ -3761,6 +3897,24 @@ type SetupStatusResponse struct {
 	SetupRequired bool `json:"setup_required"`
 }
 
+// SharedMock Mock started from a share link.
+type SharedMock struct {
+	// BaseUrl Example: https://abc123.mocklet.io
+	BaseUrl   string    `json:"base_url"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// MockId Example: abc123
+	MockId string `json:"mock_id"`
+
+	// RunToken Raw token for `/api/v1/runs/{mock_id}`. Returned only in this response;
+	// it works until the mock expires or is deleted. It also allows
+	// resetting and deleting the mock.
+	//
+	//
+	// Example: mrun_example
+	RunToken string `json:"run_token"`
+}
+
 // TelemetryPreview What each telemetry mode would send now.
 type TelemetryPreview struct {
 	// Extended Extended-mode payload.
@@ -3892,8 +4046,11 @@ type Template struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In JSON bodies only string values are
-	// replaced because of a name: numbers, booleans and null are kept,
+	// Redaction matches field names. A credential that was replaced under its
+	// name is also replaced where the same body repeats it, in plain text or
+	// in base64 (`vectors/README.md`, Repeated credentials). In JSON bodies
+	// only string values are replaced because of a name: numbers, booleans and
+	// null are kept,
 	// objects and arrays under a sensitive name keep their structure while
 	// every string value in them is replaced. Token counts and prices
 	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
@@ -4110,8 +4267,11 @@ type TemplateRevision struct {
 	// actually replaced: values that were already `[REDACTED]` are not
 	// counted again.
 	//
-	// Redaction matches field names. In JSON bodies only string values are
-	// replaced because of a name: numbers, booleans and null are kept,
+	// Redaction matches field names. A credential that was replaced under its
+	// name is also replaced where the same body repeats it, in plain text or
+	// in base64 (`vectors/README.md`, Repeated credentials). In JSON bodies
+	// only string values are replaced because of a name: numbers, booleans and
+	// null are kept,
 	// objects and arrays under a sensitive name keep their structure while
 	// every string value in them is replaced. Token counts and prices
 	// (`max_tokens`, `total_tokens`, `cost_per_token`) keep number and
@@ -4165,6 +4325,178 @@ type TemplateRevisionListResponse struct {
 	Items *[]TemplateRevision `json:"items,omitempty"`
 }
 
+// TemplateShare Public link that starts mocks from one template revision.
+type TemplateShare struct {
+	// ActiveMocks Mocks of the link running now.
+	//
+	// Example: 2
+	ActiveMocks int       `json:"active_mocks"`
+	CreatedAt   time.Time `json:"created_at"`
+	ExpiresAt   time.Time `json:"expires_at"`
+
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules FaultRules `json:"fault_rules"`
+
+	// Id Identifier of the link. It is public - it is part of the shared URL.
+	//
+	// Example: k7x2m9q4w8e6r1t5y3u7i2o9pa
+	Id               string     `json:"id"`
+	LastSpawnedAt    *time.Time `json:"last_spawned_at"`
+	LatencyEmulation bool       `json:"latency_emulation"`
+
+	// MaxActiveMocks Limit of mocks running at once.
+	//
+	// Example: 20
+	MaxActiveMocks int `json:"max_active_mocks"`
+
+	// MockTtlSeconds Lifetime of every mock started through the link.
+	//
+	// Example: 3600
+	MockTtlSeconds int `json:"mock_ttl_seconds"`
+
+	// RevisionVersion Template revision the link is pinned to.
+	//
+	// Example: 3
+	RevisionVersion int `json:"revision_version"`
+
+	// SecretsRedacted False when the shared revision was stored with `redact_secrets=false`.
+	SecretsRedacted bool                      `json:"secrets_redacted"`
+	SequenceMode    TemplateShareSequenceMode `json:"sequence_mode"`
+
+	// SpawnCount How many mocks have been started through the link. Counts starts, not
+	// people; rejected attempts, resets and requests to mocks do not count.
+	//
+	//
+	// Example: 37
+	SpawnCount int64 `json:"spawn_count"`
+
+	// SpawnUrl Absolute URL to `POST` to; needs no authentication.
+	//
+	// Example: https://api.mocklet.io/api/v1/shares/k7x2m9q4w8e6r1t5y3u7i2o9pa/spawn
+	SpawnUrl string `json:"spawn_url"`
+
+	// Status Computed from `expires_at`. Revoked links are never returned.
+	Status TemplateShareStatus `json:"status"`
+
+	// TemplateId Example: 01hxyztemplateid
+	TemplateId string `json:"template_id"`
+
+	// Warnings What becomes public, as plain text; show it to whoever shares the link.
+	Warnings []string `json:"warnings"`
+}
+
+// TemplateShareSequenceMode defines model for TemplateShare.SequenceMode.
+type TemplateShareSequenceMode string
+
+// TemplateShareCreateRequest defines model for TemplateShareCreateRequest.
+type TemplateShareCreateRequest struct {
+	// ExpiresInSeconds Lifetime of the link, 30 days by default and at most 90 days.
+	ExpiresInSeconds *int `json:"expires_in_seconds,omitempty"`
+
+	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
+	// rule whose `match` selector matches (method, path, query, recorded entry,
+	// body fields) is taken;
+	// its call counter is incremented, and the rule fires when `nth`/`every`
+	// select that call (always, when neither is set). Later rules are not
+	// considered for that request, even when the first one does not fire.
+	// Without rules (the default) the mock behaves as before.
+	//
+	// Counters are per mock, shared by all runtime instances, and live as long
+	// as the mock. Replacing the rules resets them; so does
+	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
+	//
+	// Rules are per mock: they are not stored in templates, and a mock spawned
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
+	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
+	// are never faulted.
+	//
+	// **What a client observes.** Mocklet Cloud reaches the runtime through a
+	// CDN and reverse proxies that terminate TLS and HTTP, so socket-level
+	// faults reach a client as the proxies translate them. Self-hosted servers
+	// reached directly (no proxy) show the raw behaviour:
+	//
+	// | action | direct to the runtime | expected through Mocklet Cloud (CDN + proxies) |
+	// |---|---|---|
+	// | `reset` | TCP RST, no bytes | `502` from a proxy |
+	// | `close` | empty reply (FIN), no bytes | `502` from a proxy |
+	// | `truncate` | status and headers (full `Content-Length`, or chunked with `declare_full_length: false`), then `bytes` body bytes and a closed connection | status, headers and a short body, then an aborted response (closed connection, or a stream error on HTTP/2) |
+	// | `drip` | full body, sent slowly | full body, sent slowly (the runtime disables proxy buffering with `X-Accel-Buffering: no`) |
+	// | `stall` | status, headers and the first bytes at once, silence, then a closed connection (`then: close`) or the rest of the body (`then: continue`) | the same (proxy buffering disabled as for `drip`); a silence longer than the CDN's origin timeout (100 s) may end the response early, and with `delay_ms` above it the client gets the CDN's `524` |
+	// | `hang` | no bytes until the hold ends, then a closed connection | no bytes; `502` when the hold ends, or the CDN's `524` when it waits longer than its origin timeout (100 s by default) |
+	// | `delay` | full response, late | full response, late; past the CDN's origin timeout, `524` |
+	// | `status` | the given status, headers and body | the same |
+	//
+	// The cloud column is what the gateway configuration is set up for, not a
+	// guarantee: CDN and proxy settings decide the exact status codes and
+	// timings. The runtime speaks HTTP/1.1. The gateway does not retry a
+	// failed request on another runtime instance, so each client request
+	// counts once.
+	FaultRules *FaultRules `json:"fault_rules,omitempty"`
+
+	// LatencyEmulation Defaults to the template's `default_latency_emulation`.
+	LatencyEmulation *bool `json:"latency_emulation,omitempty"`
+
+	// MockTtlSeconds Lifetime of every mock started through the link; visitors cannot extend it.
+	MockTtlSeconds *int                                    `json:"mock_ttl_seconds,omitempty"`
+	SequenceMode   *TemplateShareCreateRequestSequenceMode `json:"sequence_mode,omitempty"`
+}
+
+// TemplateShareCreateRequestSequenceMode defines model for TemplateShareCreateRequest.SequenceMode.
+type TemplateShareCreateRequestSequenceMode string
+
+// TemplateShareListResponse defines model for TemplateShareListResponse.
+type TemplateShareListResponse struct {
+	Items []TemplateShare `json:"items"`
+}
+
+// TemplateShareStatus Computed from `expires_at`. Revoked links are never returned.
+type TemplateShareStatus string
+
+// TemplateShareUpdateRequest defines model for TemplateShareUpdateRequest.
+type TemplateShareUpdateRequest struct {
+	// ExpiresInSeconds New lifetime counted from now.
+	ExpiresInSeconds int `json:"expires_in_seconds"`
+}
+
 // TemplateSpawnRequest Optional overrides when spawning a mock from a template.
 type TemplateSpawnRequest struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
@@ -4180,7 +4512,8 @@ type TemplateSpawnRequest struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -4733,6 +5066,9 @@ type ServiceTokenId = int
 // ServiceUserId Example: 101
 type ServiceUserId = int
 
+// ShareIdPath Example: k7x2m9q4w8e6r1t5y3u7i2o9pa
+type ShareIdPath = string
+
 // SslEnabled Example: true
 type SslEnabled = bool
 
@@ -4795,10 +5131,25 @@ type NotFound = ErrorResponse
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type PayloadTooLarge = ErrorResponse
 
+// RunUnauthorized Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type RunUnauthorized = ErrorResponse
+
 // RunnerUnauthorized Standard API error envelope.
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type RunnerUnauthorized = ErrorResponse
+
+// ShareGone Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type ShareGone = ErrorResponse
+
+// ShareSpawnLimited Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type ShareSpawnLimited = ErrorResponse
 
 // TooManyRequests Standard API error envelope.
 //
@@ -4919,7 +5270,8 @@ type CreateMockFileMultipartBody struct {
 	// `POST /api/v1/mocks/{mock_id}/fault_rules/reset_counters`.
 	//
 	// Rules are per mock: they are not stored in templates, and a mock spawned
-	// from a template has none unless the spawn request sets them. Hybrid runners
+	// from a template has none unless the spawn request sets them. A share link
+	// stores its own rules and applies them to every mock it starts. Hybrid runners
 	// do not apply fault rules. Browser replay requests (`X-Mocklet-Replay-Mode`)
 	// are never faulted.
 	//
@@ -5045,6 +5397,27 @@ type GetRunnerMockSnapshotParams struct {
 	// IfNoneMatch `content_hash` of the cached snapshot, as an entity tag.
 	IfNoneMatch *string `json:"If-None-Match,omitempty"`
 }
+
+// GetRunStatsParams defines parameters for GetRunStats.
+type GetRunStatsParams struct {
+	// HistoryLimit Maximum number of recent request history entries to return.
+	HistoryLimit *int `form:"history_limit,omitempty" json:"history_limit,omitempty"`
+
+	// SummaryOnly When true, `history` is returned empty and is not read.
+	SummaryOnly *bool `form:"summary_only,omitempty" json:"summary_only,omitempty"`
+
+	// GroupMisses When true, similar unmatched history entries are merged.
+	GroupMisses *bool `form:"group_misses,omitempty" json:"group_misses,omitempty"`
+
+	// IncludeBody When true, history entries include `request_body_snippet`.
+	IncludeBody *bool `form:"include_body,omitempty" json:"include_body,omitempty"`
+
+	// Endpoints Which per-endpoint entries `endpoints` lists.
+	Endpoints *GetRunStatsParamsEndpoints `form:"endpoints,omitempty" json:"endpoints,omitempty"`
+}
+
+// GetRunStatsParamsEndpoints defines parameters for GetRunStats.
+type GetRunStatsParamsEndpoints string
 
 // ListServiceUsersParams defines parameters for ListServiceUsers.
 type ListServiceUsersParams struct {
@@ -5282,6 +5655,12 @@ type UploadTemplateRevisionJSONRequestBody UploadTemplateRevisionJSONBody
 
 // UploadTemplateRevisionFileMultipartRequestBody defines body for UploadTemplateRevisionFile for multipart/form-data ContentType.
 type UploadTemplateRevisionFileMultipartRequestBody UploadTemplateRevisionFileMultipartBody
+
+// CreateTemplateShareJSONRequestBody defines body for CreateTemplateShare for application/json ContentType.
+type CreateTemplateShareJSONRequestBody = TemplateShareCreateRequest
+
+// UpdateTemplateShareJSONRequestBody defines body for UpdateTemplateShare for application/json ContentType.
+type UpdateTemplateShareJSONRequestBody = TemplateShareUpdateRequest
 
 // CreateManagementUserJSONRequestBody defines body for CreateManagementUser for application/json ContentType.
 type CreateManagementUserJSONRequestBody CreateManagementUserJSONBody
@@ -6537,6 +6916,41 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
 	GetRunnerMockSnapshot(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteRun Delete a mock started from a share link
+	//
+	// Deletes the mock; its URL and its run token stop working.
+	//
+	// Corresponds with DELETE /api/v1/runs/{mock_id} (the `DeleteRun` operationId).
+	DeleteRun(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResetRun Start the shared scenario from the beginning
+	//
+	// Resets the response sequences and the fault rule counters of the mock, so
+	// the scenario repeats from the first response. The URL, the lifetime and
+	// the collected statistics stay.
+	//
+	// Corresponds with POST /api/v1/runs/{mock_id}/reset (the `ResetRun` operationId).
+	ResetRun(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRunStats Get the statistics of a mock started from a share link
+	//
+	// The same statistics and query parameters as
+	// `GET /api/v1/mocks/{mock_id}/stats`, for whoever started the mock. Look
+	// an `unmatched_request_id` up at
+	// `GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id}`: a run token does
+	// not work on `/api/v1/mocks`.
+	//
+	// Corresponds with GET /api/v1/runs/{mock_id}/stats (the `GetRunStats` operationId).
+	GetRunStats(ctx context.Context, mockId MockId, params *GetRunStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRunUnmatchedRequest Get a stored unmatched request of a shared mock
+	//
+	// The same response as `GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id}`,
+	// including the expected values of the recorded request.
+	//
+	// Corresponds with GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id} (the `GetRunUnmatchedRequest` operationId).
+	GetRunUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListServiceUsers List service users
 	//
 	// Lists service users owned by the authenticated account.
@@ -6604,6 +7018,31 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /api/v1/service-users/{service_user_id}/tokens/{token_id} (the `RevokeServiceToken` operationId).
 	RevokeServiceToken(ctx context.Context, serviceUserId ServiceUserId, tokenId ServiceTokenId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SpawnSharedMock Start a mock from a share link
+	//
+	// Public: needs no account. Starts a new mock with the settings stored in
+	// the link; there is nothing to configure: a request body and an
+	// `Authorization` header, valid or not, are ignored.
+	// Every call creates a separate mock, so visitors do not disturb each other.
+	//
+	// The response carries a `run_token` for this mock only, shown once. It
+	// gives access to `/api/v1/runs/{mock_id}`.
+	//
+	// The mock is hidden from the link's owner and from workspace members:
+	// `/api/v1/mocks` lists leave it out, every `/api/v1/mocks/{mock_id}`
+	// operation returns `404`, hybrid runners do not receive it, and it is not
+	// counted in `user_totals`. Owners see only `spawn_count`,
+	// `last_spawned_at` and `active_mocks` of the link.
+	//
+	// Errors: `404` for an unknown link, `410 share_expired` or
+	// `410 share_revoked`, `429 share_busy` when the link already has its
+	// maximum of running mocks (20 by default), and `429 too_many_requests` when
+	// one IP address made too many attempts (20 per hour by default). `429`
+	// responses carry `Retry-After`.
+	//
+	// Corresponds with POST /api/v1/shares/{share_id}/spawn (the `SpawnSharedMock` operationId).
+	SpawnSharedMock(ctx context.Context, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTemplates List accessible templates
 	//
@@ -6798,6 +7237,93 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/templates/{template_id}/revisions/{version}/openapi.yaml (the `GetTemplateRevisionOpenAPI` operationId).
 	GetTemplateRevisionOpenAPI(ctx context.Context, templateId TemplateId, version TemplateRevisionVersion, params *GetTemplateRevisionOpenAPIParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTemplateShares List the share links of a template
+	//
+	// Returns the template's share links that are not revoked, newest first,
+	// expired ones included (they can be extended). A template has at most 50
+	// such links, so the list is not paginated. Workspace templates: owners
+	// and editors only.
+	//
+	// Corresponds with GET /api/v1/templates/{template_id}/shares (the `ListTemplateShares` operationId).
+	ListTemplateShares(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTemplateShareWithBody Create a share link
+	//
+	// Creates a public link that lets anyone, without an account, start their
+	// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+	// pins the template's current revision and the settings of this request:
+	// later template changes do not affect it.
+	//
+	// Whoever has the link can see the recorded requests and responses,
+	// including any tokens, cookies or personal data in them. Templates stored
+	// with `redact_secrets=false` can be shared; `warnings` then says so.
+	//
+	// Workspace templates can be shared by owners and editors. A template
+	// without a revision returns `400`; more than 50 links that are not revoked
+	// return `409 share_limit_reached`. The action is recorded in the audit log
+	// (`template_share.create`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+	CreateTemplateShareWithBody(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTemplateShare Create a share link
+	//
+	// Creates a public link that lets anyone, without an account, start their
+	// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+	// pins the template's current revision and the settings of this request:
+	// later template changes do not affect it.
+	//
+	// Whoever has the link can see the recorded requests and responses,
+	// including any tokens, cookies or personal data in them. Templates stored
+	// with `redact_secrets=false` can be shared; `warnings` then says so.
+	//
+	// Workspace templates can be shared by owners and editors. A template
+	// without a revision returns `400`; more than 50 links that are not revoked
+	// return `409 share_limit_reached`. The action is recorded in the audit log
+	// (`template_share.create`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+	CreateTemplateShare(ctx context.Context, templateId TemplateId, body CreateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeTemplateShare Revoke a share link
+	//
+	// Stops new mocks from being started and deletes the running mocks started
+	// through the link. What people have already seen cannot be taken back.
+	// Deleting the template or its workspace revokes its links the same way.
+	// A link that is already revoked returns `404`. Same permissions as
+	// creation; recorded in the audit log (`template_share.revoke`).
+	//
+	// Corresponds with DELETE /api/v1/templates/{template_id}/shares/{share_id} (the `RevokeTemplateShare` operationId).
+	RevokeTemplateShare(ctx context.Context, templateId TemplateId, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTemplateShareWithBody Change when a share link expires
+	//
+	// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+	// and an expired link works again. A revoked link returns `404`. Running
+	// mocks are not affected. Same permissions as creation; recorded in the
+	// audit log (`template_share.extend`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+	UpdateTemplateShareWithBody(ctx context.Context, templateId TemplateId, shareId ShareIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTemplateShare Change when a share link expires
+	//
+	// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+	// and an expired link works again. A revoked link returns `404`. Running
+	// mocks are not affected. Same permissions as creation; recorded in the
+	// audit log (`template_share.extend`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+	UpdateTemplateShare(ctx context.Context, templateId TemplateId, shareId ShareIdPath, body UpdateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateManagementUserWithBody Create or sync a user record (Internal)
 	//
@@ -8922,6 +9448,81 @@ func (c *Client) GetRunnerMockSnapshot(ctx context.Context, mockId string, param
 	return c.Client.Do(req)
 }
 
+// DeleteRun Delete a mock started from a share link
+//
+// Deletes the mock; its URL and its run token stop working.
+//
+// Corresponds with DELETE /api/v1/runs/{mock_id} (the `DeleteRun` operationId).
+func (c *Client) DeleteRun(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteRunRequest(c.Server, mockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResetRun Start the shared scenario from the beginning
+//
+// Resets the response sequences and the fault rule counters of the mock, so
+// the scenario repeats from the first response. The URL, the lifetime and
+// the collected statistics stay.
+//
+// Corresponds with POST /api/v1/runs/{mock_id}/reset (the `ResetRun` operationId).
+func (c *Client) ResetRun(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResetRunRequest(c.Server, mockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRunStats Get the statistics of a mock started from a share link
+//
+// The same statistics and query parameters as
+// `GET /api/v1/mocks/{mock_id}/stats`, for whoever started the mock. Look
+// an `unmatched_request_id` up at
+// `GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id}`: a run token does
+// not work on `/api/v1/mocks`.
+//
+// Corresponds with GET /api/v1/runs/{mock_id}/stats (the `GetRunStats` operationId).
+func (c *Client) GetRunStats(ctx context.Context, mockId MockId, params *GetRunStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRunStatsRequest(c.Server, mockId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRunUnmatchedRequest Get a stored unmatched request of a shared mock
+//
+// The same response as `GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id}`,
+// including the expected values of the recorded request.
+//
+// Corresponds with GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id} (the `GetRunUnmatchedRequest` operationId).
+func (c *Client) GetRunUnmatchedRequest(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRunUnmatchedRequestRequest(c.Server, mockId, unmatchedId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListServiceUsers List service users
 //
 // Lists service users owned by the authenticated account.
@@ -9050,6 +9651,41 @@ func (c *Client) CreateServiceToken(ctx context.Context, serviceUserId ServiceUs
 // Corresponds with DELETE /api/v1/service-users/{service_user_id}/tokens/{token_id} (the `RevokeServiceToken` operationId).
 func (c *Client) RevokeServiceToken(ctx context.Context, serviceUserId ServiceUserId, tokenId ServiceTokenId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRevokeServiceTokenRequest(c.Server, serviceUserId, tokenId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SpawnSharedMock Start a mock from a share link
+//
+// Public: needs no account. Starts a new mock with the settings stored in
+// the link; there is nothing to configure: a request body and an
+// `Authorization` header, valid or not, are ignored.
+// Every call creates a separate mock, so visitors do not disturb each other.
+//
+// The response carries a `run_token` for this mock only, shown once. It
+// gives access to `/api/v1/runs/{mock_id}`.
+//
+// The mock is hidden from the link's owner and from workspace members:
+// `/api/v1/mocks` lists leave it out, every `/api/v1/mocks/{mock_id}`
+// operation returns `404`, hybrid runners do not receive it, and it is not
+// counted in `user_totals`. Owners see only `spawn_count`,
+// `last_spawned_at` and `active_mocks` of the link.
+//
+// Errors: `404` for an unknown link, `410 share_expired` or
+// `410 share_revoked`, `429 share_busy` when the link already has its
+// maximum of running mocks (20 by default), and `429 too_many_requests` when
+// one IP address made too many attempts (20 per hour by default). `429`
+// responses carry `Retry-After`.
+//
+// Corresponds with POST /api/v1/shares/{share_id}/spawn (the `SpawnSharedMock` operationId).
+func (c *Client) SpawnSharedMock(ctx context.Context, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSpawnSharedMockRequest(c.Server, shareId)
 	if err != nil {
 		return nil, err
 	}
@@ -9464,6 +10100,153 @@ func (c *Client) UploadTemplateRevisionFileWithBody(ctx context.Context, templat
 // Corresponds with GET /api/v1/templates/{template_id}/revisions/{version}/openapi.yaml (the `GetTemplateRevisionOpenAPI` operationId).
 func (c *Client) GetTemplateRevisionOpenAPI(ctx context.Context, templateId TemplateId, version TemplateRevisionVersion, params *GetTemplateRevisionOpenAPIParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTemplateRevisionOpenAPIRequest(c.Server, templateId, version, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTemplateShares List the share links of a template
+//
+// Returns the template's share links that are not revoked, newest first,
+// expired ones included (they can be extended). A template has at most 50
+// such links, so the list is not paginated. Workspace templates: owners
+// and editors only.
+//
+// Corresponds with GET /api/v1/templates/{template_id}/shares (the `ListTemplateShares` operationId).
+func (c *Client) ListTemplateShares(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTemplateSharesRequest(c.Server, templateId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateTemplateShareWithBody Create a share link
+//
+// Creates a public link that lets anyone, without an account, start their
+// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+// pins the template's current revision and the settings of this request:
+// later template changes do not affect it.
+//
+// Whoever has the link can see the recorded requests and responses,
+// including any tokens, cookies or personal data in them. Templates stored
+// with `redact_secrets=false` can be shared; `warnings` then says so.
+//
+// Workspace templates can be shared by owners and editors. A template
+// without a revision returns `400`; more than 50 links that are not revoked
+// return `409 share_limit_reached`. The action is recorded in the audit log
+// (`template_share.create`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+func (c *Client) CreateTemplateShareWithBody(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTemplateShareRequestWithBody(c.Server, templateId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateTemplateShare Create a share link
+//
+// Creates a public link that lets anyone, without an account, start their
+// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+// pins the template's current revision and the settings of this request:
+// later template changes do not affect it.
+//
+// Whoever has the link can see the recorded requests and responses,
+// including any tokens, cookies or personal data in them. Templates stored
+// with `redact_secrets=false` can be shared; `warnings` then says so.
+//
+// Workspace templates can be shared by owners and editors. A template
+// without a revision returns `400`; more than 50 links that are not revoked
+// return `409 share_limit_reached`. The action is recorded in the audit log
+// (`template_share.create`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+func (c *Client) CreateTemplateShare(ctx context.Context, templateId TemplateId, body CreateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTemplateShareRequest(c.Server, templateId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeTemplateShare Revoke a share link
+//
+// Stops new mocks from being started and deletes the running mocks started
+// through the link. What people have already seen cannot be taken back.
+// Deleting the template or its workspace revokes its links the same way.
+// A link that is already revoked returns `404`. Same permissions as
+// creation; recorded in the audit log (`template_share.revoke`).
+//
+// Corresponds with DELETE /api/v1/templates/{template_id}/shares/{share_id} (the `RevokeTemplateShare` operationId).
+func (c *Client) RevokeTemplateShare(ctx context.Context, templateId TemplateId, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeTemplateShareRequest(c.Server, templateId, shareId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTemplateShareWithBody Change when a share link expires
+//
+// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+// and an expired link works again. A revoked link returns `404`. Running
+// mocks are not affected. Same permissions as creation; recorded in the
+// audit log (`template_share.extend`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+func (c *Client) UpdateTemplateShareWithBody(ctx context.Context, templateId TemplateId, shareId ShareIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTemplateShareRequestWithBody(c.Server, templateId, shareId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTemplateShare Change when a share link expires
+//
+// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+// and an expired link works again. A revoked link returns `404`. Running
+// mocks are not affected. Same permissions as creation; recorded in the
+// audit log (`template_share.extend`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+func (c *Client) UpdateTemplateShare(ctx context.Context, templateId TemplateId, shareId ShareIdPath, body UpdateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTemplateShareRequest(c.Server, templateId, shareId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12583,6 +13366,224 @@ func NewGetRunnerMockSnapshotRequest(server string, mockId string, params *GetRu
 	return req, nil
 }
 
+// NewDeleteRunRequest constructs an http.Request for the DeleteRun method
+func NewDeleteRunRequest(server string, mockId MockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/runs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResetRunRequest constructs an http.Request for the ResetRun method
+func NewResetRunRequest(server string, mockId MockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/runs/" + pathParam0 + "/reset"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRunStatsRequest constructs an http.Request for the GetRunStats method
+func NewGetRunStatsRequest(server string, mockId MockId, params *GetRunStatsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/runs/" + pathParam0 + "/stats"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.HistoryLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "history_limit", *params.HistoryLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SummaryOnly != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "summary_only", *params.SummaryOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GroupMisses != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_misses", *params.GroupMisses, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeBody != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_body", *params.IncludeBody, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Endpoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "endpoints", *params.Endpoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRunUnmatchedRequestRequest constructs an http.Request for the GetRunUnmatchedRequest method
+func NewGetRunUnmatchedRequestRequest(server string, mockId MockId, unmatchedId int64) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mock_id", mockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "unmatched_id", unmatchedId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/runs/" + pathParam0 + "/unmatched/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListServiceUsersRequest constructs an http.Request for the ListServiceUsers method
 func NewListServiceUsersRequest(server string, params *ListServiceUsersParams) (*http.Request, error) {
 	var err error
@@ -12819,6 +13820,40 @@ func NewRevokeServiceTokenRequest(server string, serviceUserId ServiceUserId, to
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSpawnSharedMockRequest constructs an http.Request for the SpawnSharedMock method
+func NewSpawnSharedMockRequest(server string, shareId ShareIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "share_id", shareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/shares/" + pathParam0 + "/spawn"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -13555,6 +14590,182 @@ func NewGetTemplateRevisionOpenAPIRequest(server string, templateId TemplateId, 
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListTemplateSharesRequest constructs an http.Request for the ListTemplateShares method
+func NewListTemplateSharesRequest(server string, templateId TemplateId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/templates/" + pathParam0 + "/shares"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateTemplateShareRequest calls the generic CreateTemplateShare builder with application/json body
+func NewCreateTemplateShareRequest(server string, templateId TemplateId, body CreateTemplateShareJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateTemplateShareRequestWithBody(server, templateId, "application/json", bodyReader)
+}
+
+// NewCreateTemplateShareRequestWithBody constructs an http.Request for the CreateTemplateShare method, with any body, and a specified content type
+func NewCreateTemplateShareRequestWithBody(server string, templateId TemplateId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/templates/" + pathParam0 + "/shares"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeTemplateShareRequest constructs an http.Request for the RevokeTemplateShare method
+func NewRevokeTemplateShareRequest(server string, templateId TemplateId, shareId ShareIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "share_id", shareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/templates/" + pathParam0 + "/shares/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateTemplateShareRequest calls the generic UpdateTemplateShare builder with application/json body
+func NewUpdateTemplateShareRequest(server string, templateId TemplateId, shareId ShareIdPath, body UpdateTemplateShareJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateTemplateShareRequestWithBody(server, templateId, shareId, "application/json", bodyReader)
+}
+
+// NewUpdateTemplateShareRequestWithBody constructs an http.Request for the UpdateTemplateShare method, with any body, and a specified content type
+func NewUpdateTemplateShareRequestWithBody(server string, templateId TemplateId, shareId ShareIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "share_id", shareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/templates/" + pathParam0 + "/shares/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -15707,6 +16918,49 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/runner/mocks/{mock_id}/snapshot (the `GetRunnerMockSnapshot` operationId).
 	GetRunnerMockSnapshotWithResponse(ctx context.Context, mockId string, params *GetRunnerMockSnapshotParams, reqEditors ...RequestEditorFn) (*GetRunnerMockSnapshotWrapper, error)
 
+	// DeleteRunWithResponse Delete a mock started from a share link
+	//
+	// Deletes the mock; its URL and its run token stop working.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/runs/{mock_id} (the `DeleteRun` operationId).
+	DeleteRunWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*DeleteRunWrapper, error)
+
+	// ResetRunWithResponse Start the shared scenario from the beginning
+	//
+	// Resets the response sequences and the fault rule counters of the mock, so
+	// the scenario repeats from the first response. The URL, the lifetime and
+	// the collected statistics stay.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/runs/{mock_id}/reset (the `ResetRun` operationId).
+	ResetRunWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*ResetRunWrapper, error)
+
+	// GetRunStatsWithResponse Get the statistics of a mock started from a share link
+	//
+	// The same statistics and query parameters as
+	// `GET /api/v1/mocks/{mock_id}/stats`, for whoever started the mock. Look
+	// an `unmatched_request_id` up at
+	// `GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id}`: a run token does
+	// not work on `/api/v1/mocks`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/runs/{mock_id}/stats (the `GetRunStats` operationId).
+	GetRunStatsWithResponse(ctx context.Context, mockId MockId, params *GetRunStatsParams, reqEditors ...RequestEditorFn) (*GetRunStatsWrapper, error)
+
+	// GetRunUnmatchedRequestWithResponse Get a stored unmatched request of a shared mock
+	//
+	// The same response as `GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id}`,
+	// including the expected values of the recorded request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id} (the `GetRunUnmatchedRequest` operationId).
+	GetRunUnmatchedRequestWithResponse(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*GetRunUnmatchedRequestWrapper, error)
+
 	// ListServiceUsersWithResponse List service users
 	//
 	// Lists service users owned by the authenticated account.
@@ -15780,6 +17034,33 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /api/v1/service-users/{service_user_id}/tokens/{token_id} (the `RevokeServiceToken` operationId).
 	RevokeServiceTokenWithResponse(ctx context.Context, serviceUserId ServiceUserId, tokenId ServiceTokenId, reqEditors ...RequestEditorFn) (*RevokeServiceTokenWrapper, error)
+
+	// SpawnSharedMockWithResponse Start a mock from a share link
+	//
+	// Public: needs no account. Starts a new mock with the settings stored in
+	// the link; there is nothing to configure: a request body and an
+	// `Authorization` header, valid or not, are ignored.
+	// Every call creates a separate mock, so visitors do not disturb each other.
+	//
+	// The response carries a `run_token` for this mock only, shown once. It
+	// gives access to `/api/v1/runs/{mock_id}`.
+	//
+	// The mock is hidden from the link's owner and from workspace members:
+	// `/api/v1/mocks` lists leave it out, every `/api/v1/mocks/{mock_id}`
+	// operation returns `404`, hybrid runners do not receive it, and it is not
+	// counted in `user_totals`. Owners see only `spawn_count`,
+	// `last_spawned_at` and `active_mocks` of the link.
+	//
+	// Errors: `404` for an unknown link, `410 share_expired` or
+	// `410 share_revoked`, `429 share_busy` when the link already has its
+	// maximum of running mocks (20 by default), and `429 too_many_requests` when
+	// one IP address made too many attempts (20 per hour by default). `429`
+	// responses carry `Retry-After`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/shares/{share_id}/spawn (the `SpawnSharedMock` operationId).
+	SpawnSharedMockWithResponse(ctx context.Context, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*SpawnSharedMockWrapper, error)
 
 	// ListTemplatesWithResponse List accessible templates
 	//
@@ -15994,6 +17275,97 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/templates/{template_id}/revisions/{version}/openapi.yaml (the `GetTemplateRevisionOpenAPI` operationId).
 	GetTemplateRevisionOpenAPIWithResponse(ctx context.Context, templateId TemplateId, version TemplateRevisionVersion, params *GetTemplateRevisionOpenAPIParams, reqEditors ...RequestEditorFn) (*GetTemplateRevisionOpenAPIWrapper, error)
+
+	// ListTemplateSharesWithResponse List the share links of a template
+	//
+	// Returns the template's share links that are not revoked, newest first,
+	// expired ones included (they can be extended). A template has at most 50
+	// such links, so the list is not paginated. Workspace templates: owners
+	// and editors only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/templates/{template_id}/shares (the `ListTemplateShares` operationId).
+	ListTemplateSharesWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*ListTemplateSharesWrapper, error)
+
+	// CreateTemplateShareWithBodyWithResponse Create a share link
+	//
+	// Creates a public link that lets anyone, without an account, start their
+	// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+	// pins the template's current revision and the settings of this request:
+	// later template changes do not affect it.
+	//
+	// Whoever has the link can see the recorded requests and responses,
+	// including any tokens, cookies or personal data in them. Templates stored
+	// with `redact_secrets=false` can be shared; `warnings` then says so.
+	//
+	// Workspace templates can be shared by owners and editors. A template
+	// without a revision returns `400`; more than 50 links that are not revoked
+	// return `409 share_limit_reached`. The action is recorded in the audit log
+	// (`template_share.create`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+	CreateTemplateShareWithBodyWithResponse(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTemplateShareWrapper, error)
+
+	// CreateTemplateShareWithResponse Create a share link
+	//
+	// Creates a public link that lets anyone, without an account, start their
+	// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+	// pins the template's current revision and the settings of this request:
+	// later template changes do not affect it.
+	//
+	// Whoever has the link can see the recorded requests and responses,
+	// including any tokens, cookies or personal data in them. Templates stored
+	// with `redact_secrets=false` can be shared; `warnings` then says so.
+	//
+	// Workspace templates can be shared by owners and editors. A template
+	// without a revision returns `400`; more than 50 links that are not revoked
+	// return `409 share_limit_reached`. The action is recorded in the audit log
+	// (`template_share.create`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+	CreateTemplateShareWithResponse(ctx context.Context, templateId TemplateId, body CreateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTemplateShareWrapper, error)
+
+	// RevokeTemplateShareWithResponse Revoke a share link
+	//
+	// Stops new mocks from being started and deletes the running mocks started
+	// through the link. What people have already seen cannot be taken back.
+	// Deleting the template or its workspace revokes its links the same way.
+	// A link that is already revoked returns `404`. Same permissions as
+	// creation; recorded in the audit log (`template_share.revoke`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/templates/{template_id}/shares/{share_id} (the `RevokeTemplateShare` operationId).
+	RevokeTemplateShareWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*RevokeTemplateShareWrapper, error)
+
+	// UpdateTemplateShareWithBodyWithResponse Change when a share link expires
+	//
+	// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+	// and an expired link works again. A revoked link returns `404`. Running
+	// mocks are not affected. Same permissions as creation; recorded in the
+	// audit log (`template_share.extend`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+	UpdateTemplateShareWithBodyWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTemplateShareWrapper, error)
+
+	// UpdateTemplateShareWithResponse Change when a share link expires
+	//
+	// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+	// and an expired link works again. A revoked link returns `404`. Running
+	// mocks are not affected. Same permissions as creation; recorded in the
+	// audit log (`template_share.extend`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+	UpdateTemplateShareWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, body UpdateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTemplateShareWrapper, error)
 
 	// CreateManagementUserWithBodyWithResponse Create or sync a user record (Internal)
 	//
@@ -20156,6 +21528,226 @@ func (r GetRunnerMockSnapshotWrapper) ContentType() string {
 	return ""
 }
 
+type DeleteRunWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunUnauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteRunWrapper) GetJSON401() *RunUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteRunWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteRunWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteRunWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteRunWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteRunWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResetRunWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunUnauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResetRunWrapper) GetJSON401() *RunUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResetRunWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResetRunWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResetRunWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResetRunWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResetRunWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRunStatsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MockStatsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunUnauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRunStatsWrapper) GetJSON200() *MockStatsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetRunStatsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetRunStatsWrapper) GetJSON401() *RunUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRunStatsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRunStatsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRunStatsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRunStatsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRunStatsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRunUnmatchedRequestWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UnmatchedRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *RunUnauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRunUnmatchedRequestWrapper) GetJSON200() *UnmatchedRequest {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetRunUnmatchedRequestWrapper) GetJSON401() *RunUnauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetRunUnmatchedRequestWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRunUnmatchedRequestWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRunUnmatchedRequestWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRunUnmatchedRequestWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRunUnmatchedRequestWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRunUnmatchedRequestWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListServiceUsersWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -20481,6 +22073,82 @@ func (r RevokeServiceTokenWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RevokeServiceTokenWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// SpawnSharedMockWrapper429Headers the declared response headers of an HTTP 429 response for SpawnSharedMock
+type SpawnSharedMockWrapper429Headers struct {
+	RetryAfter int
+}
+
+type SpawnSharedMockWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SharedMock
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ShareGone
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ShareSpawnLimited
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *SpawnSharedMockWrapper429Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SpawnSharedMockWrapper) GetJSON201() *SharedMock {
+	return r.JSON201
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SpawnSharedMockWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r SpawnSharedMockWrapper) GetJSON410() *ShareGone {
+	return r.JSON410
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SpawnSharedMockWrapper) GetJSON429() *ShareSpawnLimited {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SpawnSharedMockWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SpawnSharedMockWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SpawnSharedMockWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SpawnSharedMockWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SpawnSharedMockWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -21651,6 +23319,296 @@ func (r GetTemplateRevisionOpenAPIWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetTemplateRevisionOpenAPIWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTemplateSharesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TemplateShareListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTemplateSharesWrapper) GetJSON200() *TemplateShareListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListTemplateSharesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTemplateSharesWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListTemplateSharesWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListTemplateSharesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTemplateSharesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTemplateSharesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTemplateSharesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTemplateSharesWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateTemplateShareWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TemplateShare
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON201() *TemplateShare {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateTemplateShareWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateTemplateShareWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateTemplateShareWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateTemplateShareWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateTemplateShareWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeTemplateShareWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeTemplateShareWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeTemplateShareWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeTemplateShareWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RevokeTemplateShareWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeTemplateShareWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeTemplateShareWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeTemplateShareWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeTemplateShareWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateTemplateShareWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TemplateShare
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON200() *TemplateShare {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateTemplateShareWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateTemplateShareWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateTemplateShareWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateTemplateShareWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateTemplateShareWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25020,6 +26978,73 @@ func (c *ClientWithResponses) GetRunnerMockSnapshotWithResponse(ctx context.Cont
 	return ParseGetRunnerMockSnapshotWrapper(rsp)
 }
 
+// DeleteRunWithResponse Delete a mock started from a share link
+//
+// Deletes the mock; its URL and its run token stop working.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/runs/{mock_id} (the `DeleteRun` operationId).
+func (c *ClientWithResponses) DeleteRunWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*DeleteRunWrapper, error) {
+	rsp, err := c.DeleteRun(ctx, mockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteRunWrapper(rsp)
+}
+
+// ResetRunWithResponse Start the shared scenario from the beginning
+//
+// Resets the response sequences and the fault rule counters of the mock, so
+// the scenario repeats from the first response. The URL, the lifetime and
+// the collected statistics stay.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/runs/{mock_id}/reset (the `ResetRun` operationId).
+func (c *ClientWithResponses) ResetRunWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*ResetRunWrapper, error) {
+	rsp, err := c.ResetRun(ctx, mockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResetRunWrapper(rsp)
+}
+
+// GetRunStatsWithResponse Get the statistics of a mock started from a share link
+//
+// The same statistics and query parameters as
+// `GET /api/v1/mocks/{mock_id}/stats`, for whoever started the mock. Look
+// an `unmatched_request_id` up at
+// `GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id}`: a run token does
+// not work on `/api/v1/mocks`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/runs/{mock_id}/stats (the `GetRunStats` operationId).
+func (c *ClientWithResponses) GetRunStatsWithResponse(ctx context.Context, mockId MockId, params *GetRunStatsParams, reqEditors ...RequestEditorFn) (*GetRunStatsWrapper, error) {
+	rsp, err := c.GetRunStats(ctx, mockId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRunStatsWrapper(rsp)
+}
+
+// GetRunUnmatchedRequestWithResponse Get a stored unmatched request of a shared mock
+//
+// The same response as `GET /api/v1/mocks/{mock_id}/unmatched/{unmatched_id}`,
+// including the expected values of the recorded request.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/runs/{mock_id}/unmatched/{unmatched_id} (the `GetRunUnmatchedRequest` operationId).
+func (c *ClientWithResponses) GetRunUnmatchedRequestWithResponse(ctx context.Context, mockId MockId, unmatchedId int64, reqEditors ...RequestEditorFn) (*GetRunUnmatchedRequestWrapper, error) {
+	rsp, err := c.GetRunUnmatchedRequest(ctx, mockId, unmatchedId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRunUnmatchedRequestWrapper(rsp)
+}
+
 // ListServiceUsersWithResponse List service users
 //
 // Lists service users owned by the authenticated account.
@@ -25134,6 +27159,39 @@ func (c *ClientWithResponses) RevokeServiceTokenWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseRevokeServiceTokenWrapper(rsp)
+}
+
+// SpawnSharedMockWithResponse Start a mock from a share link
+//
+// Public: needs no account. Starts a new mock with the settings stored in
+// the link; there is nothing to configure: a request body and an
+// `Authorization` header, valid or not, are ignored.
+// Every call creates a separate mock, so visitors do not disturb each other.
+//
+// The response carries a `run_token` for this mock only, shown once. It
+// gives access to `/api/v1/runs/{mock_id}`.
+//
+// The mock is hidden from the link's owner and from workspace members:
+// `/api/v1/mocks` lists leave it out, every `/api/v1/mocks/{mock_id}`
+// operation returns `404`, hybrid runners do not receive it, and it is not
+// counted in `user_totals`. Owners see only `spawn_count`,
+// `last_spawned_at` and `active_mocks` of the link.
+//
+// Errors: `404` for an unknown link, `410 share_expired` or
+// `410 share_revoked`, `429 share_busy` when the link already has its
+// maximum of running mocks (20 by default), and `429 too_many_requests` when
+// one IP address made too many attempts (20 per hour by default). `429`
+// responses carry `Retry-After`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/shares/{share_id}/spawn (the `SpawnSharedMock` operationId).
+func (c *ClientWithResponses) SpawnSharedMockWithResponse(ctx context.Context, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*SpawnSharedMockWrapper, error) {
+	rsp, err := c.SpawnSharedMock(ctx, shareId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSpawnSharedMockWrapper(rsp)
 }
 
 // ListTemplatesWithResponse List accessible templates
@@ -25480,6 +27538,133 @@ func (c *ClientWithResponses) GetTemplateRevisionOpenAPIWithResponse(ctx context
 		return nil, err
 	}
 	return ParseGetTemplateRevisionOpenAPIWrapper(rsp)
+}
+
+// ListTemplateSharesWithResponse List the share links of a template
+//
+// Returns the template's share links that are not revoked, newest first,
+// expired ones included (they can be extended). A template has at most 50
+// such links, so the list is not paginated. Workspace templates: owners
+// and editors only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/templates/{template_id}/shares (the `ListTemplateShares` operationId).
+func (c *ClientWithResponses) ListTemplateSharesWithResponse(ctx context.Context, templateId TemplateId, reqEditors ...RequestEditorFn) (*ListTemplateSharesWrapper, error) {
+	rsp, err := c.ListTemplateShares(ctx, templateId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTemplateSharesWrapper(rsp)
+}
+
+// CreateTemplateShareWithBodyWithResponse Create a share link
+//
+// Creates a public link that lets anyone, without an account, start their
+// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+// pins the template's current revision and the settings of this request:
+// later template changes do not affect it.
+//
+// Whoever has the link can see the recorded requests and responses,
+// including any tokens, cookies or personal data in them. Templates stored
+// with `redact_secrets=false` can be shared; `warnings` then says so.
+//
+// Workspace templates can be shared by owners and editors. A template
+// without a revision returns `400`; more than 50 links that are not revoked
+// return `409 share_limit_reached`. The action is recorded in the audit log
+// (`template_share.create`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+func (c *ClientWithResponses) CreateTemplateShareWithBodyWithResponse(ctx context.Context, templateId TemplateId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTemplateShareWrapper, error) {
+	rsp, err := c.CreateTemplateShareWithBody(ctx, templateId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTemplateShareWrapper(rsp)
+}
+
+// CreateTemplateShareWithResponse Create a share link
+//
+// Creates a public link that lets anyone, without an account, start their
+// own short-lived mock with `POST /api/v1/shares/{share_id}/spawn`. The link
+// pins the template's current revision and the settings of this request:
+// later template changes do not affect it.
+//
+// Whoever has the link can see the recorded requests and responses,
+// including any tokens, cookies or personal data in them. Templates stored
+// with `redact_secrets=false` can be shared; `warnings` then says so.
+//
+// Workspace templates can be shared by owners and editors. A template
+// without a revision returns `400`; more than 50 links that are not revoked
+// return `409 share_limit_reached`. The action is recorded in the audit log
+// (`template_share.create`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/templates/{template_id}/shares (the `CreateTemplateShare` operationId).
+func (c *ClientWithResponses) CreateTemplateShareWithResponse(ctx context.Context, templateId TemplateId, body CreateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTemplateShareWrapper, error) {
+	rsp, err := c.CreateTemplateShare(ctx, templateId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTemplateShareWrapper(rsp)
+}
+
+// RevokeTemplateShareWithResponse Revoke a share link
+//
+// Stops new mocks from being started and deletes the running mocks started
+// through the link. What people have already seen cannot be taken back.
+// Deleting the template or its workspace revokes its links the same way.
+// A link that is already revoked returns `404`. Same permissions as
+// creation; recorded in the audit log (`template_share.revoke`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/templates/{template_id}/shares/{share_id} (the `RevokeTemplateShare` operationId).
+func (c *ClientWithResponses) RevokeTemplateShareWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, reqEditors ...RequestEditorFn) (*RevokeTemplateShareWrapper, error) {
+	rsp, err := c.RevokeTemplateShare(ctx, templateId, shareId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeTemplateShareWrapper(rsp)
+}
+
+// UpdateTemplateShareWithBodyWithResponse Change when a share link expires
+//
+// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+// and an expired link works again. A revoked link returns `404`. Running
+// mocks are not affected. Same permissions as creation; recorded in the
+// audit log (`template_share.extend`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+func (c *ClientWithResponses) UpdateTemplateShareWithBodyWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTemplateShareWrapper, error) {
+	rsp, err := c.UpdateTemplateShareWithBody(ctx, templateId, shareId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTemplateShareWrapper(rsp)
+}
+
+// UpdateTemplateShareWithResponse Change when a share link expires
+//
+// Sets the expiry to `expires_in_seconds` from now. The URL stays the same,
+// and an expired link works again. A revoked link returns `404`. Running
+// mocks are not affected. Same permissions as creation; recorded in the
+// audit log (`template_share.extend`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/templates/{template_id}/shares/{share_id} (the `UpdateTemplateShare` operationId).
+func (c *ClientWithResponses) UpdateTemplateShareWithResponse(ctx context.Context, templateId TemplateId, shareId ShareIdPath, body UpdateTemplateShareJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTemplateShareWrapper, error) {
+	rsp, err := c.UpdateTemplateShare(ctx, templateId, shareId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTemplateShareWrapper(rsp)
 }
 
 // CreateManagementUserWithBodyWithResponse Create or sync a user record (Internal)
@@ -29079,6 +31264,172 @@ func ParseGetRunnerMockSnapshotWrapper(rsp *http.Response) (*GetRunnerMockSnapsh
 	return response, nil
 }
 
+// ParseDeleteRunWrapper parses an HTTP response from a DeleteRunWithResponse call
+func ParseDeleteRunWrapper(rsp *http.Response) (*DeleteRunWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteRunWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunUnauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResetRunWrapper parses an HTTP response from a ResetRunWithResponse call
+func ParseResetRunWrapper(rsp *http.Response) (*ResetRunWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResetRunWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunUnauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRunStatsWrapper parses an HTTP response from a GetRunStatsWithResponse call
+func ParseGetRunStatsWrapper(rsp *http.Response) (*GetRunStatsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRunStatsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MockStatsResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunUnauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRunUnmatchedRequestWrapper parses an HTTP response from a GetRunUnmatchedRequestWithResponse call
+func ParseGetRunUnmatchedRequestWrapper(rsp *http.Response) (*GetRunUnmatchedRequestWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRunUnmatchedRequestWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnmatchedRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest RunUnauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListServiceUsersWrapper parses an HTTP response from a ListServiceUsersWithResponse call
 func ParseListServiceUsersWrapper(rsp *http.Response) (*ListServiceUsersWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -29333,6 +31684,73 @@ func ParseRevokeServiceTokenWrapper(rsp *http.Response) (*RevokeServiceTokenWrap
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseSpawnSharedMockWrapper parses an HTTP response from a SpawnSharedMockWithResponse call
+func ParseSpawnSharedMockWrapper(rsp *http.Response) (*SpawnSharedMockWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SpawnSharedMockWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SharedMock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest ShareGone
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ShareSpawnLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers SpawnSharedMockWrapper429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -30293,6 +32711,239 @@ func ParseGetTemplateRevisionOpenAPIWrapper(rsp *http.Response) (*GetTemplateRev
 			headers.XSpecWarnings = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListTemplateSharesWrapper parses an HTTP response from a ListTemplateSharesWithResponse call
+func ParseListTemplateSharesWrapper(rsp *http.Response) (*ListTemplateSharesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTemplateSharesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TemplateShareListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateTemplateShareWrapper parses an HTTP response from a CreateTemplateShareWithResponse call
+func ParseCreateTemplateShareWrapper(rsp *http.Response) (*CreateTemplateShareWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateTemplateShareWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TemplateShare
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeTemplateShareWrapper parses an HTTP response from a RevokeTemplateShareWithResponse call
+func ParseRevokeTemplateShareWrapper(rsp *http.Response) (*RevokeTemplateShareWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeTemplateShareWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateTemplateShareWrapper parses an HTTP response from a UpdateTemplateShareWithResponse call
+func ParseUpdateTemplateShareWrapper(rsp *http.Response) (*UpdateTemplateShareWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateTemplateShareWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TemplateShare
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
