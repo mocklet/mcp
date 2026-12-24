@@ -14,6 +14,9 @@ import (
 // from MatchingParameters in the OpenAPI contract.
 var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "multipart_parameters"}
 
+// anyBodyRule is the one rule that is not a list of names.
+const anyBodyRule = "body"
+
 // matchingRulesOption declares the optional matching_rules argument of the
 // tools that send a HAR to be stored.
 func matchingRulesOption(extra string) mcp.ToolOption {
@@ -22,11 +25,13 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 	for _, kind := range matchingParameterKinds {
 		params["properties"].(map[string]any)[kind] = names
 	}
+	params["properties"].(map[string]any)[anyBodyRule] = map[string]any{"type": "boolean"}
 	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
 		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
 		"the fields named here are left out when matching. " +
-		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "multipart_parameters": [...]}}}. ` +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "multipart_parameters": [...], "body": true}}}; every field is optional. ` +
 		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a form (application/x-www-form-urlencoded) body or of a body that parses as a JSON object under any other Content-Type except multipart; multipart/form-data fields go in multipart_parameters. " +
+		"body: true leaves the whole body out: the entry answers any body (webhook receivers), after the entries that compare it. " +
 		`Example: {"ignore": {"0": {"query_parameters": ["_ts"]}, "3": {"body_parameters": ["nonce"]}}}. ` +
 		"See https://docs.mocklet.io/concepts/matching."
 	if extra != "" {
@@ -85,8 +90,14 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 			return nil, matchingRulesError(fmt.Sprintf("ignore[%q] must be an object", index))
 		}
 		for kind, names := range params {
+			if kind == anyBodyRule {
+				if _, ok := names.(bool); !ok {
+					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].body must be true or false", index))
+				}
+				continue
+			}
 			if !slices.Contains(matchingParameterKinds, kind) {
-				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s", index, kind, strings.Join(matchingParameterKinds, ", ")))
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body", index, kind, strings.Join(matchingParameterKinds, ", ")))
 			}
 			list, ok := names.([]any)
 			if !ok {

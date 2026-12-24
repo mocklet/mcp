@@ -350,6 +350,21 @@ func (e FaultActionType) Valid() bool {
 	}
 }
 
+// Defines values for FaultHeaderMatch1Absent.
+const (
+	True FaultHeaderMatch1Absent = true
+)
+
+// Valid indicates whether the value is a known member of the FaultHeaderMatch1Absent enum.
+func (e FaultHeaderMatch1Absent) Valid() bool {
+	switch e {
+	case True:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HistoryItemFaultPhase.
 const (
 	HistoryItemFaultPhaseBeforeMatch HistoryItemFaultPhase = "before_match"
@@ -540,6 +555,7 @@ func (e RunnerMockSequenceMode) Valid() bool {
 const (
 	MockletRunnerSnapshotv1 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v1"
 	MockletRunnerSnapshotv2 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v2"
+	MockletRunnerSnapshotv3 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v3"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -548,6 +564,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv1:
 		return true
 	case MockletRunnerSnapshotv2:
+		return true
+	case MockletRunnerSnapshotv3:
 		return true
 	default:
 		return false
@@ -1481,11 +1499,12 @@ type CreateMockResponseSequenceMode string
 // Example: {"har":{"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}},"matching_rules":{"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}}
 type CreateMockWrapped struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -1527,6 +1546,14 @@ type CreateMockWrapped struct {
 	Har *HarDocument `json:"har,omitempty"`
 
 	// MatchingRules Optional per-entry request matching customization.
+	//
+	// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+	// matches a recording that holds the readable body. When nothing matches,
+	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -1878,6 +1905,40 @@ type FaultActionThen string
 // Example: reset
 type FaultActionType string
 
+// FaultCall One call, or a range of calls. Without `to` a range has no end.
+type FaultCall struct {
+	union json.RawMessage
+}
+
+// FaultCall0 defines model for FaultCall.0.
+type FaultCall0 = int
+
+// FaultCall1 defines model for FaultCall.1.
+type FaultCall1 struct {
+	// From First call of the range.
+	From int64 `json:"from"`
+
+	// To Last call of the range, not below `from`.
+	To *int64 `json:"to,omitempty"`
+}
+
+// FaultHeaderMatch The exact value of a header, or an object `absent: true`.
+type FaultHeaderMatch struct {
+	union json.RawMessage
+}
+
+// FaultHeaderMatch0 defines model for FaultHeaderMatch.0.
+type FaultHeaderMatch0 = string
+
+// FaultHeaderMatch1 defines model for FaultHeaderMatch.1.
+type FaultHeaderMatch1 struct {
+	// Absent The request does not have the header.
+	Absent FaultHeaderMatch1Absent `json:"absent"`
+}
+
+// FaultHeaderMatch1Absent The request does not have the header.
+type FaultHeaderMatch1Absent bool
+
 // FaultMatch Selector of a fault rule. Omitted fields match any request. At most one of
 // `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
 // mutually exclusive. Paths are compared with the decoded request path
@@ -1887,13 +1948,15 @@ type FaultActionType string
 // does. The server rejects other values,
 // invalid combinations and malformed globs with `400 invalid_fault_rules`.
 // Rules stored before this check keep working. All fields that are set must match.
-// `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
-// `body_parameters` select requests.
+// `vectors/fault-vectors.json` (`selection`) pins how `entry_index`,
+// `headers` and `body_parameters` select requests.
 type FaultMatch struct {
 	// BodyParameters Top-level request body fields that must all be present with these
 	// values; an empty object is the same as omitting the field. The body
-	// is read as sent (before redaction and ignore rules), at most its first
-	// 10 MiB; a longer body never matches. Field names are compared exactly
+	// is read before redaction and ignore rules, at most its first
+	// 10 MiB; a longer body never matches. A compressed body is decoded
+	// by its `Content-Encoding` first (see `MatchingRules`); one that
+	// cannot be decoded is read as sent. Field names are compared exactly
 	// (case-sensitive) and must not be empty.
 	//
 	// - `application/x-www-form-urlencoded` (by the `Content-Type` media
@@ -1940,15 +2003,38 @@ type FaultMatch struct {
 	// Example: 2
 	Every *int `json:"every,omitempty"`
 
+	// Headers Request headers that must all match; an empty object is the same as
+	// omitting the field. Names are case-insensitive. A string is the exact
+	// value (case-sensitive, without surrounding white space); of a header
+	// sent several times any value may match, and a comma-separated value is
+	// compared as a whole. `{"absent": true}` selects requests without the
+	// header. `Host` and headers that belong to the connection
+	// (`Connection`, `Content-Length`, `Keep-Alive`, `Trailer`,
+	// `Transfer-Encoding`, `Upgrade`) are rejected.
+	//
+	// The runtime sees the headers as they arrive: through Mocklet Cloud the
+	// CDN adds some (`X-Forwarded-For`, `CF-*`) and may change others, such as
+	// `Accept-Encoding`. Rules are returned as they were set, with the values:
+	// use test credentials.
+	//
+	//
+	// Example: {"Authorization":"Bearer revoked-token","X-Request-Attempt":{"absent":true}}
+	Headers *map[string]FaultHeaderMatch `json:"headers,omitempty"`
+
 	// Method HTTP method, case-insensitive.
 	//
 	// Example: POST
 	Method *string `json:"method,omitempty"`
 
-	// Nth 1-based ordinals of the calls matching this selector on which the rule fires.
+	// Nth 1-based ordinals of the calls matching this selector on which the rule
+	// fires: a number, a range such as `{"from": 9}` ("from the 9th call on")
+	// or `{"from": 9, "to": 500}` (both ends included), or a list of 1 to 100
+	// numbers and ranges. A call selected twice fires once. Responses always
+	// have the list form.
 	//
-	// Example: [1,3]
-	Nth *[]int `json:"nth,omitempty"`
+	//
+	// Example: [1,{"from":9,"to":500}]
+	Nth *FaultMatch_Nth `json:"nth,omitempty"`
 
 	// Path Exact request path.
 	//
@@ -1973,7 +2059,22 @@ type FaultMatch struct {
 	Query *map[string]string `json:"query,omitempty"`
 }
 
-// FaultRule One fault rule. See `FaultRules` for evaluation order.
+// FaultMatchNth1 defines model for FaultMatch.Nth.1.
+type FaultMatchNth1 = []FaultCall
+
+// FaultMatch_Nth 1-based ordinals of the calls matching this selector on which the rule
+// fires: a number, a range such as `{"from": 9}` ("from the 9th call on")
+// or `{"from": 9, "to": 500}` (both ends included), or a list of 1 to 100
+// numbers and ranges. A call selected twice fires once. Responses always
+// have the list form.
+//
+// Example: [1,{"from":9,"to":500}]
+type FaultMatch_Nth struct {
+	union json.RawMessage
+}
+
+// FaultRule One fault rule. See `FaultRules` for evaluation order. Exactly one of
+// `action` and `actions` is required.
 //
 // Example: {"action":{"phase":"on_response","type":"reset"},"match":{"method":"POST","nth":[1],"path":"/api/v3/broadcast"}}
 type FaultRule struct {
@@ -2042,7 +2143,15 @@ type FaultRule struct {
 	// per mock for `hang`, `drip`, `stall`, `delay` and `delay_ms`; beyond that the
 	// connection is closed at once. Recorded latency (`latency_emulation`) is
 	// applied first; fault timing adds to it.
-	Action FaultAction `json:"action"`
+	Action *FaultAction `json:"action,omitempty"`
+
+	// Actions Faults for successive calls, instead of `action`: the first call that
+	// `nth`/`every` select (every matching call, when neither is set) gets the
+	// first action, the next one the second. After the last action the rule
+	// does not fire any more, but still counts calls and still hides later
+	// rules. For example a `503`, then a `429`, then normal answers. Each
+	// action has its own phase.
+	Actions *[]FaultAction `json:"actions,omitempty"`
 
 	// Match Selector of a fault rule. Omitted fields match any request. At most one of
 	// `path`, `path_prefix` and `path_glob` may be set; `nth` and `every` are
@@ -2053,17 +2162,18 @@ type FaultRule struct {
 	// does. The server rejects other values,
 	// invalid combinations and malformed globs with `400 invalid_fault_rules`.
 	// Rules stored before this check keep working. All fields that are set must match.
-	// `vectors/fault-vectors.json` (`selection`) pins how `entry_index` and
-	// `body_parameters` select requests.
+	// `vectors/fault-vectors.json` (`selection`) pins how `entry_index`,
+	// `headers` and `body_parameters` select requests.
 	Match *FaultMatch `json:"match,omitempty"`
 }
 
 // FaultRules Ordered network fault rules of a mock. For each runtime request the first
-// rule whose `match` selector matches (method, path, query, recorded entry,
-// body fields) is taken;
+// rule whose `match` selector matches (method, path, query, headers, recorded
+// entry, body fields) is taken;
 // its call counter is incremented, and the rule fires when `nth`/`every`
 // select that call (always, when neither is set). Later rules are not
-// considered for that request, even when the first one does not fire.
+// considered for that request, even when the first one does not fire. For
+// another fault on each call, give one rule a list of `actions`.
 // Without rules (the default) the mock behaves as before.
 //
 // Counters are per mock, shared by all runtime instances, and live as long
@@ -2102,11 +2212,12 @@ type FaultRules = []FaultRule
 // FaultRulesUpdateRequest defines model for FaultRulesUpdateRequest.
 type FaultRulesUpdateRequest struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -2548,6 +2659,11 @@ type ManagementUserResponse struct {
 //
 // Example: {"body_parameters":[],"headers":["Authorization"],"multipart_parameters":[],"query_parameters":["id"]}
 type MatchingParameters struct {
+	// Body `true` leaves the whole request body out of matching, whatever its type:
+	// the entry answers any body, also none. Such entries are tried last, after
+	// every entry of the same method and path that compares the body.
+	Body *bool `json:"body,omitempty"`
+
 	// BodyParameters JSON body field names used in matching.
 	BodyParameters *[]string `json:"body_parameters,omitempty"`
 
@@ -2563,9 +2679,17 @@ type MatchingParameters struct {
 
 // MatchingRules Optional per-entry request matching customization.
 //
+// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+// matches a recording that holds the readable body. When nothing matches,
+// the bytes are compared as sent.
+//
+// A field other than `ignore` is rejected with `400`.
+//
 // Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 type MatchingRules struct {
-	// Ignore Map of HAR entry index (integer) to ignore rules.
+	// Ignore Map of HAR entry index (integer) to ignore rules. A rule with an unknown
+	// field is rejected with `400`.
 	Ignore *map[string]MatchingParameters `json:"ignore,omitempty"`
 }
 
@@ -2635,11 +2759,12 @@ type MockFaultRules struct {
 	Calls []int64 `json:"calls"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -2676,7 +2801,8 @@ type MockFaultRules struct {
 	FaultRules FaultRules `json:"fault_rules"`
 
 	// Fired Per rule, in rule order: on how many of its `calls` the rule fired, by its
-	// `nth` or `every` (on every call when neither is set). `0` means that the
+	// `nth` or `every` (on every call when neither is set), at most once per
+	// entry of `actions`. `0` means that the
 	// fault has not happened: no request matched the selector, or the chosen
 	// call was not reached.
 	//
@@ -2790,11 +2916,12 @@ type MockSummary struct {
 	FaultRuleFired *[]int64 `json:"fault_rule_fired,omitempty"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -3406,6 +3533,8 @@ type RunnerEndpoint struct {
 
 // RunnerIgnoreRules Ignore rules exactly as stored, including order and empty entries.
 type RunnerIgnoreRules struct {
+	// Body The body is left out of matching (snapshot format `v3`).
+	Body                *bool     `json:"body,omitempty"`
 	BodyParameters      *[]string `json:"body_parameters,omitempty"`
 	Headers             *[]string `json:"headers,omitempty"`
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
@@ -3473,7 +3602,7 @@ type RunnerMockSnapshot struct {
 	// precedence of ignore-rule sets, then `request_key_hash`. For a
 	// method and path, the cloud runtime and the runner try distinct
 	// `ignore_rules` sets in the order of their first appearance in
-	// this array.
+	// this array, the sets with `body: true` after all others.
 	Endpoints []RunnerEndpoint `json:"endpoints"`
 
 	// Format `v2` has the same structure as `v1`. The server uses it for a mock whose
@@ -3482,8 +3611,10 @@ type RunnerMockSnapshot struct {
 	// `authorization`, `key` next to `value`, codes of OAuth token requests,
 	// repeated credentials). Such a runner would miss these requests without a
 	// reason; it refuses the unknown format instead and keeps serving its
-	// other mocks. All other mocks stay on `v1`. The format does not
-	// say which rules redacted a recording: for both formats a runner matches
+	// other mocks. `v3` is for a mock that has an `ignore_rules` set with
+	// `body: true`, however it was redacted; an older runner would ignore the
+	// rule. All other mocks stay on `v1`. The format does not
+	// say which rules redacted a recording: for all formats a runner matches
 	// a request redacted by the current rules first, then by the
 	// rules used until 2026-12-24, then by those used until 2026-12-22, as the
 	// server does; each step tries all ignore rules of the
@@ -3499,8 +3630,10 @@ type RunnerMockSnapshot struct {
 // `authorization`, `key` next to `value`, codes of OAuth token requests,
 // repeated credentials). Such a runner would miss these requests without a
 // reason; it refuses the unknown format instead and keeps serving its
-// other mocks. All other mocks stay on `v1`. The format does not
-// say which rules redacted a recording: for both formats a runner matches
+// other mocks. `v3` is for a mock that has an `ignore_rules` set with
+// `body: true`, however it was redacted; an older runner would ignore the
+// rule. All other mocks stay on `v1`. The format does not
+// say which rules redacted a recording: for all formats a runner matches
 // a request redacted by the current rules first, then by the
 // rules used until 2026-12-24, then by those used until 2026-12-22, as the
 // server does; each step tries all ignore rules of the
@@ -4335,11 +4468,12 @@ type TemplateShare struct {
 	ExpiresAt   time.Time `json:"expires_at"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -4432,11 +4566,12 @@ type TemplateShareCreateRequest struct {
 	ExpiresInSeconds *int `json:"expires_in_seconds,omitempty"`
 
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -4500,11 +4635,12 @@ type TemplateShareUpdateRequest struct {
 // TemplateSpawnRequest Optional overrides when spawning a mock from a template.
 type TemplateSpawnRequest struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -4703,6 +4839,7 @@ type UnmatchedReason struct {
 	// - `body_json_diff` — top-level JSON body fields differ. A body that parses as a JSON object counts as JSON unless its media type is a form or `multipart/*`.
 	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has no body rules, so raw bytes are hashed).
 	// - `body_rules_skipped` — the closest entry has `body_parameters` ignore rules, but the request body is neither a JSON object nor a form, so the rules were skipped and raw bytes were compared. The diff names the request `Content-Type`.
+	// - `body_undecodable` — the body differs, and it could not be decoded by its `Content-Encoding` (an unknown coding or damaged data), so the bytes were compared as sent. The diff names the `Content-Encoding`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//
 	//
@@ -4721,12 +4858,14 @@ type UnmatchedReason struct {
 //
 // Example: {"body":"e30=","body_size":2,"body_truncated":false,"closest_request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","content_type":"application/json","diff":[{"actual":"5","expected":"2","field":"page","location":"query"}],"headers":{"Authorization":"Bearer eyJh…Q2s","Cookie":"session=eyJh…Q2s; theme=•••"},"id":42,"method":"POST","occurred_at":"2025-01-01T12:00:00Z","path":"/users","raw_query":"page=5","unmatched_reason":{"count":1,"fields":["page"],"kind":"query_value_mismatch","message":"Query parameter values differ"}}
 type UnmatchedRequest struct {
-	// Body Base64-encoded body containing up to the first 64 KB of the original request body.
+	// Body Base64-encoded body containing up to the first 64 KB of the request
+	// body, decoded when it was compressed.
+	//
 	//
 	// Example: e30=
 	Body *[]byte `json:"body"`
 
-	// BodySize Size of the original request body in bytes before truncation.
+	// BodySize Size of the request body in bytes before truncation. Of a compressed body the decoded size, or one that is lower than it when the body decodes to more than 10 MiB.
 	//
 	// Example: 2
 	BodySize int `json:"body_size"`
@@ -5258,11 +5397,12 @@ type CreateMockRawParamsSequenceMode string
 // CreateMockFileMultipartBody defines body for CreateMockFile for multipart/form-data ContentType.
 type CreateMockFileMultipartBody struct {
 	// FaultRules Ordered network fault rules of a mock. For each runtime request the first
-	// rule whose `match` selector matches (method, path, query, recorded entry,
-	// body fields) is taken;
+	// rule whose `match` selector matches (method, path, query, headers, recorded
+	// entry, body fields) is taken;
 	// its call counter is incremented, and the rule fires when `nth`/`every`
 	// select that call (always, when neither is set). Later rules are not
-	// considered for that request, even when the first one does not fire.
+	// considered for that request, even when the first one does not fire. For
+	// another fault on each call, give one rule a list of `actions`.
 	// Without rules (the default) the mock behaves as before.
 	//
 	// Counters are per mock, shared by all runtime instances, and live as long
@@ -5302,6 +5442,14 @@ type CreateMockFileMultipartBody struct {
 	File openapi_types.File `json:"file"`
 
 	// MatchingRules Optional per-entry request matching customization.
+	//
+	// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+	// matches a recording that holds the readable body. When nothing matches,
+	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -5448,6 +5596,14 @@ type CreateTemplateFileMultipartBody struct {
 
 	// MatchingRules Optional per-entry request matching customization.
 	//
+	// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+	// matches a recording that holds the readable body. When nothing matches,
+	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
+	//
+	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
 	Name          string         `json:"name"`
@@ -5502,6 +5658,14 @@ type UploadTemplateRevisionFileMultipartBody struct {
 	File openapi_types.File `json:"file"`
 
 	// MatchingRules Optional per-entry request matching customization.
+	//
+	// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+	// matches a recording that holds the readable body. When nothing matches,
+	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -5752,6 +5916,192 @@ func (a HarDocument) MarshalJSON() ([]byte, error) {
 		}
 	}
 	return runtime.JSONMarshal(object)
+}
+
+// AsFaultCall0 returns the union data inside the FaultCall as a FaultCall0
+func (t FaultCall) AsFaultCall0() (FaultCall0, error) {
+	var body FaultCall0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultCall0 overwrites any union data inside the FaultCall as the provided FaultCall0
+func (t *FaultCall) FromFaultCall0(v FaultCall0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultCall0 performs a merge with any union data inside the FaultCall, using the provided FaultCall0
+func (t *FaultCall) MergeFaultCall0(v FaultCall0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFaultCall1 returns the union data inside the FaultCall as a FaultCall1
+func (t FaultCall) AsFaultCall1() (FaultCall1, error) {
+	var body FaultCall1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultCall1 overwrites any union data inside the FaultCall as the provided FaultCall1
+func (t *FaultCall) FromFaultCall1(v FaultCall1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultCall1 performs a merge with any union data inside the FaultCall, using the provided FaultCall1
+func (t *FaultCall) MergeFaultCall1(v FaultCall1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FaultCall) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FaultCall) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFaultHeaderMatch0 returns the union data inside the FaultHeaderMatch as a FaultHeaderMatch0
+func (t FaultHeaderMatch) AsFaultHeaderMatch0() (FaultHeaderMatch0, error) {
+	var body FaultHeaderMatch0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultHeaderMatch0 overwrites any union data inside the FaultHeaderMatch as the provided FaultHeaderMatch0
+func (t *FaultHeaderMatch) FromFaultHeaderMatch0(v FaultHeaderMatch0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultHeaderMatch0 performs a merge with any union data inside the FaultHeaderMatch, using the provided FaultHeaderMatch0
+func (t *FaultHeaderMatch) MergeFaultHeaderMatch0(v FaultHeaderMatch0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFaultHeaderMatch1 returns the union data inside the FaultHeaderMatch as a FaultHeaderMatch1
+func (t FaultHeaderMatch) AsFaultHeaderMatch1() (FaultHeaderMatch1, error) {
+	var body FaultHeaderMatch1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultHeaderMatch1 overwrites any union data inside the FaultHeaderMatch as the provided FaultHeaderMatch1
+func (t *FaultHeaderMatch) FromFaultHeaderMatch1(v FaultHeaderMatch1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultHeaderMatch1 performs a merge with any union data inside the FaultHeaderMatch, using the provided FaultHeaderMatch1
+func (t *FaultHeaderMatch) MergeFaultHeaderMatch1(v FaultHeaderMatch1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FaultHeaderMatch) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FaultHeaderMatch) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFaultCall returns the union data inside the FaultMatch_Nth as a FaultCall
+func (t FaultMatch_Nth) AsFaultCall() (FaultCall, error) {
+	var body FaultCall
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultCall overwrites any union data inside the FaultMatch_Nth as the provided FaultCall
+func (t *FaultMatch_Nth) FromFaultCall(v FaultCall) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultCall performs a merge with any union data inside the FaultMatch_Nth, using the provided FaultCall
+func (t *FaultMatch_Nth) MergeFaultCall(v FaultCall) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFaultMatchNth1 returns the union data inside the FaultMatch_Nth as a FaultMatchNth1
+func (t FaultMatch_Nth) AsFaultMatchNth1() (FaultMatchNth1, error) {
+	var body FaultMatchNth1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFaultMatchNth1 overwrites any union data inside the FaultMatch_Nth as the provided FaultMatchNth1
+func (t *FaultMatch_Nth) FromFaultMatchNth1(v FaultMatchNth1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFaultMatchNth1 performs a merge with any union data inside the FaultMatch_Nth, using the provided FaultMatchNth1
+func (t *FaultMatch_Nth) MergeFaultMatchNth1(v FaultMatchNth1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FaultMatch_Nth) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FaultMatch_Nth) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
 }
 
 // AsCreateMockWrapped returns the union data inside the CreateMockRawJSONBody as a CreateMockWrapped

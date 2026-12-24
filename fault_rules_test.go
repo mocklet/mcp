@@ -46,6 +46,12 @@ func TestSetFaultRules(t *testing.T) {
 		t.Fatalf("stall request = %s", gotBody)
 	}
 
+	const sequence = `[{"actions":[{"status":503,"type":"status"},{"type":"reset"}],"match":{"headers":{"X-Try":{"absent":true}},"nth":[1,{"from":9}]}}]`
+	callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": sequence})
+	if gotBody != `{"fault_rules":`+sequence+`}` {
+		t.Fatalf("sequence request = %s", gotBody)
+	}
+
 	text = callTool(t, setFaultRulesHandler, map[string]any{"mock_id": "m1", "fault_rules": []any{}})
 	if gotBody != `{"fault_rules":[]}` || !strings.HasPrefix(text, "Fault rules removed") {
 		t.Errorf("clear: body %s, result %s", gotBody, text)
@@ -57,12 +63,16 @@ func TestSetFaultRules(t *testing.T) {
 
 	gotPath = ""
 	for name, rules := range map[string]any{
-		"missing":      nil,
-		"not an array": map[string]any{"action": map[string]any{"type": "reset"}},
-		"bad JSON":     `[{`,
-		"no action":    []any{map[string]any{"match": map[string]any{}}},
-		"unknown type": []any{map[string]any{"action": map[string]any{"type": "explode"}}},
-		"tls in cloud": []any{map[string]any{"action": map[string]any{"type": "tls_handshake_fail"}}},
+		"missing":                nil,
+		"not an array":           map[string]any{"action": map[string]any{"type": "reset"}},
+		"bad JSON":               `[{`,
+		"no action":              []any{map[string]any{"match": map[string]any{}}},
+		"both":                   []any{map[string]any{"action": map[string]any{"type": "reset"}, "actions": []any{map[string]any{"type": "reset"}}}},
+		"no actions":             []any{map[string]any{"actions": []any{}}},
+		"unknown type in a list": []any{map[string]any{"actions": []any{map[string]any{"type": "reset"}, map[string]any{"type": "explode"}}}},
+		"tls in a list":          []any{map[string]any{"actions": []any{map[string]any{"type": "tls_handshake_fail"}}}},
+		"unknown type":           []any{map[string]any{"action": map[string]any{"type": "explode"}}},
+		"tls in cloud":           []any{map[string]any{"action": map[string]any{"type": "tls_handshake_fail"}}},
 		"too many rules": func() []any {
 			r := make([]any, 51)
 			for i := range r {

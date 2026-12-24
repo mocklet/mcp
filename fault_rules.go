@@ -22,15 +22,22 @@ var faultActionTypes = []string{"reset", "close", "truncate", "drip", "stall", "
 
 // tlsFaultNote is the one place that explains where TLS handshake faults work.
 const tlsFaultNote = "tls_handshake_fail is not available on Mocklet Cloud mocks: TLS ends at the edge before the mock runtime. " +
-	"Use the local mocklet CLI (next release after 0.12.0) with the same rules in a file: mocklet mock serve HAR --tls --fault-rules-file FILE, or mocklet replay HAR --fault-rules-file FILE -- COMMAND (or --listen ADDR); " +
+	"Use the local mocklet CLI with the same rules in a file: mocklet mock serve HAR --tls --fault-rules-file FILE, or mocklet replay HAR --fault-rules-file FILE -- COMMAND (or --listen ADDR); " +
 	"locally, socket faults are real (TCP reset, no 502). See https://docs.mocklet.io/guides/testing/network-faults#tls-handshake-failures."
+
+// faultCallSchema is one member of match.nth.
+var faultCallSchema = map[string]any{"anyOf": []any{
+	map[string]any{"type": "integer", "minimum": 1},
+	map[string]any{"type": "object", "additionalProperties": false, "required": []string{"from"},
+		"properties": map[string]any{"from": map[string]any{"type": "integer", "minimum": 1}, "to": map[string]any{"type": "integer", "minimum": 1}}},
+}}
 
 // faultRuleItemSchema is the JSON Schema of one rule, with the parameters
 // each action takes, so a model can build rules without reading the docs.
 var faultRuleItemSchema = map[string]any{
 	"type":                 "object",
 	"additionalProperties": false,
-	"required":             []string{"action"},
+	"description":          "Exactly one of action and actions.",
 	"properties": map[string]any{
 		"match": map[string]any{
 			"type":                 "object",
@@ -45,9 +52,19 @@ var faultRuleItemSchema = map[string]any{
 				"entry_index": map[string]any{"type": "integer", "minimum": 0, "maximum": 1000000, "description": "Zero-based HAR entry index, as in matching_rules and mocklet_validate_har: selects requests that match the request key recorded at this entry (every call of that key, whichever variant it gets; a miss never). For several operations on one path (GraphQL, JSON-RPC). Mocks created before entry indexes were stored refuse it: create the mock again"},
 				"body_parameters": map[string]any{"type": "object", "maxProperties": 20, "additionalProperties": map[string]any{"type": "string"}, "propertyNames": map[string]any{"minLength": 1},
 					"description": `Top-level body fields that must all have these values. A form body (application/x-www-form-urlencoded) is compared by field (any value of a repeated field may match); any other body must be a JSON object, whose members compare as a string by its value, a number/true/false/null by its JSON text ({"id":"1"} matches 1 and "1"); object and array members never match. Multipart, empty and over 10 MiB bodies never match. Example: {"operationName":"Checkout"}`},
-				"nth":   map[string]any{"type": "array", "minItems": 1, "maxItems": 100, "items": map[string]any{"type": "integer", "minimum": 1}, "description": "1-based calls (counted by this rule) on which it fires, for example [1] or [2,3]"},
+				"headers": map[string]any{"type": "object", "maxProperties": 20, "description": `Request headers that must all match: the exact value (case-sensitive; any value of a repeated header may match), or {"absent": true} for requests without the header. Names are case-insensitive; Host and connection headers are refused. mocklet_get_mock returns the values: use test credentials. Example: {"Authorization":"Bearer revoked-token"}`,
+					"additionalProperties": map[string]any{"anyOf": []any{
+						map[string]any{"type": "string"},
+						map[string]any{"type": "object", "additionalProperties": false, "required": []string{"absent"}, "properties": map[string]any{"absent": map[string]any{"const": true}}},
+					}}},
+				"nth":   map[string]any{"type": "array", "minItems": 1, "maxItems": 100, "items": faultCallSchema, "description": `1-based calls (counted by this rule) on which it fires: numbers and ranges, for example [1], [2,3], [{"from":9}] (from the 9th call on) or [{"from":9,"to":500}]`},
 				"every": map[string]any{"type": "integer", "minimum": 1, "description": "Fire on every Nth counted call: 3 fires on calls 3, 6, 9"},
 			},
+		},
+		"actions": map[string]any{
+			"type": "array", "minItems": 1, "maxItems": 100,
+			"items":       map[string]any{"type": "object", "required": []string{"type"}, "properties": map[string]any{"type": map[string]any{"type": "string", "enum": faultActionTypes}}},
+			"description": `Instead of action: the faults of successive calls, each with the fields of action (phase included). The first call that nth or every selects (any counted call without them) gets the first one, and so on; after the last one the rule no longer fires, but it still counts and hides later rules. Example, 503, then 429, then normal answers: [{"type":"status","status":503},{"type":"status","status":429}]`,
 		},
 		"action": map[string]any{
 			"type":                 "object",
@@ -82,11 +99,11 @@ var faultRuleItemSchema = map[string]any{
 // faultRuleBriefSchema is the item schema on the create and spawn tools. The
 // full schema is on mocklet_set_fault_rules only, to keep tools/list small.
 var faultRuleBriefSchema = map[string]any{
-	"type":     "object",
-	"required": []string{"action"},
+	"type": "object",
 	"properties": map[string]any{
-		"match":  map[string]any{"type": "object"},
-		"action": map[string]any{"type": "object", "required": []string{"type"}, "properties": map[string]any{"type": map[string]any{"type": "string", "enum": faultActionTypes}}},
+		"match":   map[string]any{"type": "object"},
+		"actions": map[string]any{"type": "array", "items": map[string]any{"type": "object"}},
+		"action":  map[string]any{"type": "object", "required": []string{"type"}, "properties": map[string]any{"type": map[string]any{"type": "string", "enum": faultActionTypes}}},
 	},
 }
 
@@ -158,16 +175,8 @@ func faultRulesArg(request mcp.CallToolRequest, required bool) (json.RawMessage,
 		if !ok {
 			return nil, faultRulesError(fmt.Sprintf("rule %d must be an object", i))
 		}
-		action, ok := rule["action"].(map[string]any)
-		if !ok {
-			return nil, faultRulesError(fmt.Sprintf("rule %d has no action object", i))
-		}
-		kind, _ := action["type"].(string)
-		if kind == "tls_handshake_fail" {
-			return nil, mcp.NewToolResultError(fmt.Sprintf("fault_rules rule %d: %s", i, tlsFaultNote))
-		}
-		if !slices.Contains(faultActionTypes, kind) {
-			return nil, faultRulesError(fmt.Sprintf("rule %d: action.type must be one of %s", i, strings.Join(faultActionTypes, ", ")))
+		if errResult := checkFaultActions(i, rule); errResult != nil {
+			return nil, errResult
 		}
 	}
 	b, err := json.Marshal(rules)
@@ -175,6 +184,34 @@ func faultRulesArg(request mcp.CallToolRequest, required bool) (json.RawMessage,
 		return nil, faultRulesError(err.Error())
 	}
 	return b, nil
+}
+
+// checkFaultActions checks the action types of rule i.
+func checkFaultActions(i int, rule map[string]any) *mcp.CallToolResult {
+	field, actions := "action", []any{rule["action"]}
+	if list, given := rule["actions"]; given && list != nil {
+		if rule["action"] != nil {
+			return faultRulesError(fmt.Sprintf("rule %d has both action and actions", i))
+		}
+		field = "actions[]"
+		if actions, _ = list.([]any); len(actions) == 0 {
+			return faultRulesError(fmt.Sprintf("rule %d: actions must be a non-empty array", i))
+		}
+	}
+	for _, one := range actions {
+		action, ok := one.(map[string]any)
+		if !ok {
+			return faultRulesError(fmt.Sprintf("rule %d has no %s object", i, field))
+		}
+		kind, _ := action["type"].(string)
+		if kind == "tls_handshake_fail" {
+			return mcp.NewToolResultError(fmt.Sprintf("fault_rules rule %d: %s", i, tlsFaultNote))
+		}
+		if !slices.Contains(faultActionTypes, kind) {
+			return faultRulesError(fmt.Sprintf("rule %d: %s.type must be one of %s", i, field, strings.Join(faultActionTypes, ", ")))
+		}
+	}
+	return nil
 }
 
 func faultRulesError(reason string) *mcp.CallToolResult {
