@@ -110,7 +110,7 @@ func registerTools() {
 	), listMocksHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_mock", "Get mock", readOnly, true,
-		mcp.WithDescription("Get one mock: base URL, expiry, settings, request counters, and its fault_rules with fault_rule_calls (calls each rule has counted). For why requests miss, use mocklet_get_mock_stats. "+secretsRedactedNote),
+		mcp.WithDescription("Get one mock: base URL, expiry, settings, request counters, and its fault_rules with fault_rule_calls (calls each rule has counted) and fault_rule_fired (on how many of them it fired; 0 means the fault has not happened since the rules were set or the counters reset: check match, nth and every). For why requests miss, use mocklet_get_mock_stats. "+secretsRedactedNote),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getMockHandler)
@@ -171,7 +171,7 @@ func registerTools() {
 		mcp.WithDescription("Inject network faults into a running mock to test how a client handles retries, timeouts and broken answers. "+
 			"Replaces all fault rules of the mock ([] removes them) and starts their call counters at zero. "+
 			"For each request the first rule whose match selects it counts the call and fires on the calls chosen by nth or every (on every call when neither is set); later rules are not considered for that request. "+
-			"Choose the phase by what the test is about: before_match = the request never reached the service (nothing processed, safe to retry); "+
+			"Choose the phase by what the test is about: before_match = the request never reached the service (nothing processed, safe to retry; with status, a gateway that refuses the call); "+
 			"on_response = the request is matched as usual and, when it matches a recording, the service counts as having processed it (the sequence advances) but the answer is lost or damaged; "+
 			"this tests idempotency, for example a payment that must not be made twice on retry (check matched with fault_phase in stats: an unmatched request only gets its 404 damaged). "+
 			"Through Mocklet Cloud, reset, close and hang are expected to reach the client as 502 from the edge, and hang or delay longer than about 100 s as 524; truncate, drip, stall, delay and status arrive as set (a stall silence longer than about 100 s may end the answer early). "+

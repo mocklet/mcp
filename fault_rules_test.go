@@ -101,6 +101,40 @@ func TestResetFaultCounters(t *testing.T) {
 	}
 }
 
+// Servers before 2026-12-24 do not report fired.
+func TestFaultRulesSummaryFired(t *testing.T) {
+	body := ""
+	useTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(body))
+	})
+	body = `{"mock_id":"m1","fault_rules":[{"action":{"type":"reset"}}],"calls":[3],"fired":[0]}`
+	if text := callTool(t, resetFaultCountersHandler, map[string]any{"mock_id": "m1"}); !strings.Contains(strings.Join(strings.Fields(text), ""), `"fired":[0]`) {
+		t.Errorf("fired is missing: %s", text)
+	}
+	body = `{"mock_id":"m1","fault_rules":[],"calls":[3]}`
+	if text := callTool(t, resetFaultCountersHandler, map[string]any{"mock_id": "m1"}); strings.Contains(text, "fired") {
+		t.Errorf("fired is made up: %s", text)
+	}
+}
+
+func TestGetMockShowsFiredCounters(t *testing.T) {
+	const mock = `{"mock_id":"m1","fault_rules":[{"action":{"type":"reset"}},{"action":{"type":"close"}}],"fault_rule_calls":[3,5]`
+	body := ""
+	useTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(body))
+	})
+	body = mock + `,"fault_rule_fired":[2,0]}`
+	if text := callTool(t, getMockHandler, map[string]any{"mock_id": "m1"}); !strings.Contains(strings.Join(strings.Fields(text), ""), `"fault_rule_fired":[2,0]`) {
+		t.Errorf("fault_rule_fired is missing: %s", text)
+	}
+	body = mock + `}`
+	if text := callTool(t, getMockHandler, map[string]any{"mock_id": "m1"}); strings.Contains(text, "fault_rule_fired") {
+		t.Errorf("fault_rule_fired is made up: %s", text)
+	}
+}
+
 func TestFaultRulesOnCreateAndSpawn(t *testing.T) {
 	harPath := filepath.Join(t.TempDir(), "test.har")
 	if err := os.WriteFile(harPath, []byte(`{"log":{"entries":[]}}`), 0o600); err != nil {
