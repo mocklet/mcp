@@ -177,7 +177,8 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
 	"Bodies are compared byte for byte unless the entry has body ignore rules: body_parameters apply to application/x-www-form-urlencoded bodies (parsed as a form) " +
-	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields. " +
+	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields; body: true accepts any body. " +
+	"A compressed request body (Content-Encoding gzip, deflate, br, zstd, snappy) is decoded before it is compared. " +
 	"Identical requests recorded several times answer in recorded order (sequence_mode cycle or stick_last).\n" +
 	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
 	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
