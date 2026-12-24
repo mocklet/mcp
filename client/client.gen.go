@@ -1552,6 +1552,8 @@ type CreateMockWrapped struct {
 	// matches a recording that holds the readable body. When nothing matches,
 	// the bytes are compared as sent.
 	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -2681,6 +2683,8 @@ type MatchingParameters struct {
 // `zstd`, `snappy`, also several) is decoded before it is compared, so it
 // matches a recording that holds the readable body. When nothing matches,
 // the bytes are compared as sent.
+//
+// A field other than `ignore` is rejected with `400`.
 //
 // Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 type MatchingRules struct {
@@ -4861,7 +4865,7 @@ type UnmatchedRequest struct {
 	// Example: e30=
 	Body *[]byte `json:"body"`
 
-	// BodySize Size of the request body in bytes before truncation, of the decoded body when it was compressed.
+	// BodySize Size of the request body in bytes before truncation. Of a compressed body the decoded size, or one that is lower than it when the body decodes to more than 10 MiB.
 	//
 	// Example: 2
 	BodySize int `json:"body_size"`
@@ -5444,6 +5448,8 @@ type CreateMockFileMultipartBody struct {
 	// matches a recording that holds the readable body. When nothing matches,
 	// the bytes are compared as sent.
 	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -5595,6 +5601,8 @@ type CreateTemplateFileMultipartBody struct {
 	// matches a recording that holds the readable body. When nothing matches,
 	// the bytes are compared as sent.
 	//
+	// A field other than `ignore` is rejected with `400`.
+	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
@@ -5655,6 +5663,8 @@ type UploadTemplateRevisionFileMultipartBody struct {
 	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
 	// matches a recording that holds the readable body. When nothing matches,
 	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
 	//
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
