@@ -22,7 +22,7 @@ var faultActionTypes = []string{"reset", "close", "truncate", "drip", "stall", "
 
 // tlsFaultNote is the one place that explains where TLS handshake faults work.
 const tlsFaultNote = "tls_handshake_fail is not available on Mocklet Cloud mocks: TLS ends at the edge before the mock runtime. " +
-	"Use the local mocklet CLI (next release after 0.12.0) with the same rules in a file: mocklet mock serve HAR --tls --fault-rules-file FILE, or mocklet replay HAR --fault-rules-file FILE -- COMMAND (or --listen ADDR); " +
+	"Use the local mocklet CLI with the same rules in a file: mocklet mock serve HAR --tls --fault-rules-file FILE, or mocklet replay HAR --fault-rules-file FILE -- COMMAND (or --listen ADDR); " +
 	"locally, socket faults are real (TCP reset, no 502). See https://docs.mocklet.io/guides/testing/network-faults#tls-handshake-failures."
 
 // faultCallSchema is one member of match.nth.
