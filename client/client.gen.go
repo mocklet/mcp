@@ -2044,7 +2044,9 @@ type FaultMatch struct {
 	// Example: /api/v3/broadcast
 	Path *string `json:"path,omitempty"`
 
-	// PathGlob Path pattern where `*` matches one path segment part (Go `path.Match` syntax).
+	// PathGlob Path pattern where `*` matches one path segment part (Go `path.Match` syntax:
+	// `?`, `[` and the backslash are special, unlike in `path_pattern` of ignore rules).
+	//
 	//
 	// Example: /api/*/tx
 	PathGlob *string `json:"path_glob,omitempty"`
@@ -2679,15 +2681,18 @@ type MatchingParameters struct {
 	// PathPattern The entry answers every request path that matches this pattern, instead
 	// of its recorded path only. `*` stands for any characters except `/`,
 	// also none; every other character stands for itself and is compared with
-	// the decoded path. The pattern must start with `/`, contain 1 to 16 `*`
-	// and match the recorded path of its entry; otherwise the request is
-	// rejected with `400`. Entries with the same method, pattern, rules, query and
+	// the decoded path: write `/a b/*`, not `/a%20b/*`, and a `%2F` in a
+	// request path separates segments like `/`. Unlike in `path_glob` of
+	// fault rules, `?`, `[` and the backslash are not special. The pattern
+	// must start with `/`, contain 1 to 16 `*`, have at most 2048 bytes in
+	// UTF-8 and match the recorded path of its entry; otherwise the request
+	// is rejected with `400`. Entries with the same method, pattern, rules, query and
 	// body share one response sequence, whatever their recorded paths are.
 	//
 	// Patterns are tried only when no entry with exactly the path of the
 	// request matches, the most specific one first: more characters other
-	// than `*`, then fewer `*` (`vectors/README.md`, "Path patterns"). A mock
-	// has at most 100 different patterns.
+	// than `*`, then fewer `*` (`vectors/README.md`, "Path patterns").
+	// `matching_rules` can have at most 100 different patterns.
 	//
 	//
 	// Example: /api/orders/*/items
