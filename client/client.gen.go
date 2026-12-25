@@ -556,6 +556,7 @@ const (
 	MockletRunnerSnapshotv1 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v1"
 	MockletRunnerSnapshotv2 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v2"
 	MockletRunnerSnapshotv3 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v3"
+	MockletRunnerSnapshotv4 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v4"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -566,6 +567,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv2:
 		return true
 	case MockletRunnerSnapshotv3:
+		return true
+	case MockletRunnerSnapshotv4:
 		return true
 	default:
 		return false
@@ -2041,7 +2044,9 @@ type FaultMatch struct {
 	// Example: /api/v3/broadcast
 	Path *string `json:"path,omitempty"`
 
-	// PathGlob Path pattern where `*` matches one path segment part (Go `path.Match` syntax).
+	// PathGlob Path pattern where `*` matches one path segment part (Go `path.Match` syntax:
+	// `?`, `[` and the backslash are special, unlike in `path_pattern` of ignore rules).
+	//
 	//
 	// Example: /api/*/tx
 	PathGlob *string `json:"path_glob,omitempty"`
@@ -2672,6 +2677,26 @@ type MatchingParameters struct {
 
 	// MultipartParameters Multipart field names used in matching.
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
+
+	// PathPattern The entry answers every request path that matches this pattern, instead
+	// of its recorded path only. `*` stands for any characters except `/`,
+	// also none; every other character stands for itself and is compared with
+	// the decoded path: write `/a b/*`, not `/a%20b/*`, and a `%2F` in a
+	// request path separates segments like `/`. Unlike in `path_glob` of
+	// fault rules, `?`, `[` and the backslash are not special. The pattern
+	// must start with `/`, contain 1 to 16 `*`, have at most 2048 bytes in
+	// UTF-8 and match the recorded path of its entry; otherwise the request
+	// is rejected with `400`. Entries with the same method, pattern, rules, query and
+	// body share one response sequence, whatever their recorded paths are.
+	//
+	// Patterns are tried only when no entry with exactly the path of the
+	// request matches, the most specific one first: more characters other
+	// than `*`, then fewer `*` (`vectors/README.md`, "Path patterns").
+	// `matching_rules` can have at most 100 different patterns.
+	//
+	//
+	// Example: /api/orders/*/items
+	PathPattern *string `json:"path_pattern,omitempty"`
 
 	// QueryParameters Query parameter names used in matching.
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
@@ -3516,7 +3541,9 @@ type RunnerEndpoint struct {
 	// Method Example: GET
 	Method string `json:"method"`
 
-	// Path Example: /api/users
+	// Path The recorded path, or the pattern of an endpoint with `ignore_rules.path_pattern`.
+	//
+	// Example: /api/users
 	Path string `json:"path"`
 
 	// RecordedBody Recorded request body as stored (null when none was stored), used only for diagnostics of unmatched requests.
@@ -3538,7 +3565,10 @@ type RunnerIgnoreRules struct {
 	BodyParameters      *[]string `json:"body_parameters,omitempty"`
 	Headers             *[]string `json:"headers,omitempty"`
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
-	QueryParameters     *[]string `json:"query_parameters,omitempty"`
+
+	// PathPattern The pattern of the paths that the endpoint answers (snapshot format `v4`). `path` of the endpoint is the same pattern.
+	PathPattern     *string   `json:"path_pattern,omitempty"`
+	QueryParameters *[]string `json:"query_parameters,omitempty"`
 }
 
 // RunnerMock An active mock as a runner sees it.
@@ -3613,7 +3643,8 @@ type RunnerMockSnapshot struct {
 	// reason; it refuses the unknown format instead and keeps serving its
 	// other mocks. `v3` is for a mock that has an `ignore_rules` set with
 	// `body: true`, however it was redacted; an older runner would ignore the
-	// rule. All other mocks stay on `v1`. The format does not
+	// rule. `v4` is for a mock that has an `ignore_rules` set with
+	// `path_pattern`, whatever else it has. All other mocks stay on `v1`. The format does not
 	// say which rules redacted a recording: for all formats a runner matches
 	// a request redacted by the current rules first, then by the
 	// rules used until 2026-12-24, then by those used until 2026-12-22, as the
@@ -3632,7 +3663,8 @@ type RunnerMockSnapshot struct {
 // reason; it refuses the unknown format instead and keeps serving its
 // other mocks. `v3` is for a mock that has an `ignore_rules` set with
 // `body: true`, however it was redacted; an older runner would ignore the
-// rule. All other mocks stay on `v1`. The format does not
+// rule. `v4` is for a mock that has an `ignore_rules` set with
+// `path_pattern`, whatever else it has. All other mocks stay on `v1`. The format does not
 // say which rules redacted a recording: for all formats a runner matches
 // a request redacted by the current rules first, then by the
 // rules used until 2026-12-24, then by those used until 2026-12-22, as the
