@@ -559,6 +559,7 @@ const (
 	MockletRunnerSnapshotv4 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v4"
 	MockletRunnerSnapshotv5 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v5"
 	MockletRunnerSnapshotv6 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v6"
+	MockletRunnerSnapshotv7 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v7"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -575,6 +576,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv5:
 		return true
 	case MockletRunnerSnapshotv6:
+		return true
+	case MockletRunnerSnapshotv7:
 		return true
 	default:
 		return false
@@ -2671,6 +2674,37 @@ type ManagementUserResponse struct {
 //
 // Example: {"body_parameters":[],"headers":["Authorization"],"multipart_parameters":[],"query_parameters":["id"]}
 type MatchingParameters struct {
+	// After Index of another HAR entry. The entry answers only after that one has
+	// answered: record `GET /payments/1` before and after `POST
+	// /payments/1/capture`, and give the second recording the index of the
+	// capture. Until then the entry does not exist for matching.
+	//
+	// Of several entries that match, the one whose `after` entry answered last
+	// is used, then one without `after`. Each of them is looked up in the
+	// usual order (`vectors/README.md`, "Entries after another").
+	//
+	// An entry has answered when its response was chosen, before any latency.
+	// A fault with the phase `on_response` counts, one with `before_match`
+	// does not. Requests with an `X-Mocklet-Session` header see only what was
+	// answered in their session; requests without one share a common state. A
+	// restart of the mock clears all of it, and a session is forgotten after
+	// an hour without requests. The state is one per session, not per
+	// object: after the capture of one payment, others count as captured too
+	// when they have the same `after`.
+	//
+	// A mock with `after` answers `429 too_many_sessions` to a request that
+	// begins a session when the mock has too many of them, instead of using
+	// the common sequence.
+	//
+	// Can be combined with all other rules. Rejected with `400`: the index of
+	// the entry itself, of an entry that does not exist or was left out of the
+	// mock, more than 100 different values in `matching_rules`, and `after` in
+	// a mock with one mock per domain (`cross_domain`, browser replay).
+	//
+	//
+	// Example: 6
+	After *int `json:"after,omitempty"`
+
 	// Body `true` leaves the whole request body out of matching, whatever its type:
 	// the entry answers any body, also none. Such entries are tried last, after
 	// every entry of the same method and path that compares the body.
@@ -3642,6 +3676,9 @@ type RunnerEndpoint struct {
 
 // RunnerIgnoreRules Ignore rules exactly as stored, including order and empty entries.
 type RunnerIgnoreRules struct {
+	// After The HAR entry that has to answer before the endpoint does (snapshot format `v7`).
+	After *int `json:"after,omitempty"`
+
 	// Body The body is left out of matching (snapshot format `v3`).
 	Body           *bool     `json:"body,omitempty"`
 	BodyParameters *[]string `json:"body_parameters,omitempty"`
@@ -3736,7 +3773,7 @@ type RunnerMockSnapshot struct {
 	// `body: true`, however it was redacted; an older runner would ignore the
 	// rule. `v4` is for a mock that has an `ignore_rules` set with
 	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-	// with `match_on`; the highest one that applies is used.
+	// with `match_on`, `v7` for one with `after`; the highest one that applies is used.
 	// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 	// bodies from `recorded_body`, also for a mock started before the cloud compared
 	// JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -3761,7 +3798,7 @@ type RunnerMockSnapshot struct {
 // `body: true`, however it was redacted; an older runner would ignore the
 // rule. `v4` is for a mock that has an `ignore_rules` set with
 // `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-// with `match_on`; the highest one that applies is used.
+// with `match_on`, `v7` for one with `after`; the highest one that applies is used.
 // All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 // bodies from `recorded_body`, also for a mock started before the cloud compared
 // JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -4973,6 +5010,7 @@ type UnmatchedReason struct {
 	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has `exact_body`, or the mock was started before JSON was compared by meaning).
 	// - `body_rules_skipped` — the closest entry has body ignore rules that could not apply to the request body: `body_parameters` need a JSON object or a form, `body_paths` need JSON. The whole body was compared, a JSON list by its meaning. The diff names the request `Content-Type`.
 	// - `match_on_mismatch` — the closest entry has `match_on`, and a field that it names is missing or has another value. `fields` has these names as in the rule (`json.order.country`). In the diff their location is `query` for `query.` fields, otherwise `body`.
+	// - `after_not_reached` — the closest entry has `after`, and that entry has not answered yet in the session of the request; otherwise the request matches. `fields` is `after`; in the diff its location is `body`, `expected` names the entry that has to answer first and `actual` is `not answered`.
 	// - `body_undecodable` — the body differs, and it could not be decoded by its `Content-Encoding` (an unknown coding or damaged data), so the bytes were compared as sent. The diff names the `Content-Encoding`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//
