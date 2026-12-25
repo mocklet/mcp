@@ -176,12 +176,13 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); use the local CLI: mocklet mock serve --tls --fault-rules-file, or mocklet replay --fault-rules-file.\n\n" +
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
-	"Bodies are compared byte for byte unless the entry has body ignore rules: body_parameters apply to application/x-www-form-urlencoded bodies (parsed as a form) " +
+	"JSON bodies are compared by meaning: white space, key order and number spelling do not count, every value and list order do (exact_body: true compares bytes only). Other bodies are compared byte for byte. " +
+	"Ignore rules leave out body fields: body_paths name fields of a JSON body at any depth (meta.request_id, alerts[].startsAt); body_parameters apply to application/x-www-form-urlencoded bodies (parsed as a form) " +
 	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields; body: true accepts any body. path_pattern (\"/orders/*\") accepts any path it matches, for ids in paths. " +
 	"A compressed request body (Content-Encoding gzip, deflate, br, zstd, snappy) is decoded before it is compared. " +
-	"Identical requests recorded several times answer in recorded order (sequence_mode cycle or stick_last).\n" +
+	"Identical requests recorded several times, also when their JSON is only spelled differently, answer in recorded order (sequence_mode cycle or stick_last).\n" +
 	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
-	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
+	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry, and entries with a batch body_paths [\"[].id\"].\n\n" +
 	"Redaction: HARs are redacted by default (redact_secrets=true); create and upload results carry redaction_report with the replaced fields. " +
 	"secrets_redacted=false on a mock or revision means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
 	"true means values were replaced by field name, along with JSON Web Tokens and further copies of a replaced credential of 8 or more characters in the same body; personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +

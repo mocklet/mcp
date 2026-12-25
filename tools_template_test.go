@@ -185,9 +185,10 @@ func TestMatchingRulesAreSentAsJSONPart(t *testing.T) {
 
 	rules := map[string]any{"ignore": map[string]any{
 		"0": map[string]any{"query_parameters": []any{"_ts"}, "headers": []any{"X-Request-Id"}},
-		"3": map[string]any{"body_parameters": []any{"nonce"}, "path_pattern": "/orders/*"},
+		"3": map[string]any{"body_parameters": []any{"nonce"}, "body_paths": []any{"items[].id"}, "path_pattern": "/orders/*"},
+		"4": map[string]any{"exact_body": true},
 	}}
-	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"path_pattern":"/orders/*"}}}`
+	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true}}}`
 
 	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "matching_rules": rules})
 	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "Checkout", "matching_rules": rules})
@@ -234,6 +235,8 @@ func TestMatchingRulesValidation(t *testing.T) {
 		"negative index":    map[string]any{"ignore": map[string]any{"-1": map[string]any{}}},
 		"unknown kind":      map[string]any{"ignore": map[string]any{"0": map[string]any{"cookies": []any{"a"}}}},
 		"names not array":   map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": "X-Id"}}},
+		"exact not bool":    map[string]any{"ignore": map[string]any{"0": map[string]any{"exact_body": "yes"}}},
+		"paths not array":   map[string]any{"ignore": map[string]any{"0": map[string]any{"body_paths": "a.b"}}},
 		"pattern a list":    map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": []any{"/a/*"}}}},
 		"pattern no star":   map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "/a/1"}}},
 		"pattern no slash":  map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "a/*"}}},
