@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -19,6 +20,7 @@ const (
 	anyBodyRule     = "body"
 	exactBodyRule   = "exact_body"
 	pathPatternRule = "path_pattern"
+	afterRule       = "after"
 )
 
 // matchingRulesOption declares the optional matching_rules argument of the
@@ -32,16 +34,19 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 	params["properties"].(map[string]any)[anyBodyRule] = map[string]any{"type": "boolean"}
 	params["properties"].(map[string]any)[exactBodyRule] = map[string]any{"type": "boolean"}
 	params["properties"].(map[string]any)[pathPatternRule] = map[string]any{"type": "string"}
+	params["properties"].(map[string]any)[afterRule] = map[string]any{"type": "integer", "minimum": 0}
 	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
 		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
 		"the fields named here are left out when matching. " +
-		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "match_on": ["json.order.country"], "body": true, "exact_body": true, "path_pattern": "/orders/*"}}}; every field is optional. ` +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "match_on": ["json.order.country"], "body": true, "exact_body": true, "path_pattern": "/orders/*", "after": 1}}}; every field is optional. ` +
 		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a form (application/x-www-form-urlencoded) body or of a body that parses as a JSON object under any other Content-Type except multipart; multipart/form-data fields go in multipart_parameters. " +
 		"body_paths leaves out fields of a JSON body at any depth, with [] for every element of a list: meta.request_id, alerts[].startsAt, [].id. Names are case-sensitive, and a name with special characters is written as [\"a.b\"].c. " +
 		"JSON bodies are compared by meaning (white space, key order and number spelling do not count); exact_body: true compares bytes only and cannot be combined with other body rules. " +
 		"match_on does the opposite: only these fields of the query and the body are compared (json.<path>, query.<name> or form.<name>, 1 to 16), whatever else the request contains. Use it when only a few fields select the response; it cannot be combined with any other rule about the query or the body, and every field must be in the recorded request and not redacted. Entries with more fields are tried first, all of them after the entries that compare the whole body. " +
 		"body: true leaves the whole body out: the entry answers any body (webhook receivers), after the entries that compare it. " +
 		"path_pattern makes the entry answer every path it matches, after the entries with the path itself: * stands for any characters except /, and the pattern must match the recorded path. Use it for ids in paths. " +
+		"after makes the entry answer only after the entry with that index has answered in the same session, for state such as an order that is paid only after POST /pay: record GET /order both times and give the second one after: <index of POST /pay>. " +
+		"Of several entries for the same request the one whose awaited entry answered last wins; until then the entry without after answers, or the request misses with after_not_reached when there is none. It can be combined with every other rule, but not with browser replay or one mock per domain. The state is one per session, not one per order or user: requests with the same X-Mocklet-Session header share it, and so do all requests without the header. mocklet_restart_mock clears it. " +
 		`Example: {"ignore": {"0": {"query_parameters": ["_ts"]}, "3": {"body_parameters": ["nonce"]}}}. ` +
 		"See https://docs.mocklet.io/concepts/matching."
 	if extra != "" {
@@ -112,8 +117,14 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 				}
 				continue
 			}
+			if kind == afterRule {
+				if n, ok := names.(float64); !ok || n < 0 || n != math.Trunc(n) || strconv.Itoa(int(n)) == index {
+					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].after must be the index of another HAR entry (0, 1, 2, ...)", index))
+				}
+				continue
+			}
 			if !slices.Contains(matchingParameterKinds, kind) {
-				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, exact_body, path_pattern", index, kind, strings.Join(matchingParameterKinds, ", ")))
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, exact_body, path_pattern, after", index, kind, strings.Join(matchingParameterKinds, ", ")))
 			}
 			list, ok := names.([]any)
 			if ok && kind == "match_on" && len(list) == 0 {

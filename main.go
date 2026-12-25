@@ -167,7 +167,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"mocklet_get_unmatched_request shows the field-level diff of one miss. Fix with matching_rules on a new mock or template revision.\n" +
 	"- Change one recorded response (error status, broken body, slow answer): mocklet_patch_template_entry, then mocklet_spawn_mock; running mocks keep their revision. " +
 	"Replace the whole recording: mocklet_upload_template_revision.\n" +
-	"- Between test runs: mocklet_restart_mock resets response sequences to the first recorded variant. Keep a mock: mocklet_extend_mock. Clean up: mocklet_delete_mock.\n" +
+	"- Between test runs: mocklet_restart_mock resets response sequences to the first recorded variant and what the rule after waits for. Keep a mock: mocklet_extend_mock. Clean up: mocklet_delete_mock.\n" +
 	"- Recorded latency: latency_emulation on create or spawn. Defaults differ: mocklet_create_mock replays without latency unless latency_emulation=true; " +
 	"a template's default_latency_emulation is true unless set to false, and mocklet_spawn_mock uses it when latency_emulation is omitted.\n" +
 	"- Network faults (dropped connections, hangs, cut or slow bodies, error statuses on chosen calls): fault_rules on create or spawn, or mocklet_set_fault_rules on a running mock; " +
@@ -178,7 +178,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
 	"JSON bodies are compared by meaning: white space, key order and number spelling do not count, every value and list order do (exact_body: true compares bytes only). Other bodies are compared byte for byte. " +
 	"Ignore rules leave out body fields: body_paths name fields of a JSON body at any depth (meta.request_id, alerts[].startsAt); body_parameters apply to application/x-www-form-urlencoded bodies (parsed as a form) " +
-	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields; body: true accepts any body. match_on ([\"json.order.country\"]) compares only the named fields of the query and the body. path_pattern (\"/orders/*\") accepts any path it matches, for ids in paths. " +
+	"and to bodies that parse as a JSON object under any other Content-Type except multipart; multipart_parameters apply to multipart/form-data fields; body: true accepts any body. match_on ([\"json.order.country\"]) compares only the named fields of the query and the body. path_pattern (\"/orders/*\") accepts any path it matches, for ids in paths. after (an entry index) lets the entry answer only after that entry has answered in the same session (X-Mocklet-Session header, or all requests without it), for state such as an order that is paid after POST /pay. " +
 	"A compressed request body (Content-Encoding gzip, deflate, br, zstd, snappy) is decoded before it is compared. " +
 	"Identical requests recorded several times, also when their JSON is only spelled differently, answer in recorded order (sequence_mode cycle or stick_last).\n" +
 	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +

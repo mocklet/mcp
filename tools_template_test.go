@@ -188,8 +188,9 @@ func TestMatchingRulesAreSentAsJSONPart(t *testing.T) {
 		"3": map[string]any{"body_parameters": []any{"nonce"}, "body_paths": []any{"items[].id"}, "path_pattern": "/orders/*"},
 		"4": map[string]any{"exact_body": true},
 		"5": map[string]any{"match_on": []any{"json.order.country", "query.page"}},
+		"6": map[string]any{"after": float64(0)},
 	}}
-	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true},"5":{"match_on":["json.order.country","query.page"]}}}`
+	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true},"5":{"match_on":["json.order.country","query.page"]},"6":{"after":0}}}`
 
 	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "matching_rules": rules})
 	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "Checkout", "matching_rules": rules})
@@ -243,6 +244,10 @@ func TestMatchingRulesValidation(t *testing.T) {
 		"pattern a list":     map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": []any{"/a/*"}}}},
 		"pattern no star":    map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "/a/1"}}},
 		"pattern no slash":   map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "a/*"}}},
+		"after negative":     map[string]any{"ignore": map[string]any{"0": map[string]any{"after": float64(-1)}}},
+		"after a fraction":   map[string]any{"ignore": map[string]any{"0": map[string]any{"after": 1.5}}},
+		"after a string":     map[string]any{"ignore": map[string]any{"0": map[string]any{"after": "1"}}},
+		"after itself":       map[string]any{"ignore": map[string]any{"1": map[string]any{"after": float64(1)}}},
 		"name not string":    map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": []any{float64(1)}}}},
 	}
 	for name, rules := range cases {

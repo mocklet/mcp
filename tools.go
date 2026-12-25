@@ -161,7 +161,7 @@ func registerTools() {
 	)), extendMockHandler)
 
 	mcpServer.AddTool(withObjectOutput(tool("mocklet_restart_mock", "Reset mock sequences", mutating, true,
-		mcp.WithDescription("Reset a mock's response sequences so every endpoint answers with its first recorded variant again; URL, rules and lifetime stay. "+
+		mcp.WithDescription("Reset a mock's response sequences so every endpoint answers with its first recorded variant again, and forget which entries have answered (matching rule after); URL, rules and lifetime stay. "+
 			"Call it between test runs that expect a fixed order of answers (for example 503, 503, 200, or 200 then 503 forever with sequence_mode stick_last). "+
 			"Stats, request counters and fault rule counters are kept (mocklet_reset_fault_counters resets those)."),
 		mcp.WithString("mock_id", mcp.Required(), mcp.Description("Mock ID")),
