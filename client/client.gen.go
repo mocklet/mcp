@@ -557,6 +557,7 @@ const (
 	MockletRunnerSnapshotv2 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v2"
 	MockletRunnerSnapshotv3 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v3"
 	MockletRunnerSnapshotv4 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v4"
+	MockletRunnerSnapshotv5 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v5"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -569,6 +570,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv3:
 		return true
 	case MockletRunnerSnapshotv4:
+		return true
+	case MockletRunnerSnapshotv5:
 		return true
 	default:
 		return false
@@ -1986,7 +1989,8 @@ type FaultMatch struct {
 	// and the rule selects it when that request key was recorded by this
 	// entry, whichever response of the sequence would answer. Entries
 	// recorded with the same request key share their requests, so the index
-	// of any of them selects all; an entry whose key loses to another one's
+	// of any of them selects all, and so do entries that answer as one
+	// sequence because their JSON bodies mean the same; an entry whose key loses to another one's
 	// for a request does not select it. A request that matches no recorded
 	// entry, and an index the recording does not have, never match. With
 	// `entry_index` this lookup happens before the rule is evaluated, also
@@ -2672,6 +2676,32 @@ type MatchingParameters struct {
 	// BodyParameters JSON body field names used in matching.
 	BodyParameters *[]string `json:"body_parameters,omitempty"`
 
+	// BodyPaths Fields of a JSON body, at any depth, that are left out of matching, for
+	// values that change on every call. `[]` stands for every element of a
+	// list: `alerts[].startsAt`, `[].endsAt`, `meta.request_id`. A name with
+	// a special character is written as a JSON string in brackets:
+	// `["a.b"].c`. Names are compared with their case, unlike in
+	// `body_parameters`. The rest of the body is compared by its meaning.
+	// A path that is not valid (`vectors/README.md`, "JSON by meaning") is
+	// rejected with `400`; at most 32 paths of 16 steps and 1024 bytes. The
+	// paths do nothing for a body that is not JSON.
+	//
+	//
+	// Example: ["alerts[].startsAt","alerts[].endsAt"]
+	BodyPaths *[]string `json:"body_paths,omitempty"`
+
+	// ExactBody `true` compares the body byte for byte only. Without it, a JSON body
+	// that matches no entry by its bytes is compared by its meaning: white
+	// space, the order of names, and the spelling of numbers (`1.0`, `1`)
+	// and strings do not count; every value, and the order of lists, do.
+	// Entries whose bodies mean the same then answer one after another, in
+	// the order of the recording (at most 100 different spellings of one
+	// body). A single value that is not an object or a
+	// list needs a JSON `Content-Type` for this.
+	// Cannot be combined with `body`, `body_parameters`, `body_paths` or
+	// `multipart_parameters` (`400`).
+	ExactBody *bool `json:"exact_body,omitempty"`
+
 	// Headers Header names used for matching.
 	Headers *[]string `json:"headers,omitempty"`
 
@@ -2847,7 +2877,8 @@ type MockStatsHint struct {
 	//   an ignore rule for the `Authorization` header.
 	// - `body_rules_skipped` — misses are `body_rules_skipped`; the request
 	//   bodies are neither a JSON object nor a form, so `body_parameters`
-	//   ignore rules could not apply.
+	//   ignore rules could not apply. Fields inside of a JSON list are
+	//   ignored with `body_paths`.
 	//
 	//
 	// Example: authorization_presence
@@ -3516,13 +3547,22 @@ type ReplayRoute struct {
 	// Origin Live origin.
 	Origin string `json:"origin"`
 
-	// Path Exactly one of `exact`, `prefix`, `any`. Paths are in canonical form (RFC 3986, upper-case percent-encoding).
+	// Path Exactly one of `exact`, `prefix`, `any`. Paths are in canonical form (RFC 3986,
+	// upper-case percent-encoding), except `pattern`.
 	Path struct {
 		Any *bool `json:"any,omitempty"`
 
 		// Exact Example: /v1/payments
-		Exact  *string `json:"exact,omitempty"`
-		Prefix *string `json:"prefix,omitempty"`
+		Exact *string `json:"exact,omitempty"`
+
+		// Pattern Comes with `prefix` for an entry with `path_pattern`: the pattern itself, to
+		// compare with the decoded path of a request. The prefix, the part before the
+		// first `*`, matches more paths and is for clients that do not know `pattern`.
+		//
+		//
+		// Example: /orders/*/items
+		Pattern *string `json:"pattern,omitempty"`
+		Prefix  *string `json:"prefix,omitempty"`
 	} `json:"path"`
 }
 
@@ -3532,7 +3572,13 @@ type RunnerEndpoint struct {
 	BodyHash *string `json:"body_hash"`
 
 	// CanonicalQuery Canonical query string used in the request key.
-	CanonicalQuery     string `json:"canonical_query"`
+	CanonicalQuery string `json:"canonical_query"`
+
+	// EntryIndices Zero-based indexes of the HAR entries behind the responses, in the same order,
+	// ascending. Endpoints that a JSON body matches only by its meaning answer as one
+	// sequence in this order (`vectors/README.md`, "JSON by meaning"). Left out when
+	// they are not known; the responses of such endpoints come last in it.
+	EntryIndices       *[]int `json:"entry_indices,omitempty"`
 	HeadersFingerprint string `json:"headers_fingerprint"`
 
 	// IgnoreRules Ignore rules exactly as stored, including order and empty entries.
@@ -3546,7 +3592,7 @@ type RunnerEndpoint struct {
 	// Example: /api/users
 	Path string `json:"path"`
 
-	// RecordedBody Recorded request body as stored (null when none was stored), used only for diagnostics of unmatched requests.
+	// RecordedBody Recorded request body as stored (null when none was stored), used for the keys by meaning of JSON bodies and for diagnostics of unmatched requests.
 	RecordedBody *struct {
 		// ContentType Stored content type; empty when none was recorded.
 		ContentType string `json:"content_type"`
@@ -3561,8 +3607,14 @@ type RunnerEndpoint struct {
 // RunnerIgnoreRules Ignore rules exactly as stored, including order and empty entries.
 type RunnerIgnoreRules struct {
 	// Body The body is left out of matching (snapshot format `v3`).
-	Body                *bool     `json:"body,omitempty"`
-	BodyParameters      *[]string `json:"body_parameters,omitempty"`
+	Body           *bool     `json:"body,omitempty"`
+	BodyParameters *[]string `json:"body_parameters,omitempty"`
+
+	// BodyPaths JSON fields at any depth that are left out of matching (snapshot format `v5`).
+	BodyPaths *[]string `json:"body_paths,omitempty"`
+
+	// ExactBody The body is compared byte for byte only (snapshot format `v5`).
+	ExactBody           *bool     `json:"exact_body,omitempty"`
 	Headers             *[]string `json:"headers,omitempty"`
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
 
@@ -3644,7 +3696,11 @@ type RunnerMockSnapshot struct {
 	// other mocks. `v3` is for a mock that has an `ignore_rules` set with
 	// `body: true`, however it was redacted; an older runner would ignore the
 	// rule. `v4` is for a mock that has an `ignore_rules` set with
-	// `path_pattern`, whatever else it has. All other mocks stay on `v1`. The format does not
+	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, whatever else it has.
+	// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
+	// bodies from `recorded_body`, also for a mock started before the cloud compared
+	// JSON by meaning, where the cloud itself still misses; an older runner compares
+	// bytes only. The format does not
 	// say which rules redacted a recording: for all formats a runner matches
 	// a request redacted by the current rules first, then by the
 	// rules used until 2026-12-24, then by those used until 2026-12-22, as the
@@ -3664,7 +3720,11 @@ type RunnerMockSnapshot struct {
 // other mocks. `v3` is for a mock that has an `ignore_rules` set with
 // `body: true`, however it was redacted; an older runner would ignore the
 // rule. `v4` is for a mock that has an `ignore_rules` set with
-// `path_pattern`, whatever else it has. All other mocks stay on `v1`. The format does not
+// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, whatever else it has.
+// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
+// bodies from `recorded_body`, also for a mock started before the cloud compared
+// JSON by meaning, where the cloud itself still misses; an older runner compares
+// bytes only. The format does not
 // say which rules redacted a recording: for all formats a runner matches
 // a request redacted by the current rules first, then by the
 // rules used until 2026-12-24, then by those used until 2026-12-22, as the
@@ -4869,8 +4929,8 @@ type UnmatchedReason struct {
 	// - `query_value_mismatch` — the query parameter names are the same, but values differ.
 	// - `header_mismatch` — `Authorization` presence differs.
 	// - `body_json_diff` — top-level JSON body fields differ. A body that parses as a JSON object counts as JSON unless its media type is a form or `multipart/*`.
-	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has no body rules, so raw bytes are hashed).
-	// - `body_rules_skipped` — the closest entry has `body_parameters` ignore rules, but the request body is neither a JSON object nor a form, so the rules were skipped and raw bytes were compared. The diff names the request `Content-Type`.
+	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has `exact_body`, or the mock was started before JSON was compared by meaning).
+	// - `body_rules_skipped` — the closest entry has body ignore rules that could not apply to the request body: `body_parameters` need a JSON object or a form, `body_paths` need JSON. The whole body was compared, a JSON list by its meaning. The diff names the request `Content-Type`.
 	// - `body_undecodable` — the body differs, and it could not be decoded by its `Content-Encoding` (an unknown coding or damaged data), so the bytes were compared as sent. The diff names the `Content-Encoding`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//

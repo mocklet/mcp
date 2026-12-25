@@ -12,11 +12,12 @@ import (
 
 // matchingParameterKinds are the request parts a matching rule can ignore,
 // from MatchingParameters in the OpenAPI contract.
-var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "multipart_parameters"}
+var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "body_paths", "multipart_parameters"}
 
 // The rules that are not lists of names.
 const (
 	anyBodyRule     = "body"
+	exactBodyRule   = "exact_body"
 	pathPatternRule = "path_pattern"
 )
 
@@ -29,12 +30,15 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 		params["properties"].(map[string]any)[kind] = names
 	}
 	params["properties"].(map[string]any)[anyBodyRule] = map[string]any{"type": "boolean"}
+	params["properties"].(map[string]any)[exactBodyRule] = map[string]any{"type": "boolean"}
 	params["properties"].(map[string]any)[pathPatternRule] = map[string]any{"type": "string"}
 	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
 		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
 		"the fields named here are left out when matching. " +
-		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "multipart_parameters": [...], "body": true, "path_pattern": "/orders/*"}}}; every field is optional. ` +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "body": true, "exact_body": true, "path_pattern": "/orders/*"}}}; every field is optional. ` +
 		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a form (application/x-www-form-urlencoded) body or of a body that parses as a JSON object under any other Content-Type except multipart; multipart/form-data fields go in multipart_parameters. " +
+		"body_paths leaves out fields of a JSON body at any depth, with [] for every element of a list: meta.request_id, alerts[].startsAt, [].id. " +
+		"JSON bodies are compared by meaning (white space, key order and number spelling do not count); exact_body: true compares bytes only and cannot be combined with other body rules. " +
 		"body: true leaves the whole body out: the entry answers any body (webhook receivers), after the entries that compare it. " +
 		"path_pattern makes the entry answer every path it matches, after the entries with the path itself: * stands for any characters except /, and the pattern must match the recorded path. Use it for ids in paths. " +
 		`Example: {"ignore": {"0": {"query_parameters": ["_ts"]}, "3": {"body_parameters": ["nonce"]}}}. ` +
@@ -95,9 +99,9 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 			return nil, matchingRulesError(fmt.Sprintf("ignore[%q] must be an object", index))
 		}
 		for kind, names := range params {
-			if kind == anyBodyRule {
+			if kind == anyBodyRule || kind == exactBodyRule {
 				if _, ok := names.(bool); !ok {
-					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].body must be true or false", index))
+					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].%s must be true or false", index, kind))
 				}
 				continue
 			}
@@ -108,7 +112,7 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 				continue
 			}
 			if !slices.Contains(matchingParameterKinds, kind) {
-				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, path_pattern", index, kind, strings.Join(matchingParameterKinds, ", ")))
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, exact_body, path_pattern", index, kind, strings.Join(matchingParameterKinds, ", ")))
 			}
 			list, ok := names.([]any)
 			if !ok {
