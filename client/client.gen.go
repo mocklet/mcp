@@ -558,6 +558,7 @@ const (
 	MockletRunnerSnapshotv3 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v3"
 	MockletRunnerSnapshotv4 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v4"
 	MockletRunnerSnapshotv5 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v5"
+	MockletRunnerSnapshotv6 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v6"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -572,6 +573,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv4:
 		return true
 	case MockletRunnerSnapshotv5:
+		return true
+	case MockletRunnerSnapshotv6:
 		return true
 	default:
 		return false
@@ -2705,6 +2708,36 @@ type MatchingParameters struct {
 	// Headers Header names used for matching.
 	Headers *[]string `json:"headers,omitempty"`
 
+	// MatchOn The only fields of the query and the body that are compared. The entry
+	// answers every request that has the recorded values in these fields,
+	// whatever else the request contains. Method, path and the presence of
+	// `Authorization` are compared as usual.
+	//
+	// - `json.<path>` is a field of a JSON body: `json.order.customer.country`.
+	//   The path is written as in `body_paths`, without `[]`. The value can be an
+	//   object or a list and is compared by its meaning.
+	// - `query.<name>` are all values of a query parameter, in any order.
+	// - `form.<name>` is the same for an `application/x-www-form-urlencoded` body.
+	//
+	// Names are compared with their case. `null` is a value. A request
+	// that lacks one of the fields does not match the entry.
+	//
+	// Such entries are tried after those that compare the whole body and before
+	// those with `body: true`; more fields go first, and of entries with as many
+	// fields the one recorded first. Entries with the same
+	// fields and values answer one after another, in the order of the recording.
+	//
+	// Rejected with `400`: a field that the recorded request lacks
+	// (`match_on: entry 3 has no json.country`) or whose recorded value contains
+	// `[REDACTED]` after redaction, a field that is not valid (`vectors/README.md`,
+	// "Fields to compare"), and `match_on` together with `query_parameters`,
+	// `body_parameters`, `body_paths`, `multipart_parameters`, `body` or
+	// `exact_body`.
+	//
+	//
+	// Example: ["json.order.customer.country","query.page"]
+	MatchOn *[]string `json:"match_on,omitempty"`
+
 	// MultipartParameters Multipart field names used in matching.
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
 
@@ -3592,7 +3625,10 @@ type RunnerEndpoint struct {
 	// Example: /api/users
 	Path string `json:"path"`
 
-	// RecordedBody Recorded request body as stored (null when none was stored), used for the keys by meaning of JSON bodies and for diagnostics of unmatched requests.
+	// RecordedBody Recorded request body as stored (null when none was stored), used for the keys by
+	// meaning of JSON bodies and for diagnostics of unmatched requests. For an endpoint
+	// with `ignore_rules.match_on` it is instead a JSON list of the compared fields with
+	// their recorded values, `[["json.country","DE"],["query.v",["1"]]]`.
 	RecordedBody *struct {
 		// ContentType Stored content type; empty when none was recorded.
 		ContentType string `json:"content_type"`
@@ -3614,8 +3650,11 @@ type RunnerIgnoreRules struct {
 	BodyPaths *[]string `json:"body_paths,omitempty"`
 
 	// ExactBody The body is compared byte for byte only (snapshot format `v5`).
-	ExactBody           *bool     `json:"exact_body,omitempty"`
-	Headers             *[]string `json:"headers,omitempty"`
+	ExactBody *bool     `json:"exact_body,omitempty"`
+	Headers   *[]string `json:"headers,omitempty"`
+
+	// MatchOn The only fields of the query and the body that are compared (snapshot format `v6`).
+	MatchOn             *[]string `json:"match_on,omitempty"`
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
 
 	// PathPattern The pattern of the paths that the endpoint answers (snapshot format `v4`). `path` of the endpoint is the same pattern.
@@ -3696,7 +3735,8 @@ type RunnerMockSnapshot struct {
 	// other mocks. `v3` is for a mock that has an `ignore_rules` set with
 	// `body: true`, however it was redacted; an older runner would ignore the
 	// rule. `v4` is for a mock that has an `ignore_rules` set with
-	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, whatever else it has.
+	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
+	// with `match_on`; the highest one that applies is used.
 	// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 	// bodies from `recorded_body`, also for a mock started before the cloud compared
 	// JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -3720,7 +3760,8 @@ type RunnerMockSnapshot struct {
 // other mocks. `v3` is for a mock that has an `ignore_rules` set with
 // `body: true`, however it was redacted; an older runner would ignore the
 // rule. `v4` is for a mock that has an `ignore_rules` set with
-// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, whatever else it has.
+// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
+// with `match_on`; the highest one that applies is used.
 // All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 // bodies from `recorded_body`, also for a mock started before the cloud compared
 // JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -4931,6 +4972,7 @@ type UnmatchedReason struct {
 	// - `body_json_diff` — top-level JSON body fields differ. A body that parses as a JSON object counts as JSON unless its media type is a form or `multipart/*`.
 	// - `body_format_only` — JSON is semantically equal but bytes differ (the entry has `exact_body`, or the mock was started before JSON was compared by meaning).
 	// - `body_rules_skipped` — the closest entry has body ignore rules that could not apply to the request body: `body_parameters` need a JSON object or a form, `body_paths` need JSON. The whole body was compared, a JSON list by its meaning. The diff names the request `Content-Type`.
+	// - `match_on_mismatch` — the closest entry has `match_on`, and a field that it names is missing or has another value. `fields` has these names as in the rule (`json.order.country`). In the diff their location is `query` for `query.` fields, otherwise `body`.
 	// - `body_undecodable` — the body differs, and it could not be decoded by its `Content-Encoding` (an unknown coding or damaged data), so the bytes were compared as sent. The diff names the `Content-Encoding`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//
