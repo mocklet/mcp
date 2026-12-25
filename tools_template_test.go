@@ -187,8 +187,9 @@ func TestMatchingRulesAreSentAsJSONPart(t *testing.T) {
 		"0": map[string]any{"query_parameters": []any{"_ts"}, "headers": []any{"X-Request-Id"}},
 		"3": map[string]any{"body_parameters": []any{"nonce"}, "body_paths": []any{"items[].id"}, "path_pattern": "/orders/*"},
 		"4": map[string]any{"exact_body": true},
+		"5": map[string]any{"match_on": []any{"json.order.country", "query.page"}},
 	}}
-	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true}}}`
+	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true},"5":{"match_on":["json.order.country","query.page"]}}}`
 
 	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "matching_rules": rules})
 	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "Checkout", "matching_rules": rules})
@@ -227,20 +228,22 @@ func TestMatchingRulesValidation(t *testing.T) {
 		t.Fatal(err)
 	}
 	cases := map[string]any{
-		"not an object":     []any{"x"},
-		"bad JSON text":     `{"ignore":`,
-		"unknown top field": map[string]any{"ignore": map[string]any{}, "match": map[string]any{}},
-		"no ignore":         map[string]any{},
-		"index not number":  map[string]any{"ignore": map[string]any{"first": map[string]any{}}},
-		"negative index":    map[string]any{"ignore": map[string]any{"-1": map[string]any{}}},
-		"unknown kind":      map[string]any{"ignore": map[string]any{"0": map[string]any{"cookies": []any{"a"}}}},
-		"names not array":   map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": "X-Id"}}},
-		"exact not bool":    map[string]any{"ignore": map[string]any{"0": map[string]any{"exact_body": "yes"}}},
-		"paths not array":   map[string]any{"ignore": map[string]any{"0": map[string]any{"body_paths": "a.b"}}},
-		"pattern a list":    map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": []any{"/a/*"}}}},
-		"pattern no star":   map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "/a/1"}}},
-		"pattern no slash":  map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "a/*"}}},
-		"name not string":   map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": []any{float64(1)}}}},
+		"not an object":      []any{"x"},
+		"bad JSON text":      `{"ignore":`,
+		"unknown top field":  map[string]any{"ignore": map[string]any{}, "match": map[string]any{}},
+		"no ignore":          map[string]any{},
+		"index not number":   map[string]any{"ignore": map[string]any{"first": map[string]any{}}},
+		"negative index":     map[string]any{"ignore": map[string]any{"-1": map[string]any{}}},
+		"unknown kind":       map[string]any{"ignore": map[string]any{"0": map[string]any{"cookies": []any{"a"}}}},
+		"names not array":    map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": "X-Id"}}},
+		"exact not bool":     map[string]any{"ignore": map[string]any{"0": map[string]any{"exact_body": "yes"}}},
+		"match_on not array": map[string]any{"ignore": map[string]any{"0": map[string]any{"match_on": "json.a"}}},
+		"match_on empty":     map[string]any{"ignore": map[string]any{"0": map[string]any{"match_on": []any{}}}},
+		"paths not array":    map[string]any{"ignore": map[string]any{"0": map[string]any{"body_paths": "a.b"}}},
+		"pattern a list":     map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": []any{"/a/*"}}}},
+		"pattern no star":    map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "/a/1"}}},
+		"pattern no slash":   map[string]any{"ignore": map[string]any{"0": map[string]any{"path_pattern": "a/*"}}},
+		"name not string":    map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": []any{float64(1)}}}},
 	}
 	for name, rules := range cases {
 		text, isErr := callToolResult(t, createMockHandler, map[string]any{"har_file_path": harPath, "matching_rules": rules})

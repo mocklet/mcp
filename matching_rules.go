@@ -10,9 +10,9 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
-// matchingParameterKinds are the request parts a matching rule can ignore,
+// matchingParameterKinds are the matching rules that are lists of names,
 // from MatchingParameters in the OpenAPI contract.
-var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "body_paths", "multipart_parameters"}
+var matchingParameterKinds = []string{"headers", "query_parameters", "body_parameters", "body_paths", "multipart_parameters", "match_on"}
 
 // The rules that are not lists of names.
 const (
@@ -35,10 +35,11 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
 		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
 		"the fields named here are left out when matching. " +
-		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "body": true, "exact_body": true, "path_pattern": "/orders/*"}}}; every field is optional. ` +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "match_on": ["json.order.country"], "body": true, "exact_body": true, "path_pattern": "/orders/*"}}}; every field is optional. ` +
 		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a form (application/x-www-form-urlencoded) body or of a body that parses as a JSON object under any other Content-Type except multipart; multipart/form-data fields go in multipart_parameters. " +
 		"body_paths leaves out fields of a JSON body at any depth, with [] for every element of a list: meta.request_id, alerts[].startsAt, [].id. Names are case-sensitive, and a name with special characters is written as [\"a.b\"].c. " +
 		"JSON bodies are compared by meaning (white space, key order and number spelling do not count); exact_body: true compares bytes only and cannot be combined with other body rules. " +
+		"match_on does the opposite: only these fields of the query and the body are compared (json.<path>, query.<name> or form.<name>, 1 to 16), whatever else the request contains. Use it when only a few fields select the response; it cannot be combined with any other rule about the query or the body, and every field must be in the recorded request and not redacted. Entries with more fields are tried first, all of them after the entries that compare the whole body. " +
 		"body: true leaves the whole body out: the entry answers any body (webhook receivers), after the entries that compare it. " +
 		"path_pattern makes the entry answer every path it matches, after the entries with the path itself: * stands for any characters except /, and the pattern must match the recorded path. Use it for ids in paths. " +
 		`Example: {"ignore": {"0": {"query_parameters": ["_ts"]}, "3": {"body_parameters": ["nonce"]}}}. ` +
@@ -115,6 +116,9 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, exact_body, path_pattern", index, kind, strings.Join(matchingParameterKinds, ", ")))
 			}
 			list, ok := names.([]any)
+			if ok && kind == "match_on" && len(list) == 0 {
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q].match_on must name at least one field", index))
+			}
 			if !ok {
 				return nil, matchingRulesError(fmt.Sprintf("ignore[%q].%s must be an array of names", index, kind))
 			}
