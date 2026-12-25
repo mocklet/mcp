@@ -182,7 +182,7 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"A compressed request body (Content-Encoding gzip, deflate, br, zstd, snappy) is decoded before it is compared. " +
 	"Identical requests recorded several times, also when their JSON is only spelled differently, answer in recorded order (sequence_mode cycle or stick_last).\n" +
 	"JSON-RPC: calls usually share one method and path, so the body selects the response. A response echoes the request's JSON-RPC id automatically; " +
-	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry.\n\n" +
+	"requests whose ids differ from the recording still need body_parameters [\"id\"] in the ignore rules of each entry, and entries with a batch body_paths [\"[].id\"].\n\n" +
 	"Redaction: HARs are redacted by default (redact_secrets=true); create and upload results carry redaction_report with the replaced fields. " +
 	"secrets_redacted=false on a mock or revision means its HAR was stored as recorded and may contain cookies, tokens and personal data; " +
 	"true means values were replaced by field name, along with JSON Web Tokens and further copies of a replaced credential of 8 or more characters in the same body; personal data in free-text values (names inside display strings, card digits, account IDs) can remain.\n\n" +
