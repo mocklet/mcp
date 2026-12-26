@@ -9,7 +9,8 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+# GOMAXPROCS and GOMEMLIMIT keep the compiler within the CI runner's 2 GB.
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOMAXPROCS=1 GOMEMLIMIT=600MiB \
     go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/mocklet-mcp .
 
 FROM gcr.io/distroless/static-debian13:nonroot
