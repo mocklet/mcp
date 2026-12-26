@@ -1,6 +1,6 @@
 # Mocklet MCP Server
 
-Mocklet MCP Server is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that allows AI assistants (such as Claude Desktop, Cursor, Windsurf, Zed, etc.) to natively interact with the Mocklet (Harmockery) mocking platform.
+Mocklet MCP Server is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that allows AI assistants (such as Claude Desktop, Cursor, Windsurf, Zed, etc.) to natively interact with the [Mocklet](https://mocklet.io) API mocking platform.
 
 With this server, an AI assistant can seamlessly upload HAR files, create templates, and spawn disposable (ephemeral) mock servers out-of-the-box for autonomous frontend prototyping and E2E testing.
 
@@ -83,7 +83,7 @@ The server requires the following environment variables to function properly:
 | Variable | Description | Example |
 | --- | --- | --- |
 | `MOCKLET_API_URL` | The base URL of your Mocklet API. If omitted, defaults to `https://mocklet.io`; set it only for a self-hosted Mocklet. | `https://mocklet.example.com` |
-| `MOCKLET_SERVICE_TOKEN` | Service token (Bearer Token) for Mocklet API authentication. | `mckt_123456789...` |
+| `MOCKLET_SERVICE_TOKEN` | Service token (Bearer Token) for Mocklet API authentication. | `mst_...` |
 
 ---
 
@@ -199,7 +199,7 @@ Alternatively, to configure the MCP server manually without the extension, open 
 
 ## 🌐 Remote server (streamable HTTP)
 
-The same binary serves MCP over streamable HTTP with `--transport http` (stdio stays the default). The hosted endpoint will be `https://mcp.mocklet.io/mcp`; you can also run it next to a self-hosted Mocklet.
+The same binary serves MCP over streamable HTTP with `--transport http` (stdio stays the default). The hosted endpoint is `https://mcp.mocklet.io/mcp`; you can also run the server next to a self-hosted Mocklet.
 
 ```bash
 MOCKLET_API_URL=http://mocklet:8080 \
