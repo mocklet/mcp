@@ -2801,6 +2801,32 @@ type MatchingParameters struct {
 	// QueryParameters Query parameter names used in matching.
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
 
+	// Set Fields of the JSON response of this entry that are computed for every
+	// request. It works only in the CLI (`mocklet mock serve`, `mocklet replay`): a template
+	// with it can be stored, and then has `local_only: true`, but every way to
+	// start it in the cloud answers `400 local_only_rules`. It does not change
+	// which requests the entry answers, and can be combined with all other rules.
+	//
+	// A name is the path of a field that the recorded response has: names with
+	// `.` between them and `[0]` for an element of a list, such as `id`,
+	// `data[0].id`, `["a.b"].c`; at most 1024 bytes. A value is an expression of
+	// at most 1024 bytes in UTF-8. It can use all that `when` can, and besides it
+	// `now` (the time of the request), `baseUrl` (the address of the mock),
+	// `stableId(text)` (16 hex digits that are the same for the same text),
+	// `string`, `size`, `+`, `-`, `*` and `? :`.
+	//
+	// An expression that ends in an error, for example because a header is missing,
+	// or that depends on a text of the request above 4096 bytes gives `500 dynamic_response_failed`.
+	//
+	// The cloud checks the syntax of the paths, how many there are, and the lengths. It
+	// does not check the expressions, whether paths overlap, or whether the response has
+	// the fields; the CLI does when it starts.
+	// `vectors/README.md`, "Response fields", has all rules.
+	//
+	//
+	// Example: {"created_at":"now","id":"'pay_' + stableId(request.headers['idempotency-key'])"}
+	Set *map[string]string `json:"set,omitempty"`
+
 	// When A condition on the request, at most 1024 bytes in UTF-8, in a small part of
 	// the [Common Expression Language](https://cel.dev). The entry answers only
 	// requests for which it is true, and the other rules of the entry still apply:
@@ -4385,6 +4411,14 @@ type Template struct {
 	//
 	// Example: 01hxyz...
 	Id *string `json:"id,omitempty"`
+
+	// LocalOnly The current revision has the matching rule `set`, so only the CLI can serve
+	// it: `mocklet mock serve --template <id>`. Starting it in the cloud and
+	// sharing it answer `400 local_only_rules`. Absent means `false`.
+	//
+	//
+	// Example: false
+	LocalOnly *bool `json:"local_only,omitempty"`
 
 	// Name Example: My API
 	Name *string `json:"name,omitempty"`
@@ -7232,6 +7266,9 @@ type ClientInterface interface {
 	// `base_url` and supports TTL and optional link replacement. Creating a
 	// workspace mock requires the owner or editor role.
 	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/mocks (the `CreateMockRaw` operationId).
@@ -7244,6 +7281,9 @@ type ClientInterface interface {
 	// advanced filtering. The mock is immediately available at the returned
 	// `base_url` and supports TTL and optional link replacement. Creating a
 	// workspace mock requires the owner or editor role.
+	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7259,6 +7299,9 @@ type ClientInterface interface {
 	// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
 	// the mock, as in `CreateMockWrapped`.
 	// Creating a workspace mock requires the owner or editor role.
+	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7746,6 +7789,9 @@ type ClientInterface interface {
 	// template every member can spawn, viewers included; the mock belongs to
 	// the workspace and records the caller as its creator.
 	//
+	// `400 local_only_rules`: the revision has the matching rule `set`, which only
+	// the CLI can serve.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/templates/{template_id}/mocks (the `SpawnMockFromTemplate` operationId).
@@ -7756,6 +7802,9 @@ type ClientInterface interface {
 	// Creates a mock from the template's current revision. For a workspace
 	// template every member can spawn, viewers included; the mock belongs to
 	// the workspace and records the caller as its creator.
+	//
+	// `400 local_only_rules`: the revision has the matching rule `set`, which only
+	// the CLI can serve.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7830,7 +7879,8 @@ type ClientInterface interface {
 	// with `redact_secrets=false` can be shared; `warnings` then says so.
 	//
 	// Workspace templates can be shared by owners and editors. A template
-	// without a revision returns `400`; more than 50 links that are not revoked
+	// without a revision returns `400`, one with the matching rule `set`
+	// `400 local_only_rules`; more than 50 links that are not revoked
 	// return `409 share_limit_reached`. The action is recorded in the audit log
 	// (`template_share.create`).
 	//
@@ -7851,7 +7901,8 @@ type ClientInterface interface {
 	// with `redact_secrets=false` can be shared; `warnings` then says so.
 	//
 	// Workspace templates can be shared by owners and editors. A template
-	// without a revision returns `400`; more than 50 links that are not revoked
+	// without a revision returns `400`, one with the matching rule `set`
+	// `400 local_only_rules`; more than 50 links that are not revoked
 	// return `409 share_limit_reached`. The action is recorded in the audit log
 	// (`template_share.create`).
 	//
@@ -9594,6 +9645,9 @@ func (c *Client) ListMocks(ctx context.Context, params *ListMocksParams, reqEdit
 // `base_url` and supports TTL and optional link replacement. Creating a
 // workspace mock requires the owner or editor role.
 //
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/mocks (the `CreateMockRaw` operationId).
@@ -9616,6 +9670,9 @@ func (c *Client) CreateMockRawWithBody(ctx context.Context, params *CreateMockRa
 // advanced filtering. The mock is immediately available at the returned
 // `base_url` and supports TTL and optional link replacement. Creating a
 // workspace mock requires the owner or editor role.
+//
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9641,6 +9698,9 @@ func (c *Client) CreateMockRaw(ctx context.Context, params *CreateMockRawParams,
 // Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
 // the mock, as in `CreateMockWrapped`.
 // Creating a workspace mock requires the owner or editor role.
+//
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
 //
 // Takes any type of body and a specified content type.
 //
@@ -10528,6 +10588,9 @@ func (c *Client) GetTemplateMatchingRules(ctx context.Context, templateId Templa
 // template every member can spawn, viewers included; the mock belongs to
 // the workspace and records the caller as its creator.
 //
+// `400 local_only_rules`: the revision has the matching rule `set`, which only
+// the CLI can serve.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/templates/{template_id}/mocks (the `SpawnMockFromTemplate` operationId).
@@ -10548,6 +10611,9 @@ func (c *Client) SpawnMockFromTemplateWithBody(ctx context.Context, templateId T
 // Creates a mock from the template's current revision. For a workspace
 // template every member can spawn, viewers included; the mock belongs to
 // the workspace and records the caller as its creator.
+//
+// `400 local_only_rules`: the revision has the matching rule `set`, which only
+// the CLI can serve.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10712,7 +10778,8 @@ func (c *Client) ListTemplateShares(ctx context.Context, templateId TemplateId, 
 // with `redact_secrets=false` can be shared; `warnings` then says so.
 //
 // Workspace templates can be shared by owners and editors. A template
-// without a revision returns `400`; more than 50 links that are not revoked
+// without a revision returns `400`, one with the matching rule `set`
+// `400 local_only_rules`; more than 50 links that are not revoked
 // return `409 share_limit_reached`. The action is recorded in the audit log
 // (`template_share.create`).
 //
@@ -10743,7 +10810,8 @@ func (c *Client) CreateTemplateShareWithBody(ctx context.Context, templateId Tem
 // with `redact_secrets=false` can be shared; `warnings` then says so.
 //
 // Workspace templates can be shared by owners and editors. A template
-// without a revision returns `400`; more than 50 links that are not revoked
+// without a revision returns `400`, one with the matching rule `set`
+// `400 local_only_rules`; more than 50 links that are not revoked
 // return `409 share_limit_reached`. The action is recorded in the audit log
 // (`template_share.create`).
 //
@@ -17214,6 +17282,9 @@ type ClientWithResponsesInterface interface {
 	// `base_url` and supports TTL and optional link replacement. Creating a
 	// workspace mock requires the owner or editor role.
 	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/mocks (the `CreateMockRaw` operationId).
@@ -17226,6 +17297,9 @@ type ClientWithResponsesInterface interface {
 	// advanced filtering. The mock is immediately available at the returned
 	// `base_url` and supports TTL and optional link replacement. Creating a
 	// workspace mock requires the owner or editor role.
+	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17241,6 +17315,9 @@ type ClientWithResponsesInterface interface {
 	// Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
 	// the mock, as in `CreateMockWrapped`.
 	// Creating a workspace mock requires the owner or editor role.
+	//
+	// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+	// serve.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17776,6 +17853,9 @@ type ClientWithResponsesInterface interface {
 	// template every member can spawn, viewers included; the mock belongs to
 	// the workspace and records the caller as its creator.
 	//
+	// `400 local_only_rules`: the revision has the matching rule `set`, which only
+	// the CLI can serve.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/templates/{template_id}/mocks (the `SpawnMockFromTemplate` operationId).
@@ -17786,6 +17866,9 @@ type ClientWithResponsesInterface interface {
 	// Creates a mock from the template's current revision. For a workspace
 	// template every member can spawn, viewers included; the mock belongs to
 	// the workspace and records the caller as its creator.
+	//
+	// `400 local_only_rules`: the revision has the matching rule `set`, which only
+	// the CLI can serve.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17870,7 +17953,8 @@ type ClientWithResponsesInterface interface {
 	// with `redact_secrets=false` can be shared; `warnings` then says so.
 	//
 	// Workspace templates can be shared by owners and editors. A template
-	// without a revision returns `400`; more than 50 links that are not revoked
+	// without a revision returns `400`, one with the matching rule `set`
+	// `400 local_only_rules`; more than 50 links that are not revoked
 	// return `409 share_limit_reached`. The action is recorded in the audit log
 	// (`template_share.create`).
 	//
@@ -17891,7 +17975,8 @@ type ClientWithResponsesInterface interface {
 	// with `redact_secrets=false` can be shared; `warnings` then says so.
 	//
 	// Workspace templates can be shared by owners and editors. A template
-	// without a revision returns `400`; more than 50 links that are not revoked
+	// without a revision returns `400`, one with the matching rule `set`
+	// `400 local_only_rules`; more than 50 links that are not revoked
 	// return `409 share_limit_reached`. The action is recorded in the audit log
 	// (`template_share.create`).
 	//
@@ -27172,6 +27257,9 @@ func (c *ClientWithResponses) ListMocksWithResponse(ctx context.Context, params 
 // `base_url` and supports TTL and optional link replacement. Creating a
 // workspace mock requires the owner or editor role.
 //
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/mocks (the `CreateMockRaw` operationId).
@@ -27190,6 +27278,9 @@ func (c *ClientWithResponses) CreateMockRawWithBodyWithResponse(ctx context.Cont
 // advanced filtering. The mock is immediately available at the returned
 // `base_url` and supports TTL and optional link replacement. Creating a
 // workspace mock requires the owner or editor role.
+//
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27211,6 +27302,9 @@ func (c *ClientWithResponses) CreateMockRawWithResponse(ctx context.Context, par
 // Optional `fault_rules` (a JSON part, see `FaultRules`) sets network faults on
 // the mock, as in `CreateMockWrapped`.
 // Creating a workspace mock requires the owner or editor role.
+//
+// `400 local_only_rules`: an entry has the matching rule `set`, which only the CLI can
+// serve.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27986,6 +28080,9 @@ func (c *ClientWithResponses) GetTemplateMatchingRulesWithResponse(ctx context.C
 // template every member can spawn, viewers included; the mock belongs to
 // the workspace and records the caller as its creator.
 //
+// `400 local_only_rules`: the revision has the matching rule `set`, which only
+// the CLI can serve.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/templates/{template_id}/mocks (the `SpawnMockFromTemplate` operationId).
@@ -28002,6 +28099,9 @@ func (c *ClientWithResponses) SpawnMockFromTemplateWithBodyWithResponse(ctx cont
 // Creates a mock from the template's current revision. For a workspace
 // template every member can spawn, viewers included; the mock belongs to
 // the workspace and records the caller as its creator.
+//
+// `400 local_only_rules`: the revision has the matching rule `set`, which only
+// the CLI can serve.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28140,7 +28240,8 @@ func (c *ClientWithResponses) ListTemplateSharesWithResponse(ctx context.Context
 // with `redact_secrets=false` can be shared; `warnings` then says so.
 //
 // Workspace templates can be shared by owners and editors. A template
-// without a revision returns `400`; more than 50 links that are not revoked
+// without a revision returns `400`, one with the matching rule `set`
+// `400 local_only_rules`; more than 50 links that are not revoked
 // return `409 share_limit_reached`. The action is recorded in the audit log
 // (`template_share.create`).
 //
@@ -28167,7 +28268,8 @@ func (c *ClientWithResponses) CreateTemplateShareWithBodyWithResponse(ctx contex
 // with `redact_secrets=false` can be shared; `warnings` then says so.
 //
 // Workspace templates can be shared by owners and editors. A template
-// without a revision returns `400`; more than 50 links that are not revoked
+// without a revision returns `400`, one with the matching rule `set`
+// `400 local_only_rules`; more than 50 links that are not revoked
 // return `409 share_limit_reached`. The action is recorded in the audit log
 // (`template_share.create`).
 //
