@@ -37,7 +37,16 @@ include:
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
 
+# A tag does not repeat the checks: the release job of the default branch
+# sets it after the commit has passed them.
+.not_on_tags: &not_on_tags
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - when: on_success
+
 format:
+  <<: *not_on_tags
   stage: test
   script:
     - test -z "$(gofmt -l $(git ls-files '*.go'))" || (gofmt -l $(git ls-files '*.go') && exit 1)
@@ -45,6 +54,7 @@ format:
     - bash -n scripts/install.sh
 
 test:
+  <<: *not_on_tags
   stage: test
   script:
     - go test -v -coverprofile=coverage.out ./...
@@ -55,6 +65,7 @@ test:
     expire_in: 1 week
 
 lint:
+  <<: *not_on_tags
   image: golangci/golangci-lint:v2.16.0
   stage: test
   script:
@@ -89,6 +100,7 @@ build:
 
 # Known Go vulnerabilities in the module and the code paths it calls.
 govulncheck:
+  <<: *not_on_tags
   stage: security
   script:
     - go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
@@ -98,6 +110,7 @@ govulncheck:
 # the suite's reference fixtures (resources, prompts, sampling, ...) are listed
 # in conformance/baseline.yml; anything else fails the job.
 conformance:
+  <<: *not_on_tags
   stage: conformance
   image: node:26
   needs: [build]
@@ -211,7 +224,8 @@ release_binaries:
       fi
 
 # semantic-release tags each release; the tag pipeline publishes the image and
-# registers that version in the official MCP Registry.
+# registers that version in the official MCP Registry. It does not repeat the checks:
+# push a hotfix tag by hand only after the branch pipeline of its commit has passed.
 #
 # The image goes to Docker Hub (docker.io/mocklet/mcp, the package in
 # server.json), GHCR (ghcr.io/mocklet/mcp, skipped while GHCR_TOKEN is empty)
@@ -412,7 +426,7 @@ smoke:
     - sh scripts/smoke.sh
 
 # Blocks commits that contain secrets (gitleaks, pinned). MR pipelines scan the
-# MR commits, branch pushes scan the pushed commits, new branches and tags scan
+# MR commits, branch pushes scan the pushed commits, new branches scan
 # the full history reachable from the commit. Known false positives live in
 # .gitleaks.toml / .gitleaksignore.
 secret_scan:
@@ -429,7 +443,6 @@ secret_scan:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
-    - if: $CI_COMMIT_TAG
   script:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - |
