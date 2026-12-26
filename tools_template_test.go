@@ -190,8 +190,9 @@ func TestMatchingRulesAreSentAsJSONPart(t *testing.T) {
 		"5": map[string]any{"match_on": []any{"json.order.country", "query.page"}},
 		"6": map[string]any{"after": float64(0)},
 		"7": map[string]any{"when": "request.json.amount > 1000", "body": true},
+		"8": map[string]any{"set": map[string]any{"data[0].id": "stableId(request.path)", "at": "now"}},
 	}}
-	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true},"5":{"match_on":["json.order.country","query.page"]},"6":{"after":0},"7":{"body":true,"when":"request.json.amount \u003e 1000"}}}`
+	const wantRules = `{"ignore":{"0":{"headers":["X-Request-Id"],"query_parameters":["_ts"]},"3":{"body_parameters":["nonce"],"body_paths":["items[].id"],"path_pattern":"/orders/*"},"4":{"exact_body":true},"5":{"match_on":["json.order.country","query.page"]},"6":{"after":0},"7":{"body":true,"when":"request.json.amount \u003e 1000"},"8":{"set":{"at":"now","data[0].id":"stableId(request.path)"}}}}`
 
 	callTool(t, createMockHandler, map[string]any{"har_file_path": harPath, "matching_rules": rules})
 	callTool(t, createTemplateHandler, map[string]any{"har_file_path": harPath, "name": "Checkout", "matching_rules": rules})
@@ -251,6 +252,10 @@ func TestMatchingRulesValidation(t *testing.T) {
 		"when empty":         map[string]any{"ignore": map[string]any{"0": map[string]any{"when": ""}}},
 		"when a list":        map[string]any{"ignore": map[string]any{"0": map[string]any{"when": []any{"true"}}}},
 		"when too long":      map[string]any{"ignore": map[string]any{"0": map[string]any{"when": strings.Repeat("a", 1025)}}},
+		"set empty":          map[string]any{"ignore": map[string]any{"0": map[string]any{"set": map[string]any{}}}},
+		"set a string":       map[string]any{"ignore": map[string]any{"0": map[string]any{"set": "now"}}},
+		"set a number":       map[string]any{"ignore": map[string]any{"0": map[string]any{"set": map[string]any{"id": float64(1)}}}},
+		"set too long":       map[string]any{"ignore": map[string]any{"0": map[string]any{"set": map[string]any{"id": strings.Repeat("a", 1025)}}}},
 		"after itself":       map[string]any{"ignore": map[string]any{"1": map[string]any{"after": float64(1)}}},
 		"name not string":    map[string]any{"ignore": map[string]any{"0": map[string]any{"headers": []any{float64(1)}}}},
 	}
