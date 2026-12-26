@@ -1,5 +1,20 @@
 image: golang:1.27
 
+default:
+  interruptible: true
+
+# A newer push cancels the unfinished pipeline of the same branch. The default
+# branch is left out: every merged commit finishes its checks and images.
+# Branch pipelines run every check, so merge requests get no pipeline of their own.
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      auto_cancel:
+        on_new_commit: none
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
 stages:
   - test
   - security
