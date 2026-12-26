@@ -68,20 +68,23 @@ build:
   script:
     - LDFLAGS="-X main.version=${CI_COMMIT_TAG:-dev}"
     - GOOS=linux GOARCH=amd64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-linux-amd64 .
-    - GOOS=linux GOARCH=arm64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-linux-arm64 .
-    - GOOS=windows GOARCH=amd64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-windows-amd64.exe .
-    - GOOS=darwin GOARCH=amd64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-darwin-amd64 .
-    - GOOS=darwin GOARCH=arm64 go build -ldflags "$LDFLAGS" -o mocklet-mcp-darwin-arm64 .
+    # Only tag pipelines release binaries, so only they build the other
+    # platforms: each one adds several minutes on the CPU-limited runners.
+    - |
+      if [ -n "${CI_COMMIT_TAG:-}" ]; then
+        for target in linux/arm64 windows/amd64 darwin/amd64 darwin/arm64; do
+          os="${target%/*}"; arch="${target#*/}"; ext=""
+          if [ "$os" = windows ]; then ext=".exe"; fi
+          echo "building $target"
+          GOOS="$os" GOARCH="$arch" go build -ldflags "$LDFLAGS" -o "mocklet-mcp-$os-$arch$ext" . || exit 1
+        done
+      fi
     # Fake Mocklet API for the conformance job (not released).
     - GOOS=linux GOARCH=amd64 go build -o fakeapi-linux-amd64 ./internal/fakeapi/cmd/fakeapi
   artifacts:
     paths:
       - fakeapi-linux-amd64
-      - mocklet-mcp-linux-amd64
-      - mocklet-mcp-linux-arm64
-      - mocklet-mcp-windows-amd64.exe
-      - mocklet-mcp-darwin-amd64
-      - mocklet-mcp-darwin-arm64
+      - mocklet-mcp-*
     expire_in: 1 month
 
 # Known Go vulnerabilities in the module and the code paths it calls.
