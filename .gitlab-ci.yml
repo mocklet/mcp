@@ -282,7 +282,10 @@ publish_image:
       # buildx refuses the TLS settings from DOCKER_HOST, so give it a context.
       docker context create dind \
         --docker "host=${DOCKER_HOST},ca=${DOCKER_CERT_PATH}/ca.pem,cert=${DOCKER_CERT_PATH}/cert.pem,key=${DOCKER_CERT_PATH}/key.pem"
-      docker buildx create --driver docker-container --use --bootstrap dind
+      # One build step at a time: compiling both platforms at once needs more
+      # than the 2 GB the runner allows and runs into the job timeout.
+      printf '[worker.oci]\n  max-parallelism = 1\n' > /tmp/buildkitd.toml
+      docker buildx create --driver docker-container --buildkitd-config /tmp/buildkitd.toml --use --bootstrap dind
       # Go cross-compiles for the target platform, so no emulation is needed.
       docker buildx build --push \
         --platform linux/amd64,linux/arm64 \
