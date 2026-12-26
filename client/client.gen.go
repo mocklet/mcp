@@ -560,6 +560,7 @@ const (
 	MockletRunnerSnapshotv5 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v5"
 	MockletRunnerSnapshotv6 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v6"
 	MockletRunnerSnapshotv7 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v7"
+	MockletRunnerSnapshotv8 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v8"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -578,6 +579,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv6:
 		return true
 	case MockletRunnerSnapshotv7:
+		return true
+	case MockletRunnerSnapshotv8:
 		return true
 	default:
 		return false
@@ -2797,6 +2800,45 @@ type MatchingParameters struct {
 
 	// QueryParameters Query parameter names used in matching.
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
+
+	// When A condition on the request, at most 1024 bytes in UTF-8, in a small part of
+	// the [Common Expression Language](https://cel.dev). The entry answers only
+	// requests for which it is true, and the other rules of the entry still apply:
+	// use `body: true`, `query_parameters` or `path_pattern` for what may differ
+	// from the recording.
+	//
+	// `request.method`, `request.path`, `request.segments` (of the path),
+	// `request.query` and `request.headers` (the first value of each, header names
+	// in lower case) and `request.json` (the JSON body) can be compared with
+	// constants by `==`, `!=`, `<`, `<=`, `>`, `>=`, `in [...]` and `startsWith`,
+	// joined by `&&`, `||` and `!`. `has(request.json.a)` asks for a field,
+	// `int(request.query.page)` reads a number, and
+	// `request.json.items.exists(i, i.sku == 'A1')` and `all` look into a list.
+	// `vectors/README.md`, "Conditions", has all rules.
+	//
+	// A comparison with a missing field is an error, and so is `<`, `>` or
+	// `startsWith` with a value of another type. A condition that ends in an error
+	// is not true: `request.json.a != 1` needs the field `a`. Entries whose
+	// condition is true go before those without `when`, in the order of the
+	// recording.
+	//
+	// The condition sees the request as matching does: without its credentials
+	// when secrets are redacted.
+	//
+	// A request whose conditions take too much work gets `413
+	// condition_too_complex`: a JSON body above 1 MiB, when the result depends on
+	// it, a long list (more than about ten thousand elements for a short
+	// condition, a few hundred for a very long one), or more than 20 ms for all
+	// conditions, which can also happen on a busy server.
+	//
+	// Can be combined with all other rules. Rejected with `400`: a condition that
+	// is not valid, one that is not true for the recorded request, one that
+	// depends on a value which was replaced with `[REDACTED]`, and a recording
+	// with more than 100 different conditions or 16 KiB of their text.
+	//
+	//
+	// Example: request.json.amount > 1000
+	When *string `json:"when,omitempty"`
 }
 
 // MatchingRules Optional per-entry request matching customization.
@@ -3697,6 +3739,9 @@ type RunnerIgnoreRules struct {
 	// PathPattern The pattern of the paths that the endpoint answers (snapshot format `v4`). `path` of the endpoint is the same pattern.
 	PathPattern     *string   `json:"path_pattern,omitempty"`
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
+
+	// When The condition on the request under which the endpoint answers (snapshot format `v8`).
+	When *string `json:"when,omitempty"`
 }
 
 // RunnerMock An active mock as a runner sees it.
@@ -3773,7 +3818,8 @@ type RunnerMockSnapshot struct {
 	// `body: true`, however it was redacted; an older runner would ignore the
 	// rule. `v4` is for a mock that has an `ignore_rules` set with
 	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-	// with `match_on`, `v7` for one with `after`; the highest one that applies is used.
+	// with `match_on`, `v7` for one with `after`, `v8` for one with `when`; the
+	// highest one that applies is used.
 	// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 	// bodies from `recorded_body`, also for a mock started before the cloud compared
 	// JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -3798,7 +3844,8 @@ type RunnerMockSnapshot struct {
 // `body: true`, however it was redacted; an older runner would ignore the
 // rule. `v4` is for a mock that has an `ignore_rules` set with
 // `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-// with `match_on`, `v7` for one with `after`; the highest one that applies is used.
+// with `match_on`, `v7` for one with `after`, `v8` for one with `when`; the
+// highest one that applies is used.
 // All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 // bodies from `recorded_body`, also for a mock started before the cloud compared
 // JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -5011,6 +5058,7 @@ type UnmatchedReason struct {
 	// - `body_rules_skipped` — the closest entry has body ignore rules that could not apply to the request body: `body_parameters` need a JSON object or a form, `body_paths` need JSON. The whole body was compared, a JSON list by its meaning. The diff names the request `Content-Type`.
 	// - `match_on_mismatch` — the closest entry has `match_on`, and a field that it names is missing or has another value. `fields` has these names as in the rule (`json.order.country`). In the diff their location is `query` for `query.` fields, otherwise `body`.
 	// - `after_not_reached` — the closest entry has `after`, and that entry has not answered yet in the session of the request; otherwise the request matches. `fields` is `after`; in the diff its location is `body`, `expected` names the entry that has to answer first and `actual` is `not answered`.
+	// - `when_false` — the closest entry has `when`, and its condition is not true for the request; otherwise the request matches. `fields` is `when`; in the diff its location is `body`, `expected` is the condition and `actual` is `false`.
 	// - `body_undecodable` — the body differs, and it could not be decoded by its `Content-Encoding` (an unknown coding or damaged data), so the bytes were compared as sent. The diff names the `Content-Encoding`.
 	// - `body_hash_mismatch` — the body differs and cannot be parsed into fields.
 	//
