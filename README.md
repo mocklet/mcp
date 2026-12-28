@@ -267,6 +267,8 @@ Which tool for which task:
 | Reset response sequences between runs | `mocklet_restart_mock` |
 | Keep or remove a mock | `mocklet_extend_mock`, `mocklet_delete_mock` |
 | Network faults (dropped connections, hangs, cut or slow bodies, error status on chosen calls) | `fault_rules` on create/spawn, `mocklet_set_fault_rules`, `mocklet_reset_fault_counters` between runs |
+| Work with an API contract | `mocklet_get_contract`, `mocklet_propose_contract_change`, `mocklet_list_contract_comments`; `mocklet_create_contract` for a new one |
+| A mock that checks requests against a contract | `mocklet_spawn_contract_mock` |
 
 Read-only:
 
@@ -280,12 +282,17 @@ Read-only:
 - `mocklet_list_templates` — Lists templates (`limit` default 20, maximum 100).
 - `mocklet_get_template_openapi` — Generates an OpenAPI 3.0 document for a template.
 - `mocklet_download_template_har` — Downloads the HAR document of a template.
+- `mocklet_list_contracts` — Lists the API contracts that you created, were invited to or can open through a workspace.
+- `mocklet_get_contract` — Reads a contract with its OpenAPI document (`version` for an earlier version, `patch_id` for a proposal, `include_document=false` without the document).
+- `mocklet_list_contract_comments` — Lists the comment threads of a contract (`state`: `open` by default, `resolved` or `all`; `limit` default 50, `offset`).
 
 Creating data:
 
 - `mocklet_create_mock` — Creates a temporary mock server from a HAR file.
 - `mocklet_create_template` — Creates a reusable template from a HAR file.
 - `mocklet_spawn_mock` — Creates a mock from an existing template.
+- `mocklet_create_contract` — Creates an API contract; `source` is `openapi`, `har`, `template` or `empty`.
+- `mocklet_spawn_contract_mock` — Creates a mock from a version or the open proposal of a contract. With `validation` `strict` (default) a request that differs from the contract gets `422`; with `lenient` it is only counted.
 - `mocklet_create_upload_url` — Creates a one-time link for uploading a large HAR file (remote server only).
 
 Changing or deleting data:
@@ -299,6 +306,7 @@ Changing or deleting data:
 - `mocklet_upload_template_revision` — Replaces a template's behavior with a new HAR file.
 - `mocklet_update_template` — Changes a template's name or description.
 - `mocklet_delete_template` — Deletes a template with all its revisions.
+- `mocklet_propose_contract_change` — Proposes a complete OpenAPI document as the next version of a contract. People approve it in the web app or with `mocklet contract approve`; there is no tool for that. `base_version` guards against concurrent changes, and `supersedes` replaces the open proposal.
 
 List and get tools also return `structuredContent` with an `outputSchema`. API errors are reported with the status, the API error code and a hint.
 
@@ -308,7 +316,7 @@ List and get tools also return `structuredContent` with an `outputSchema`. API e
 
 Stats are written in batches (by design): a request appears in `mocklet_get_mock_stats` up to about 5 s after it was answered. Read stats about 5 s after the workload finishes, or poll, before asserting on counts.
 
-`mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "body_paths": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. JSON bodies are compared by meaning: white space, key order and the spelling of numbers do not count. `body_paths` leaves out fields of a JSON body at any depth (`meta.request_id`, `alerts[].startsAt`); `"exact_body": true` compares bytes only. `"match_on": ["json.order.country"]` does the opposite: only these fields of the query and the body are compared (`json.<path>`, `query.<name>`, `form.<name>`). `"body": true` leaves the whole request body out, so the entry answers any body, after the entries that compare it. `"path_pattern": "/orders/*"` makes the entry answer every path that the pattern matches, after the entries with the path itself (`*` stands for any characters except `/`). `"after": 1` makes the entry answer only after the entry with index 1 has answered in the same session, for example `GET /order` shows `paid` after `POST /pay`. `"when": "request.json.amount > 1000"` makes the entry answer only requests for which the condition is true, before the entries without one (a small part of the [Common Expression Language](https://cel.dev)); the other rules still apply, so it mostly comes with `"body": true`. `"set": {"id": "stableId(request.path)"}` computes fields of the JSON response for every request, but only in the CLI: a template with it cannot be started in the cloud, and `mocklet mock serve --template <id>` serves it. See [Matching](https://docs.mocklet.io/concepts/matching). A new uploaded revision keeps no rules from the previous one; a patched entry keeps them.
+`mocklet_create_mock`, `mocklet_create_template` and `mocklet_upload_template_revision` take an optional `matching_rules` object that makes matching ignore fields which change on every call (timestamps, nonces, request IDs): `{"ignore": {"0": {"query_parameters": ["_ts"], "headers": [], "body_parameters": [], "body_paths": [], "multipart_parameters": []}}}`, keyed by the zero-based index of the HAR entry. JSON bodies are compared by meaning: white space, key order and the spelling of numbers do not count. `body_paths` leaves out fields of a JSON body at any depth (`meta.request_id`, `alerts[].startsAt`); `"exact_body": true` compares bytes only. `"match_on": ["json.order.country"]` does the opposite: only these fields of the query and the body are compared (`json.<path>`, `query.<name>`, `form.<name>`). `"body": true` leaves the whole request body out, so the entry answers any body, after the entries that compare it, and `"query": true` does the same with the query. `"path_pattern": "/orders/*"` makes the entry answer every path that the pattern matches, after the entries with the path itself (`*` stands for any characters except `/`). `"after": 1` makes the entry answer only after the entry with index 1 has answered in the same session, for example `GET /order` shows `paid` after `POST /pay`. `"when": "request.json.amount > 1000"` makes the entry answer only requests for which the condition is true, before the entries without one (a small part of the [Common Expression Language](https://cel.dev)); the other rules still apply, so it mostly comes with `"body": true`. `"set": {"id": "stableId(request.path)"}` computes fields of the JSON response for every request, but only in the CLI: a template with it cannot be started in the cloud, and `mocklet mock serve --template <id>` serves it. See [Matching](https://docs.mocklet.io/concepts/matching). A new uploaded revision keeps no rules from the previous one; a patched entry keeps them.
 
 JSON-RPC upstreams: responses echo the request's JSON-RPC `id` automatically, but requests whose `id` differs from the recording still need `body_parameters: ["id"]` in the ignore rules of each entry. A batch is a JSON list, so it needs `body_paths: ["[].id"]` instead.
 

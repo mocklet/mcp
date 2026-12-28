@@ -97,19 +97,97 @@ func (e ContractBreakingStatus) Valid() bool {
 
 // Defines values for ContractImportFormat.
 const (
-	OpenapiJson       ContractImportFormat = "openapi_json"
-	OpenapiYaml       ContractImportFormat = "openapi_yaml"
-	PostmanCollection ContractImportFormat = "postman_collection"
+	ContractImportFormatOpenapiJson       ContractImportFormat = "openapi_json"
+	ContractImportFormatOpenapiYaml       ContractImportFormat = "openapi_yaml"
+	ContractImportFormatPostmanCollection ContractImportFormat = "postman_collection"
 )
 
 // Valid indicates whether the value is a known member of the ContractImportFormat enum.
 func (e ContractImportFormat) Valid() bool {
 	switch e {
-	case OpenapiJson:
+	case ContractImportFormatOpenapiJson:
 		return true
-	case OpenapiYaml:
+	case ContractImportFormatOpenapiYaml:
 		return true
-	case PostmanCollection:
+	case ContractImportFormatPostmanCollection:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractInvitationStatus.
+const (
+	ContractInvitationStatusExpired ContractInvitationStatus = "expired"
+	ContractInvitationStatusPending ContractInvitationStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the ContractInvitationStatus enum.
+func (e ContractInvitationStatus) Valid() bool {
+	switch e {
+	case ContractInvitationStatusExpired:
+		return true
+	case ContractInvitationStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractInvitationPreviewStatus.
+const (
+	ContractInvitationPreviewStatusAccepted ContractInvitationPreviewStatus = "accepted"
+	ContractInvitationPreviewStatusExpired  ContractInvitationPreviewStatus = "expired"
+	ContractInvitationPreviewStatusPending  ContractInvitationPreviewStatus = "pending"
+	ContractInvitationPreviewStatusRevoked  ContractInvitationPreviewStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the ContractInvitationPreviewStatus enum.
+func (e ContractInvitationPreviewStatus) Valid() bool {
+	switch e {
+	case ContractInvitationPreviewStatusAccepted:
+		return true
+	case ContractInvitationPreviewStatusExpired:
+		return true
+	case ContractInvitationPreviewStatusPending:
+		return true
+	case ContractInvitationPreviewStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractMockRequestValidation.
+const (
+	ContractMockRequestValidationLenient ContractMockRequestValidation = "lenient"
+	ContractMockRequestValidationStrict  ContractMockRequestValidation = "strict"
+)
+
+// Valid indicates whether the value is a known member of the ContractMockRequestValidation enum.
+func (e ContractMockRequestValidation) Valid() bool {
+	switch e {
+	case ContractMockRequestValidationLenient:
+		return true
+	case ContractMockRequestValidationStrict:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractMockValidation.
+const (
+	ContractMockValidationLenient ContractMockValidation = "lenient"
+	ContractMockValidationStrict  ContractMockValidation = "strict"
+)
+
+// Valid indicates whether the value is a known member of the ContractMockValidation enum.
+func (e ContractMockValidation) Valid() bool {
+	switch e {
+	case ContractMockValidationLenient:
+		return true
+	case ContractMockValidationStrict:
 		return true
 	default:
 		return false
@@ -178,10 +256,12 @@ func (e ContractPatchReviewDecisionDecision) Valid() bool {
 
 // Defines values for ContractPatchStatus.
 const (
-	Applied  ContractPatchStatus = "applied"
-	Draft    ContractPatchStatus = "draft"
-	Reviewed ContractPatchStatus = "reviewed"
-	Stale    ContractPatchStatus = "stale"
+	Applied    ContractPatchStatus = "applied"
+	Draft      ContractPatchStatus = "draft"
+	Reviewed   ContractPatchStatus = "reviewed"
+	Stale      ContractPatchStatus = "stale"
+	Superseded ContractPatchStatus = "superseded"
+	Withdrawn  ContractPatchStatus = "withdrawn"
 )
 
 // Valid indicates whether the value is a known member of the ContractPatchStatus enum.
@@ -194,6 +274,103 @@ func (e ContractPatchStatus) Valid() bool {
 	case Reviewed:
 		return true
 	case Stale:
+		return true
+	case Superseded:
+		return true
+	case Withdrawn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractRole.
+const (
+	ContractRoleApprover ContractRole = "approver"
+	ContractRoleViewer   ContractRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the ContractRole enum.
+func (e ContractRole) Valid() bool {
+	switch e {
+	case ContractRoleApprover:
+		return true
+	case ContractRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractSource.
+const (
+	ContractSourceEmpty             ContractSource = "empty"
+	ContractSourceHar               ContractSource = "har"
+	ContractSourceOpenapiJson       ContractSource = "openapi_json"
+	ContractSourceOpenapiYaml       ContractSource = "openapi_yaml"
+	ContractSourcePostmanCollection ContractSource = "postman_collection"
+	ContractSourceTemplate          ContractSource = "template"
+)
+
+// Valid indicates whether the value is a known member of the ContractSource enum.
+func (e ContractSource) Valid() bool {
+	switch e {
+	case ContractSourceEmpty:
+		return true
+	case ContractSourceHar:
+		return true
+	case ContractSourceOpenapiJson:
+		return true
+	case ContractSourceOpenapiYaml:
+		return true
+	case ContractSourcePostmanCollection:
+		return true
+	case ContractSourceTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractViolationProblem.
+const (
+	ContentType ContractViolationProblem = "content_type"
+	Required    ContractViolationProblem = "required"
+	Type        ContractViolationProblem = "type"
+	Unexpected  ContractViolationProblem = "unexpected"
+	Value       ContractViolationProblem = "value"
+)
+
+// Valid indicates whether the value is a known member of the ContractViolationProblem enum.
+func (e ContractViolationProblem) Valid() bool {
+	switch e {
+	case ContentType:
+		return true
+	case Required:
+		return true
+	case Type:
+		return true
+	case Unexpected:
+		return true
+	case Value:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractVisibility.
+const (
+	Internal ContractVisibility = "internal"
+	Public   ContractVisibility = "public"
+)
+
+// Valid indicates whether the value is a known member of the ContractVisibility enum.
+func (e ContractVisibility) Valid() bool {
+	switch e {
+	case Internal:
+		return true
+	case Public:
 		return true
 	default:
 		return false
@@ -561,6 +738,7 @@ const (
 	MockletRunnerSnapshotv6 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v6"
 	MockletRunnerSnapshotv7 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v7"
 	MockletRunnerSnapshotv8 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v8"
+	MockletRunnerSnapshotv9 RunnerMockSnapshotFormat = "mocklet.runner.snapshot/v9"
 )
 
 // Valid indicates whether the value is a known member of the RunnerMockSnapshotFormat enum.
@@ -581,6 +759,8 @@ func (e RunnerMockSnapshotFormat) Valid() bool {
 	case MockletRunnerSnapshotv7:
 		return true
 	case MockletRunnerSnapshotv8:
+		return true
+	case MockletRunnerSnapshotv9:
 		return true
 	default:
 		return false
@@ -956,6 +1136,27 @@ func (e SequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for ListContractCommentsParamsState.
+const (
+	ListContractCommentsParamsStateAll      ListContractCommentsParamsState = "all"
+	ListContractCommentsParamsStateOpen     ListContractCommentsParamsState = "open"
+	ListContractCommentsParamsStateResolved ListContractCommentsParamsState = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the ListContractCommentsParamsState enum.
+func (e ListContractCommentsParamsState) Valid() bool {
+	switch e {
+	case ListContractCommentsParamsStateAll:
+		return true
+	case ListContractCommentsParamsStateOpen:
+		return true
+	case ListContractCommentsParamsStateResolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateMockRawParamsSequenceMode.
 const (
 	CreateMockRawParamsSequenceModeCycle     CreateMockRawParamsSequenceMode = "cycle"
@@ -1075,6 +1276,12 @@ type AuditEvent struct {
 	// `workspace.member.remove`, `workspace.invitation.create`,
 	// `workspace.invitation.revoke`, `workspace.invitation.reissue`,
 	// `workspace.invitation.accept`, `workspace.invitation.decline`,
+	// `contract.update`, `contract.delete`, `contract.proposal.approve`,
+	// `contract.proposal.withdraw_approval`, `contract.proposal.withdraw`,
+	// `contract.member.role_update`, `contract.member.remove`,
+	// `contract.comment.delete` (of another person's comment),
+	// `contract.invitation.create`, `contract.invitation.revoke`,
+	// `contract.invitation.accept`,
 	// `service_user.create`, `service_token.create`,
 	// `service_token.revoke`, `template.delete` and `mock.delete`.
 	//
@@ -1229,29 +1436,86 @@ type CliGoogleStartResponse struct {
 
 // Contract defines model for Contract.
 type Contract struct {
-	CreatedAt time.Time     `json:"created_at"`
-	CreatedBy WorkspaceUser `json:"created_by"`
+	// Access What the caller may do with the contract.
+	Access ContractAccess `json:"access"`
 
-	// Document Current normalized OpenAPI 3.x document serialized as YAML.
+	// AnonymousMockTtlSeconds Lifetime of a mock that is started from this contract without credentials; `null`
+	// or left out when that is not possible: the contract is internal, the installation
+	// does not allow it, or it cannot start mocks from contracts. It says nothing about
+	// mocks that are started with credentials.
+	//
+	//
+	// Example: 300
+	AnonymousMockTtlSeconds *int      `json:"anonymous_mock_ttl_seconds"`
+	CreatedAt               time.Time `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	CreatedBy ContractUser `json:"created_by"`
+
+	// Document Current OpenAPI 3.x document serialized as YAML.
 	Document string `json:"document"`
 
 	// Id Example: 01hcontractid
 	Id string `json:"id"`
 
-	// Name Example: Payments API
-	Name string `json:"name"`
+	// MinApprovals How many approvals a proposal needs, the one of its author included.
+	//
+	// Example: 2
+	MinApprovals int `json:"min_approvals"`
 
-	// SourceFormat Source format detected and normalized during import.
-	SourceFormat ContractImportFormat `json:"source_format"`
-	UpdatedAt    time.Time            `json:"updated_at"`
+	// Name Example: Payments API
+	Name      string             `json:"name"`
+	OpenPatch *ContractOpenPatch `json:"open_patch"`
+
+	// SourceFormat What version 1 of the contract was made from.
+	SourceFormat ContractSource `json:"source_format"`
+	UpdatedAt    time.Time      `json:"updated_at"`
 
 	// Version Current immutable version number used for optimistic concurrency.
 	//
-	// Example: 3
+	// Example: 6
 	Version int `json:"version"`
 
-	// WorkspaceId Example: 01hworkspaceid
-	WorkspaceId string `json:"workspace_id"`
+	// Visibility `internal`: only invited people and members of the contract's workspace can
+	// open it. `public`: anyone can read it, without authentication; editing and
+	// approving still need an invitation.
+	Visibility ContractVisibility `json:"visibility"`
+
+	// WorkspaceId Workspace of the contract; `null` for a personal contract.
+	//
+	// Example: 01hworkspaceid
+	WorkspaceId *string `json:"workspace_id"`
+
+	// WorkspaceName Left out when the caller is not a member of the workspace.
+	//
+	// Example: Checkout
+	WorkspaceName *string `json:"workspace_name"`
+}
+
+// ContractAccess What the caller may do with the contract.
+type ContractAccess struct {
+	CanComment bool `json:"can_comment"`
+
+	// CanManage Whether the caller can change the settings and people of the contract or
+	// delete it: its creator and the owners of its workspace. In a workspace, the
+	// creator has rights only while they are a member of it.
+	CanManage bool `json:"can_manage"`
+
+	// Role Role of the caller; `null` when the contract is readable only because it
+	// is public, and in the response to a change by which the caller lost access.
+	Role *ContractRole `json:"role"`
+}
+
+// ContractApproval defines model for ContractApproval.
+type ContractApproval struct {
+	// Counts False when the person is no longer an approver of the contract.
+	Counts    bool      `json:"counts"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// User A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	User ContractUser `json:"user"`
 }
 
 // ContractBreakingStatus Product-facing result of comparing the proposed document with its base version.
@@ -1277,17 +1541,367 @@ type ContractBreakingViolation struct {
 	Path *string `json:"path"`
 }
 
+// ContractComment defines model for ContractComment.
+type ContractComment struct {
+	// Author A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	Author ContractUser `json:"author"`
+
+	// Body Plain text; empty for a deleted comment.
+	//
+	// Example: Can we switch to integer cents?
+	Body      string    `json:"body"`
+	CreatedAt time.Time `json:"created_at"`
+	Deleted   bool      `json:"deleted"`
+
+	// Id Example: 01hcommentid
+	Id string `json:"id"`
+}
+
+// ContractCommentCreateRequest defines model for ContractCommentCreateRequest.
+type ContractCommentCreateRequest struct {
+	// Body Plain text of at most 4000 bytes by default.
+	//
+	// Example: Fine for the backend.
+	Body string `json:"body"`
+}
+
+// ContractCommentThread defines model for ContractCommentThread.
+type ContractCommentThread struct {
+	Comments  []ContractComment `json:"comments"`
+	CreatedAt time.Time         `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	CreatedBy ContractUser `json:"created_by"`
+
+	// CreatedVersion Current version when the thread was started.
+	//
+	// Example: 6
+	CreatedVersion int `json:"created_version"`
+
+	// Id Example: 01hthreadid
+	Id string `json:"id"`
+
+	// JsonPointer RFC 6901 pointer to the part of the document that the thread is about. The
+	// pointer does not follow later changes: when a document has nothing there,
+	// the thread is outdated for that document.
+	//
+	//
+	// Example: /paths/~1orders/post
+	JsonPointer string `json:"json_pointer"`
+
+	// Label Readable name of that part, as it was when the thread was started.
+	//
+	// Example: POST /orders · body.amount
+	Label      string        `json:"label"`
+	ResolvedAt *time.Time    `json:"resolved_at"`
+	ResolvedBy *ContractUser `json:"resolved_by"`
+}
+
+// ContractCommentThreadCreateRequest defines model for ContractCommentThreadCreateRequest.
+type ContractCommentThreadCreateRequest struct {
+	// Body Plain text of at most 4000 bytes by default.
+	//
+	// Example: Can we switch to integer cents?
+	Body string `json:"body"`
+
+	// JsonPointer RFC 6901 pointer; empty for the whole contract.
+	//
+	// Example: /paths/~1orders/post
+	JsonPointer string `json:"json_pointer"`
+
+	// Label Example: POST /orders · body.amount
+	Label string `json:"label"`
+}
+
+// ContractCommentThreadListResponse defines model for ContractCommentThreadListResponse.
+type ContractCommentThreadListResponse struct {
+	Items []ContractCommentThread `json:"items"`
+}
+
+// ContractCreateRequest defines model for ContractCreateRequest.
+type ContractCreateRequest struct {
+	// File OpenAPI document, Postman collection or HAR. Not allowed for
+	// `source=empty` and `source=template`.
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// Name Example: Payments API
+	Name string `json:"name"`
+
+	// Source What version 1 of the contract was made from.
+	Source ContractSource `json:"source"`
+
+	// TemplateId Required for `source=template`, not allowed otherwise.
+	//
+	// Example: 01htemplateid
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// WorkspaceId Workspace of the contract. Leave it out for a personal contract.
+	//
+	// Example: 01hworkspaceid
+	WorkspaceId *string `json:"workspace_id,omitempty"`
+}
+
 // ContractImportFormat Source format detected and normalized during import.
 type ContractImportFormat string
+
+// ContractInvitation defines model for ContractInvitation.
+type ContractInvitation struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// EmailSent Whether the link was emailed. Returned only when the invitation is created.
+	EmailSent *bool     `json:"email_sent,omitempty"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Id Example: 01hinvitationid
+	Id string `json:"id"`
+
+	// InviteUrl Link to accept the invitation. Returned only when it is created.
+	InviteUrl *string `json:"invite_url,omitempty"`
+
+	// InvitedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	InvitedBy ContractUser `json:"invited_by"`
+
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role ContractRole `json:"role"`
+
+	// Status An expired invitation cannot be accepted any more; send a new one.
+	Status ContractInvitationStatus `json:"status"`
+}
+
+// ContractInvitationStatus An expired invitation cannot be accepted any more; send a new one.
+type ContractInvitationStatus string
+
+// ContractInvitationCreateRequest defines model for ContractInvitationCreateRequest.
+type ContractInvitationCreateRequest struct {
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role ContractRole `json:"role"`
+}
+
+// ContractInvitationListResponse defines model for ContractInvitationListResponse.
+type ContractInvitationListResponse struct {
+	Items []ContractInvitation `json:"items"`
+}
+
+// ContractInvitationPreview defines model for ContractInvitationPreview.
+type ContractInvitationPreview struct {
+	// ContractName Example: Payments API
+	ContractName string `json:"contract_name"`
+
+	// EmailMasked Invited address with most of the local part hidden.
+	//
+	// Example: t***@example.com
+	EmailMasked string    `json:"email_masked"`
+	ExpiresAt   time.Time `json:"expires_at"`
+	InvitedBy   struct {
+		// DisplayName Display name of the inviter, or the local part of their email when unset.
+		//
+		// Example: Ada Lovelace
+		DisplayName string `json:"display_name"`
+	} `json:"invited_by"`
+
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role   ContractRole                    `json:"role"`
+	Status ContractInvitationPreviewStatus `json:"status"`
+}
+
+// ContractInvitationPreviewStatus defines model for ContractInvitationPreview.Status.
+type ContractInvitationPreviewStatus string
+
+// ContractInvitationTokenRequest defines model for ContractInvitationTokenRequest.
+type ContractInvitationTokenRequest struct {
+	// Token Token from the invitation link.
+	Token string `json:"token"`
+}
 
 // ContractListResponse defines model for ContractListResponse.
 type ContractListResponse struct {
 	Items []Contract `json:"items"`
 }
 
+// ContractMember defines model for ContractMember.
+type ContractMember struct {
+	// Creator Whether this person created the contract.
+	Creator  bool      `json:"creator"`
+	JoinedAt time.Time `json:"joined_at"`
+
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role ContractRole `json:"role"`
+
+	// User A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	User ContractUser `json:"user"`
+}
+
+// ContractMemberListResponse defines model for ContractMemberListResponse.
+type ContractMemberListResponse struct {
+	Items []ContractMember `json:"items"`
+}
+
+// ContractMemberUpdateRequest defines model for ContractMemberUpdateRequest.
+type ContractMemberUpdateRequest struct {
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role ContractRole `json:"role"`
+}
+
+// ContractMembership defines model for ContractMembership.
+type ContractMembership struct {
+	// ContractId Example: 01hcontractid
+	ContractId string `json:"contract_id"`
+
+	// Role `approver` edits, proposes changes and approves them; `viewer` reads and
+	// comments. The creator is an approver, in a workspace only while they are a
+	// member of it. Owners and editors of the workspace are approvers and its viewers
+	// are viewers. Of several roles the higher one counts.
+	Role ContractRole `json:"role"`
+}
+
+// ContractMock Mock started from a contract.
+type ContractMock struct {
+	// BaseUrl Example: https://abc123.mocklet.io
+	BaseUrl string `json:"base_url"`
+
+	// ContractId Example: 01hcontractid
+	ContractId string    `json:"contract_id"`
+	ExpiresAt  time.Time `json:"expires_at"`
+
+	// MockId Example: abc123
+	MockId string `json:"mock_id"`
+
+	// PatchId Proposal that the mock serves; null for a version.
+	PatchId *string `json:"patch_id"`
+
+	// RunToken Only for a mock started without credentials, and returned only here: raw token
+	// for `/api/v1/runs/{mock_id}`.
+	//
+	//
+	// Example: mrun_example
+	RunToken *string `json:"run_token"`
+
+	// TtlSeconds Example: 3600
+	TtlSeconds int `json:"ttl_seconds"`
+
+	// Validation `strict`: a request that differs from the contract gets `422`. `lenient`: it gets
+	// the usual answer, and the difference is counted.
+	Validation ContractMockValidation `json:"validation"`
+
+	// Version Version that the mock serves; null for a proposal.
+	//
+	// Example: 3
+	Version *int `json:"version"`
+
+	// WorkspaceId Workspace that owns the mock; null for a personal mock and without credentials.
+	WorkspaceId *string `json:"workspace_id"`
+}
+
+// ContractMockRequest defines model for ContractMockRequest.
+type ContractMockRequest struct {
+	// PatchId The open proposal of the contract to start instead of a version.
+	//
+	// Example: 01hpatchid
+	PatchId *string `json:"patch_id,omitempty"`
+
+	// TtlSeconds Lifetime of the mock, 1 hour by default. Ignored without credentials.
+	//
+	// Example: 3600
+	TtlSeconds *int `json:"ttl_seconds,omitempty"`
+
+	// Validation See `ContractMockValidation`.
+	Validation *ContractMockRequestValidation `json:"validation,omitempty"`
+
+	// Version Version of the contract; the current one by default. Not together with `patch_id`.
+	//
+	// Example: 3
+	Version *int `json:"version,omitempty"`
+}
+
+// ContractMockRequestValidation See `ContractMockValidation`.
+type ContractMockRequestValidation string
+
+// ContractMockStats How the requests to a mock from a contract agree with the contract. Also with
+// `summary_only=true`.
+type ContractMockStats struct {
+	// ContractId Example: 01hcontractid
+	ContractId string  `json:"contract_id"`
+	PatchId    *string `json:"patch_id"`
+
+	// RequestsWithViolations All requests of the mock that differed from the contract, in both modes. Requests to
+	// operations that are too large to compare are not counted.
+	//
+	//
+	// Example: 12
+	RequestsWithViolations int `json:"requests_with_violations"`
+
+	// Validation `strict`: a request that differs from the contract gets `422`. `lenient`: it gets
+	// the usual answer, and the difference is counted.
+	Validation ContractMockValidation `json:"validation"`
+
+	// Version Example: 3
+	Version *int `json:"version"`
+
+	// ViolationsTop The most frequent violations of the mock, in requests that are still in its
+	// history. Elements of lists count together: `body.items[].sku`.
+	ViolationsTop []ContractViolationCount `json:"violations_top"`
+}
+
+// ContractMockValidation `strict`: a request that differs from the contract gets `422`. `lenient`: it gets
+// the usual answer, and the difference is counted.
+type ContractMockValidation string
+
+// ContractOpenPatch The proposal that waits for approvals.
+type ContractOpenPatch struct {
+	// Approvals Approvals that count towards `min_approvals`.
+	//
+	// Example: 1
+	Approvals int `json:"approvals"`
+
+	// BaseVersion Example: 6
+	BaseVersion int       `json:"base_version"`
+	CreatedAt   time.Time `json:"created_at"`
+
+	// Id Example: 01hcontractpatchid
+	Id string `json:"id"`
+
+	// ProposedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	ProposedBy ContractUser `json:"proposed_by"`
+
+	// Title Example: Integer amounts
+	Title *string `json:"title"`
+}
+
 // ContractPatch defines model for ContractPatch.
 type ContractPatch struct {
 	AppliedAt *time.Time `json:"applied_at"`
+
+	// AppliedVersion Version that the proposal became.
+	//
+	// Example: 7
+	AppliedVersion *int               `json:"applied_version"`
+	Approvals      []ContractApproval `json:"approvals"`
 
 	// BaseVersion Example: 3
 	BaseVersion int `json:"base_version"`
@@ -1300,11 +1914,34 @@ type ContractPatch struct {
 	ContractId string    `json:"contract_id"`
 	CreatedAt  time.Time `json:"created_at"`
 
+	// Document Complete proposed OpenAPI 3.x document serialized as YAML.
+	Document string `json:"document"`
+
 	// Id Example: 01hcontractpatchid
-	Id         string              `json:"id"`
-	ProposedBy WorkspaceUser       `json:"proposed_by"`
-	ReviewedAt *time.Time          `json:"reviewed_at"`
-	Status     ContractPatchStatus `json:"status"`
+	Id string `json:"id"`
+
+	// MinApprovals How many approvals the contract needs now.
+	//
+	// Example: 2
+	MinApprovals int `json:"min_approvals"`
+
+	// ProposedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	ProposedBy ContractUser `json:"proposed_by"`
+	ReviewedAt *time.Time   `json:"reviewed_at"`
+
+	// Status `draft` and `reviewed` proposals are open. `applied` became a version,
+	// `superseded` was replaced by another proposal, `withdrawn` was closed, and
+	// `stale` lost its base version to another change.
+	Status ContractPatchStatus `json:"status"`
+
+	// Supersedes Proposal that this one replaced.
+	//
+	// Example: 01holderpatchid
+	Supersedes *string `json:"supersedes"`
+
+	// Title Example: Integer amounts
+	Title *string `json:"title"`
 
 	// UnifiedDiff Human-readable YAML diff for the editor preview.
 	UnifiedDiff string                      `json:"unified_diff"`
@@ -1348,6 +1985,11 @@ type ContractPatchChangeOperation string
 
 // ContractPatchCreateRequest Either har (containing exactly one entry) or document (raw OpenAPI YAML/JSON text) must be provided.
 type ContractPatchCreateRequest struct {
+	// ApplyWhenApproved Apply the proposal at once when the approval of its author is enough.
+	// Matters only with `min_approvals: 1`: with a higher minimum, the approval
+	// that reaches it always applies the proposal.
+	ApplyWhenApproved *bool `json:"apply_when_approved,omitempty"`
+
 	// BaseVersion Contract version against which the proposal must be generated.
 	//
 	// Example: 3
@@ -1360,10 +2002,25 @@ type ContractPatchCreateRequest struct {
 	//
 	// Example: {"log":{"creator":{"name":"Mocklet CLI","version":"1.0.0"},"entries":[{"request":{"method":"GET","url":"https://api.example.com/users?id=42"},"response":{"status":200}}],"version":"1.2"}}
 	Har *HarDocument `json:"har,omitempty"`
+
+	// Supersedes Open proposal that this one replaces.
+	//
+	// Example: 01hcontractpatchid
+	Supersedes *string `json:"supersedes,omitempty"`
+
+	// Title Short description of the changes for the history.
+	//
+	// Example: Integer amounts
+	Title *string `json:"title,omitempty"`
 }
 
 // ContractPatchDecision defines model for ContractPatchDecision.
 type ContractPatchDecision string
+
+// ContractPatchListResponse defines model for ContractPatchListResponse.
+type ContractPatchListResponse struct {
+	Items []ContractPatchSummary `json:"items"`
+}
 
 // ContractPatchReviewDecision defines model for ContractPatchReviewDecision.
 type ContractPatchReviewDecision struct {
@@ -1380,8 +2037,262 @@ type ContractPatchReviewRequest struct {
 	Decisions []ContractPatchReviewDecision `json:"decisions"`
 }
 
-// ContractPatchStatus defines model for ContractPatchStatus.
+// ContractPatchStatus `draft` and `reviewed` proposals are open. `applied` became a version,
+// `superseded` was replaced by another proposal, `withdrawn` was closed, and
+// `stale` lost its base version to another change.
 type ContractPatchStatus string
+
+// ContractPatchSummary A proposal without its document and diff.
+type ContractPatchSummary struct {
+	AppliedAt *time.Time `json:"applied_at"`
+
+	// AppliedVersion Version that the proposal became.
+	//
+	// Example: 7
+	AppliedVersion *int               `json:"applied_version"`
+	Approvals      []ContractApproval `json:"approvals"`
+
+	// BaseVersion Example: 6
+	BaseVersion int `json:"base_version"`
+
+	// BreakingStatus Product-facing result of comparing the proposed document with its base version.
+	BreakingStatus ContractBreakingStatus `json:"breaking_status"`
+	CreatedAt      time.Time              `json:"created_at"`
+
+	// Id Example: 01hcontractpatchid
+	Id string `json:"id"`
+
+	// ProposedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	ProposedBy ContractUser `json:"proposed_by"`
+
+	// Status `draft` and `reviewed` proposals are open. `applied` became a version,
+	// `superseded` was replaced by another proposal, `withdrawn` was closed, and
+	// `stale` lost its base version to another change.
+	Status ContractPatchStatus `json:"status"`
+
+	// Supersedes Proposal that this one replaced.
+	//
+	// Example: 01holderpatchid
+	Supersedes *string `json:"supersedes"`
+
+	// Title Example: Integer amounts
+	Title *string `json:"title"`
+}
+
+// ContractRole `approver` edits, proposes changes and approves them; `viewer` reads and
+// comments. The creator is an approver, in a workspace only while they are a
+// member of it. Owners and editors of the workspace are approvers and its viewers
+// are viewers. Of several roles the higher one counts.
+type ContractRole string
+
+// ContractSource What version 1 of the contract was made from.
+type ContractSource string
+
+// ContractSummary A contract without its document.
+type ContractSummary struct {
+	// Access What the caller may do with the contract.
+	Access    ContractAccess `json:"access"`
+	CreatedAt time.Time      `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	CreatedBy ContractUser `json:"created_by"`
+
+	// Id Example: 01hcontractid
+	Id string `json:"id"`
+
+	// MinApprovals How many approvals a proposal needs, the one of its author included.
+	//
+	// Example: 2
+	MinApprovals int `json:"min_approvals"`
+
+	// Name Example: Payments API
+	Name      string             `json:"name"`
+	OpenPatch *ContractOpenPatch `json:"open_patch"`
+
+	// SourceFormat What version 1 of the contract was made from.
+	SourceFormat ContractSource `json:"source_format"`
+	UpdatedAt    time.Time      `json:"updated_at"`
+
+	// Version Number of the current version, which is the last agreed one.
+	//
+	// Example: 6
+	Version int `json:"version"`
+
+	// Visibility `internal`: only invited people and members of the contract's workspace can
+	// open it. `public`: anyone can read it, without authentication; editing and
+	// approving still need an invitation.
+	Visibility ContractVisibility `json:"visibility"`
+
+	// WorkspaceId Workspace of the contract; `null` for a personal contract.
+	//
+	// Example: 01hworkspaceid
+	WorkspaceId *string `json:"workspace_id"`
+
+	// WorkspaceName Left out when the caller is not a member of the workspace.
+	//
+	// Example: Checkout
+	WorkspaceName *string `json:"workspace_name"`
+}
+
+// ContractSummaryListResponse defines model for ContractSummaryListResponse.
+type ContractSummaryListResponse struct {
+	Items []ContractSummary `json:"items"`
+}
+
+// ContractUpdateRequest defines model for ContractUpdateRequest.
+type ContractUpdateRequest struct {
+	// MinApprovals Example: 2
+	MinApprovals *int `json:"min_approvals,omitempty"`
+
+	// Name Example: Payments API
+	Name *string `json:"name,omitempty"`
+
+	// Visibility `internal`: only invited people and members of the contract's workspace can
+	// open it. `public`: anyone can read it, without authentication; editing and
+	// approving still need an invitation.
+	Visibility *ContractVisibility `json:"visibility,omitempty"`
+
+	// WorkspaceId Example: 01hworkspaceid
+	WorkspaceId *string `json:"workspace_id"`
+}
+
+// ContractUser A person as the caller may see them. Callers who can read the contract only
+// because it is public get neither `id` nor `email`.
+type ContractUser struct {
+	// DisplayName Never empty. For a person without a name it is the local part of their
+	// email address, and `Mocklet user` for callers who do not get the address.
+	//
+	//
+	// Example: Ada Lovelace
+	DisplayName string `json:"display_name"`
+
+	// Email Left out when the caller can read the contract only because it is public.
+	//
+	// Example: teammate@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Id Example: 42
+	Id *int64 `json:"id,omitempty"`
+}
+
+// ContractVersion defines model for ContractVersion.
+type ContractVersion struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	CreatedBy ContractUser `json:"created_by"`
+
+	// Document OpenAPI 3.x document serialized as YAML.
+	Document string `json:"document"`
+
+	// PatchId Proposal that became this version; `null` for version 1.
+	//
+	// Example: 01hcontractpatchid
+	PatchId *string `json:"patch_id"`
+
+	// Title Title of that proposal.
+	//
+	// Example: Integer amounts
+	Title *string `json:"title"`
+
+	// Version Example: 6
+	Version int `json:"version"`
+}
+
+// ContractVersionListResponse defines model for ContractVersionListResponse.
+type ContractVersionListResponse struct {
+	Items []ContractVersionSummary `json:"items"`
+}
+
+// ContractVersionSummary defines model for ContractVersionSummary.
+type ContractVersionSummary struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers who can read the contract only
+	// because it is public get neither `id` nor `email`.
+	CreatedBy ContractUser `json:"created_by"`
+
+	// PatchId Proposal that became this version; `null` for version 1.
+	//
+	// Example: 01hcontractpatchid
+	PatchId *string `json:"patch_id"`
+
+	// Title Title of that proposal.
+	//
+	// Example: Integer amounts
+	Title *string `json:"title"`
+
+	// Version Example: 6
+	Version int `json:"version"`
+}
+
+// ContractViolation One difference between a request and the contract.
+type ContractViolation struct {
+	// At The part of the request: `path.<name>`, `query.<name>`, `header.<name>` (in lower
+	// case) or `body` with the path of a field, such as `body.items[0].amount`. A name
+	// that is not made of ASCII letters, digits, `_` and `-` is written as `body["a.b"]`.
+	// Names of fields can come from the request. In the answer of the mock they are cut
+	// after 64 characters; in statistics and history, a name that the contract does not
+	// have is `*`, as in `body.*`. A text that is too long ends with `…`.
+	//
+	//
+	// Example: body.amount
+	At string `json:"at"`
+
+	// Expected What the contract asks for, for people. The wording can change.
+	//
+	// Example: integer
+	Expected *string `json:"expected,omitempty"`
+
+	// Got The type of the value, or the content type that came, in lower case and without
+	// parameters. Left out when the request has no valid content type. It never contains
+	// the value.
+	//
+	//
+	// Example: string
+	Got *string `json:"got,omitempty"`
+
+	// Problem - `required`: the parameter, the field or the body is missing;
+	// - `type`: the value has another type, see `expected` and `got`;
+	// - `value`: the value breaks another rule of the schema, such as `enum`,
+	//   `format`, `minimum` or `pattern`, see `expected`;
+	// - `unexpected`: the schema does not allow this field;
+	// - `content_type`: the contract has no such type for the body.
+	Problem ContractViolationProblem `json:"problem"`
+}
+
+// ContractViolationProblem - `required`: the parameter, the field or the body is missing;
+//   - `type`: the value has another type, see `expected` and `got`;
+//   - `value`: the value breaks another rule of the schema, such as `enum`,
+//     `format`, `minimum` or `pattern`, see `expected`;
+//   - `unexpected`: the schema does not allow this field;
+//   - `content_type`: the contract has no such type for the body.
+type ContractViolationProblem string
+
+// ContractViolationCount defines model for ContractViolationCount.
+type ContractViolationCount struct {
+	// Count Example: 7
+	Count int `json:"count"`
+
+	// Method Example: POST
+	Method string `json:"method"`
+
+	// Path Path of the operation in the contract.
+	//
+	// Example: /orders/{id}/pay
+	Path string `json:"path"`
+
+	// Violation One difference between a request and the contract.
+	Violation ContractViolation `json:"violation"`
+}
+
+// ContractVisibility `internal`: only invited people and members of the contract's workspace can
+// open it. `public`: anyone can read it, without authentication; editing and
+// approving still need an invitation.
+type ContractVisibility string
 
 // CreateMockResponse Response returned after creating a mock.
 //
@@ -1626,6 +2537,15 @@ type EndpointStats struct {
 	// Example: 18.5
 	AvgLatencyMs *float32 `json:"avg_latency_ms,omitempty"`
 
+	// ContractViolations Number of requests to this endpoint that differed from the contract of the
+	// mock; only for a mock that was started from a contract. Such a request is
+	// matched and counts in `hits`, also when `validation: strict` answered it with
+	// `422`.
+	//
+	//
+	// Example: 0
+	ContractViolations *int `json:"contract_violations,omitempty"`
+
 	// Errors Number of matched requests to this endpoint whose selected
 	// recorded response has a status of 500 or above, counted whatever
 	// a fault rule then did with the answer. A request can count in both
@@ -1695,7 +2615,7 @@ type EndpointsFilter struct {
 	Applied EndpointsFilterApplied `json:"applied"`
 
 	// Omitted Number of endpoints left out of `endpoints` by the filter. With
-	// `problems` they had no misses, faults or errors; they may still
+	// `problems` they had no misses, faults, errors or contract violations; they may still
 	// have hits.
 	//
 	//
@@ -2370,6 +3290,11 @@ type HistoryItem struct {
 	// Example: 9f86d081884c7d659a2feaa0c55ad015
 	ClosestRequestKeyHash *string `json:"closest_request_key_hash"`
 
+	// ContractViolations Differences between the request and the contract of the mock. Only for a mock
+	// that was started from a contract, and only when there are any. With
+	// `validation: strict` such a request got `422`.
+	ContractViolations *[]ContractViolation `json:"contract_violations,omitempty"`
+
 	// Count Number of requests this entry stands for. Present only with
 	// `group_misses=true`; `1` for entries that were not merged.
 	//
@@ -2768,7 +3693,7 @@ type MatchingParameters struct {
 	// (`match_on: entry 3 has no json.country`) or whose recorded value contains
 	// `[REDACTED]` after redaction, a field that is not valid (`vectors/README.md`,
 	// "Fields to compare"), and `match_on` together with `query_parameters`,
-	// `body_parameters`, `body_paths`, `multipart_parameters`, `body` or
+	// `query`, `body_parameters`, `body_paths`, `multipart_parameters`, `body` or
 	// `exact_body`.
 	//
 	//
@@ -2797,6 +3722,12 @@ type MatchingParameters struct {
 	//
 	// Example: /api/orders/*/items
 	PathPattern *string `json:"path_pattern,omitempty"`
+
+	// Query `true` leaves the whole query out of matching: the entry answers any
+	// query, also none. Such entries are tried after every entry of the same
+	// method and path that compares the query. Cannot be combined with
+	// `match_on` (`400`); `query_parameters` do nothing next to it.
+	Query *bool `json:"query,omitempty"`
 
 	// QueryParameters Query parameter names used in matching.
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
@@ -3010,6 +3941,8 @@ type MockStatsHint struct {
 	//
 	// - `authorization_presence` — misses are `header_mismatch`; the fix is
 	//   an ignore rule for the `Authorization` header.
+	// - `contract_violation` — requests differ from the contract of the mock;
+	//   `count` is their number, not that of misses.
 	// - `body_rules_skipped` — misses are `body_rules_skipped`; the request
 	//   bodies are neither a JSON object nor a form, so `body_parameters`
 	//   ignore rules could not apply. Fields inside of a JSON list are
@@ -3019,7 +3952,7 @@ type MockStatsHint struct {
 	// Example: authorization_presence
 	Code string `json:"code"`
 
-	// Count Number of misses the hint explains.
+	// Count Number of misses, or of other requests, that the hint explains.
 	//
 	// Example: 323
 	Count int `json:"count"`
@@ -3034,6 +3967,9 @@ type MockStatsHint struct {
 //
 // Example: {"endpoints":[{"avg_latency_ms":18.5,"errors":0,"faults":3,"hits":220,"key":{"canonical_query":"id={id}","method":"GET","path":"/users"},"last_seen_at":"2025-01-01T12:00:00Z","misses":12,"request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","responses_count":2,"sequence_completed_total":8}],"endpoints_filter":{"applied":"problems","omitted":2,"total":3},"history":[{"latency_ms":12,"matched":true,"method":"GET","occurred_at":"2025-01-01T12:00:00Z","path":"/users","request_key_hash":"9f86d081884c7d659a2feaa0c55ad015","seq_index":0}],"mock":{"base_url":"https://abc123.mocklet.io","created_at":"2024-12-31T00:00:00Z","expires_at":"2025-01-01T00:00:00Z","har_size_bytes":15230,"last_seen_at":"2025-01-01T12:00:00Z","mock_id":"abc123","requests_hit":230,"requests_miss":20,"requests_total":250,"secrets_redacted":true,"ssl_enabled":true,"status":"active","ttl_seconds":86400},"unmatched_top":[{"count":17,"fields":["_ts"],"kind":"query_value_mismatch","message":"Query parameter values differ"}]}
 type MockStatsResponse struct {
+	// Contract Only for a mock that was started from a contract.
+	Contract *ContractMockStats `json:"contract,omitempty"`
+
 	// Endpoints Per-endpoint runtime statistics, after the `endpoints` filter of
 	// the request (see `endpoints_filter`).
 	Endpoints *[]EndpointStats `json:"endpoints,omitempty"`
@@ -3045,7 +3981,7 @@ type MockStatsResponse struct {
 	// Example: {"applied":"problems","omitted":40,"total":42}
 	EndpointsFilter EndpointsFilter `json:"endpoints_filter"`
 
-	// Hints Fix suggestions derived from `unmatched_top`, most frequent cause
+	// Hints Fix suggestions derived from `unmatched_top` and `contract`, most frequent cause
 	// first. A message says "All N misses" only when N equals both the
 	// misses in history and `mock.requests_miss`. Omitted when there is
 	// nothing to suggest.
@@ -3087,6 +4023,18 @@ type MockSummary struct {
 	//
 	// Example: true
 	CanManage *bool `json:"can_manage,omitempty"`
+
+	// ContractId Contract that the mock was started from; left out for other mocks.
+	//
+	// Example: 01hcontractid
+	ContractId *string `json:"contract_id,omitempty"`
+
+	// ContractVersion Version of that contract; `null` for a mock from a proposal. For other mocks, which
+	// have no `contract_id`, it is `null` or left out.
+	//
+	//
+	// Example: 3
+	ContractVersion *int `json:"contract_version"`
 
 	// CreatedAt RFC3339 UTC timestamp when the mock was created.
 	//
@@ -3395,7 +4343,7 @@ type OriginBinding struct {
 
 // PasswordResetCompleteRequest Payload to set a new password with a reset token.
 //
-// Example: {"password":"newSecureP@ss123","token":"4f1c9a7e0b2d4c6f8a1e3b5d7c9f0a2b"}
+// Example: {"password":"newSecureP@ss123","token":"4f1c9a7e0b2d..."}
 type PasswordResetCompleteRequest struct {
 	// Password New account password, same rules as at registration.
 	//
@@ -3404,7 +4352,7 @@ type PasswordResetCompleteRequest struct {
 
 	// Token Single-use token from the password reset email.
 	//
-	// Example: 4f1c9a7e0b2d4c6f8a1e3b5d7c9f0a2b
+	// Example: 4f1c9a7e0b2d...
 	Token string `json:"token"`
 }
 
@@ -3763,7 +4711,10 @@ type RunnerIgnoreRules struct {
 	MultipartParameters *[]string `json:"multipart_parameters,omitempty"`
 
 	// PathPattern The pattern of the paths that the endpoint answers (snapshot format `v4`). `path` of the endpoint is the same pattern.
-	PathPattern     *string   `json:"path_pattern,omitempty"`
+	PathPattern *string `json:"path_pattern,omitempty"`
+
+	// Query The query is left out of matching (snapshot format `v9`).
+	Query           *bool     `json:"query,omitempty"`
 	QueryParameters *[]string `json:"query_parameters,omitempty"`
 
 	// When The condition on the request under which the endpoint answers (snapshot format `v8`).
@@ -3831,7 +4782,8 @@ type RunnerMockSnapshot struct {
 	// precedence of ignore-rule sets, then `request_key_hash`. For a
 	// method and path, the cloud runtime and the runner try distinct
 	// `ignore_rules` sets in the order of their first appearance in
-	// this array, the sets with `body: true` after all others.
+	// this array, the sets with `body: true` after all others, and those with
+	// `query: true` after all that compare the query.
 	Endpoints []RunnerEndpoint `json:"endpoints"`
 
 	// Format `v2` has the same structure as `v1`. The server uses it for a mock whose
@@ -3844,8 +4796,8 @@ type RunnerMockSnapshot struct {
 	// `body: true`, however it was redacted; an older runner would ignore the
 	// rule. `v4` is for a mock that has an `ignore_rules` set with
 	// `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-	// with `match_on`, `v7` for one with `after`, `v8` for one with `when`; the
-	// highest one that applies is used.
+	// with `match_on`, `v7` for one with `after`, `v8` for one with `when`, `v9` for
+	// one with `query: true`; the highest one that applies is used.
 	// All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 	// bodies from `recorded_body`, also for a mock started before the cloud compared
 	// JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -3870,8 +4822,8 @@ type RunnerMockSnapshot struct {
 // `body: true`, however it was redacted; an older runner would ignore the
 // rule. `v4` is for a mock that has an `ignore_rules` set with
 // `path_pattern`, `v5` for one with `body_paths` or `exact_body`, `v6` for one
-// with `match_on`, `v7` for one with `after`, `v8` for one with `when`; the
-// highest one that applies is used.
+// with `match_on`, `v7` for one with `after`, `v8` for one with `when`, `v9` for
+// one with `query: true`; the highest one that applies is used.
 // All other mocks stay on `v1`. A runner computes the keys by meaning of JSON
 // bodies from `recorded_body`, also for a mock started before the cloud compared
 // JSON by meaning, where the cloud itself still misses; an older runner compares
@@ -5417,11 +6369,26 @@ type WorkspaceUser struct {
 	Id int64 `json:"id"`
 }
 
+// ContractCommentIdPath Example: 01hcommentid
+type ContractCommentIdPath = string
+
 // ContractIdPath Example: 01hcontractid
 type ContractIdPath = string
 
+// ContractInvitationIdPath Example: 01hinvitationid
+type ContractInvitationIdPath = string
+
 // ContractPatchIdPath Example: 01hcontractpatchid
 type ContractPatchIdPath = string
+
+// ContractThreadIdPath Example: 01hthreadid
+type ContractThreadIdPath = string
+
+// ContractUserIdPath Example: 42
+type ContractUserIdPath = int64
+
+// ContractVersionPath Example: 6
+type ContractVersionPath = int
 
 // CrossDomainMainDomain Example: api.example.com
 type CrossDomainMainDomain = string
@@ -5498,6 +6465,11 @@ type BadRequest = ErrorResponse
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type Conflict = ErrorResponse
+
+// ContractMockLimited Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type ContractMockLimited = ErrorResponse
 
 // Forbidden Standard API error envelope.
 //
@@ -5589,6 +6561,15 @@ type AuthGoogleCallbackParams struct {
 	Code  string `form:"code" json:"code"`
 	State string `form:"state" json:"state"`
 }
+
+// ListContractCommentsParams defines parameters for ListContractComments.
+type ListContractCommentsParams struct {
+	// State Which threads to return.
+	State *ListContractCommentsParamsState `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ListContractCommentsParamsState defines parameters for ListContractComments.
+type ListContractCommentsParamsState string
 
 // ValidateHarFileMultipartBody defines body for ValidateHarFile for multipart/form-data ContentType.
 type ValidateHarFileMultipartBody struct {
@@ -5770,7 +6751,7 @@ type GetMockStatsParams struct {
 	// Endpoints Which per-endpoint entries `endpoints` lists:
 	//
 	// - `all` (default) — every recorded endpoint.
-	// - `problems` — only endpoints with `misses`, `faults` or `errors`
+	// - `problems` — only endpoints with `misses`, `faults`, `errors` or `contract_violations`
 	//   above zero.
 	// - `none` — no endpoints.
 	//
@@ -6011,6 +6992,33 @@ type AuthRegistrationStartJSONRequestBody = RegistrationStartRequest
 
 // CreateSetupAdminJSONRequestBody defines body for CreateSetupAdmin for application/json ContentType.
 type CreateSetupAdminJSONRequestBody = SetupAdminRequest
+
+// AcceptContractInvitationJSONRequestBody defines body for AcceptContractInvitation for application/json ContentType.
+type AcceptContractInvitationJSONRequestBody = ContractInvitationTokenRequest
+
+// PreviewContractInvitationJSONRequestBody defines body for PreviewContractInvitation for application/json ContentType.
+type PreviewContractInvitationJSONRequestBody = ContractInvitationTokenRequest
+
+// CreateContractMultipartRequestBody defines body for CreateContract for multipart/form-data ContentType.
+type CreateContractMultipartRequestBody = ContractCreateRequest
+
+// UpdateContractJSONRequestBody defines body for UpdateContract for application/json ContentType.
+type UpdateContractJSONRequestBody = ContractUpdateRequest
+
+// CreateContractCommentThreadJSONRequestBody defines body for CreateContractCommentThread for application/json ContentType.
+type CreateContractCommentThreadJSONRequestBody = ContractCommentThreadCreateRequest
+
+// ReplyToContractCommentThreadJSONRequestBody defines body for ReplyToContractCommentThread for application/json ContentType.
+type ReplyToContractCommentThreadJSONRequestBody = ContractCommentCreateRequest
+
+// CreateContractInvitationJSONRequestBody defines body for CreateContractInvitation for application/json ContentType.
+type CreateContractInvitationJSONRequestBody = ContractInvitationCreateRequest
+
+// UpdateContractMemberJSONRequestBody defines body for UpdateContractMember for application/json ContentType.
+type UpdateContractMemberJSONRequestBody = ContractMemberUpdateRequest
+
+// SpawnContractMockJSONRequestBody defines body for SpawnContractMock for application/json ContentType.
+type SpawnContractMockJSONRequestBody = ContractMockRequest
 
 // ProposeContractPatchJSONRequestBody defines body for ProposeContractPatch for application/json ContentType.
 type ProposeContractPatchJSONRequestBody = ContractPatchCreateRequest
@@ -7103,31 +8111,570 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
 	GetSetupStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AcceptContractInvitationWithBody Accept an invitation to a contract
+	//
+	// Accepts an invitation to the email address of the caller. Somebody who is
+	// already a member keeps the higher of the two roles. Error codes:
+	// `invitation_wrong_account` (403, signed in with another address),
+	// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+	// (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+	AcceptContractInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptContractInvitation Accept an invitation to a contract
+	//
+	// Accepts an invitation to the email address of the caller. Somebody who is
+	// already a member keeps the higher of the two roles. Error codes:
+	// `invitation_wrong_account` (403, signed in with another address),
+	// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+	// (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+	AcceptContractInvitation(ctx context.Context, body AcceptContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewContractInvitationWithBody Preview an invitation to a contract
+	//
+	// Anonymous preview for the page behind an invitation link: the token is the
+	// credential, and it is sent in the body so that it does not get into access
+	// logs. The invited address is returned masked. Unknown tokens return `404`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+	PreviewContractInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewContractInvitation Preview an invitation to a contract
+	//
+	// Anonymous preview for the page behind an invitation link: the token is the
+	// credential, and it is sent in the body so that it does not get into access
+	// logs. The invited address is returned masked. Unknown tokens return `404`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+	PreviewContractInvitation(ctx context.Context, body PreviewContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContracts List contracts
+	//
+	// Contracts that the caller created, was invited to, or can open through a
+	// workspace, most recently changed first. Public contracts of other people are
+	// not listed. The items carry no document.
+	//
+	// Corresponds with GET /api/v1/contracts (the `ListContracts` operationId).
+	ListContracts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractWithBody Create a contract
+	//
+	// Creates a contract and its version 1. `source` says what the version is made
+	// from:
+	//
+	// - `empty`: a document without endpoints;
+	// - `openapi_yaml`, `openapi_json`, `postman_collection`: the uploaded `file`;
+	// - `har`: every request recorded in the uploaded `file`. Secrets are redacted
+	//   before anything is read from the recording, and the recording is not stored;
+	// - `template`: the current revision of the template `template_id`, which the
+	//   caller must be able to read. `422 recording_unreadable` means that its recording
+	//   is missing or damaged; trying again does not help.
+	//
+	// Without `workspace_id` the contract is personal. In a workspace, owners and
+	// editors can create contracts.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts (the `CreateContract` operationId).
+	CreateContractWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteContract Delete a contract
+	//
+	// Deletes the contract with its versions, proposals and comments. Available to
+	// callers with `access.can_manage`. Mocks that were
+	// spawned from it keep running until they expire. This cannot be undone.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id} (the `DeleteContract` operationId).
+	DeleteContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetContract Get the current contract
 	//
-	// Returns the normalized current OpenAPI document and version metadata.
+	// Returns the current OpenAPI document, which is the last agreed version,
+	// and what the caller may do with the contract (`access`).
+	//
+	// A contract with `visibility: public` can be read without authentication.
+	// For an internal contract, and for an unknown one, an anonymous request
+	// gets `401`, and a caller without access gets `404`. All operations on a
+	// contract do the same; `403` means that the caller can read the contract but
+	// may not do this. Invalid credentials always get `401`, also for a public
+	// contract. Email addresses are left out for callers who can read the
+	// contract only because it is public.
 	//
 	// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
 	GetContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ProposeContractPatchWithBody Propose a contract patch from one HAR entry
+	// UpdateContractWithBody Change the settings of a contract
 	//
-	// Infers a path, parameters, request schema, and response schema from a HAR
-	// document containing exactly one entry. The proposal is compared with the
-	// current contract and classified with the same oasdiff-compatible breaking
-	// rules used by Mocklet CI. No contract content changes until it is applied.
+	// Changes only the fields that are present. Available to callers with
+	// `access.can_manage`.
+	//
+	// Lowering `min_approvals` to what the open proposal already has applies the
+	// proposal at once. `workspace_id` links the contract to a workspace, whose
+	// members then get access to it; the caller must be an owner or editor there.
+	// `null` unlinks it: the contract becomes a personal one of its creator. If the
+	// creator is not a member of the workspace any more, the answer is
+	// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+	// person who lost access. A proposal is never lost by these changes.
+	//
+	// A caller can lose access by their own change, for example a workspace owner
+	// who unlinks a contract. The response still shows the contract after the
+	// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+	// and `can_manage` are `false`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+	UpdateContractWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContract Change the settings of a contract
+	//
+	// Changes only the fields that are present. Available to callers with
+	// `access.can_manage`.
+	//
+	// Lowering `min_approvals` to what the open proposal already has applies the
+	// proposal at once. `workspace_id` links the contract to a workspace, whose
+	// members then get access to it; the caller must be an owner or editor there.
+	// `null` unlinks it: the contract becomes a personal one of its creator. If the
+	// creator is not a member of the workspace any more, the answer is
+	// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+	// person who lost access. A proposal is never lost by these changes.
+	//
+	// A caller can lose access by their own change, for example a workspace owner
+	// who unlinks a contract. The response still shows the contract after the
+	// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+	// and `can_manage` are `false`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+	UpdateContract(ctx context.Context, contractId ContractIdPath, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractComments List comment threads
+	//
+	// Threads with their comments, the oldest thread first, all in one answer; the
+	// limits are described at `createContractCommentThread`. A thread whose comments are
+	// all deleted is not listed. Can be read without authentication when the contract is
+	// public.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/comments (the `ListContractComments` operationId).
+	ListContractComments(ctx context.Context, contractId ContractIdPath, params *ListContractCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractCommentThreadWithBody Start a comment thread
+	//
+	// Starts a thread on the part of the document that `json_pointer` names, usually
+	// an operation or a field. Available to approvers and viewers of the contract, but
+	// not to people who can read it only because it is public. The server does not
+	// check that the pointer exists: a thread outlives the field it is about.
+	// `409 contract_comments_full` means that the contract already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+	CreateContractCommentThreadWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractCommentThread Start a comment thread
+	//
+	// Starts a thread on the part of the document that `json_pointer` names, usually
+	// an operation or a field. Available to approvers and viewers of the contract, but
+	// not to people who can read it only because it is public. The server does not
+	// check that the pointer exists: a thread outlives the field it is about.
+	// `409 contract_comments_full` means that the contract already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+	CreateContractCommentThread(ctx context.Context, contractId ContractIdPath, body CreateContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteContractComment Delete a comment
+	//
+	// Removes the text of a comment for everybody; the comment stays in its thread
+	// with `deleted: true`. Available to its author and to callers with
+	// `access.can_manage`. Repeating it changes nothing. When all comments of a
+	// thread are deleted, the thread is gone: it is not listed, and replying to it,
+	// resolving it or reopening it answers `404`. Deleting a comment of another person is
+	// recorded in the audit log (`contract.comment.delete`).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
+	DeleteContractComment(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, commentId ContractCommentIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReopenContractCommentThread Reopen a comment thread
+	//
+	// Opens a resolved thread again. Available to approvers and viewers of the contract. Repeating it changes
+	// nothing.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/reopen (the `ReopenContractCommentThread` operationId).
+	ReopenContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplyToContractCommentThreadWithBody Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to approvers and
+	// viewers of the contract. `409 contract_comments_full` as for a new thread.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+	ReplyToContractCommentThreadWithBody(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplyToContractCommentThread Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to approvers and
+	// viewers of the contract. `409 contract_comments_full` as for a new thread.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+	ReplyToContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, body ReplyToContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveContractCommentThread Resolve a comment thread
+	//
+	// Marks a thread as resolved. Available to approvers and viewers of the contract. Repeating it changes
+	// nothing.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/resolve (the `ResolveContractCommentThread` operationId).
+	ResolveContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractInvitations List open invitations to a contract
+	//
+	// Invitations that were neither accepted nor revoked, expired ones included.
+	// Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/invitations (the `ListContractInvitations` operationId).
+	ListContractInvitations(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractInvitationWithBody Invite a person to a contract
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account.
+	// Available to callers with `access.can_manage`.
+	// The response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). It does not say whether the address is registered.
+	//
+	// `409 already_member`: the address belongs to somebody who was already added.
+	// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+	// one. An expired invitation to the address is replaced.
+	//
+	// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+	// or to this address, or their last one to this address from this contract was less than
+	// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+	// 100 pending invitations.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+	CreateContractInvitationWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContractInvitation Invite a person to a contract
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account.
+	// Available to callers with `access.can_manage`.
+	// The response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). It does not say whether the address is registered.
+	//
+	// `409 already_member`: the address belongs to somebody who was already added.
+	// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+	// one. An expired invitation to the address is replaced.
+	//
+	// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+	// or to this address, or their last one to this address from this contract was less than
+	// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+	// 100 pending invitations.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+	CreateContractInvitation(ctx context.Context, contractId ContractIdPath, body CreateContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeContractInvitation Revoke an invitation to a contract
+	//
+	// The link stops working at once. Available to callers
+	// with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/invitations/{invitation_id} (the `RevokeContractInvitation` operationId).
+	RevokeContractInvitation(ctx context.Context, contractId ContractIdPath, invitationId ContractInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractMembers List the people of a contract
+	//
+	// The creator and the people who were invited to the contract itself. Members of
+	// its workspace are not repeated here: they get their role from the workspace.
+	// Available to approvers and viewers of the contract, but not to people who can
+	// read it only because it is public. People are added by invitation.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/members (the `ListContractMembers` operationId).
+	ListContractMembers(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveContractMember Remove a member
+	//
+	// Available to callers with `access.can_manage`;
+	// everybody can remove themselves. The creator cannot be removed
+	// (`409 contract_creator`). Somebody who is also a member of the contract's workspace
+	// keeps the access that the workspace gives.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/members/{user_id} (the `RemoveContractMember` operationId).
+	RemoveContractMember(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContractMemberWithBody Change the role of a member
+	//
+	// Available to callers with `access.can_manage`.
+	// The role of the creator cannot change (`409 contract_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+	UpdateContractMemberWithBody(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContractMember Change the role of a member
+	//
+	// Available to callers with `access.can_manage`.
+	// The role of the creator cannot change (`409 contract_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+	UpdateContractMember(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, body UpdateContractMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SpawnContractMockWithBody Start a mock from a contract
+	//
+	// Starts a mock that answers every operation of one version of the contract, or
+	// of its open proposal. The mock is a snapshot: later changes of the contract do
+	// not reach it. Everybody who can read the contract can start one, viewers
+	// included.
+	//
+	// **Who owns it.** With credentials, the mock belongs to the workspace of the
+	// contract when the caller is a member of it, and is a personal mock of the caller
+	// otherwise. Without credentials, which works for a public contract only,
+	// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+	// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+	// else sees the mock.
+	//
+	// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+	// status, or its lowest status if there is none. The header `Prefer: code=404`,
+	// written exactly so, selects another status that the operation has; any other
+	// value gets the usual answer. A range such as `4XX` answers with its first status
+	// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+	// status that the operation names itself goes before a range and `default`. An
+	// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+	// example of the response in the contract; without an example it is generated from
+	// the schema and is the same in every mock of the same version. A path that the
+	// contract does not have answers like an unknown path of any mock.
+	//
+	// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+	// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+	// `/v1/orders`.
+	//
+	// **Validation.** The mock compares the parameters and the body of every request
+	// with the contract. A lenient mock does not compare requests to operations whose schemas
+	// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+	// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+	// `lenient` it gets the usual answer. Both count the violations in the statistics
+	// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+	// do not validate: there such a mock is always lenient, and a runner has to support
+	// the snapshot format `v9`.
+	//
+	// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+	// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+	// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+	// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+	// statuses of one operation, and 5000 answers with 10 MiB in total.
+	//
+	// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+	// when the schemas are too large to compare requests with them: more than about 1 MiB for
+	// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+	// that several operations use counts for each of them. With `lenient` the mock starts, and
+	// requests to operations that do not fit are not compared.
+	//
+	// `403 insufficient_scope` is for a connected AI app with read access only.
+	//
+	// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+	// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+	// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+	// `429 anonymous_mock_running` when this IP address still has a running one, and
+	// `429 too_many_requests` when it made too many attempts. `429` responses carry
+	// `Retry-After`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+	SpawnContractMockWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SpawnContractMock Start a mock from a contract
+	//
+	// Starts a mock that answers every operation of one version of the contract, or
+	// of its open proposal. The mock is a snapshot: later changes of the contract do
+	// not reach it. Everybody who can read the contract can start one, viewers
+	// included.
+	//
+	// **Who owns it.** With credentials, the mock belongs to the workspace of the
+	// contract when the caller is a member of it, and is a personal mock of the caller
+	// otherwise. Without credentials, which works for a public contract only,
+	// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+	// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+	// else sees the mock.
+	//
+	// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+	// status, or its lowest status if there is none. The header `Prefer: code=404`,
+	// written exactly so, selects another status that the operation has; any other
+	// value gets the usual answer. A range such as `4XX` answers with its first status
+	// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+	// status that the operation names itself goes before a range and `default`. An
+	// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+	// example of the response in the contract; without an example it is generated from
+	// the schema and is the same in every mock of the same version. A path that the
+	// contract does not have answers like an unknown path of any mock.
+	//
+	// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+	// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+	// `/v1/orders`.
+	//
+	// **Validation.** The mock compares the parameters and the body of every request
+	// with the contract. A lenient mock does not compare requests to operations whose schemas
+	// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+	// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+	// `lenient` it gets the usual answer. Both count the violations in the statistics
+	// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+	// do not validate: there such a mock is always lenient, and a runner has to support
+	// the snapshot format `v9`.
+	//
+	// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+	// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+	// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+	// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+	// statuses of one operation, and 5000 answers with 10 MiB in total.
+	//
+	// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+	// when the schemas are too large to compare requests with them: more than about 1 MiB for
+	// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+	// that several operations use counts for each of them. With `lenient` the mock starts, and
+	// requests to operations that do not fit are not compared.
+	//
+	// `403 insufficient_scope` is for a connected AI app with read access only.
+	//
+	// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+	// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+	// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+	// `429 anonymous_mock_running` when this IP address still has a running one, and
+	// `429 too_many_requests` when it made too many attempts. `429` responses carry
+	// `Retry-After`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+	SpawnContractMock(ctx context.Context, contractId ContractIdPath, body SpawnContractMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractPatches List the proposals of a contract
+	//
+	// The open proposal, if there is one, comes first, then the others, newest first.
+	// The items carry no documents. Can be read without authentication when the
+	// contract is public.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/patches (the `ListContractPatches` operationId).
+	ListContractPatches(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposeContractPatchWithBody Propose changes to a contract
+	//
+	// Proposes the complete document in `document`, or infers a path, parameters,
+	// request schema, and response schema from a HAR document containing exactly
+	// one entry. The proposal is compared with the current contract and
+	// classified with the same oasdiff-compatible breaking rules used by Mocklet
+	// CI. Available to approvers of the contract.
+	//
+	// The approval of the author is counted at once when a signed-in person makes
+	// the proposal. A proposal made with a service token or by a connected AI app
+	// starts without approvals, also the one of the token's owner.
+	//
+	// With `min_approvals: 1`, the default, the approval of the author is enough.
+	// The proposal is then applied immediately if `apply_when_approved` is `true`:
+	// the response has `status: applied` and `applied_version`. Without this field
+	// it stays open, to be reviewed change by change (`reviewContractPatch`,
+	// `applyContractPatch`) or approved.
+	//
+	// A contract has at most one open proposal. When there is one, `supersedes`
+	// must name it: the new proposal takes its place and the approvals of the old
+	// one no longer count. Without `supersedes` the answer is
+	// `409 open_patch_exists`; when it names a proposal that is not open any more,
+	// `409 patch_not_open`. Only with `min_approvals: 1` and without
+	// `apply_when_approved`, a request without `supersedes` replaces the open
+	// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+	// not the current version.
+	//
+	// Contracts from before approvals existed may have had several drafts. Of them
+	// only the newest one for the current version stays open; the others are `stale`.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
 	ProposeContractPatchWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ProposeContractPatch Propose a contract patch from one HAR entry
+	// ProposeContractPatch Propose changes to a contract
 	//
-	// Infers a path, parameters, request schema, and response schema from a HAR
-	// document containing exactly one entry. The proposal is compared with the
-	// current contract and classified with the same oasdiff-compatible breaking
-	// rules used by Mocklet CI. No contract content changes until it is applied.
+	// Proposes the complete document in `document`, or infers a path, parameters,
+	// request schema, and response schema from a HAR document containing exactly
+	// one entry. The proposal is compared with the current contract and
+	// classified with the same oasdiff-compatible breaking rules used by Mocklet
+	// CI. Available to approvers of the contract.
+	//
+	// The approval of the author is counted at once when a signed-in person makes
+	// the proposal. A proposal made with a service token or by a connected AI app
+	// starts without approvals, also the one of the token's owner.
+	//
+	// With `min_approvals: 1`, the default, the approval of the author is enough.
+	// The proposal is then applied immediately if `apply_when_approved` is `true`:
+	// the response has `status: applied` and `applied_version`. Without this field
+	// it stays open, to be reviewed change by change (`reviewContractPatch`,
+	// `applyContractPatch`) or approved.
+	//
+	// A contract has at most one open proposal. When there is one, `supersedes`
+	// must name it: the new proposal takes its place and the approvals of the old
+	// one no longer count. Without `supersedes` the answer is
+	// `409 open_patch_exists`; when it names a proposal that is not open any more,
+	// `409 patch_not_open`. Only with `min_approvals: 1` and without
+	// `apply_when_approved`, a request without `supersedes` replaces the open
+	// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+	// not the current version.
+	//
+	// Contracts from before approvals existed may have had several drafts. Of them
+	// only the newest one for the current version stays open; the others are `stale`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7136,12 +8683,20 @@ type ClientInterface interface {
 
 	// GetContractPatch Get a contract patch proposal
 	//
+	// Returns the proposal with its document and approvals. Can be read without
+	// authentication when the contract is public.
+	//
 	// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
 	GetContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReviewContractPatchWithBody Review individual contract patch changes
 	//
-	// Owners and editors can accept or reject each proposed change independently.
+	// Approvers can accept or reject each proposed change independently. This
+	// review does not count as an approval; see `approveContractPatch`. Works only
+	// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+	// approvals are for the complete proposal.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7150,7 +8705,12 @@ type ClientInterface interface {
 
 	// ReviewContractPatch Review individual contract patch changes
 	//
-	// Owners and editors can accept or reject each proposed change independently.
+	// Approvers can accept or reject each proposed change independently. This
+	// review does not count as an approval; see `approveContractPatch`. Works only
+	// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+	// approvals are for the complete proposal.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7163,6 +8723,12 @@ type ClientInterface interface {
 	// one change must be accepted and every change must have a review decision.
 	// The base-version precondition prevents overwriting concurrent edits.
 	//
+	// Works only for contracts with `min_approvals: 1`. Contracts that need more
+	// approvals answer `409 approvals_required`: their proposals are applied by
+	// the last approval that is needed.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
@@ -7174,10 +8740,72 @@ type ClientInterface interface {
 	// one change must be accepted and every change must have a review decision.
 	// The base-version precondition prevents overwriting concurrent edits.
 	//
+	// Works only for contracts with `min_approvals: 1`. Contracts that need more
+	// approvals answer `409 approvals_required`: their proposals are applied by
+	// the last approval that is needed.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
 	ApplyContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WithdrawContractPatchApproval Withdraw an approval
+	//
+	// Removes the caller's own approval from an open proposal. Removing an approval
+	// that does not exist changes nothing.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `WithdrawContractPatchApproval` operationId).
+	WithdrawContractPatchApproval(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApproveContractPatch Approve a proposal
+	//
+	// Records the caller's approval of this proposal. Approvers only. When the
+	// proposal then has `min_approvals`, it becomes the next version and the
+	// response has `status: applied`. The complete `document` is applied, whatever
+	// was accepted or rejected change by change. Approving again adds nothing, but
+	// checks the number of approvals again: it applies a proposal that got enough
+	// of them in another way, for example because somebody became an approver again.
+	//
+	// An approval belongs to one proposal and does not pass to the proposal that
+	// replaces it. Approvals of people who are no longer approvers do not count.
+	// Service tokens cannot approve. `409 patch_not_open` means that the proposal was
+	// applied, replaced or withdrawn.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `ApproveContractPatch` operationId).
+	ApproveContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WithdrawContractPatch Withdraw a proposal
+	//
+	// Closes an open proposal without applying it. Available to its author and
+	// to callers with `access.can_manage`, so that a proposal
+	// of somebody who left does not block the contract.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/withdraw (the `WithdrawContractPatch` operationId).
+	WithdrawContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListContractVersions List the versions of a contract
+	//
+	// Agreed versions, newest first, without their documents. Can be read without
+	// authentication when the contract is public.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/versions (the `ListContractVersions` operationId).
+	ListContractVersions(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetContractVersion Get one version of a contract
+	//
+	// Returns an agreed version with its document. Can be read without
+	// authentication when the contract is public.
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
+	GetContractVersion(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ValidateHarRawWithBody Validate a HAR payload (raw JSON)
 	//
@@ -9332,9 +10960,181 @@ func (c *Client) GetSetupStatus(ctx context.Context, reqEditors ...RequestEditor
 	return c.Client.Do(req)
 }
 
+// AcceptContractInvitationWithBody Accept an invitation to a contract
+//
+// Accepts an invitation to the email address of the caller. Somebody who is
+// already a member keeps the higher of the two roles. Error codes:
+// `invitation_wrong_account` (403, signed in with another address),
+// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+// (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+func (c *Client) AcceptContractInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptContractInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptContractInvitation Accept an invitation to a contract
+//
+// Accepts an invitation to the email address of the caller. Somebody who is
+// already a member keeps the higher of the two roles. Error codes:
+// `invitation_wrong_account` (403, signed in with another address),
+// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+// (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+func (c *Client) AcceptContractInvitation(ctx context.Context, body AcceptContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptContractInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewContractInvitationWithBody Preview an invitation to a contract
+//
+// Anonymous preview for the page behind an invitation link: the token is the
+// credential, and it is sent in the body so that it does not get into access
+// logs. The invited address is returned masked. Unknown tokens return `404`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+func (c *Client) PreviewContractInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewContractInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewContractInvitation Preview an invitation to a contract
+//
+// Anonymous preview for the page behind an invitation link: the token is the
+// credential, and it is sent in the body so that it does not get into access
+// logs. The invited address is returned masked. Unknown tokens return `404`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+func (c *Client) PreviewContractInvitation(ctx context.Context, body PreviewContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewContractInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContracts List contracts
+//
+// Contracts that the caller created, was invited to, or can open through a
+// workspace, most recently changed first. Public contracts of other people are
+// not listed. The items carry no document.
+//
+// Corresponds with GET /api/v1/contracts (the `ListContracts` operationId).
+func (c *Client) ListContracts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContractWithBody Create a contract
+//
+// Creates a contract and its version 1. `source` says what the version is made
+// from:
+//
+//   - `empty`: a document without endpoints;
+//   - `openapi_yaml`, `openapi_json`, `postman_collection`: the uploaded `file`;
+//   - `har`: every request recorded in the uploaded `file`. Secrets are redacted
+//     before anything is read from the recording, and the recording is not stored;
+//   - `template`: the current revision of the template `template_id`, which the
+//     caller must be able to read. `422 recording_unreadable` means that its recording
+//     is missing or damaged; trying again does not help.
+//
+// Without `workspace_id` the contract is personal. In a workspace, owners and
+// editors can create contracts.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts (the `CreateContract` operationId).
+func (c *Client) CreateContractWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteContract Delete a contract
+//
+// Deletes the contract with its versions, proposals and comments. Available to
+// callers with `access.can_manage`. Mocks that were
+// spawned from it keep running until they expire. This cannot be undone.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id} (the `DeleteContract` operationId).
+func (c *Client) DeleteContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteContractRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetContract Get the current contract
 //
-// Returns the normalized current OpenAPI document and version metadata.
+// Returns the current OpenAPI document, which is the last agreed version,
+// and what the caller may do with the contract (`access`).
+//
+// A contract with `visibility: public` can be read without authentication.
+// For an internal contract, and for an unknown one, an anonymous request
+// gets `401`, and a caller without access gets `404`. All operations on a
+// contract do the same; `403` means that the caller can read the contract but
+// may not do this. Invalid credentials always get `401`, also for a public
+// contract. Email addresses are left out for callers who can read the
+// contract only because it is public.
 //
 // Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
 func (c *Client) GetContract(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9349,12 +11149,636 @@ func (c *Client) GetContract(ctx context.Context, contractId ContractIdPath, req
 	return c.Client.Do(req)
 }
 
-// ProposeContractPatchWithBody Propose a contract patch from one HAR entry
+// UpdateContractWithBody Change the settings of a contract
 //
-// Infers a path, parameters, request schema, and response schema from a HAR
-// document containing exactly one entry. The proposal is compared with the
-// current contract and classified with the same oasdiff-compatible breaking
-// rules used by Mocklet CI. No contract content changes until it is applied.
+// Changes only the fields that are present. Available to callers with
+// `access.can_manage`.
+//
+// Lowering `min_approvals` to what the open proposal already has applies the
+// proposal at once. `workspace_id` links the contract to a workspace, whose
+// members then get access to it; the caller must be an owner or editor there.
+// `null` unlinks it: the contract becomes a personal one of its creator. If the
+// creator is not a member of the workspace any more, the answer is
+// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+// person who lost access. A proposal is never lost by these changes.
+//
+// A caller can lose access by their own change, for example a workspace owner
+// who unlinks a contract. The response still shows the contract after the
+// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+// and `can_manage` are `false`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+func (c *Client) UpdateContractWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateContract Change the settings of a contract
+//
+// Changes only the fields that are present. Available to callers with
+// `access.can_manage`.
+//
+// Lowering `min_approvals` to what the open proposal already has applies the
+// proposal at once. `workspace_id` links the contract to a workspace, whose
+// members then get access to it; the caller must be an owner or editor there.
+// `null` unlinks it: the contract becomes a personal one of its creator. If the
+// creator is not a member of the workspace any more, the answer is
+// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+// person who lost access. A proposal is never lost by these changes.
+//
+// A caller can lose access by their own change, for example a workspace owner
+// who unlinks a contract. The response still shows the contract after the
+// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+// and `can_manage` are `false`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+func (c *Client) UpdateContract(ctx context.Context, contractId ContractIdPath, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContractComments List comment threads
+//
+// Threads with their comments, the oldest thread first, all in one answer; the
+// limits are described at `createContractCommentThread`. A thread whose comments are
+// all deleted is not listed. Can be read without authentication when the contract is
+// public.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/comments (the `ListContractComments` operationId).
+func (c *Client) ListContractComments(ctx context.Context, contractId ContractIdPath, params *ListContractCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractCommentsRequest(c.Server, contractId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContractCommentThreadWithBody Start a comment thread
+//
+// Starts a thread on the part of the document that `json_pointer` names, usually
+// an operation or a field. Available to approvers and viewers of the contract, but
+// not to people who can read it only because it is public. The server does not
+// check that the pointer exists: a thread outlives the field it is about.
+// `409 contract_comments_full` means that the contract already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+func (c *Client) CreateContractCommentThreadWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractCommentThreadRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContractCommentThread Start a comment thread
+//
+// Starts a thread on the part of the document that `json_pointer` names, usually
+// an operation or a field. Available to approvers and viewers of the contract, but
+// not to people who can read it only because it is public. The server does not
+// check that the pointer exists: a thread outlives the field it is about.
+// `409 contract_comments_full` means that the contract already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+func (c *Client) CreateContractCommentThread(ctx context.Context, contractId ContractIdPath, body CreateContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractCommentThreadRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteContractComment Delete a comment
+//
+// Removes the text of a comment for everybody; the comment stays in its thread
+// with `deleted: true`. Available to its author and to callers with
+// `access.can_manage`. Repeating it changes nothing. When all comments of a
+// thread are deleted, the thread is gone: it is not listed, and replying to it,
+// resolving it or reopening it answers `404`. Deleting a comment of another person is
+// recorded in the audit log (`contract.comment.delete`).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
+func (c *Client) DeleteContractComment(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, commentId ContractCommentIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteContractCommentRequest(c.Server, contractId, threadId, commentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReopenContractCommentThread Reopen a comment thread
+//
+// Opens a resolved thread again. Available to approvers and viewers of the contract. Repeating it changes
+// nothing.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/reopen (the `ReopenContractCommentThread` operationId).
+func (c *Client) ReopenContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReopenContractCommentThreadRequest(c.Server, contractId, threadId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplyToContractCommentThreadWithBody Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to approvers and
+// viewers of the contract. `409 contract_comments_full` as for a new thread.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+func (c *Client) ReplyToContractCommentThreadWithBody(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplyToContractCommentThreadRequestWithBody(c.Server, contractId, threadId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplyToContractCommentThread Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to approvers and
+// viewers of the contract. `409 contract_comments_full` as for a new thread.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+func (c *Client) ReplyToContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, body ReplyToContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplyToContractCommentThreadRequest(c.Server, contractId, threadId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveContractCommentThread Resolve a comment thread
+//
+// Marks a thread as resolved. Available to approvers and viewers of the contract. Repeating it changes
+// nothing.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/resolve (the `ResolveContractCommentThread` operationId).
+func (c *Client) ResolveContractCommentThread(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveContractCommentThreadRequest(c.Server, contractId, threadId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContractInvitations List open invitations to a contract
+//
+// Invitations that were neither accepted nor revoked, expired ones included.
+// Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/invitations (the `ListContractInvitations` operationId).
+func (c *Client) ListContractInvitations(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractInvitationsRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContractInvitationWithBody Invite a person to a contract
+//
+// Emails an invitation link to an address, which does not need a Mocklet account.
+// Available to callers with `access.can_manage`.
+// The response carries the link once, in case the installation sends no email
+// (`email_sent: false`). It does not say whether the address is registered.
+//
+// `409 already_member`: the address belongs to somebody who was already added.
+// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+// one. An expired invitation to the address is replaced.
+//
+// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+// or to this address, or their last one to this address from this contract was less than
+// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+// 100 pending invitations.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+func (c *Client) CreateContractInvitationWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractInvitationRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContractInvitation Invite a person to a contract
+//
+// Emails an invitation link to an address, which does not need a Mocklet account.
+// Available to callers with `access.can_manage`.
+// The response carries the link once, in case the installation sends no email
+// (`email_sent: false`). It does not say whether the address is registered.
+//
+// `409 already_member`: the address belongs to somebody who was already added.
+// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+// one. An expired invitation to the address is replaced.
+//
+// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+// or to this address, or their last one to this address from this contract was less than
+// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+// 100 pending invitations.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+func (c *Client) CreateContractInvitation(ctx context.Context, contractId ContractIdPath, body CreateContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContractInvitationRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeContractInvitation Revoke an invitation to a contract
+//
+// The link stops working at once. Available to callers
+// with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/invitations/{invitation_id} (the `RevokeContractInvitation` operationId).
+func (c *Client) RevokeContractInvitation(ctx context.Context, contractId ContractIdPath, invitationId ContractInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeContractInvitationRequest(c.Server, contractId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContractMembers List the people of a contract
+//
+// The creator and the people who were invited to the contract itself. Members of
+// its workspace are not repeated here: they get their role from the workspace.
+// Available to approvers and viewers of the contract, but not to people who can
+// read it only because it is public. People are added by invitation.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/members (the `ListContractMembers` operationId).
+func (c *Client) ListContractMembers(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractMembersRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveContractMember Remove a member
+//
+// Available to callers with `access.can_manage`;
+// everybody can remove themselves. The creator cannot be removed
+// (`409 contract_creator`). Somebody who is also a member of the contract's workspace
+// keeps the access that the workspace gives.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/members/{user_id} (the `RemoveContractMember` operationId).
+func (c *Client) RemoveContractMember(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveContractMemberRequest(c.Server, contractId, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateContractMemberWithBody Change the role of a member
+//
+// Available to callers with `access.can_manage`.
+// The role of the creator cannot change (`409 contract_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+func (c *Client) UpdateContractMemberWithBody(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractMemberRequestWithBody(c.Server, contractId, userId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateContractMember Change the role of a member
+//
+// Available to callers with `access.can_manage`.
+// The role of the creator cannot change (`409 contract_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+func (c *Client) UpdateContractMember(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, body UpdateContractMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContractMemberRequest(c.Server, contractId, userId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SpawnContractMockWithBody Start a mock from a contract
+//
+// Starts a mock that answers every operation of one version of the contract, or
+// of its open proposal. The mock is a snapshot: later changes of the contract do
+// not reach it. Everybody who can read the contract can start one, viewers
+// included.
+//
+// **Who owns it.** With credentials, the mock belongs to the workspace of the
+// contract when the caller is a member of it, and is a personal mock of the caller
+// otherwise. Without credentials, which works for a public contract only,
+// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+// else sees the mock.
+//
+// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+// status, or its lowest status if there is none. The header `Prefer: code=404`,
+// written exactly so, selects another status that the operation has; any other
+// value gets the usual answer. A range such as `4XX` answers with its first status
+// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+// status that the operation names itself goes before a range and `default`. An
+// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+// example of the response in the contract; without an example it is generated from
+// the schema and is the same in every mock of the same version. A path that the
+// contract does not have answers like an unknown path of any mock.
+//
+// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+// `/v1/orders`.
+//
+// **Validation.** The mock compares the parameters and the body of every request
+// with the contract. A lenient mock does not compare requests to operations whose schemas
+// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+// `lenient` it gets the usual answer. Both count the violations in the statistics
+// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+// do not validate: there such a mock is always lenient, and a runner has to support
+// the snapshot format `v9`.
+//
+// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+// statuses of one operation, and 5000 answers with 10 MiB in total.
+//
+// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+// when the schemas are too large to compare requests with them: more than about 1 MiB for
+// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+// that several operations use counts for each of them. With `lenient` the mock starts, and
+// requests to operations that do not fit are not compared.
+//
+// `403 insufficient_scope` is for a connected AI app with read access only.
+//
+// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+// `429 anonymous_mock_running` when this IP address still has a running one, and
+// `429 too_many_requests` when it made too many attempts. `429` responses carry
+// `Retry-After`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+func (c *Client) SpawnContractMockWithBody(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSpawnContractMockRequestWithBody(c.Server, contractId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SpawnContractMock Start a mock from a contract
+//
+// Starts a mock that answers every operation of one version of the contract, or
+// of its open proposal. The mock is a snapshot: later changes of the contract do
+// not reach it. Everybody who can read the contract can start one, viewers
+// included.
+//
+// **Who owns it.** With credentials, the mock belongs to the workspace of the
+// contract when the caller is a member of it, and is a personal mock of the caller
+// otherwise. Without credentials, which works for a public contract only,
+// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+// else sees the mock.
+//
+// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+// status, or its lowest status if there is none. The header `Prefer: code=404`,
+// written exactly so, selects another status that the operation has; any other
+// value gets the usual answer. A range such as `4XX` answers with its first status
+// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+// status that the operation names itself goes before a range and `default`. An
+// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+// example of the response in the contract; without an example it is generated from
+// the schema and is the same in every mock of the same version. A path that the
+// contract does not have answers like an unknown path of any mock.
+//
+// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+// `/v1/orders`.
+//
+// **Validation.** The mock compares the parameters and the body of every request
+// with the contract. A lenient mock does not compare requests to operations whose schemas
+// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+// `lenient` it gets the usual answer. Both count the violations in the statistics
+// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+// do not validate: there such a mock is always lenient, and a runner has to support
+// the snapshot format `v9`.
+//
+// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+// statuses of one operation, and 5000 answers with 10 MiB in total.
+//
+// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+// when the schemas are too large to compare requests with them: more than about 1 MiB for
+// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+// that several operations use counts for each of them. With `lenient` the mock starts, and
+// requests to operations that do not fit are not compared.
+//
+// `403 insufficient_scope` is for a connected AI app with read access only.
+//
+// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+// `429 anonymous_mock_running` when this IP address still has a running one, and
+// `429 too_many_requests` when it made too many attempts. `429` responses carry
+// `Retry-After`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+func (c *Client) SpawnContractMock(ctx context.Context, contractId ContractIdPath, body SpawnContractMockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSpawnContractMockRequest(c.Server, contractId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContractPatches List the proposals of a contract
+//
+// The open proposal, if there is one, comes first, then the others, newest first.
+// The items carry no documents. Can be read without authentication when the
+// contract is public.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/patches (the `ListContractPatches` operationId).
+func (c *Client) ListContractPatches(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractPatchesRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposeContractPatchWithBody Propose changes to a contract
+//
+// Proposes the complete document in `document`, or infers a path, parameters,
+// request schema, and response schema from a HAR document containing exactly
+// one entry. The proposal is compared with the current contract and
+// classified with the same oasdiff-compatible breaking rules used by Mocklet
+// CI. Available to approvers of the contract.
+//
+// The approval of the author is counted at once when a signed-in person makes
+// the proposal. A proposal made with a service token or by a connected AI app
+// starts without approvals, also the one of the token's owner.
+//
+// With `min_approvals: 1`, the default, the approval of the author is enough.
+// The proposal is then applied immediately if `apply_when_approved` is `true`:
+// the response has `status: applied` and `applied_version`. Without this field
+// it stays open, to be reviewed change by change (`reviewContractPatch`,
+// `applyContractPatch`) or approved.
+//
+// A contract has at most one open proposal. When there is one, `supersedes`
+// must name it: the new proposal takes its place and the approvals of the old
+// one no longer count. Without `supersedes` the answer is
+// `409 open_patch_exists`; when it names a proposal that is not open any more,
+// `409 patch_not_open`. Only with `min_approvals: 1` and without
+// `apply_when_approved`, a request without `supersedes` replaces the open
+// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+// not the current version.
+//
+// Contracts from before approvals existed may have had several drafts. Of them
+// only the newest one for the current version stays open; the others are `stale`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9371,12 +11795,35 @@ func (c *Client) ProposeContractPatchWithBody(ctx context.Context, contractId Co
 	return c.Client.Do(req)
 }
 
-// ProposeContractPatch Propose a contract patch from one HAR entry
+// ProposeContractPatch Propose changes to a contract
 //
-// Infers a path, parameters, request schema, and response schema from a HAR
-// document containing exactly one entry. The proposal is compared with the
-// current contract and classified with the same oasdiff-compatible breaking
-// rules used by Mocklet CI. No contract content changes until it is applied.
+// Proposes the complete document in `document`, or infers a path, parameters,
+// request schema, and response schema from a HAR document containing exactly
+// one entry. The proposal is compared with the current contract and
+// classified with the same oasdiff-compatible breaking rules used by Mocklet
+// CI. Available to approvers of the contract.
+//
+// The approval of the author is counted at once when a signed-in person makes
+// the proposal. A proposal made with a service token or by a connected AI app
+// starts without approvals, also the one of the token's owner.
+//
+// With `min_approvals: 1`, the default, the approval of the author is enough.
+// The proposal is then applied immediately if `apply_when_approved` is `true`:
+// the response has `status: applied` and `applied_version`. Without this field
+// it stays open, to be reviewed change by change (`reviewContractPatch`,
+// `applyContractPatch`) or approved.
+//
+// A contract has at most one open proposal. When there is one, `supersedes`
+// must name it: the new proposal takes its place and the approvals of the old
+// one no longer count. Without `supersedes` the answer is
+// `409 open_patch_exists`; when it names a proposal that is not open any more,
+// `409 patch_not_open`. Only with `min_approvals: 1` and without
+// `apply_when_approved`, a request without `supersedes` replaces the open
+// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+// not the current version.
+//
+// Contracts from before approvals existed may have had several drafts. Of them
+// only the newest one for the current version stays open; the others are `stale`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9395,6 +11842,9 @@ func (c *Client) ProposeContractPatch(ctx context.Context, contractId ContractId
 
 // GetContractPatch Get a contract patch proposal
 //
+// Returns the proposal with its document and approvals. Can be read without
+// authentication when the contract is public.
+//
 // Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
 func (c *Client) GetContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetContractPatchRequest(c.Server, contractId, patchId)
@@ -9410,7 +11860,12 @@ func (c *Client) GetContractPatch(ctx context.Context, contractId ContractIdPath
 
 // ReviewContractPatchWithBody Review individual contract patch changes
 //
-// Owners and editors can accept or reject each proposed change independently.
+// Approvers can accept or reject each proposed change independently. This
+// review does not count as an approval; see `approveContractPatch`. Works only
+// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+// approvals are for the complete proposal.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -9429,7 +11884,12 @@ func (c *Client) ReviewContractPatchWithBody(ctx context.Context, contractId Con
 
 // ReviewContractPatch Review individual contract patch changes
 //
-// Owners and editors can accept or reject each proposed change independently.
+// Approvers can accept or reject each proposed change independently. This
+// review does not count as an approval; see `approveContractPatch`. Works only
+// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+// approvals are for the complete proposal.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9452,6 +11912,12 @@ func (c *Client) ReviewContractPatch(ctx context.Context, contractId ContractIdP
 // one change must be accepted and every change must have a review decision.
 // The base-version precondition prevents overwriting concurrent edits.
 //
+// Works only for contracts with `min_approvals: 1`. Contracts that need more
+// approvals answer `409 approvals_required`: their proposals are applied by
+// the last approval that is needed.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
@@ -9473,11 +11939,123 @@ func (c *Client) ApplyContractPatchWithBody(ctx context.Context, contractId Cont
 // one change must be accepted and every change must have a review decision.
 // The base-version precondition prevents overwriting concurrent edits.
 //
+// Works only for contracts with `min_approvals: 1`. Contracts that need more
+// approvals answer `409 approvals_required`: their proposals are applied by
+// the last approval that is needed.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
 func (c *Client) ApplyContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplyContractPatchRequest(c.Server, contractId, patchId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// WithdrawContractPatchApproval Withdraw an approval
+//
+// Removes the caller's own approval from an open proposal. Removing an approval
+// that does not exist changes nothing.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `WithdrawContractPatchApproval` operationId).
+func (c *Client) WithdrawContractPatchApproval(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWithdrawContractPatchApprovalRequest(c.Server, contractId, patchId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApproveContractPatch Approve a proposal
+//
+// Records the caller's approval of this proposal. Approvers only. When the
+// proposal then has `min_approvals`, it becomes the next version and the
+// response has `status: applied`. The complete `document` is applied, whatever
+// was accepted or rejected change by change. Approving again adds nothing, but
+// checks the number of approvals again: it applies a proposal that got enough
+// of them in another way, for example because somebody became an approver again.
+//
+// An approval belongs to one proposal and does not pass to the proposal that
+// replaces it. Approvals of people who are no longer approvers do not count.
+// Service tokens cannot approve. `409 patch_not_open` means that the proposal was
+// applied, replaced or withdrawn.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `ApproveContractPatch` operationId).
+func (c *Client) ApproveContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveContractPatchRequest(c.Server, contractId, patchId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// WithdrawContractPatch Withdraw a proposal
+//
+// Closes an open proposal without applying it. Available to its author and
+// to callers with `access.can_manage`, so that a proposal
+// of somebody who left does not block the contract.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/withdraw (the `WithdrawContractPatch` operationId).
+func (c *Client) WithdrawContractPatch(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWithdrawContractPatchRequest(c.Server, contractId, patchId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListContractVersions List the versions of a contract
+//
+// Agreed versions, newest first, without their documents. Can be read without
+// authentication when the contract is public.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/versions (the `ListContractVersions` operationId).
+func (c *Client) ListContractVersions(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContractVersionsRequest(c.Server, contractId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetContractVersion Get one version of a contract
+//
+// Returns an agreed version with its document. Can be read without
+// authentication when the contract is public.
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
+func (c *Client) GetContractVersion(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContractVersionRequest(c.Server, contractId, version)
 	if err != nil {
 		return nil, err
 	}
@@ -12662,6 +15240,176 @@ func NewGetSetupStatusRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewAcceptContractInvitationRequest calls the generic AcceptContractInvitation builder with application/json body
+func NewAcceptContractInvitationRequest(server string, body AcceptContractInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcceptContractInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAcceptContractInvitationRequestWithBody constructs an http.Request for the AcceptContractInvitation method, with any body, and a specified content type
+func NewAcceptContractInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contract-invitations/accept"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewContractInvitationRequest calls the generic PreviewContractInvitation builder with application/json body
+func NewPreviewContractInvitationRequest(server string, body PreviewContractInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewContractInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPreviewContractInvitationRequestWithBody constructs an http.Request for the PreviewContractInvitation method, with any body, and a specified content type
+func NewPreviewContractInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contract-invitations/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListContractsRequest constructs an http.Request for the ListContracts method
+func NewListContractsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateContractRequestWithBody constructs an http.Request for the CreateContract method, with any body, and a specified content type
+func NewCreateContractRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteContractRequest constructs an http.Request for the DeleteContract method
+func NewDeleteContractRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetContractRequest constructs an http.Request for the GetContract method
 func NewGetContractRequest(server string, contractId ContractIdPath) (*http.Request, error) {
 	var err error
@@ -12679,6 +15427,677 @@ func NewGetContractRequest(server string, contractId ContractIdPath) (*http.Requ
 	}
 
 	operationPath := "/api/v1/contracts/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateContractRequest calls the generic UpdateContract builder with application/json body
+func NewUpdateContractRequest(server string, contractId ContractIdPath, body UpdateContractJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateContractRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewUpdateContractRequestWithBody constructs an http.Request for the UpdateContract method, with any body, and a specified content type
+func NewUpdateContractRequestWithBody(server string, contractId ContractIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListContractCommentsRequest constructs an http.Request for the ListContractComments method
+func NewListContractCommentsRequest(server string, contractId ContractIdPath, params *ListContractCommentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateContractCommentThreadRequest calls the generic CreateContractCommentThread builder with application/json body
+func NewCreateContractCommentThreadRequest(server string, contractId ContractIdPath, body CreateContractCommentThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateContractCommentThreadRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewCreateContractCommentThreadRequestWithBody constructs an http.Request for the CreateContractCommentThread method, with any body, and a specified content type
+func NewCreateContractCommentThreadRequestWithBody(server string, contractId ContractIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteContractCommentRequest constructs an http.Request for the DeleteContractComment method
+func NewDeleteContractCommentRequest(server string, contractId ContractIdPath, threadId ContractThreadIdPath, commentId ContractCommentIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "comment_id", commentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments/" + pathParam1 + "/comments/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReopenContractCommentThreadRequest constructs an http.Request for the ReopenContractCommentThread method
+func NewReopenContractCommentThreadRequest(server string, contractId ContractIdPath, threadId ContractThreadIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments/" + pathParam1 + "/reopen"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReplyToContractCommentThreadRequest calls the generic ReplyToContractCommentThread builder with application/json body
+func NewReplyToContractCommentThreadRequest(server string, contractId ContractIdPath, threadId ContractThreadIdPath, body ReplyToContractCommentThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReplyToContractCommentThreadRequestWithBody(server, contractId, threadId, "application/json", bodyReader)
+}
+
+// NewReplyToContractCommentThreadRequestWithBody constructs an http.Request for the ReplyToContractCommentThread method, with any body, and a specified content type
+func NewReplyToContractCommentThreadRequestWithBody(server string, contractId ContractIdPath, threadId ContractThreadIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments/" + pathParam1 + "/replies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewResolveContractCommentThreadRequest constructs an http.Request for the ResolveContractCommentThread method
+func NewResolveContractCommentThreadRequest(server string, contractId ContractIdPath, threadId ContractThreadIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/comments/" + pathParam1 + "/resolve"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListContractInvitationsRequest constructs an http.Request for the ListContractInvitations method
+func NewListContractInvitationsRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/invitations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateContractInvitationRequest calls the generic CreateContractInvitation builder with application/json body
+func NewCreateContractInvitationRequest(server string, contractId ContractIdPath, body CreateContractInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateContractInvitationRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewCreateContractInvitationRequestWithBody constructs an http.Request for the CreateContractInvitation method, with any body, and a specified content type
+func NewCreateContractInvitationRequestWithBody(server string, contractId ContractIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/invitations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeContractInvitationRequest constructs an http.Request for the RevokeContractInvitation method
+func NewRevokeContractInvitationRequest(server string, contractId ContractIdPath, invitationId ContractInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/invitations/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListContractMembersRequest constructs an http.Request for the ListContractMembers method
+func NewListContractMembersRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRemoveContractMemberRequest constructs an http.Request for the RemoveContractMember method
+func NewRemoveContractMemberRequest(server string, contractId ContractIdPath, userId ContractUserIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateContractMemberRequest calls the generic UpdateContractMember builder with application/json body
+func NewUpdateContractMemberRequest(server string, contractId ContractIdPath, userId ContractUserIdPath, body UpdateContractMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateContractMemberRequestWithBody(server, contractId, userId, "application/json", bodyReader)
+}
+
+// NewUpdateContractMemberRequestWithBody constructs an http.Request for the UpdateContractMember method, with any body, and a specified content type
+func NewUpdateContractMemberRequestWithBody(server string, contractId ContractIdPath, userId ContractUserIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSpawnContractMockRequest calls the generic SpawnContractMock builder with application/json body
+func NewSpawnContractMockRequest(server string, contractId ContractIdPath, body SpawnContractMockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSpawnContractMockRequestWithBody(server, contractId, "application/json", bodyReader)
+}
+
+// NewSpawnContractMockRequestWithBody constructs an http.Request for the SpawnContractMock method, with any body, and a specified content type
+func NewSpawnContractMockRequestWithBody(server string, contractId ContractIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/mocks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListContractPatchesRequest constructs an http.Request for the ListContractPatches method
+func NewListContractPatchesRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/patches"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12888,6 +16307,204 @@ func NewApplyContractPatchRequestWithBody(server string, contractId ContractIdPa
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewWithdrawContractPatchApprovalRequest constructs an http.Request for the WithdrawContractPatchApproval method
+func NewWithdrawContractPatchApprovalRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/patches/" + pathParam1 + "/approvals"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApproveContractPatchRequest constructs an http.Request for the ApproveContractPatch method
+func NewApproveContractPatchRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/patches/" + pathParam1 + "/approvals"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewWithdrawContractPatchRequest constructs an http.Request for the WithdrawContractPatch method
+func NewWithdrawContractPatchRequest(server string, contractId ContractIdPath, patchId ContractPatchIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "patch_id", patchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/patches/" + pathParam1 + "/withdraw"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListContractVersionsRequest constructs an http.Request for the ListContractVersions method
+func NewListContractVersionsRequest(server string, contractId ContractIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/versions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetContractVersionRequest constructs an http.Request for the GetContractVersion method
+func NewGetContractVersionRequest(server string, contractId ContractIdPath, version ContractVersionPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contract_id", contractId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "version", version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/contracts/" + pathParam0 + "/versions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -17107,33 +20724,594 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/auth/setup/status (the `GetSetupStatus` operationId).
 	GetSetupStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSetupStatusWrapper, error)
 
+	// AcceptContractInvitationWithBodyWithResponse Accept an invitation to a contract
+	//
+	// Accepts an invitation to the email address of the caller. Somebody who is
+	// already a member keeps the higher of the two roles. Error codes:
+	// `invitation_wrong_account` (403, signed in with another address),
+	// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+	// (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+	AcceptContractInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptContractInvitationWrapper, error)
+
+	// AcceptContractInvitationWithResponse Accept an invitation to a contract
+	//
+	// Accepts an invitation to the email address of the caller. Somebody who is
+	// already a member keeps the higher of the two roles. Error codes:
+	// `invitation_wrong_account` (403, signed in with another address),
+	// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+	// (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+	AcceptContractInvitationWithResponse(ctx context.Context, body AcceptContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptContractInvitationWrapper, error)
+
+	// PreviewContractInvitationWithBodyWithResponse Preview an invitation to a contract
+	//
+	// Anonymous preview for the page behind an invitation link: the token is the
+	// credential, and it is sent in the body so that it does not get into access
+	// logs. The invited address is returned masked. Unknown tokens return `404`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+	PreviewContractInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewContractInvitationWrapper, error)
+
+	// PreviewContractInvitationWithResponse Preview an invitation to a contract
+	//
+	// Anonymous preview for the page behind an invitation link: the token is the
+	// credential, and it is sent in the body so that it does not get into access
+	// logs. The invited address is returned masked. Unknown tokens return `404`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+	PreviewContractInvitationWithResponse(ctx context.Context, body PreviewContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewContractInvitationWrapper, error)
+
+	// ListContractsWithResponse List contracts
+	//
+	// Contracts that the caller created, was invited to, or can open through a
+	// workspace, most recently changed first. Public contracts of other people are
+	// not listed. The items carry no document.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts (the `ListContracts` operationId).
+	ListContractsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContractsWrapper, error)
+
+	// CreateContractWithBodyWithResponse Create a contract
+	//
+	// Creates a contract and its version 1. `source` says what the version is made
+	// from:
+	//
+	// - `empty`: a document without endpoints;
+	// - `openapi_yaml`, `openapi_json`, `postman_collection`: the uploaded `file`;
+	// - `har`: every request recorded in the uploaded `file`. Secrets are redacted
+	//   before anything is read from the recording, and the recording is not stored;
+	// - `template`: the current revision of the template `template_id`, which the
+	//   caller must be able to read. `422 recording_unreadable` means that its recording
+	//   is missing or damaged; trying again does not help.
+	//
+	// Without `workspace_id` the contract is personal. In a workspace, owners and
+	// editors can create contracts.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts (the `CreateContract` operationId).
+	CreateContractWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractWrapper, error)
+
+	// DeleteContractWithResponse Delete a contract
+	//
+	// Deletes the contract with its versions, proposals and comments. Available to
+	// callers with `access.can_manage`. Mocks that were
+	// spawned from it keep running until they expire. This cannot be undone.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id} (the `DeleteContract` operationId).
+	DeleteContractWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*DeleteContractWrapper, error)
+
 	// GetContractWithResponse Get the current contract
 	//
-	// Returns the normalized current OpenAPI document and version metadata.
+	// Returns the current OpenAPI document, which is the last agreed version,
+	// and what the caller may do with the contract (`access`).
+	//
+	// A contract with `visibility: public` can be read without authentication.
+	// For an internal contract, and for an unknown one, an anonymous request
+	// gets `401`, and a caller without access gets `404`. All operations on a
+	// contract do the same; `403` means that the caller can read the contract but
+	// may not do this. Invalid credentials always get `401`, also for a public
+	// contract. Email addresses are left out for callers who can read the
+	// contract only because it is public.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/contracts/{contract_id} (the `GetContract` operationId).
 	GetContractWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*GetContractWrapper, error)
 
-	// ProposeContractPatchWithBodyWithResponse Propose a contract patch from one HAR entry
+	// UpdateContractWithBodyWithResponse Change the settings of a contract
 	//
-	// Infers a path, parameters, request schema, and response schema from a HAR
-	// document containing exactly one entry. The proposal is compared with the
-	// current contract and classified with the same oasdiff-compatible breaking
-	// rules used by Mocklet CI. No contract content changes until it is applied.
+	// Changes only the fields that are present. Available to callers with
+	// `access.can_manage`.
+	//
+	// Lowering `min_approvals` to what the open proposal already has applies the
+	// proposal at once. `workspace_id` links the contract to a workspace, whose
+	// members then get access to it; the caller must be an owner or editor there.
+	// `null` unlinks it: the contract becomes a personal one of its creator. If the
+	// creator is not a member of the workspace any more, the answer is
+	// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+	// person who lost access. A proposal is never lost by these changes.
+	//
+	// A caller can lose access by their own change, for example a workspace owner
+	// who unlinks a contract. The response still shows the contract after the
+	// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+	// and `can_manage` are `false`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+	UpdateContractWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractWrapper, error)
+
+	// UpdateContractWithResponse Change the settings of a contract
+	//
+	// Changes only the fields that are present. Available to callers with
+	// `access.can_manage`.
+	//
+	// Lowering `min_approvals` to what the open proposal already has applies the
+	// proposal at once. `workspace_id` links the contract to a workspace, whose
+	// members then get access to it; the caller must be an owner or editor there.
+	// `null` unlinks it: the contract becomes a personal one of its creator. If the
+	// creator is not a member of the workspace any more, the answer is
+	// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+	// person who lost access. A proposal is never lost by these changes.
+	//
+	// A caller can lose access by their own change, for example a workspace owner
+	// who unlinks a contract. The response still shows the contract after the
+	// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+	// and `can_manage` are `false`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+	UpdateContractWithResponse(ctx context.Context, contractId ContractIdPath, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractWrapper, error)
+
+	// ListContractCommentsWithResponse List comment threads
+	//
+	// Threads with their comments, the oldest thread first, all in one answer; the
+	// limits are described at `createContractCommentThread`. A thread whose comments are
+	// all deleted is not listed. Can be read without authentication when the contract is
+	// public.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/comments (the `ListContractComments` operationId).
+	ListContractCommentsWithResponse(ctx context.Context, contractId ContractIdPath, params *ListContractCommentsParams, reqEditors ...RequestEditorFn) (*ListContractCommentsWrapper, error)
+
+	// CreateContractCommentThreadWithBodyWithResponse Start a comment thread
+	//
+	// Starts a thread on the part of the document that `json_pointer` names, usually
+	// an operation or a field. Available to approvers and viewers of the contract, but
+	// not to people who can read it only because it is public. The server does not
+	// check that the pointer exists: a thread outlives the field it is about.
+	// `409 contract_comments_full` means that the contract already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+	CreateContractCommentThreadWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractCommentThreadWrapper, error)
+
+	// CreateContractCommentThreadWithResponse Start a comment thread
+	//
+	// Starts a thread on the part of the document that `json_pointer` names, usually
+	// an operation or a field. Available to approvers and viewers of the contract, but
+	// not to people who can read it only because it is public. The server does not
+	// check that the pointer exists: a thread outlives the field it is about.
+	// `409 contract_comments_full` means that the contract already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+	CreateContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, body CreateContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractCommentThreadWrapper, error)
+
+	// DeleteContractCommentWithResponse Delete a comment
+	//
+	// Removes the text of a comment for everybody; the comment stays in its thread
+	// with `deleted: true`. Available to its author and to callers with
+	// `access.can_manage`. Repeating it changes nothing. When all comments of a
+	// thread are deleted, the thread is gone: it is not listed, and replying to it,
+	// resolving it or reopening it answers `404`. Deleting a comment of another person is
+	// recorded in the audit log (`contract.comment.delete`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
+	DeleteContractCommentWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, commentId ContractCommentIdPath, reqEditors ...RequestEditorFn) (*DeleteContractCommentWrapper, error)
+
+	// ReopenContractCommentThreadWithResponse Reopen a comment thread
+	//
+	// Opens a resolved thread again. Available to approvers and viewers of the contract. Repeating it changes
+	// nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/reopen (the `ReopenContractCommentThread` operationId).
+	ReopenContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*ReopenContractCommentThreadWrapper, error)
+
+	// ReplyToContractCommentThreadWithBodyWithResponse Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to approvers and
+	// viewers of the contract. `409 contract_comments_full` as for a new thread.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+	ReplyToContractCommentThreadWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplyToContractCommentThreadWrapper, error)
+
+	// ReplyToContractCommentThreadWithResponse Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to approvers and
+	// viewers of the contract. `409 contract_comments_full` as for a new thread.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+	ReplyToContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, body ReplyToContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplyToContractCommentThreadWrapper, error)
+
+	// ResolveContractCommentThreadWithResponse Resolve a comment thread
+	//
+	// Marks a thread as resolved. Available to approvers and viewers of the contract. Repeating it changes
+	// nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/resolve (the `ResolveContractCommentThread` operationId).
+	ResolveContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*ResolveContractCommentThreadWrapper, error)
+
+	// ListContractInvitationsWithResponse List open invitations to a contract
+	//
+	// Invitations that were neither accepted nor revoked, expired ones included.
+	// Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/invitations (the `ListContractInvitations` operationId).
+	ListContractInvitationsWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractInvitationsWrapper, error)
+
+	// CreateContractInvitationWithBodyWithResponse Invite a person to a contract
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account.
+	// Available to callers with `access.can_manage`.
+	// The response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). It does not say whether the address is registered.
+	//
+	// `409 already_member`: the address belongs to somebody who was already added.
+	// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+	// one. An expired invitation to the address is replaced.
+	//
+	// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+	// or to this address, or their last one to this address from this contract was less than
+	// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+	// 100 pending invitations.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+	CreateContractInvitationWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractInvitationWrapper, error)
+
+	// CreateContractInvitationWithResponse Invite a person to a contract
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account.
+	// Available to callers with `access.can_manage`.
+	// The response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). It does not say whether the address is registered.
+	//
+	// `409 already_member`: the address belongs to somebody who was already added.
+	// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+	// one. An expired invitation to the address is replaced.
+	//
+	// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+	// or to this address, or their last one to this address from this contract was less than
+	// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+	// 100 pending invitations.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+	CreateContractInvitationWithResponse(ctx context.Context, contractId ContractIdPath, body CreateContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractInvitationWrapper, error)
+
+	// RevokeContractInvitationWithResponse Revoke an invitation to a contract
+	//
+	// The link stops working at once. Available to callers
+	// with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/invitations/{invitation_id} (the `RevokeContractInvitation` operationId).
+	RevokeContractInvitationWithResponse(ctx context.Context, contractId ContractIdPath, invitationId ContractInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeContractInvitationWrapper, error)
+
+	// ListContractMembersWithResponse List the people of a contract
+	//
+	// The creator and the people who were invited to the contract itself. Members of
+	// its workspace are not repeated here: they get their role from the workspace.
+	// Available to approvers and viewers of the contract, but not to people who can
+	// read it only because it is public. People are added by invitation.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/members (the `ListContractMembers` operationId).
+	ListContractMembersWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractMembersWrapper, error)
+
+	// RemoveContractMemberWithResponse Remove a member
+	//
+	// Available to callers with `access.can_manage`;
+	// everybody can remove themselves. The creator cannot be removed
+	// (`409 contract_creator`). Somebody who is also a member of the contract's workspace
+	// keeps the access that the workspace gives.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/members/{user_id} (the `RemoveContractMember` operationId).
+	RemoveContractMemberWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, reqEditors ...RequestEditorFn) (*RemoveContractMemberWrapper, error)
+
+	// UpdateContractMemberWithBodyWithResponse Change the role of a member
+	//
+	// Available to callers with `access.can_manage`.
+	// The role of the creator cannot change (`409 contract_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+	UpdateContractMemberWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractMemberWrapper, error)
+
+	// UpdateContractMemberWithResponse Change the role of a member
+	//
+	// Available to callers with `access.can_manage`.
+	// The role of the creator cannot change (`409 contract_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+	UpdateContractMemberWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, body UpdateContractMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractMemberWrapper, error)
+
+	// SpawnContractMockWithBodyWithResponse Start a mock from a contract
+	//
+	// Starts a mock that answers every operation of one version of the contract, or
+	// of its open proposal. The mock is a snapshot: later changes of the contract do
+	// not reach it. Everybody who can read the contract can start one, viewers
+	// included.
+	//
+	// **Who owns it.** With credentials, the mock belongs to the workspace of the
+	// contract when the caller is a member of it, and is a personal mock of the caller
+	// otherwise. Without credentials, which works for a public contract only,
+	// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+	// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+	// else sees the mock.
+	//
+	// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+	// status, or its lowest status if there is none. The header `Prefer: code=404`,
+	// written exactly so, selects another status that the operation has; any other
+	// value gets the usual answer. A range such as `4XX` answers with its first status
+	// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+	// status that the operation names itself goes before a range and `default`. An
+	// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+	// example of the response in the contract; without an example it is generated from
+	// the schema and is the same in every mock of the same version. A path that the
+	// contract does not have answers like an unknown path of any mock.
+	//
+	// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+	// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+	// `/v1/orders`.
+	//
+	// **Validation.** The mock compares the parameters and the body of every request
+	// with the contract. A lenient mock does not compare requests to operations whose schemas
+	// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+	// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+	// `lenient` it gets the usual answer. Both count the violations in the statistics
+	// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+	// do not validate: there such a mock is always lenient, and a runner has to support
+	// the snapshot format `v9`.
+	//
+	// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+	// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+	// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+	// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+	// statuses of one operation, and 5000 answers with 10 MiB in total.
+	//
+	// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+	// when the schemas are too large to compare requests with them: more than about 1 MiB for
+	// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+	// that several operations use counts for each of them. With `lenient` the mock starts, and
+	// requests to operations that do not fit are not compared.
+	//
+	// `403 insufficient_scope` is for a connected AI app with read access only.
+	//
+	// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+	// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+	// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+	// `429 anonymous_mock_running` when this IP address still has a running one, and
+	// `429 too_many_requests` when it made too many attempts. `429` responses carry
+	// `Retry-After`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+	SpawnContractMockWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SpawnContractMockWrapper, error)
+
+	// SpawnContractMockWithResponse Start a mock from a contract
+	//
+	// Starts a mock that answers every operation of one version of the contract, or
+	// of its open proposal. The mock is a snapshot: later changes of the contract do
+	// not reach it. Everybody who can read the contract can start one, viewers
+	// included.
+	//
+	// **Who owns it.** With credentials, the mock belongs to the workspace of the
+	// contract when the caller is a member of it, and is a personal mock of the caller
+	// otherwise. Without credentials, which works for a public contract only,
+	// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+	// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+	// else sees the mock.
+	//
+	// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+	// status, or its lowest status if there is none. The header `Prefer: code=404`,
+	// written exactly so, selects another status that the operation has; any other
+	// value gets the usual answer. A range such as `4XX` answers with its first status
+	// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+	// status that the operation names itself goes before a range and `default`. An
+	// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+	// example of the response in the contract; without an example it is generated from
+	// the schema and is the same in every mock of the same version. A path that the
+	// contract does not have answers like an unknown path of any mock.
+	//
+	// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+	// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+	// `/v1/orders`.
+	//
+	// **Validation.** The mock compares the parameters and the body of every request
+	// with the contract. A lenient mock does not compare requests to operations whose schemas
+	// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+	// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+	// `lenient` it gets the usual answer. Both count the violations in the statistics
+	// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+	// do not validate: there such a mock is always lenient, and a runner has to support
+	// the snapshot format `v9`.
+	//
+	// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+	// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+	// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+	// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+	// statuses of one operation, and 5000 answers with 10 MiB in total.
+	//
+	// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+	// when the schemas are too large to compare requests with them: more than about 1 MiB for
+	// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+	// that several operations use counts for each of them. With `lenient` the mock starts, and
+	// requests to operations that do not fit are not compared.
+	//
+	// `403 insufficient_scope` is for a connected AI app with read access only.
+	//
+	// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+	// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+	// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+	// `429 anonymous_mock_running` when this IP address still has a running one, and
+	// `429 too_many_requests` when it made too many attempts. `429` responses carry
+	// `Retry-After`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+	SpawnContractMockWithResponse(ctx context.Context, contractId ContractIdPath, body SpawnContractMockJSONRequestBody, reqEditors ...RequestEditorFn) (*SpawnContractMockWrapper, error)
+
+	// ListContractPatchesWithResponse List the proposals of a contract
+	//
+	// The open proposal, if there is one, comes first, then the others, newest first.
+	// The items carry no documents. Can be read without authentication when the
+	// contract is public.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/patches (the `ListContractPatches` operationId).
+	ListContractPatchesWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractPatchesWrapper, error)
+
+	// ProposeContractPatchWithBodyWithResponse Propose changes to a contract
+	//
+	// Proposes the complete document in `document`, or infers a path, parameters,
+	// request schema, and response schema from a HAR document containing exactly
+	// one entry. The proposal is compared with the current contract and
+	// classified with the same oasdiff-compatible breaking rules used by Mocklet
+	// CI. Available to approvers of the contract.
+	//
+	// The approval of the author is counted at once when a signed-in person makes
+	// the proposal. A proposal made with a service token or by a connected AI app
+	// starts without approvals, also the one of the token's owner.
+	//
+	// With `min_approvals: 1`, the default, the approval of the author is enough.
+	// The proposal is then applied immediately if `apply_when_approved` is `true`:
+	// the response has `status: applied` and `applied_version`. Without this field
+	// it stays open, to be reviewed change by change (`reviewContractPatch`,
+	// `applyContractPatch`) or approved.
+	//
+	// A contract has at most one open proposal. When there is one, `supersedes`
+	// must name it: the new proposal takes its place and the approvals of the old
+	// one no longer count. Without `supersedes` the answer is
+	// `409 open_patch_exists`; when it names a proposal that is not open any more,
+	// `409 patch_not_open`. Only with `min_approvals: 1` and without
+	// `apply_when_approved`, a request without `supersedes` replaces the open
+	// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+	// not the current version.
+	//
+	// Contracts from before approvals existed may have had several drafts. Of them
+	// only the newest one for the current version stays open; the others are `stale`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches (the `ProposeContractPatch` operationId).
 	ProposeContractPatchWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposeContractPatchWrapper, error)
 
-	// ProposeContractPatchWithResponse Propose a contract patch from one HAR entry
+	// ProposeContractPatchWithResponse Propose changes to a contract
 	//
-	// Infers a path, parameters, request schema, and response schema from a HAR
-	// document containing exactly one entry. The proposal is compared with the
-	// current contract and classified with the same oasdiff-compatible breaking
-	// rules used by Mocklet CI. No contract content changes until it is applied.
+	// Proposes the complete document in `document`, or infers a path, parameters,
+	// request schema, and response schema from a HAR document containing exactly
+	// one entry. The proposal is compared with the current contract and
+	// classified with the same oasdiff-compatible breaking rules used by Mocklet
+	// CI. Available to approvers of the contract.
+	//
+	// The approval of the author is counted at once when a signed-in person makes
+	// the proposal. A proposal made with a service token or by a connected AI app
+	// starts without approvals, also the one of the token's owner.
+	//
+	// With `min_approvals: 1`, the default, the approval of the author is enough.
+	// The proposal is then applied immediately if `apply_when_approved` is `true`:
+	// the response has `status: applied` and `applied_version`. Without this field
+	// it stays open, to be reviewed change by change (`reviewContractPatch`,
+	// `applyContractPatch`) or approved.
+	//
+	// A contract has at most one open proposal. When there is one, `supersedes`
+	// must name it: the new proposal takes its place and the approvals of the old
+	// one no longer count. Without `supersedes` the answer is
+	// `409 open_patch_exists`; when it names a proposal that is not open any more,
+	// `409 patch_not_open`. Only with `min_approvals: 1` and without
+	// `apply_when_approved`, a request without `supersedes` replaces the open
+	// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+	// not the current version.
+	//
+	// Contracts from before approvals existed may have had several drafts. Of them
+	// only the newest one for the current version stays open; the others are `stale`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17142,6 +21320,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetContractPatchWithResponse Get a contract patch proposal
 	//
+	// Returns the proposal with its document and approvals. Can be read without
+	// authentication when the contract is public.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
@@ -17149,7 +21330,12 @@ type ClientWithResponsesInterface interface {
 
 	// ReviewContractPatchWithBodyWithResponse Review individual contract patch changes
 	//
-	// Owners and editors can accept or reject each proposed change independently.
+	// Approvers can accept or reject each proposed change independently. This
+	// review does not count as an approval; see `approveContractPatch`. Works only
+	// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+	// approvals are for the complete proposal.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17158,7 +21344,12 @@ type ClientWithResponsesInterface interface {
 
 	// ReviewContractPatchWithResponse Review individual contract patch changes
 	//
-	// Owners and editors can accept or reject each proposed change independently.
+	// Approvers can accept or reject each proposed change independently. This
+	// review does not count as an approval; see `approveContractPatch`. Works only
+	// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+	// approvals are for the complete proposal.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17171,6 +21362,12 @@ type ClientWithResponsesInterface interface {
 	// one change must be accepted and every change must have a review decision.
 	// The base-version precondition prevents overwriting concurrent edits.
 	//
+	// Works only for contracts with `min_approvals: 1`. Contracts that need more
+	// approvals answer `409 approvals_required`: their proposals are applied by
+	// the last approval that is needed.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
@@ -17182,10 +21379,82 @@ type ClientWithResponsesInterface interface {
 	// one change must be accepted and every change must have a review decision.
 	// The base-version precondition prevents overwriting concurrent edits.
 	//
+	// Works only for contracts with `min_approvals: 1`. Contracts that need more
+	// approvals answer `409 approvals_required`: their proposals are applied by
+	// the last approval that is needed.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
 	ApplyContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, body ApplyContractPatchJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyContractPatchWrapper, error)
+
+	// WithdrawContractPatchApprovalWithResponse Withdraw an approval
+	//
+	// Removes the caller's own approval from an open proposal. Removing an approval
+	// that does not exist changes nothing.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `WithdrawContractPatchApproval` operationId).
+	WithdrawContractPatchApprovalWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*WithdrawContractPatchApprovalWrapper, error)
+
+	// ApproveContractPatchWithResponse Approve a proposal
+	//
+	// Records the caller's approval of this proposal. Approvers only. When the
+	// proposal then has `min_approvals`, it becomes the next version and the
+	// response has `status: applied`. The complete `document` is applied, whatever
+	// was accepted or rejected change by change. Approving again adds nothing, but
+	// checks the number of approvals again: it applies a proposal that got enough
+	// of them in another way, for example because somebody became an approver again.
+	//
+	// An approval belongs to one proposal and does not pass to the proposal that
+	// replaces it. Approvals of people who are no longer approvers do not count.
+	// Service tokens cannot approve. `409 patch_not_open` means that the proposal was
+	// applied, replaced or withdrawn.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `ApproveContractPatch` operationId).
+	ApproveContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*ApproveContractPatchWrapper, error)
+
+	// WithdrawContractPatchWithResponse Withdraw a proposal
+	//
+	// Closes an open proposal without applying it. Available to its author and
+	// to callers with `access.can_manage`, so that a proposal
+	// of somebody who left does not block the contract.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/withdraw (the `WithdrawContractPatch` operationId).
+	WithdrawContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*WithdrawContractPatchWrapper, error)
+
+	// ListContractVersionsWithResponse List the versions of a contract
+	//
+	// Agreed versions, newest first, without their documents. Can be read without
+	// authentication when the contract is public.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/versions (the `ListContractVersions` operationId).
+	ListContractVersionsWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractVersionsWrapper, error)
+
+	// GetContractVersionWithResponse Get one version of a contract
+	//
+	// Returns an agreed version with its document. Can be read without
+	// authentication when the contract is public.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
+	GetContractVersionWithResponse(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*GetContractVersionWrapper, error)
 
 	// ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
 	//
@@ -20268,6 +24537,379 @@ func (r GetSetupStatusWrapper) ContentType() string {
 	return ""
 }
 
+type AcceptContractInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractMembership
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON200() *ContractMembership {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AcceptContractInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptContractInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptContractInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptContractInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptContractInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewContractInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractInvitationPreview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewContractInvitationWrapper) GetJSON200() *ContractInvitationPreview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PreviewContractInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PreviewContractInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PreviewContractInvitationWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PreviewContractInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewContractInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewContractInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewContractInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewContractInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractSummaryListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractsWrapper) GetJSON200() *ContractSummaryListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateContractWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Contract
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *PayloadTooLarge
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateContractWrapper) GetJSON201() *Contract {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateContractWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateContractWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateContractWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateContractWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r CreateContractWrapper) GetJSON413() *PayloadTooLarge {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateContractWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateContractWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateContractWrapper) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateContractWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContractWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContractWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteContractWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteContractWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteContractWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteContractWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteContractWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteContractWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteContractWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteContractWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetContractWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -20331,6 +24973,1160 @@ func (r GetContractWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateContractWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Contract
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateContractWrapper) GetJSON200() *Contract {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateContractWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateContractWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateContractWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateContractWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateContractWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateContractWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateContractWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateContractWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateContractWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateContractWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractCommentsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractCommentThreadListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON200() *ContractCommentThreadListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractCommentsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractCommentsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractCommentsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractCommentsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractCommentsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateContractCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContractCommentThread
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON201() *ContractCommentThread {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateContractCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateContractCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContractCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContractCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateContractCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteContractCommentWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteContractCommentWrapper) GetJSON200() *ContractCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteContractCommentWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteContractCommentWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteContractCommentWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteContractCommentWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteContractCommentWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteContractCommentWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteContractCommentWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteContractCommentWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReopenContractCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReopenContractCommentThreadWrapper) GetJSON200() *ContractCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReopenContractCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReopenContractCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReopenContractCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReopenContractCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReopenContractCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReopenContractCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReopenContractCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReopenContractCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplyToContractCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContractCommentThread
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON201() *ContractCommentThread {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplyToContractCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplyToContractCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplyToContractCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplyToContractCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplyToContractCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResolveContractCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResolveContractCommentThreadWrapper) GetJSON200() *ContractCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResolveContractCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResolveContractCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResolveContractCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResolveContractCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResolveContractCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveContractCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveContractCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResolveContractCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractInvitationsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractInvitationListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractInvitationsWrapper) GetJSON200() *ContractInvitationListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractInvitationsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContractInvitationsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContractInvitationsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractInvitationsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractInvitationsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractInvitationsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractInvitationsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractInvitationsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateContractInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContractInvitation
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON201() *ContractInvitation {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateContractInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateContractInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContractInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContractInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateContractInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeContractInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeContractInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeContractInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeContractInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RevokeContractInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RevokeContractInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeContractInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeContractInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeContractInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeContractInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractMembersWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractMemberListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractMembersWrapper) GetJSON200() *ContractMemberListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractMembersWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContractMembersWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContractMembersWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractMembersWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractMembersWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractMembersWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractMembersWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractMembersWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveContractMemberWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RemoveContractMemberWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RemoveContractMemberWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RemoveContractMemberWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RemoveContractMemberWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RemoveContractMemberWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveContractMemberWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveContractMemberWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveContractMemberWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveContractMemberWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateContractMemberWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractMember
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON200() *ContractMember {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateContractMemberWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateContractMemberWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateContractMemberWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateContractMemberWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateContractMemberWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// SpawnContractMockWrapper429Headers the declared response headers of an HTTP 429 response for SpawnContractMock
+type SpawnContractMockWrapper429Headers struct {
+	RetryAfter int
+}
+
+type SpawnContractMockWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContractMock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ContractMockLimited
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *SpawnContractMockWrapper429Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON201() *ContractMock {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON429() *ContractMockLimited {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SpawnContractMockWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SpawnContractMockWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SpawnContractMockWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SpawnContractMockWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SpawnContractMockWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractPatchesWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatchListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractPatchesWrapper) GetJSON200() *ContractPatchListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractPatchesWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContractPatchesWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContractPatchesWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractPatchesWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractPatchesWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractPatchesWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractPatchesWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractPatchesWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20670,6 +26466,379 @@ func (r ApplyContractPatchWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ApplyContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WithdrawContractPatchApprovalWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatch
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON200() *ContractPatch {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r WithdrawContractPatchApprovalWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r WithdrawContractPatchApprovalWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r WithdrawContractPatchApprovalWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WithdrawContractPatchApprovalWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WithdrawContractPatchApprovalWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApproveContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatch
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON200() *ContractPatch {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ApproveContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ApproveContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApproveContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApproveContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApproveContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WithdrawContractPatchWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractPatch
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON200() *ContractPatch {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r WithdrawContractPatchWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r WithdrawContractPatchWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r WithdrawContractPatchWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WithdrawContractPatchWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WithdrawContractPatchWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContractVersionsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractVersionListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContractVersionsWrapper) GetJSON200() *ContractVersionListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContractVersionsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContractVersionsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContractVersionsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContractVersionsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContractVersionsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContractVersionsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContractVersionsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContractVersionsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetContractVersionWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContractVersion
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetContractVersionWrapper) GetJSON200() *ContractVersion {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetContractVersionWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetContractVersionWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetContractVersionWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetContractVersionWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetContractVersionWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContractVersionWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContractVersionWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetContractVersionWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26992,9 +33161,157 @@ func (c *ClientWithResponses) GetSetupStatusWithResponse(ctx context.Context, re
 	return ParseGetSetupStatusWrapper(rsp)
 }
 
+// AcceptContractInvitationWithBodyWithResponse Accept an invitation to a contract
+//
+// Accepts an invitation to the email address of the caller. Somebody who is
+// already a member keeps the higher of the two roles. Error codes:
+// `invitation_wrong_account` (403, signed in with another address),
+// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+// (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+func (c *ClientWithResponses) AcceptContractInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptContractInvitationWrapper, error) {
+	rsp, err := c.AcceptContractInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptContractInvitationWrapper(rsp)
+}
+
+// AcceptContractInvitationWithResponse Accept an invitation to a contract
+//
+// Accepts an invitation to the email address of the caller. Somebody who is
+// already a member keeps the higher of the two roles. Error codes:
+// `invitation_wrong_account` (403, signed in with another address),
+// `invitation_already_used` (409), `invitation_expired` and `invitation_revoked`
+// (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contract-invitations/accept (the `AcceptContractInvitation` operationId).
+func (c *ClientWithResponses) AcceptContractInvitationWithResponse(ctx context.Context, body AcceptContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptContractInvitationWrapper, error) {
+	rsp, err := c.AcceptContractInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptContractInvitationWrapper(rsp)
+}
+
+// PreviewContractInvitationWithBodyWithResponse Preview an invitation to a contract
+//
+// Anonymous preview for the page behind an invitation link: the token is the
+// credential, and it is sent in the body so that it does not get into access
+// logs. The invited address is returned masked. Unknown tokens return `404`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+func (c *ClientWithResponses) PreviewContractInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewContractInvitationWrapper, error) {
+	rsp, err := c.PreviewContractInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewContractInvitationWrapper(rsp)
+}
+
+// PreviewContractInvitationWithResponse Preview an invitation to a contract
+//
+// Anonymous preview for the page behind an invitation link: the token is the
+// credential, and it is sent in the body so that it does not get into access
+// logs. The invited address is returned masked. Unknown tokens return `404`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contract-invitations/preview (the `PreviewContractInvitation` operationId).
+func (c *ClientWithResponses) PreviewContractInvitationWithResponse(ctx context.Context, body PreviewContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewContractInvitationWrapper, error) {
+	rsp, err := c.PreviewContractInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewContractInvitationWrapper(rsp)
+}
+
+// ListContractsWithResponse List contracts
+//
+// Contracts that the caller created, was invited to, or can open through a
+// workspace, most recently changed first. Public contracts of other people are
+// not listed. The items carry no document.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts (the `ListContracts` operationId).
+func (c *ClientWithResponses) ListContractsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContractsWrapper, error) {
+	rsp, err := c.ListContracts(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractsWrapper(rsp)
+}
+
+// CreateContractWithBodyWithResponse Create a contract
+//
+// Creates a contract and its version 1. `source` says what the version is made
+// from:
+//
+//   - `empty`: a document without endpoints;
+//   - `openapi_yaml`, `openapi_json`, `postman_collection`: the uploaded `file`;
+//   - `har`: every request recorded in the uploaded `file`. Secrets are redacted
+//     before anything is read from the recording, and the recording is not stored;
+//   - `template`: the current revision of the template `template_id`, which the
+//     caller must be able to read. `422 recording_unreadable` means that its recording
+//     is missing or damaged; trying again does not help.
+//
+// Without `workspace_id` the contract is personal. In a workspace, owners and
+// editors can create contracts.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts (the `CreateContract` operationId).
+func (c *ClientWithResponses) CreateContractWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractWrapper, error) {
+	rsp, err := c.CreateContractWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractWrapper(rsp)
+}
+
+// DeleteContractWithResponse Delete a contract
+//
+// Deletes the contract with its versions, proposals and comments. Available to
+// callers with `access.can_manage`. Mocks that were
+// spawned from it keep running until they expire. This cannot be undone.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id} (the `DeleteContract` operationId).
+func (c *ClientWithResponses) DeleteContractWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*DeleteContractWrapper, error) {
+	rsp, err := c.DeleteContract(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteContractWrapper(rsp)
+}
+
 // GetContractWithResponse Get the current contract
 //
-// Returns the normalized current OpenAPI document and version metadata.
+// Returns the current OpenAPI document, which is the last agreed version,
+// and what the caller may do with the contract (`access`).
+//
+// A contract with `visibility: public` can be read without authentication.
+// For an internal contract, and for an unknown one, an anonymous request
+// gets `401`, and a caller without access gets `404`. All operations on a
+// contract do the same; `403` means that the caller can read the contract but
+// may not do this. Invalid credentials always get `401`, also for a public
+// contract. Email addresses are left out for callers who can read the
+// contract only because it is public.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -27007,12 +33324,570 @@ func (c *ClientWithResponses) GetContractWithResponse(ctx context.Context, contr
 	return ParseGetContractWrapper(rsp)
 }
 
-// ProposeContractPatchWithBodyWithResponse Propose a contract patch from one HAR entry
+// UpdateContractWithBodyWithResponse Change the settings of a contract
 //
-// Infers a path, parameters, request schema, and response schema from a HAR
-// document containing exactly one entry. The proposal is compared with the
-// current contract and classified with the same oasdiff-compatible breaking
-// rules used by Mocklet CI. No contract content changes until it is applied.
+// Changes only the fields that are present. Available to callers with
+// `access.can_manage`.
+//
+// Lowering `min_approvals` to what the open proposal already has applies the
+// proposal at once. `workspace_id` links the contract to a workspace, whose
+// members then get access to it; the caller must be an owner or editor there.
+// `null` unlinks it: the contract becomes a personal one of its creator. If the
+// creator is not a member of the workspace any more, the answer is
+// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+// person who lost access. A proposal is never lost by these changes.
+//
+// A caller can lose access by their own change, for example a workspace owner
+// who unlinks a contract. The response still shows the contract after the
+// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+// and `can_manage` are `false`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+func (c *ClientWithResponses) UpdateContractWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractWrapper, error) {
+	rsp, err := c.UpdateContractWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractWrapper(rsp)
+}
+
+// UpdateContractWithResponse Change the settings of a contract
+//
+// Changes only the fields that are present. Available to callers with
+// `access.can_manage`.
+//
+// Lowering `min_approvals` to what the open proposal already has applies the
+// proposal at once. `workspace_id` links the contract to a workspace, whose
+// members then get access to it; the caller must be an owner or editor there.
+// `null` unlinks it: the contract becomes a personal one of its creator. If the
+// creator is not a member of the workspace any more, the answer is
+// `409 creator_not_in_workspace`: unlinking would give the contract back to a
+// person who lost access. A proposal is never lost by these changes.
+//
+// A caller can lose access by their own change, for example a workspace owner
+// who unlinks a contract. The response still shows the contract after the
+// change, with `access` as it is from now on: `role` is `null`, `can_comment`
+// and `can_manage` are `false`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id} (the `UpdateContract` operationId).
+func (c *ClientWithResponses) UpdateContractWithResponse(ctx context.Context, contractId ContractIdPath, body UpdateContractJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractWrapper, error) {
+	rsp, err := c.UpdateContract(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractWrapper(rsp)
+}
+
+// ListContractCommentsWithResponse List comment threads
+//
+// Threads with their comments, the oldest thread first, all in one answer; the
+// limits are described at `createContractCommentThread`. A thread whose comments are
+// all deleted is not listed. Can be read without authentication when the contract is
+// public.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/comments (the `ListContractComments` operationId).
+func (c *ClientWithResponses) ListContractCommentsWithResponse(ctx context.Context, contractId ContractIdPath, params *ListContractCommentsParams, reqEditors ...RequestEditorFn) (*ListContractCommentsWrapper, error) {
+	rsp, err := c.ListContractComments(ctx, contractId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractCommentsWrapper(rsp)
+}
+
+// CreateContractCommentThreadWithBodyWithResponse Start a comment thread
+//
+// Starts a thread on the part of the document that `json_pointer` names, usually
+// an operation or a field. Available to approvers and viewers of the contract, but
+// not to people who can read it only because it is public. The server does not
+// check that the pointer exists: a thread outlives the field it is about.
+// `409 contract_comments_full` means that the contract already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+func (c *ClientWithResponses) CreateContractCommentThreadWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractCommentThreadWrapper, error) {
+	rsp, err := c.CreateContractCommentThreadWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractCommentThreadWrapper(rsp)
+}
+
+// CreateContractCommentThreadWithResponse Start a comment thread
+//
+// Starts a thread on the part of the document that `json_pointer` names, usually
+// an operation or a field. Available to approvers and viewers of the contract, but
+// not to people who can read it only because it is public. The server does not
+// check that the pointer exists: a thread outlives the field it is about.
+// `409 contract_comments_full` means that the contract already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments (the `CreateContractCommentThread` operationId).
+func (c *ClientWithResponses) CreateContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, body CreateContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractCommentThreadWrapper, error) {
+	rsp, err := c.CreateContractCommentThread(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractCommentThreadWrapper(rsp)
+}
+
+// DeleteContractCommentWithResponse Delete a comment
+//
+// Removes the text of a comment for everybody; the comment stays in its thread
+// with `deleted: true`. Available to its author and to callers with
+// `access.can_manage`. Repeating it changes nothing. When all comments of a
+// thread are deleted, the thread is gone: it is not listed, and replying to it,
+// resolving it or reopening it answers `404`. Deleting a comment of another person is
+// recorded in the audit log (`contract.comment.delete`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
+func (c *ClientWithResponses) DeleteContractCommentWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, commentId ContractCommentIdPath, reqEditors ...RequestEditorFn) (*DeleteContractCommentWrapper, error) {
+	rsp, err := c.DeleteContractComment(ctx, contractId, threadId, commentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteContractCommentWrapper(rsp)
+}
+
+// ReopenContractCommentThreadWithResponse Reopen a comment thread
+//
+// Opens a resolved thread again. Available to approvers and viewers of the contract. Repeating it changes
+// nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/reopen (the `ReopenContractCommentThread` operationId).
+func (c *ClientWithResponses) ReopenContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*ReopenContractCommentThreadWrapper, error) {
+	rsp, err := c.ReopenContractCommentThread(ctx, contractId, threadId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReopenContractCommentThreadWrapper(rsp)
+}
+
+// ReplyToContractCommentThreadWithBodyWithResponse Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to approvers and
+// viewers of the contract. `409 contract_comments_full` as for a new thread.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+func (c *ClientWithResponses) ReplyToContractCommentThreadWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplyToContractCommentThreadWrapper, error) {
+	rsp, err := c.ReplyToContractCommentThreadWithBody(ctx, contractId, threadId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyToContractCommentThreadWrapper(rsp)
+}
+
+// ReplyToContractCommentThreadWithResponse Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to approvers and
+// viewers of the contract. `409 contract_comments_full` as for a new thread.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/replies (the `ReplyToContractCommentThread` operationId).
+func (c *ClientWithResponses) ReplyToContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, body ReplyToContractCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplyToContractCommentThreadWrapper, error) {
+	rsp, err := c.ReplyToContractCommentThread(ctx, contractId, threadId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyToContractCommentThreadWrapper(rsp)
+}
+
+// ResolveContractCommentThreadWithResponse Resolve a comment thread
+//
+// Marks a thread as resolved. Available to approvers and viewers of the contract. Repeating it changes
+// nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/comments/{thread_id}/resolve (the `ResolveContractCommentThread` operationId).
+func (c *ClientWithResponses) ResolveContractCommentThreadWithResponse(ctx context.Context, contractId ContractIdPath, threadId ContractThreadIdPath, reqEditors ...RequestEditorFn) (*ResolveContractCommentThreadWrapper, error) {
+	rsp, err := c.ResolveContractCommentThread(ctx, contractId, threadId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveContractCommentThreadWrapper(rsp)
+}
+
+// ListContractInvitationsWithResponse List open invitations to a contract
+//
+// Invitations that were neither accepted nor revoked, expired ones included.
+// Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/invitations (the `ListContractInvitations` operationId).
+func (c *ClientWithResponses) ListContractInvitationsWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractInvitationsWrapper, error) {
+	rsp, err := c.ListContractInvitations(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractInvitationsWrapper(rsp)
+}
+
+// CreateContractInvitationWithBodyWithResponse Invite a person to a contract
+//
+// Emails an invitation link to an address, which does not need a Mocklet account.
+// Available to callers with `access.can_manage`.
+// The response carries the link once, in case the installation sends no email
+// (`email_sent: false`). It does not say whether the address is registered.
+//
+// `409 already_member`: the address belongs to somebody who was already added.
+// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+// one. An expired invitation to the address is replaced.
+//
+// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+// or to this address, or their last one to this address from this contract was less than
+// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+// 100 pending invitations.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+func (c *ClientWithResponses) CreateContractInvitationWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContractInvitationWrapper, error) {
+	rsp, err := c.CreateContractInvitationWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractInvitationWrapper(rsp)
+}
+
+// CreateContractInvitationWithResponse Invite a person to a contract
+//
+// Emails an invitation link to an address, which does not need a Mocklet account.
+// Available to callers with `access.can_manage`.
+// The response carries the link once, in case the installation sends no email
+// (`email_sent: false`). It does not say whether the address is registered.
+//
+// `409 already_member`: the address belongs to somebody who was already added.
+// `409 invitation_exists`: there is a pending invitation; revoke it to send a new
+// one. An expired invitation to the address is replaced.
+//
+// `429 too_many_requests`: the caller sent too many invitations in the last day, in total
+// or to this address, or their last one to this address from this contract was less than
+// a minute ago. Revoked invitations count too. It is also the answer when the contract has
+// 100 pending invitations.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/invitations (the `CreateContractInvitation` operationId).
+func (c *ClientWithResponses) CreateContractInvitationWithResponse(ctx context.Context, contractId ContractIdPath, body CreateContractInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContractInvitationWrapper, error) {
+	rsp, err := c.CreateContractInvitation(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContractInvitationWrapper(rsp)
+}
+
+// RevokeContractInvitationWithResponse Revoke an invitation to a contract
+//
+// The link stops working at once. Available to callers
+// with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/invitations/{invitation_id} (the `RevokeContractInvitation` operationId).
+func (c *ClientWithResponses) RevokeContractInvitationWithResponse(ctx context.Context, contractId ContractIdPath, invitationId ContractInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeContractInvitationWrapper, error) {
+	rsp, err := c.RevokeContractInvitation(ctx, contractId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeContractInvitationWrapper(rsp)
+}
+
+// ListContractMembersWithResponse List the people of a contract
+//
+// The creator and the people who were invited to the contract itself. Members of
+// its workspace are not repeated here: they get their role from the workspace.
+// Available to approvers and viewers of the contract, but not to people who can
+// read it only because it is public. People are added by invitation.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/members (the `ListContractMembers` operationId).
+func (c *ClientWithResponses) ListContractMembersWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractMembersWrapper, error) {
+	rsp, err := c.ListContractMembers(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractMembersWrapper(rsp)
+}
+
+// RemoveContractMemberWithResponse Remove a member
+//
+// Available to callers with `access.can_manage`;
+// everybody can remove themselves. The creator cannot be removed
+// (`409 contract_creator`). Somebody who is also a member of the contract's workspace
+// keeps the access that the workspace gives.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/members/{user_id} (the `RemoveContractMember` operationId).
+func (c *ClientWithResponses) RemoveContractMemberWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, reqEditors ...RequestEditorFn) (*RemoveContractMemberWrapper, error) {
+	rsp, err := c.RemoveContractMember(ctx, contractId, userId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveContractMemberWrapper(rsp)
+}
+
+// UpdateContractMemberWithBodyWithResponse Change the role of a member
+//
+// Available to callers with `access.can_manage`.
+// The role of the creator cannot change (`409 contract_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+func (c *ClientWithResponses) UpdateContractMemberWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContractMemberWrapper, error) {
+	rsp, err := c.UpdateContractMemberWithBody(ctx, contractId, userId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractMemberWrapper(rsp)
+}
+
+// UpdateContractMemberWithResponse Change the role of a member
+//
+// Available to callers with `access.can_manage`.
+// The role of the creator cannot change (`409 contract_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/contracts/{contract_id}/members/{user_id} (the `UpdateContractMember` operationId).
+func (c *ClientWithResponses) UpdateContractMemberWithResponse(ctx context.Context, contractId ContractIdPath, userId ContractUserIdPath, body UpdateContractMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContractMemberWrapper, error) {
+	rsp, err := c.UpdateContractMember(ctx, contractId, userId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContractMemberWrapper(rsp)
+}
+
+// SpawnContractMockWithBodyWithResponse Start a mock from a contract
+//
+// Starts a mock that answers every operation of one version of the contract, or
+// of its open proposal. The mock is a snapshot: later changes of the contract do
+// not reach it. Everybody who can read the contract can start one, viewers
+// included.
+//
+// **Who owns it.** With credentials, the mock belongs to the workspace of the
+// contract when the caller is a member of it, and is a personal mock of the caller
+// otherwise. Without credentials, which works for a public contract only,
+// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+// else sees the mock.
+//
+// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+// status, or its lowest status if there is none. The header `Prefer: code=404`,
+// written exactly so, selects another status that the operation has; any other
+// value gets the usual answer. A range such as `4XX` answers with its first status
+// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+// status that the operation names itself goes before a range and `default`. An
+// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+// example of the response in the contract; without an example it is generated from
+// the schema and is the same in every mock of the same version. A path that the
+// contract does not have answers like an unknown path of any mock.
+//
+// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+// `/v1/orders`.
+//
+// **Validation.** The mock compares the parameters and the body of every request
+// with the contract. A lenient mock does not compare requests to operations whose schemas
+// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+// `lenient` it gets the usual answer. Both count the violations in the statistics
+// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+// do not validate: there such a mock is always lenient, and a runner has to support
+// the snapshot format `v9`.
+//
+// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+// statuses of one operation, and 5000 answers with 10 MiB in total.
+//
+// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+// when the schemas are too large to compare requests with them: more than about 1 MiB for
+// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+// that several operations use counts for each of them. With `lenient` the mock starts, and
+// requests to operations that do not fit are not compared.
+//
+// `403 insufficient_scope` is for a connected AI app with read access only.
+//
+// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+// `429 anonymous_mock_running` when this IP address still has a running one, and
+// `429 too_many_requests` when it made too many attempts. `429` responses carry
+// `Retry-After`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+func (c *ClientWithResponses) SpawnContractMockWithBodyWithResponse(ctx context.Context, contractId ContractIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SpawnContractMockWrapper, error) {
+	rsp, err := c.SpawnContractMockWithBody(ctx, contractId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSpawnContractMockWrapper(rsp)
+}
+
+// SpawnContractMockWithResponse Start a mock from a contract
+//
+// Starts a mock that answers every operation of one version of the contract, or
+// of its open proposal. The mock is a snapshot: later changes of the contract do
+// not reach it. Everybody who can read the contract can start one, viewers
+// included.
+//
+// **Who owns it.** With credentials, the mock belongs to the workspace of the
+// contract when the caller is a member of it, and is a personal mock of the caller
+// otherwise. Without credentials, which works for a public contract only,
+// `ttl_seconds` is ignored and the server sets a short lifetime (5 minutes by
+// default); the answer has a `run_token` for `/api/v1/runs/{mock_id}`, and nobody
+// else sees the mock.
+//
+// **Answers.** Without a `Prefer` header an operation answers with its lowest `2xx`
+// status, or its lowest status if there is none. The header `Prefer: code=404`,
+// written exactly so, selects another status that the operation has; any other
+// value gets the usual answer. A range such as `4XX` answers with its first status
+// (`400`), and `default` with `500`, or with `200` when it is the only response. A
+// status that the operation names itself goes before a range and `default`. An
+// operation without responses answers `200` without a body, and `1XX` is left out. The body is the
+// example of the response in the contract; without an example it is generated from
+// the schema and is the same in every mock of the same version. A path that the
+// contract does not have answers like an unknown path of any mock.
+//
+// **Paths.** `base_url` takes the place of a whole URL in `servers`, its path
+// included: with `https://api.example.com/v1`, the mock answers `/orders`, not
+// `/v1/orders`.
+//
+// **Validation.** The mock compares the parameters and the body of every request
+// with the contract. A lenient mock does not compare requests to operations whose schemas
+// are too large (see Errors). With `validation: strict`, a request that differs from it gets
+// `422` with the body `ContractViolationResponse`, whatever `Prefer` says. With
+// `lenient` it gets the usual answer. Both count the violations in the statistics
+// (`contract` of `GET /api/v1/mocks/{mock_id}/stats`). Hybrid runners and the CLI
+// do not validate: there such a mock is always lenient, and a runner has to support
+// the snapshot format `v9`.
+//
+// Errors: `400` for a `version` together with a `patch_id`, `404` for a version or a
+// proposal that does not exist, `409 patch_not_open` for a closed proposal, `422
+// contract_not_mockable` for a contract without operations or beyond the limits of a mock,
+// which the message names: 1000 paths with parameters, 16 parameters in one path, 100
+// statuses of one operation, and 5000 answers with 10 MiB in total.
+//
+// With `validation: strict`, the default, `422 contract_not_mockable` is also the answer
+// when the schemas are too large to compare requests with them: more than about 1 MiB for
+// one operation, with the schemas that it refers to, or 64 MiB for all operations. A schema
+// that several operations use counts for each of them. With `lenient` the mock starts, and
+// requests to operations that do not fit are not compared.
+//
+// `403 insufficient_scope` is for a connected AI app with read access only.
+//
+// Without credentials there are also `403 anonymous_mocks_disabled` when the installation
+// does not allow this (`anonymous_mock_ttl_seconds` of the contract is `null` or left out then),
+// `429 contract_mocks_busy` when the contract already has its maximum of such mocks,
+// `429 anonymous_mock_running` when this IP address still has a running one, and
+// `429 too_many_requests` when it made too many attempts. `429` responses carry
+// `Retry-After`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/mocks (the `SpawnContractMock` operationId).
+func (c *ClientWithResponses) SpawnContractMockWithResponse(ctx context.Context, contractId ContractIdPath, body SpawnContractMockJSONRequestBody, reqEditors ...RequestEditorFn) (*SpawnContractMockWrapper, error) {
+	rsp, err := c.SpawnContractMock(ctx, contractId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSpawnContractMockWrapper(rsp)
+}
+
+// ListContractPatchesWithResponse List the proposals of a contract
+//
+// The open proposal, if there is one, comes first, then the others, newest first.
+// The items carry no documents. Can be read without authentication when the
+// contract is public.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/patches (the `ListContractPatches` operationId).
+func (c *ClientWithResponses) ListContractPatchesWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractPatchesWrapper, error) {
+	rsp, err := c.ListContractPatches(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractPatchesWrapper(rsp)
+}
+
+// ProposeContractPatchWithBodyWithResponse Propose changes to a contract
+//
+// Proposes the complete document in `document`, or infers a path, parameters,
+// request schema, and response schema from a HAR document containing exactly
+// one entry. The proposal is compared with the current contract and
+// classified with the same oasdiff-compatible breaking rules used by Mocklet
+// CI. Available to approvers of the contract.
+//
+// The approval of the author is counted at once when a signed-in person makes
+// the proposal. A proposal made with a service token or by a connected AI app
+// starts without approvals, also the one of the token's owner.
+//
+// With `min_approvals: 1`, the default, the approval of the author is enough.
+// The proposal is then applied immediately if `apply_when_approved` is `true`:
+// the response has `status: applied` and `applied_version`. Without this field
+// it stays open, to be reviewed change by change (`reviewContractPatch`,
+// `applyContractPatch`) or approved.
+//
+// A contract has at most one open proposal. When there is one, `supersedes`
+// must name it: the new proposal takes its place and the approvals of the old
+// one no longer count. Without `supersedes` the answer is
+// `409 open_patch_exists`; when it names a proposal that is not open any more,
+// `409 patch_not_open`. Only with `min_approvals: 1` and without
+// `apply_when_approved`, a request without `supersedes` replaces the open
+// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+// not the current version.
+//
+// Contracts from before approvals existed may have had several drafts. Of them
+// only the newest one for the current version stays open; the others are `stale`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27025,12 +33900,35 @@ func (c *ClientWithResponses) ProposeContractPatchWithBodyWithResponse(ctx conte
 	return ParseProposeContractPatchWrapper(rsp)
 }
 
-// ProposeContractPatchWithResponse Propose a contract patch from one HAR entry
+// ProposeContractPatchWithResponse Propose changes to a contract
 //
-// Infers a path, parameters, request schema, and response schema from a HAR
-// document containing exactly one entry. The proposal is compared with the
-// current contract and classified with the same oasdiff-compatible breaking
-// rules used by Mocklet CI. No contract content changes until it is applied.
+// Proposes the complete document in `document`, or infers a path, parameters,
+// request schema, and response schema from a HAR document containing exactly
+// one entry. The proposal is compared with the current contract and
+// classified with the same oasdiff-compatible breaking rules used by Mocklet
+// CI. Available to approvers of the contract.
+//
+// The approval of the author is counted at once when a signed-in person makes
+// the proposal. A proposal made with a service token or by a connected AI app
+// starts without approvals, also the one of the token's owner.
+//
+// With `min_approvals: 1`, the default, the approval of the author is enough.
+// The proposal is then applied immediately if `apply_when_approved` is `true`:
+// the response has `status: applied` and `applied_version`. Without this field
+// it stays open, to be reviewed change by change (`reviewContractPatch`,
+// `applyContractPatch`) or approved.
+//
+// A contract has at most one open proposal. When there is one, `supersedes`
+// must name it: the new proposal takes its place and the approvals of the old
+// one no longer count. Without `supersedes` the answer is
+// `409 open_patch_exists`; when it names a proposal that is not open any more,
+// `409 patch_not_open`. Only with `min_approvals: 1` and without
+// `apply_when_approved`, a request without `supersedes` replaces the open
+// proposal, whatever it is. `409 version_conflict` means that `base_version` is
+// not the current version.
+//
+// Contracts from before approvals existed may have had several drafts. Of them
+// only the newest one for the current version stays open; the others are `stale`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27045,6 +33943,9 @@ func (c *ClientWithResponses) ProposeContractPatchWithResponse(ctx context.Conte
 
 // GetContractPatchWithResponse Get a contract patch proposal
 //
+// Returns the proposal with its document and approvals. Can be read without
+// authentication when the contract is public.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/v1/contracts/{contract_id}/patches/{patch_id} (the `GetContractPatch` operationId).
@@ -27058,7 +33959,12 @@ func (c *ClientWithResponses) GetContractPatchWithResponse(ctx context.Context, 
 
 // ReviewContractPatchWithBodyWithResponse Review individual contract patch changes
 //
-// Owners and editors can accept or reject each proposed change independently.
+// Approvers can accept or reject each proposed change independently. This
+// review does not count as an approval; see `approveContractPatch`. Works only
+// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+// approvals are for the complete proposal.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27073,7 +33979,12 @@ func (c *ClientWithResponses) ReviewContractPatchWithBodyWithResponse(ctx contex
 
 // ReviewContractPatchWithResponse Review individual contract patch changes
 //
-// Owners and editors can accept or reject each proposed change independently.
+// Approvers can accept or reject each proposed change independently. This
+// review does not count as an approval; see `approveContractPatch`. Works only
+// for contracts with `min_approvals: 1`, otherwise `409 approvals_required`:
+// approvals are for the complete proposal.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27092,6 +34003,12 @@ func (c *ClientWithResponses) ReviewContractPatchWithResponse(ctx context.Contex
 // one change must be accepted and every change must have a review decision.
 // The base-version precondition prevents overwriting concurrent edits.
 //
+// Works only for contracts with `min_approvals: 1`. Contracts that need more
+// approvals answer `409 approvals_required`: their proposals are applied by
+// the last approval that is needed.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
@@ -27109,6 +34026,12 @@ func (c *ClientWithResponses) ApplyContractPatchWithBodyWithResponse(ctx context
 // one change must be accepted and every change must have a review decision.
 // The base-version precondition prevents overwriting concurrent edits.
 //
+// Works only for contracts with `min_approvals: 1`. Contracts that need more
+// approvals answer `409 approvals_required`: their proposals are applied by
+// the last approval that is needed.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/apply (the `ApplyContractPatch` operationId).
@@ -27118,6 +34041,102 @@ func (c *ClientWithResponses) ApplyContractPatchWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseApplyContractPatchWrapper(rsp)
+}
+
+// WithdrawContractPatchApprovalWithResponse Withdraw an approval
+//
+// Removes the caller's own approval from an open proposal. Removing an approval
+// that does not exist changes nothing.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `WithdrawContractPatchApproval` operationId).
+func (c *ClientWithResponses) WithdrawContractPatchApprovalWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*WithdrawContractPatchApprovalWrapper, error) {
+	rsp, err := c.WithdrawContractPatchApproval(ctx, contractId, patchId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWithdrawContractPatchApprovalWrapper(rsp)
+}
+
+// ApproveContractPatchWithResponse Approve a proposal
+//
+// Records the caller's approval of this proposal. Approvers only. When the
+// proposal then has `min_approvals`, it becomes the next version and the
+// response has `status: applied`. The complete `document` is applied, whatever
+// was accepted or rejected change by change. Approving again adds nothing, but
+// checks the number of approvals again: it applies a proposal that got enough
+// of them in another way, for example because somebody became an approver again.
+//
+// An approval belongs to one proposal and does not pass to the proposal that
+// replaces it. Approvals of people who are no longer approvers do not count.
+// Service tokens cannot approve. `409 patch_not_open` means that the proposal was
+// applied, replaced or withdrawn.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/approvals (the `ApproveContractPatch` operationId).
+func (c *ClientWithResponses) ApproveContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*ApproveContractPatchWrapper, error) {
+	rsp, err := c.ApproveContractPatch(ctx, contractId, patchId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApproveContractPatchWrapper(rsp)
+}
+
+// WithdrawContractPatchWithResponse Withdraw a proposal
+//
+// Closes an open proposal without applying it. Available to its author and
+// to callers with `access.can_manage`, so that a proposal
+// of somebody who left does not block the contract.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/contracts/{contract_id}/patches/{patch_id}/withdraw (the `WithdrawContractPatch` operationId).
+func (c *ClientWithResponses) WithdrawContractPatchWithResponse(ctx context.Context, contractId ContractIdPath, patchId ContractPatchIdPath, reqEditors ...RequestEditorFn) (*WithdrawContractPatchWrapper, error) {
+	rsp, err := c.WithdrawContractPatch(ctx, contractId, patchId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWithdrawContractPatchWrapper(rsp)
+}
+
+// ListContractVersionsWithResponse List the versions of a contract
+//
+// Agreed versions, newest first, without their documents. Can be read without
+// authentication when the contract is public.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/versions (the `ListContractVersions` operationId).
+func (c *ClientWithResponses) ListContractVersionsWithResponse(ctx context.Context, contractId ContractIdPath, reqEditors ...RequestEditorFn) (*ListContractVersionsWrapper, error) {
+	rsp, err := c.ListContractVersions(ctx, contractId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContractVersionsWrapper(rsp)
+}
+
+// GetContractVersionWithResponse Get one version of a contract
+//
+// Returns an agreed version with its document. Can be read without
+// authentication when the contract is public.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
+func (c *ClientWithResponses) GetContractVersionWithResponse(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*GetContractVersionWrapper, error) {
+	rsp, err := c.GetContractVersion(ctx, contractId, version, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContractVersionWrapper(rsp)
 }
 
 // ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
@@ -30383,6 +37402,307 @@ func ParseGetSetupStatusWrapper(rsp *http.Response) (*GetSetupStatusWrapper, err
 	return response, nil
 }
 
+// ParseAcceptContractInvitationWrapper parses an HTTP response from a AcceptContractInvitationWithResponse call
+func ParseAcceptContractInvitationWrapper(rsp *http.Response) (*AcceptContractInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptContractInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractMembership
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewContractInvitationWrapper parses an HTTP response from a PreviewContractInvitationWithResponse call
+func ParsePreviewContractInvitationWrapper(rsp *http.Response) (*PreviewContractInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewContractInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractInvitationPreview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractsWrapper parses an HTTP response from a ListContractsWithResponse call
+func ParseListContractsWrapper(rsp *http.Response) (*ListContractsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractSummaryListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContractWrapper parses an HTTP response from a CreateContractWithResponse call
+func ParseCreateContractWrapper(rsp *http.Response) (*CreateContractWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContractWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Contract
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest PayloadTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteContractWrapper parses an HTTP response from a DeleteContractWithResponse call
+func ParseDeleteContractWrapper(rsp *http.Response) (*DeleteContractWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteContractWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetContractWrapper parses an HTTP response from a GetContractWithResponse call
 func ParseGetContractWrapper(rsp *http.Response) (*GetContractWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -30399,6 +37719,947 @@ func ParseGetContractWrapper(rsp *http.Response) (*GetContractWrapper, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Contract
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateContractWrapper parses an HTTP response from a UpdateContractWithResponse call
+func ParseUpdateContractWrapper(rsp *http.Response) (*UpdateContractWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateContractWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Contract
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractCommentsWrapper parses an HTTP response from a ListContractCommentsWithResponse call
+func ParseListContractCommentsWrapper(rsp *http.Response) (*ListContractCommentsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractCommentsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractCommentThreadListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContractCommentThreadWrapper parses an HTTP response from a CreateContractCommentThreadWithResponse call
+func ParseCreateContractCommentThreadWrapper(rsp *http.Response) (*CreateContractCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContractCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteContractCommentWrapper parses an HTTP response from a DeleteContractCommentWithResponse call
+func ParseDeleteContractCommentWrapper(rsp *http.Response) (*DeleteContractCommentWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteContractCommentWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReopenContractCommentThreadWrapper parses an HTTP response from a ReopenContractCommentThreadWithResponse call
+func ParseReopenContractCommentThreadWrapper(rsp *http.Response) (*ReopenContractCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReopenContractCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplyToContractCommentThreadWrapper parses an HTTP response from a ReplyToContractCommentThreadWithResponse call
+func ParseReplyToContractCommentThreadWrapper(rsp *http.Response) (*ReplyToContractCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplyToContractCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveContractCommentThreadWrapper parses an HTTP response from a ResolveContractCommentThreadWithResponse call
+func ParseResolveContractCommentThreadWrapper(rsp *http.Response) (*ResolveContractCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveContractCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractInvitationsWrapper parses an HTTP response from a ListContractInvitationsWithResponse call
+func ParseListContractInvitationsWrapper(rsp *http.Response) (*ListContractInvitationsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractInvitationsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractInvitationListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContractInvitationWrapper parses an HTTP response from a CreateContractInvitationWithResponse call
+func ParseCreateContractInvitationWrapper(rsp *http.Response) (*CreateContractInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContractInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractInvitation
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeContractInvitationWrapper parses an HTTP response from a RevokeContractInvitationWithResponse call
+func ParseRevokeContractInvitationWrapper(rsp *http.Response) (*RevokeContractInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeContractInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractMembersWrapper parses an HTTP response from a ListContractMembersWithResponse call
+func ParseListContractMembersWrapper(rsp *http.Response) (*ListContractMembersWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractMembersWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractMemberListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveContractMemberWrapper parses an HTTP response from a RemoveContractMemberWithResponse call
+func ParseRemoveContractMemberWrapper(rsp *http.Response) (*RemoveContractMemberWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveContractMemberWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateContractMemberWrapper parses an HTTP response from a UpdateContractMemberWithResponse call
+func ParseUpdateContractMemberWrapper(rsp *http.Response) (*UpdateContractMemberWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateContractMemberWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractMember
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSpawnContractMockWrapper parses an HTTP response from a SpawnContractMockWithResponse call
+func ParseSpawnContractMockWrapper(rsp *http.Response) (*SpawnContractMockWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SpawnContractMockWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContractMock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ContractMockLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers SpawnContractMockWrapper429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListContractPatchesWrapper parses an HTTP response from a ListContractPatchesWithResponse call
+func ParseListContractPatchesWrapper(rsp *http.Response) (*ListContractPatchesWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractPatchesWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatchListResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -30703,6 +38964,304 @@ func ParseApplyContractPatchWrapper(rsp *http.Response) (*ApplyContractPatchWrap
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWithdrawContractPatchApprovalWrapper parses an HTTP response from a WithdrawContractPatchApprovalWithResponse call
+func ParseWithdrawContractPatchApprovalWrapper(rsp *http.Response) (*WithdrawContractPatchApprovalWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WithdrawContractPatchApprovalWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatch
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApproveContractPatchWrapper parses an HTTP response from a ApproveContractPatchWithResponse call
+func ParseApproveContractPatchWrapper(rsp *http.Response) (*ApproveContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApproveContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatch
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWithdrawContractPatchWrapper parses an HTTP response from a WithdrawContractPatchWithResponse call
+func ParseWithdrawContractPatchWrapper(rsp *http.Response) (*WithdrawContractPatchWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WithdrawContractPatchWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractPatch
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListContractVersionsWrapper parses an HTTP response from a ListContractVersionsWithResponse call
+func ParseListContractVersionsWrapper(rsp *http.Response) (*ListContractVersionsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContractVersionsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractVersionListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContractVersionWrapper parses an HTTP response from a GetContractVersionWithResponse call
+func ParseGetContractVersionWrapper(rsp *http.Response) (*GetContractVersionWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContractVersionWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContractVersion
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
