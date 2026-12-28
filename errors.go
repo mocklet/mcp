@@ -64,7 +64,10 @@ func describeAPIError(status int, body []byte) string {
 
 func errorHint(status int, code string) string {
 	if code == "insufficient_scope" {
-		return "This connection is read-only (scope mocklet:read). Reconnect and grant write access to change mocks or templates."
+		return "This connection is read-only (scope mocklet:read). Reconnect and grant write access to change mocks, templates or contracts."
+	}
+	if code == "open_patch_exists" {
+		return "Read the open proposal first (mocklet_get_contract with open_patch.id as patch_id) and make the change in its document. If somebody else made the proposal, ask the user before replacing it."
 	}
 	switch status {
 	case http.StatusBadRequest, http.StatusUnprocessableEntity:
@@ -78,7 +81,7 @@ func errorHint(status int, code string) string {
 	case http.StatusConflict:
 		return "The object is not in a state that allows this action."
 	case http.StatusRequestEntityTooLarge:
-		return "The HAR file is too large. Remove unneeded entries or large response bodies and try again."
+		return "The HAR file or document is too large. Remove unneeded entries or large response bodies and try again."
 	case http.StatusTooManyRequests:
 		return "Too many requests. Wait a few seconds and try again."
 	}

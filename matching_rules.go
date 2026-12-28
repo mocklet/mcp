@@ -18,6 +18,7 @@ var matchingParameterKinds = []string{"headers", "query_parameters", "body_param
 // The rules that are not lists of names.
 const (
 	anyBodyRule     = "body"
+	anyQueryRule    = "query"
 	exactBodyRule   = "exact_body"
 	pathPatternRule = "path_pattern"
 	afterRule       = "after"
@@ -39,6 +40,7 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 		params["properties"].(map[string]any)[kind] = names
 	}
 	params["properties"].(map[string]any)[anyBodyRule] = map[string]any{"type": "boolean"}
+	params["properties"].(map[string]any)[anyQueryRule] = map[string]any{"type": "boolean"}
 	params["properties"].(map[string]any)[exactBodyRule] = map[string]any{"type": "boolean"}
 	params["properties"].(map[string]any)[pathPatternRule] = map[string]any{"type": "string"}
 	params["properties"].(map[string]any)[afterRule] = map[string]any{"type": "integer", "minimum": 0}
@@ -50,17 +52,18 @@ func matchingRulesOption(extra string) mcp.ToolOption {
 	desc := "Optional rules for fields that change on every call (timestamps, nonces, request IDs, CSRF tokens). " +
 		"A live request matches a recorded one only when its method, path, query and body are the same, so such fields make every replay miss; " +
 		"the fields named here are left out when matching. " +
-		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "match_on": ["json.order.country"], "body": true, "exact_body": true, "path_pattern": "/orders/*", "after": 1, "when": "request.json.amount > 1000", "set": {"id": "stableId(request.path)"}}}}; every field is optional. ` +
+		`Shape: {"ignore": {"<HAR entry index>": {"query_parameters": [...], "headers": [...], "body_parameters": [...], "body_paths": ["items[].id"], "multipart_parameters": [...], "match_on": ["json.order.country"], "query": true, "body": true, "exact_body": true, "path_pattern": "/orders/*", "after": 1, "when": "request.json.amount > 1000", "set": {"id": "stableId(request.path)"}}}}; every field is optional. ` +
 		"The key is the zero-based index of the entry in log.entries; body_parameters are top-level fields of a form (application/x-www-form-urlencoded) body or of a body that parses as a JSON object under any other Content-Type except multipart; multipart/form-data fields go in multipart_parameters. " +
 		"body_paths leaves out fields of a JSON body at any depth, with [] for every element of a list: meta.request_id, alerts[].startsAt, [].id. Names are case-sensitive, and a name with special characters is written as [\"a.b\"].c. " +
 		"JSON bodies are compared by meaning (white space, key order and number spelling do not count); exact_body: true compares bytes only and cannot be combined with other body rules. " +
 		"match_on does the opposite: only these fields of the query and the body are compared (json.<path>, query.<name> or form.<name>, 1 to 16), whatever else the request contains. Use it when only a few fields select the response; it cannot be combined with any other rule about the query or the body, and every field must be in the recorded request and not redacted. Entries with more fields are tried first, all of them after the entries that compare the whole body. " +
 		"body: true leaves the whole body out: the entry answers any body (webhook receivers), after the entries that compare it. " +
+		"query: true does so with the query: the entry answers any query, after the entries that compare it. " +
 		"path_pattern makes the entry answer every path it matches, after the entries with the path itself: * stands for any characters except /, and the pattern must match the recorded path. Use it for ids in paths. " +
 		"after makes the entry answer only after the entry with that index has answered in the same session, for state such as an order that is paid only after POST /pay: record GET /order both times and give the second one after: <index of POST /pay>. " +
 		"Of several entries for the same request the one whose awaited entry answered last wins; until then the entry without after answers, or the request misses with after_not_reached when there is none. It can be combined with every other rule, but not with browser replay or one mock per domain. The state is one per session, not one per order or user: requests with the same X-Mocklet-Session header share it, and so do all requests without the header. mocklet_restart_mock clears it. " +
 		"when is a condition on the request in a small part of CEL (Common Expression Language); the entry answers only requests for which it is true, before the entries without when, in HAR order. Use it when a range or a combination of values selects the response, such as 402 above a limit. " +
-		"The other rules of the entry still compare the request with the recording, so give body: true (or query_parameters, path_pattern) for what may differ. Variables: request.method, request.path, request.segments[0], request.query.<name>, request.headers['x-plan'] (lower case), request.json.<path>. " +
+		"The other rules of the entry still compare the request with the recording, so give body: true (or query: true, query_parameters, path_pattern) for what may differ. Variables: request.method, request.path, request.segments[0], request.query.<name>, request.headers['x-plan'] (lower case), request.json.<path>. " +
 		"Allowed: == != < <= > >=, in ['a','b'], startsWith('a') with a constant on one side; && || !; has(request.json.a); int(request.query.page); request.json.items.exists(i, i.sku == 'A1') and all. No arithmetic, regular expressions or other functions. " +
 		"A comparison with a missing field is an error, also with !=, and a condition that ends in an error is not true. It must be true for the entry's own recorded request and must not depend on a redacted value; at most 1024 bytes each and 100 different ones (16 KiB) in one recording. A miss because of it has the reason when_false; a JSON body above 1 MiB or a very long list gives 413 condition_too_complex. " +
 		"set computes fields of the entry's JSON response for every request, such as {\"id\": \"'pay_' + stableId(request.headers['idempotency-key'])\", \"created_at\": \"now\"}. It works only in the local CLI: store it in a template (mocklet_create_template, mocklet_upload_template_revision) and give the user the command `mocklet mock serve --template <template id>`. mocklet_create_mock, mocklet_spawn_mock and share links refuse it with local_only_rules, so use it only when the client needs such values and runs where the CLI can run. " +
@@ -123,7 +126,7 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 			return nil, matchingRulesError(fmt.Sprintf("ignore[%q] must be an object", index))
 		}
 		for kind, names := range params {
-			if kind == anyBodyRule || kind == exactBodyRule {
+			if kind == anyBodyRule || kind == anyQueryRule || kind == exactBodyRule {
 				if _, ok := names.(bool); !ok {
 					return nil, matchingRulesError(fmt.Sprintf("ignore[%q].%s must be true or false", index, kind))
 				}
@@ -154,7 +157,7 @@ func matchingRulesArg(request mcp.CallToolRequest) (json.RawMessage, *mcp.CallTo
 				continue
 			}
 			if !slices.Contains(matchingParameterKinds, kind) {
-				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, body, exact_body, path_pattern, after, when, set", index, kind, strings.Join(matchingParameterKinds, ", ")))
+				return nil, matchingRulesError(fmt.Sprintf("ignore[%q] has unknown field %q; use %s, query, body, exact_body, path_pattern, after, when, set", index, kind, strings.Join(matchingParameterKinds, ", ")))
 			}
 			list, ok := names.([]any)
 			if ok && kind == "match_on" && len(list) == 0 {
