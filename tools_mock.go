@@ -301,7 +301,8 @@ func extendMockHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.C
 		return mcp.NewToolResultError(fmt.Sprintf("ttl_seconds must be a whole number of seconds between %d and %d", minMockTTLSeconds, maxMockTTLSeconds)), nil
 	}
 
-	resp, err := apiClient.UpdateMockWithResponse(ctx, mockID, client.UpdateMockJSONRequestBody{TtlSeconds: int(ttl)})
+	seconds := int(ttl)
+	resp, err := apiClient.UpdateMockWithResponse(ctx, mockID, client.UpdateMockJSONRequestBody{TtlSeconds: &seconds})
 	if err != nil {
 		return requestError(err), nil
 	}

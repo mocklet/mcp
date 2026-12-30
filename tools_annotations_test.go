@@ -17,13 +17,16 @@ import (
 
 var readOnlyTools = []string{
 	"mocklet_download_template_har",
+	"mocklet_export_defect",
 	"mocklet_get_contract",
+	"mocklet_get_defect",
 	"mocklet_get_mock",
 	"mocklet_get_mock_stats",
 	"mocklet_get_template_openapi",
 	"mocklet_get_unmatched_request",
 	"mocklet_list_contract_comments",
 	"mocklet_list_contracts",
+	"mocklet_list_defects",
 	"mocklet_list_mocks",
 	"mocklet_list_templates",
 	"mocklet_list_workspaces",
@@ -35,6 +38,7 @@ var readOnlyTools = []string{
 // writes without destructiveHint (ChatGPT asks to confirm destructive calls).
 var additiveTools = []string{
 	"mocklet_create_contract",
+	"mocklet_create_defect",
 	"mocklet_create_mock",
 	"mocklet_create_template",
 	"mocklet_create_upload_url",
@@ -63,7 +67,7 @@ func listedTools(t *testing.T) []mcp.Tool {
 
 func TestToolAnnotations(t *testing.T) {
 	tools := listedTools(t)
-	if len(tools) != 28 {
+	if len(tools) != 34 {
 		t.Fatalf("got %d tools", len(tools))
 	}
 	for _, tool := range tools {
@@ -172,6 +176,7 @@ func TestObjectResultToolsDeclareOutputSchema(t *testing.T) {
 		"mocklet_validate_har", "mocklet_create_mock", "mocklet_extend_mock", "mocklet_restart_mock",
 		"mocklet_create_template", "mocklet_spawn_mock", "mocklet_upload_template_revision", "mocklet_update_template",
 		"mocklet_create_contract", "mocklet_propose_contract_change", "mocklet_spawn_contract_mock",
+		"mocklet_create_defect", "mocklet_update_defect", "mocklet_spawn_defect_mocks",
 	} {
 		tool := mcpServer.GetTool(name)
 		if tool == nil || tool.Tool.RawOutputSchema == nil {

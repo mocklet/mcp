@@ -64,7 +64,13 @@ func describeAPIError(status int, body []byte) string {
 
 func errorHint(status int, code string) string {
 	if code == "insufficient_scope" {
-		return "This connection is read-only (scope mocklet:read). Reconnect and grant write access to change mocks, templates or contracts."
+		return "This connection is read-only (scope mocklet:read). Reconnect and grant write access to change mocks, templates, contracts or defects."
+	}
+	if code == "defect_password_required" {
+		return "The defect opens with a password, which tools do not take. Ask the user to open it in the web app, to be invited to it, or to run `mocklet defect run`."
+	}
+	if code == "defect_revision_changed" {
+		return "Somebody changed the defect meanwhile. Call the tool again."
 	}
 	if code == "open_patch_exists" {
 		return "Read the open proposal first (mocklet_get_contract with open_patch.id as patch_id) and make the change in its document. If somebody else made the proposal, ask the user before replacing it."

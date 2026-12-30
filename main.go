@@ -175,7 +175,9 @@ const serverInstructions = "Mocklet turns recorded HTTP traffic (HAR files) into
 	"Through Mocklet Cloud, dropped connections and hangs are expected to reach clients as 502 (524 after about 100 s). " +
 	"tls_handshake_fail is not available in the cloud (TLS ends at the edge); use the local CLI: mocklet mock serve --tls --fault-rules-file, or mocklet replay --fault-rules-file.\n" +
 	"- API contracts (OpenAPI documents that people agree on): mocklet_list_contracts, mocklet_get_contract and mocklet_list_contract_comments read them, mocklet_create_contract makes one from an OpenAPI document, a HAR or a template. " +
-	"mocklet_propose_contract_change proposes the next version, which people approve in the web app or the CLI. mocklet_spawn_contract_mock starts a mock that checks requests against the contract.\n\n" +
+	"mocklet_propose_contract_change proposes the next version, which people approve in the web app or the CLI. mocklet_spawn_contract_mock starts a mock that checks requests against the contract.\n" +
+	"- Defects (pages with a bug, and the mocks and calls that reproduce it): mocklet_list_defects, mocklet_get_defect and mocklet_export_defect (Markdown for an issue) read them, mocklet_spawn_defect_mocks starts their mocks. " +
+	"mocklet_create_defect makes a draft from templates, mocklet_update_defect changes it; who can open a defect is decided by a person in the web app.\n\n" +
 	"Matching: a request matches a recorded entry when the method, path, query (HAR queryString), body and the presence of an Authorization header agree. " +
 	"Values that change per call (timestamps, nonces, request ids) need ignore rules in matching_rules, keyed by the entry's zero-based index. " +
 	"JSON bodies are compared by meaning: white space, key order and number spelling do not count, every value and list order do (exact_body: true compares bytes only). Other bodies are compared byte for byte. " +
