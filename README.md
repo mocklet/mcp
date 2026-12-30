@@ -269,6 +269,8 @@ Which tool for which task:
 | Network faults (dropped connections, hangs, cut or slow bodies, error status on chosen calls) | `fault_rules` on create/spawn, `mocklet_set_fault_rules`, `mocklet_reset_fault_counters` between runs |
 | Work with an API contract | `mocklet_get_contract`, `mocklet_propose_contract_change`, `mocklet_list_contract_comments`; `mocklet_create_contract` for a new one |
 | A mock that checks requests against a contract | `mocklet_spawn_contract_mock` |
+| Reproduce a bug from its page | `mocklet_get_defect`, then `mocklet_spawn_defect_mocks` |
+| Write down how to reproduce a bug | `mocklet_create_template` for the recordings, then `mocklet_create_defect` and `mocklet_update_defect`; `mocklet_export_defect` for an issue |
 
 Read-only:
 
@@ -285,6 +287,9 @@ Read-only:
 - `mocklet_list_contracts` — Lists the API contracts that you created, were invited to or can open through a workspace.
 - `mocklet_get_contract` — Reads a contract with its OpenAPI document (`version` for an earlier version, `patch_id` for a proposal, `include_document=false` without the document).
 - `mocklet_list_contract_comments` — Lists the comment threads of a contract (`state`: `open` by default, `resolved` or `all`; `limit` default 50, `offset`).
+- `mocklet_list_defects` — Lists the defects that you created, were invited to or can open through a workspace (`workspace`, `state`, `severity`, `label`, `query`; `limit` default 20, `offset`).
+- `mocklet_get_defect` — Reads a defect with its description, steps and mocks; `defect_id` can be the address of its page.
+- `mocklet_export_defect` — Gets a defect as Markdown for an issue.
 
 Creating data:
 
@@ -293,6 +298,7 @@ Creating data:
 - `mocklet_spawn_mock` — Creates a mock from an existing template.
 - `mocklet_create_contract` — Creates an API contract; `source` is `openapi`, `har`, `template` or `empty`.
 - `mocklet_spawn_contract_mock` — Creates a mock from a version or the open proposal of a contract. With `validation` `strict` (default) a request that differs from the contract gets `422`; with `lenient` it is only counted.
+- `mocklet_create_defect` — Creates a defect as a draft. Only a person can publish it, in the web app.
 - `mocklet_create_upload_url` — Creates a one-time link for uploading a large HAR file (remote server only).
 
 Changing or deleting data:
@@ -307,6 +313,8 @@ Changing or deleting data:
 - `mocklet_update_template` — Changes a template's name or description.
 - `mocklet_delete_template` — Deletes a template with all its revisions.
 - `mocklet_propose_contract_change` — Proposes a complete OpenAPI document as the next version of a contract. People approve it in the web app or with `mocklet contract approve`; there is no tool for that. `base_version` guards against concurrent changes, and `supersedes` replaces the open proposal.
+- `mocklet_spawn_defect_mocks` — Starts the mocks of a defect in the cloud and returns their addresses; `not_started` says why the others need the CLI. A mock whose step was changed is replaced.
+- `mocklet_update_defect` — Changes the fields or the whole document of a defect. `base_version` guards against concurrent changes.
 
 List and get tools also return `structuredContent` with an `outputSchema`. API errors are reported with the status, the API error code and a hint.
 

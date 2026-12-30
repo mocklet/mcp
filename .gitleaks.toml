@@ -22,7 +22,7 @@ description = "Example values copied from the OpenAPI contract into doc comments
 condition = "AND"
 paths = ['''\.gen\.go$''']
 regexTarget = "line"
-regexes = ['''^\s*// Example: ''']
+regexes = ['''^\s*// (\w+ )?Example: ''']
 
 [[allowlists]]
 description = "Obviously fake service tokens in Go tests and the fake API"

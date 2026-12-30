@@ -70,6 +70,7 @@ func limitOption() mcp.ToolOption {
 
 func registerTools() {
 	registerContractTools()
+	registerDefectTools()
 
 	mcpServer.AddTool(tool("mocklet_whoami", "Show current identity", readOnly, true,
 		mcp.WithDescription("Show which Mocklet credentials this server uses, whether they can write, and the workspaces they can access. Use it when a call fails with 401/403 or to check write access."),

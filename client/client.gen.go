@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"encoding/xml"
 	"fmt"
 	"io"
 	"net/http"
@@ -256,28 +257,28 @@ func (e ContractPatchReviewDecisionDecision) Valid() bool {
 
 // Defines values for ContractPatchStatus.
 const (
-	Applied    ContractPatchStatus = "applied"
-	Draft      ContractPatchStatus = "draft"
-	Reviewed   ContractPatchStatus = "reviewed"
-	Stale      ContractPatchStatus = "stale"
-	Superseded ContractPatchStatus = "superseded"
-	Withdrawn  ContractPatchStatus = "withdrawn"
+	ContractPatchStatusApplied    ContractPatchStatus = "applied"
+	ContractPatchStatusDraft      ContractPatchStatus = "draft"
+	ContractPatchStatusReviewed   ContractPatchStatus = "reviewed"
+	ContractPatchStatusStale      ContractPatchStatus = "stale"
+	ContractPatchStatusSuperseded ContractPatchStatus = "superseded"
+	ContractPatchStatusWithdrawn  ContractPatchStatus = "withdrawn"
 )
 
 // Valid indicates whether the value is a known member of the ContractPatchStatus enum.
 func (e ContractPatchStatus) Valid() bool {
 	switch e {
-	case Applied:
+	case ContractPatchStatusApplied:
 		return true
-	case Draft:
+	case ContractPatchStatusDraft:
 		return true
-	case Reviewed:
+	case ContractPatchStatusReviewed:
 		return true
-	case Stale:
+	case ContractPatchStatusStale:
 		return true
-	case Superseded:
+	case ContractPatchStatusSuperseded:
 		return true
-	case Withdrawn:
+	case ContractPatchStatusWithdrawn:
 		return true
 	default:
 		return false
@@ -361,16 +362,16 @@ func (e ContractViolationProblem) Valid() bool {
 
 // Defines values for ContractVisibility.
 const (
-	Internal ContractVisibility = "internal"
-	Public   ContractVisibility = "public"
+	ContractVisibilityInternal ContractVisibility = "internal"
+	ContractVisibilityPublic   ContractVisibility = "public"
 )
 
 // Valid indicates whether the value is a known member of the ContractVisibility enum.
 func (e ContractVisibility) Valid() bool {
 	switch e {
-	case Internal:
+	case ContractVisibilityInternal:
 		return true
-	case Public:
+	case ContractVisibilityPublic:
 		return true
 	default:
 		return false
@@ -389,6 +390,180 @@ func (e CreateMockResponseSequenceMode) Valid() bool {
 	case CreateMockResponseSequenceModeCycle:
 		return true
 	case CreateMockResponseSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectInvitationStatus.
+const (
+	DefectInvitationStatusExpired DefectInvitationStatus = "expired"
+	DefectInvitationStatusPending DefectInvitationStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the DefectInvitationStatus enum.
+func (e DefectInvitationStatus) Valid() bool {
+	switch e {
+	case DefectInvitationStatusExpired:
+		return true
+	case DefectInvitationStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectInvitationPreviewStatus.
+const (
+	DefectInvitationPreviewStatusAccepted DefectInvitationPreviewStatus = "accepted"
+	DefectInvitationPreviewStatusExpired  DefectInvitationPreviewStatus = "expired"
+	DefectInvitationPreviewStatusPending  DefectInvitationPreviewStatus = "pending"
+	DefectInvitationPreviewStatusRevoked  DefectInvitationPreviewStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the DefectInvitationPreviewStatus enum.
+func (e DefectInvitationPreviewStatus) Valid() bool {
+	switch e {
+	case DefectInvitationPreviewStatusAccepted:
+		return true
+	case DefectInvitationPreviewStatusExpired:
+		return true
+	case DefectInvitationPreviewStatusPending:
+		return true
+	case DefectInvitationPreviewStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectMockSettingsSequenceMode.
+const (
+	DefectMockSettingsSequenceModeCycle     DefectMockSettingsSequenceMode = "cycle"
+	DefectMockSettingsSequenceModeStickLast DefectMockSettingsSequenceMode = "stick_last"
+)
+
+// Valid indicates whether the value is a known member of the DefectMockSettingsSequenceMode enum.
+func (e DefectMockSettingsSequenceMode) Valid() bool {
+	switch e {
+	case DefectMockSettingsSequenceModeCycle:
+		return true
+	case DefectMockSettingsSequenceModeStickLast:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectReportReason.
+const (
+	Illegal              DefectReportReason = "illegal"
+	Other                DefectReportReason = "other"
+	Secrets              DefectReportReason = "secrets"
+	Spam                 DefectReportReason = "spam"
+	UnfixedVulnerability DefectReportReason = "unfixed_vulnerability"
+)
+
+// Valid indicates whether the value is a known member of the DefectReportReason enum.
+func (e DefectReportReason) Valid() bool {
+	switch e {
+	case Illegal:
+		return true
+	case Other:
+		return true
+	case Secrets:
+		return true
+	case Spam:
+		return true
+	case UnfixedVulnerability:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectRole.
+const (
+	DefectRoleEditor DefectRole = "editor"
+	DefectRoleViewer DefectRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the DefectRole enum.
+func (e DefectRole) Valid() bool {
+	switch e {
+	case DefectRoleEditor:
+		return true
+	case DefectRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectSeverity.
+const (
+	Critical DefectSeverity = "critical"
+	High     DefectSeverity = "high"
+	Low      DefectSeverity = "low"
+	Medium   DefectSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the DefectSeverity enum.
+func (e DefectSeverity) Valid() bool {
+	switch e {
+	case Critical:
+		return true
+	case High:
+		return true
+	case Low:
+		return true
+	case Medium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectState.
+const (
+	DefectStateDraft    DefectState = "draft"
+	DefectStateInvited  DefectState = "invited"
+	DefectStatePassword DefectState = "password"
+	DefectStatePublic   DefectState = "public"
+)
+
+// Valid indicates whether the value is a known member of the DefectState enum.
+func (e DefectState) Valid() bool {
+	switch e {
+	case DefectStateDraft:
+		return true
+	case DefectStateInvited:
+		return true
+	case DefectStatePassword:
+		return true
+	case DefectStatePublic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectStepKind.
+const (
+	Call DefectStepKind = "call"
+	Mock DefectStepKind = "mock"
+	Text DefectStepKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the DefectStepKind enum.
+func (e DefectStepKind) Valid() bool {
+	switch e {
+	case Call:
+		return true
+	case Mock:
+		return true
+	case Text:
 		return true
 	default:
 		return false
@@ -1136,6 +1311,27 @@ func (e SequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for ListDefectReportsParamsState.
+const (
+	ListDefectReportsParamsStateAll      ListDefectReportsParamsState = "all"
+	ListDefectReportsParamsStateOpen     ListDefectReportsParamsState = "open"
+	ListDefectReportsParamsStateResolved ListDefectReportsParamsState = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the ListDefectReportsParamsState enum.
+func (e ListDefectReportsParamsState) Valid() bool {
+	switch e {
+	case ListDefectReportsParamsStateAll:
+		return true
+	case ListDefectReportsParamsStateOpen:
+		return true
+	case ListDefectReportsParamsStateResolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListContractCommentsParamsState.
 const (
 	ListContractCommentsParamsStateAll      ListContractCommentsParamsState = "all"
@@ -1151,6 +1347,66 @@ func (e ListContractCommentsParamsState) Valid() bool {
 	case ListContractCommentsParamsStateOpen:
 		return true
 	case ListContractCommentsParamsStateResolved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListDefectCommentsParamsState.
+const (
+	ListDefectCommentsParamsStateAll      ListDefectCommentsParamsState = "all"
+	ListDefectCommentsParamsStateOpen     ListDefectCommentsParamsState = "open"
+	ListDefectCommentsParamsStateResolved ListDefectCommentsParamsState = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the ListDefectCommentsParamsState enum.
+func (e ListDefectCommentsParamsState) Valid() bool {
+	switch e {
+	case ListDefectCommentsParamsStateAll:
+		return true
+	case ListDefectCommentsParamsStateOpen:
+		return true
+	case ListDefectCommentsParamsStateResolved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListMocksParamsStatus.
+const (
+	ListMocksStatusActive  ListMocksParamsStatus = "active"
+	ListMocksStatusExpired ListMocksParamsStatus = "expired"
+)
+
+// Valid indicates whether the value is a known member of the ListMocksParamsStatus enum.
+func (e ListMocksParamsStatus) Valid() bool {
+	switch e {
+	case ListMocksStatusActive:
+		return true
+	case ListMocksStatusExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListMocksParamsSort.
+const (
+	Expires ListMocksParamsSort = "expires"
+	Newest  ListMocksParamsSort = "newest"
+	Oldest  ListMocksParamsSort = "oldest"
+)
+
+// Valid indicates whether the value is a known member of the ListMocksParamsSort enum.
+func (e ListMocksParamsSort) Valid() bool {
+	switch e {
+	case Expires:
+		return true
+	case Newest:
+		return true
+	case Oldest:
 		return true
 	default:
 		return false
@@ -1233,6 +1489,14 @@ func (e GetRunStatsParamsEndpoints) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// AdminDefectUnpublishRequest defines model for AdminDefectUnpublishRequest.
+type AdminDefectUnpublishRequest struct {
+	// Reason Shown to the creator in the email.
+	//
+	// Example: The page shows customer addresses.
+	Reason string `json:"reason"`
 }
 
 // AuditActor Who performed the action. Fields that do not apply are omitted.
@@ -1467,6 +1731,9 @@ type Contract struct {
 	// Name Example: Payments API
 	Name      string             `json:"name"`
 	OpenPatch *ContractOpenPatch `json:"open_patch"`
+
+	// OperationsTotal Operation count of the current agreed version, omitted when unknown.
+	OperationsTotal *int `json:"operations_total,omitempty"`
 
 	// SourceFormat What version 1 of the contract was made from.
 	SourceFormat ContractSource `json:"source_format"`
@@ -1882,6 +2149,9 @@ type ContractOpenPatch struct {
 	BaseVersion int       `json:"base_version"`
 	CreatedAt   time.Time `json:"created_at"`
 
+	// Description Plain text explaining the proposal. Visible to all readers of the contract.
+	Description *string `json:"description,omitempty"`
+
 	// Id Example: 01hcontractpatchid
 	Id string `json:"id"`
 
@@ -1913,6 +2183,9 @@ type ContractPatch struct {
 	// ContractId Example: 01hcontractid
 	ContractId string    `json:"contract_id"`
 	CreatedAt  time.Time `json:"created_at"`
+
+	// Description Plain text explaining the proposal. Visible to all readers of the contract.
+	Description *string `json:"description,omitempty"`
 
 	// Document Complete proposed OpenAPI 3.x document serialized as YAML.
 	Document string `json:"document"`
@@ -1995,6 +2268,9 @@ type ContractPatchCreateRequest struct {
 	// Example: 3
 	BaseVersion int `json:"base_version"`
 
+	// Description Plain text explaining the proposal. Visible to all readers of the contract.
+	Description *string `json:"description,omitempty"`
+
 	// Document Direct OpenAPI specification text to use as the patch target instead of generating from HAR.
 	Document *string `json:"document,omitempty"`
 
@@ -2059,6 +2335,9 @@ type ContractPatchSummary struct {
 	BreakingStatus ContractBreakingStatus `json:"breaking_status"`
 	CreatedAt      time.Time              `json:"created_at"`
 
+	// Description Plain text explaining the proposal. Visible to all readers of the contract.
+	Description *string `json:"description,omitempty"`
+
 	// Id Example: 01hcontractpatchid
 	Id string `json:"id"`
 
@@ -2110,6 +2389,9 @@ type ContractSummary struct {
 	// Name Example: Payments API
 	Name      string             `json:"name"`
 	OpenPatch *ContractOpenPatch `json:"open_patch"`
+
+	// OperationsTotal Operation count of the current agreed version, omitted when unknown.
+	OperationsTotal *int `json:"operations_total,omitempty"`
 
 	// SourceFormat What version 1 of the contract was made from.
 	SourceFormat ContractSource `json:"source_format"`
@@ -2483,6 +2765,908 @@ type CreateMockWrapped struct {
 	//
 	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
 	MatchingRules *MatchingRules `json:"matching_rules,omitempty"`
+}
+
+// Defect defines model for Defect.
+type Defect struct {
+	// Access What the caller may do with the defect.
+	Access    DefectAccess `json:"access"`
+	CreatedAt time.Time    `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	CreatedBy DefectUser `json:"created_by"`
+
+	// Document What a reader needs to reproduce the bug. As JSON it takes at most 1 MiB (`400
+	// bad_request`).
+	Document DefectDocument `json:"document"`
+	Fields   DefectFields   `json:"fields"`
+
+	// HiddenByAdmin Whether an administrator hid it from the catalog and from search engines. Left out for
+	// callers without `access.can_manage`.
+	HiddenByAdmin *bool `json:"hidden_by_admin,omitempty"`
+
+	// Id Example: 01hdefectid
+	Id string `json:"id"`
+
+	// ListedInCatalog Whether its owners list it in the public catalog. Left out for callers without `access.can_manage`.
+	ListedInCatalog *bool `json:"listed_in_catalog,omitempty"`
+
+	// Mocks One item for each step of the kind `mock`, in the same order.
+	Mocks []DefectMockInfo `json:"mocks"`
+
+	// PublishedAt When the defect first stopped being a draft. Left out for one that never did.
+	PublishedAt *time.Time `json:"published_at,omitempty"`
+
+	// State Who can open the defect. `draft`: only its creator. `invited`: members of its
+	// workspace and invited people. `password`: also anybody who knows the password.
+	// `public`: anybody; search engines can index it.
+	State     DefectState `json:"state"`
+	UpdatedAt time.Time   `json:"updated_at"`
+
+	// UpdatedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	UpdatedBy DefectUser `json:"updated_by"`
+
+	// Version Example: 7
+	Version int `json:"version"`
+
+	// Workspace Only for callers with a role in the defect.
+	Workspace *DefectWorkspace `json:"workspace,omitempty"`
+}
+
+// DefectAccess What the caller may do with the defect.
+type DefectAccess struct {
+	CanComment bool `json:"can_comment"`
+	CanEdit    bool `json:"can_edit"`
+
+	// CanManage Whether the caller can change who opens the defect, its password and people, and
+	// delete it: its creator, in a workspace only while they are a member of it, and the
+	// owners of the workspace.
+	CanManage bool `json:"can_manage"`
+
+	// CanRunMocks Whether the caller can start its mocks, in the cloud and locally. Needs an account.
+	CanRunMocks bool `json:"can_run_mocks"`
+
+	// Role `null` when the caller can read the defect only because it is public or because they
+	// know its password.
+	Role     *DefectRole `json:"role"`
+	SignedIn bool        `json:"signed_in"`
+}
+
+// DefectAccessRequest defines model for DefectAccessRequest.
+type DefectAccessRequest struct {
+	// ListedInCatalog Whether the public catalog lists the defect; only with the state `public` (`400
+	// bad_request`). Left out, a defect that stays public keeps its setting, and any other
+	// change takes it out of the catalog.
+	ListedInCatalog *bool `json:"listed_in_catalog,omitempty"`
+
+	// State Who can open the defect. `draft`: only its creator. `invited`: members of its
+	// workspace and invited people. `password`: also anybody who knows the password.
+	// `public`: anybody; search engines can index it.
+	State DefectState `json:"state"`
+
+	// Version Version that the caller has seen. With it the request fails with `409 conflict` when
+	// the defect has another version now, so that nobody publishes what they have not read.
+	Version *int `json:"version,omitempty"`
+}
+
+// DefectAccessResponse defines model for DefectAccessResponse.
+type DefectAccessResponse struct {
+	Defect Defect `json:"defect"`
+
+	// Password New password. Only when the state changed to `password`.
+	//
+	// Example: kR7w-Qm2x-9LbT-fZ4p-Hn6c
+	Password *string         `json:"password,omitempty"`
+	Warnings []DefectWarning `json:"warnings"`
+}
+
+// DefectAccessToken defines model for DefectAccessToken.
+type DefectAccessToken struct {
+	ExpiresAt time.Time `json:"expires_at"`
+	Token     string    `json:"token"`
+}
+
+// DefectCallHeader defines model for DefectCallHeader.
+type DefectCallHeader struct {
+	// Name Example: Content-Type
+	Name string `json:"name"`
+
+	// Value Values of `Authorization`, `Proxy-Authorization` and `Cookie` are replaced with a
+	// placeholder when they are stored.
+	//
+	//
+	// Example: application/json
+	Value string `json:"value"`
+}
+
+// DefectCatalogEntry defines model for DefectCatalogEntry.
+type DefectCatalogEntry struct {
+	CallsTotal int          `json:"calls_total"`
+	Fields     DefectFields `json:"fields"`
+
+	// Id Example: 01hdefectid
+	Id string `json:"id"`
+
+	// LocalOnly Whether the cloud can start none of its mocks.
+	LocalOnly  bool      `json:"local_only"`
+	MocksTotal int       `json:"mocks_total"`
+	UpdatedAt  time.Time `json:"updated_at"`
+}
+
+// DefectCatalogResponse defines model for DefectCatalogResponse.
+type DefectCatalogResponse struct {
+	Items []DefectCatalogEntry `json:"items"`
+
+	// NextCursor Left out on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// DefectCloud Whether the cloud can start a mock, and if not, why.
+type DefectCloud struct {
+	Available bool                `json:"available"`
+	Reasons   []DefectLocalReason `json:"reasons"`
+}
+
+// DefectComment defines model for DefectComment.
+type DefectComment struct {
+	// Author A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	Author DefectUser `json:"author"`
+
+	// Body Plain text; empty for a deleted comment.
+	//
+	// Example: I get 200 here with 4.2.1.
+	Body      string    `json:"body"`
+	CreatedAt time.Time `json:"created_at"`
+	Deleted   bool      `json:"deleted"`
+
+	// EditedAt When the text was last changed. Left out for a comment that never was.
+	EditedAt *time.Time `json:"edited_at,omitempty"`
+
+	// Id Example: 01hcommentid
+	Id string `json:"id"`
+}
+
+// DefectCommentCreateRequest defines model for DefectCommentCreateRequest.
+type DefectCommentCreateRequest struct {
+	// Body Plain text of at most 4000 bytes by default.
+	//
+	// Example: 4.2.1 has the fix already.
+	Body string `json:"body"`
+}
+
+// DefectCommentThread defines model for DefectCommentThread.
+type DefectCommentThread struct {
+	Comments  []DefectComment `json:"comments"`
+	CreatedAt time.Time       `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	CreatedBy DefectUser `json:"created_by"`
+
+	// CreatedVersion Current version when the thread was started.
+	//
+	// Example: 6
+	CreatedVersion int `json:"created_version"`
+
+	// Id Example: 01hthreadid
+	Id string `json:"id"`
+
+	// JsonPointer `/steps/{step_id}` for a step, empty for the whole defect. When the defect has no
+	// such step any more, the thread is outdated.
+	//
+	//
+	// Example: /steps/s_7k2m9q
+	JsonPointer string `json:"json_pointer"`
+
+	// Label Readable name of the step, as it was when the thread was started.
+	//
+	// Example: POST /api/checkout
+	Label      string      `json:"label"`
+	ResolvedAt *time.Time  `json:"resolved_at"`
+	ResolvedBy *DefectUser `json:"resolved_by"`
+}
+
+// DefectCommentThreadCreateRequest defines model for DefectCommentThreadCreateRequest.
+type DefectCommentThreadCreateRequest struct {
+	// Body Plain text of at most 4000 bytes by default.
+	//
+	// Example: I get 200 here with 4.2.1.
+	Body string `json:"body"`
+
+	// JsonPointer `/steps/{step_id}` for a step, empty for the whole defect.
+	//
+	// Example: /steps/s_7k2m9q
+	JsonPointer string `json:"json_pointer"`
+
+	// Label Example: POST /api/checkout
+	Label string `json:"label"`
+}
+
+// DefectCommentThreadListResponse defines model for DefectCommentThreadListResponse.
+type DefectCommentThreadListResponse struct {
+	Items []DefectCommentThread `json:"items"`
+}
+
+// DefectContentRequest defines model for DefectContentRequest.
+type DefectContentRequest struct {
+	// BaseVersion Version that the change was made from.
+	//
+	// Example: 7
+	BaseVersion int `json:"base_version"`
+
+	// Document What a reader needs to reproduce the bug. As JSON it takes at most 1 MiB (`400
+	// bad_request`).
+	Document DefectDocument `json:"document"`
+}
+
+// DefectCreateRequest defines model for DefectCreateRequest.
+type DefectCreateRequest struct {
+	// Document What a reader needs to reproduce the bug. As JSON it takes at most 1 MiB (`400
+	// bad_request`).
+	Document *DefectDocument `json:"document,omitempty"`
+
+	// FixUrl Link to the fix, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/pull/820
+	FixUrl *string `json:"fix_url,omitempty"`
+
+	// FixedIn Version with the fix; empty while there is none.
+	//
+	// Example: 4.2.3
+	FixedIn         *string `json:"fixed_in,omitempty"`
+	IsVulnerability *bool   `json:"is_vulnerability,omitempty"`
+
+	// IssueUrl Link to the issue, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/issues/812
+	IssueUrl *string `json:"issue_url,omitempty"`
+
+	// Labels Example: ["payments","retry"]
+	Labels *[]string `json:"labels,omitempty"`
+
+	// Product Product with the defect; may be empty.
+	//
+	// Example: Acme Shop
+	Product *string `json:"product,omitempty"`
+
+	// ReproducesIn Versions with the defect; may be empty.
+	//
+	// Example: 4.2.0 (image acme/shop:4.2.0)
+	ReproducesIn *string         `json:"reproduces_in,omitempty"`
+	Severity     *DefectSeverity `json:"severity,omitempty"`
+
+	// Title Example: Checkout charges twice when the provider drops the connection
+	Title string `json:"title"`
+
+	// WorkspaceId Leave out for a personal defect.
+	//
+	// Example: 01hworkspaceid
+	WorkspaceId *string `json:"workspace_id,omitempty"`
+}
+
+// DefectDocument What a reader needs to reproduce the bug. As JSON it takes at most 1 MiB (`400
+// bad_request`).
+type DefectDocument struct {
+	// Description GitHub-style Markdown.
+	Description string `json:"description"`
+
+	// Steps In order. At most 10 of them can be mocks.
+	Steps []DefectStep `json:"steps"`
+}
+
+// DefectFields defines model for DefectFields.
+type DefectFields struct {
+	// FixUrl Link to the fix, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/pull/820
+	FixUrl string `json:"fix_url"`
+
+	// FixedIn Version with the fix; empty while there is none.
+	//
+	// Example: 4.2.3
+	FixedIn         string `json:"fixed_in"`
+	IsVulnerability bool   `json:"is_vulnerability"`
+
+	// IssueUrl Link to the issue, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/issues/812
+	IssueUrl string `json:"issue_url"`
+
+	// Labels Example: ["payments","retry"]
+	Labels []string `json:"labels"`
+
+	// Product Product with the defect; may be empty.
+	//
+	// Example: Acme Shop
+	Product string `json:"product"`
+
+	// ReproducesIn Versions with the defect; may be empty.
+	//
+	// Example: 4.2.0 (image acme/shop:4.2.0)
+	ReproducesIn string         `json:"reproduces_in"`
+	Severity     DefectSeverity `json:"severity"`
+
+	// Title Example: Checkout charges twice when the provider drops the connection
+	Title string `json:"title"`
+}
+
+// DefectInvitation defines model for DefectInvitation.
+type DefectInvitation struct {
+	CreatedAt time.Time `json:"created_at"`
+
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// EmailSent Whether the link was emailed. Returned only when the invitation is created.
+	EmailSent *bool     `json:"email_sent,omitempty"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Id Example: 01hinvitationid
+	Id string `json:"id"`
+
+	// InviteUrl Link to accept the invitation. Returned only when it is created.
+	InviteUrl *string `json:"invite_url,omitempty"`
+
+	// InvitedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	InvitedBy DefectUser `json:"invited_by"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+
+	// Status An expired invitation cannot be accepted any more; send a new one.
+	Status DefectInvitationStatus `json:"status"`
+}
+
+// DefectInvitationStatus An expired invitation cannot be accepted any more; send a new one.
+type DefectInvitationStatus string
+
+// DefectInvitationCreateRequest defines model for DefectInvitationCreateRequest.
+type DefectInvitationCreateRequest struct {
+	// Email Example: teammate@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+}
+
+// DefectInvitationListResponse defines model for DefectInvitationListResponse.
+type DefectInvitationListResponse struct {
+	Items []DefectInvitation `json:"items"`
+}
+
+// DefectInvitationPreview defines model for DefectInvitationPreview.
+type DefectInvitationPreview struct {
+	DefectTitle string `json:"defect_title"`
+
+	// EmailMasked Invited address with most of the local part hidden.
+	//
+	// Example: t***@example.com
+	EmailMasked string    `json:"email_masked"`
+	ExpiresAt   time.Time `json:"expires_at"`
+	InvitedBy   struct {
+		// DisplayName Example: Ada Lovelace
+		DisplayName string `json:"display_name"`
+	} `json:"invited_by"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role   DefectRole                    `json:"role"`
+	Status DefectInvitationPreviewStatus `json:"status"`
+}
+
+// DefectInvitationPreviewStatus defines model for DefectInvitationPreview.Status.
+type DefectInvitationPreviewStatus string
+
+// DefectLocalReason defines model for DefectLocalReason.
+type DefectLocalReason struct {
+	// Code `response_set`, `tls_handshake_fail` or `cloud_disabled`. More can be added: show
+	// `text` for a code that you do not know.
+	//
+	//
+	// Example: response_set
+	Code string `json:"code"`
+
+	// Text Completes the sentence "The cloud cannot start this mock, because it …".
+	//
+	// Example: computes response fields (`set`)
+	Text string `json:"text"`
+}
+
+// DefectMember defines model for DefectMember.
+type DefectMember struct {
+	// Creator Whether this person created the defect.
+	Creator  bool      `json:"creator"`
+	JoinedAt time.Time `json:"joined_at"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+
+	// User A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	User DefectUser `json:"user"`
+}
+
+// DefectMemberListResponse defines model for DefectMemberListResponse.
+type DefectMemberListResponse struct {
+	Items []DefectMember `json:"items"`
+}
+
+// DefectMemberUpdateRequest defines model for DefectMemberUpdateRequest.
+type DefectMemberUpdateRequest struct {
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+}
+
+// DefectMembership defines model for DefectMembership.
+type DefectMembership struct {
+	// DefectId Example: 01hdefectid
+	DefectId string `json:"defect_id"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+}
+
+// DefectMock defines model for DefectMock.
+type DefectMock struct {
+	// BaseUrl Example: https://abc123.mocklet.io
+	BaseUrl   string    `json:"base_url"`
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// MockId Example: abc123
+	MockId string `json:"mock_id"`
+
+	// StepId Example: s_7k2m9q
+	StepId string `json:"step_id"`
+}
+
+// DefectMockInfo What a page shows about the template of a mock step.
+type DefectMockInfo struct {
+	// Cloud Whether the cloud can start a mock, and if not, why.
+	Cloud DefectCloud `json:"cloud"`
+
+	// CurrentRevision Newest revision of the template. Only for callers with `access.can_edit`.
+	//
+	// Example: 5
+	CurrentRevision *int `json:"current_revision,omitempty"`
+
+	// RecordingGone Whether the template or the pinned revision was deleted, so that the mock cannot be started any more.
+	RecordingGone bool `json:"recording_gone"`
+
+	// RevisionVersion Example: 4
+	RevisionVersion int `json:"revision_version"`
+
+	// SecretsRedacted Whether secrets were removed from the recording when it was stored.
+	SecretsRedacted bool `json:"secrets_redacted"`
+
+	// StepId Example: s_7k2m9q
+	StepId string `json:"step_id"`
+
+	// TemplateName Empty when the template was deleted.
+	//
+	// Example: Payment provider
+	TemplateName string `json:"template_name"`
+}
+
+// DefectMockListResponse defines model for DefectMockListResponse.
+type DefectMockListResponse struct {
+	Items []DefectMock `json:"items"`
+}
+
+// DefectMockSettings defines model for DefectMockSettings.
+type DefectMockSettings struct {
+	// FaultRules Unlike in other places, the action `tls_handshake_fail` is allowed here. A mock with it
+	// runs only locally.
+	FaultRules       FaultRules                     `json:"fault_rules"`
+	LatencyEmulation bool                           `json:"latency_emulation"`
+	SequenceMode     DefectMockSettingsSequenceMode `json:"sequence_mode"`
+	SslEnabled       bool                           `json:"ssl_enabled"`
+
+	// TtlSeconds Lifetime of the mock in the cloud; the installation can limit it.
+	//
+	// Example: 3600
+	TtlSeconds int `json:"ttl_seconds"`
+}
+
+// DefectMockSettingsSequenceMode defines model for DefectMockSettings.SequenceMode.
+type DefectMockSettingsSequenceMode string
+
+// DefectPassword defines model for DefectPassword.
+type DefectPassword struct {
+	// Password Example: kR7w-Qm2x-9LbT-fZ4p-Hn6c
+	Password string `json:"password"`
+}
+
+// DefectReport defines model for DefectReport.
+type DefectReport struct {
+	CreatedAt time.Time `json:"created_at"`
+	Defect    struct {
+		// CreatedBy A person as the caller may see them. Callers without a role in the defect get neither
+		// `id` nor `email`.
+		CreatedBy DefectUser `json:"created_by"`
+
+		// Hidden Whether an administrator hid it from the catalog.
+		Hidden bool `json:"hidden"`
+
+		// Id Example: 01hdefectid
+		Id string `json:"id"`
+
+		// State Who can open the defect. `draft`: only its creator. `invited`: members of its
+		// workspace and invited people. `password`: also anybody who knows the password.
+		// `public`: anybody; search engines can index it.
+		State DefectState `json:"state"`
+
+		// Title Empty while the defect is a draft.
+		//
+		// Example: Checkout charges twice when the provider drops the connection
+		Title string `json:"title"`
+	} `json:"defect"`
+	Details string `json:"details"`
+
+	// Email Left out when the reporter gave none.
+	//
+	// Example: reader@example.com
+	Email *string `json:"email,omitempty"`
+
+	// Id Example: 12
+	Id int64 `json:"id"`
+
+	// Reason `secrets`: it shows passwords, tokens or personal data. `unfixed_vulnerability`: it
+	// explains how to attack something that is not fixed yet.
+	Reason DefectReportReason `json:"reason"`
+
+	// ResolvedAt Left out for an open report.
+	ResolvedAt *time.Time `json:"resolved_at,omitempty"`
+}
+
+// DefectReportListResponse defines model for DefectReportListResponse.
+type DefectReportListResponse struct {
+	Items []DefectReport `json:"items"`
+}
+
+// DefectReportReason `secrets`: it shows passwords, tokens or personal data. `unfixed_vulnerability`: it
+// explains how to attack something that is not fixed yet.
+type DefectReportReason string
+
+// DefectReportRequest defines model for DefectReportRequest.
+type DefectReportRequest struct {
+	// Details Required for the reason `other`.
+	Details *string `json:"details,omitempty"`
+
+	// Email Where the administrators can ask back.
+	//
+	// Example: reader@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Reason `secrets`: it shows passwords, tokens or personal data. `unfixed_vulnerability`: it
+	// explains how to attack something that is not fixed yet.
+	Reason DefectReportReason `json:"reason"`
+}
+
+// DefectRestoreRequest defines model for DefectRestoreRequest.
+type DefectRestoreRequest struct {
+	// BaseVersion Current version that the caller has seen.
+	//
+	// Example: 7
+	BaseVersion int `json:"base_version"`
+}
+
+// DefectRole `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+// workspace only while they are a member of it. Owners and editors of the workspace are
+// editors and its viewers are viewers. Of several roles the higher one counts.
+type DefectRole string
+
+// DefectRun defines model for DefectRun.
+type DefectRun struct {
+	// DefectId Example: 01hdefectid
+	DefectId string          `json:"defect_id"`
+	Mocks    []DefectRunMock `json:"mocks"`
+	Title    string          `json:"title"`
+
+	// Version Example: 7
+	Version int `json:"version"`
+}
+
+// DefectRunMock defines model for DefectRunMock.
+type DefectRunMock struct {
+	// Cloud Whether the cloud can start a mock, and if not, why.
+	Cloud DefectCloud `json:"cloud"`
+
+	// EnvName Environment variable for the address of the mock.
+	//
+	// Example: PAYMENTS_URL
+	EnvName string `json:"env_name"`
+
+	// MatchingRules Optional per-entry request matching customization.
+	//
+	// A compressed request body (`Content-Encoding`: `gzip`, `deflate`, `br`,
+	// `zstd`, `snappy`, also several) is decoded before it is compared, so it
+	// matches a recording that holds the readable body. When nothing matches,
+	// the bytes are compared as sent.
+	//
+	// A field other than `ignore` is rejected with `400`.
+	//
+	//
+	// Example: {"ignore":{"0":{"body_parameters":[],"headers":["X-Trace-Id"],"multipart_parameters":[],"query_parameters":["timestamp"]}}}
+	MatchingRules MatchingRules `json:"matching_rules"`
+
+	// Name Example: payments
+	Name          string  `json:"name"`
+	Note          *string `json:"note,omitempty"`
+	RecordingGone bool    `json:"recording_gone"`
+
+	// RevisionVersion Example: 4
+	RevisionVersion int                `json:"revision_version"`
+	Settings        DefectMockSettings `json:"settings"`
+
+	// StepId Example: s_7k2m9q
+	StepId string `json:"step_id"`
+
+	// TemplateName Example: Payment provider
+	TemplateName string `json:"template_name"`
+}
+
+// DefectSettings defines model for DefectSettings.
+type DefectSettings struct {
+	// CloudMocksEnabled Whether mocks of defects can be started on this server.
+	CloudMocksEnabled bool `json:"cloud_mocks_enabled"`
+
+	// Enabled Whether this installation has defects.
+	Enabled bool `json:"enabled"`
+
+	// MaxMockTtlSeconds Longest lifetime of such a mock.
+	//
+	// Example: 86400
+	MaxMockTtlSeconds int `json:"max_mock_ttl_seconds"`
+
+	// PublicEnabled Whether a defect can be opened without an account (states `password` and `public`).
+	PublicEnabled bool `json:"public_enabled"`
+}
+
+// DefectSeverity defines model for DefectSeverity.
+type DefectSeverity string
+
+// DefectState Who can open the defect. `draft`: only its creator. `invited`: members of its
+// workspace and invited people. `password`: also anybody who knows the password.
+// `public`: anybody; search engines can index it.
+type DefectState string
+
+// DefectStep One step of the reproduction. `kind` says which properties it has:
+//
+// - `text`: `markdown`;
+// - `mock`: `name`, `template_id`, `revision_version`, `settings` and `note`;
+// - `call`: `method`, `path`, `headers`, `body`, `expected` and `actual`.
+//
+// Properties of another kind are refused.
+type DefectStep struct {
+	Actual *string `json:"actual,omitempty"`
+
+	// Body At most 64 KiB.
+	Body     *string             `json:"body,omitempty"`
+	Expected *string             `json:"expected,omitempty"`
+	Headers  *[]DefectCallHeader `json:"headers,omitempty"`
+
+	// Id Chosen by the client, unique in the defect. Keep it when the step changes: running
+	// mocks and comments refer to it.
+	//
+	//
+	// Example: s_7k2m9q
+	Id       string         `json:"id"`
+	Kind     DefectStepKind `json:"kind"`
+	Markdown *string        `json:"markdown,omitempty"`
+
+	// Method Example: POST
+	Method *string `json:"method,omitempty"`
+
+	// Name Name of the mock in commands, unique in the defect. Its address is given as
+	// `<NAME>_URL`, for example `PAYMENTS_URL`.
+	//
+	//
+	// Example: payments
+	Name *string `json:"name,omitempty"`
+
+	// Note What the reader has to do with the address of the mock.
+	//
+	// Example: Point PAYMENTS_BASE_URL of the shop at this mock.
+	Note *string `json:"note,omitempty"`
+
+	// Path Path with the query, without the address of the service. Mocklet never sends the call.
+	//
+	// Example: /api/checkout
+	Path *string `json:"path,omitempty"`
+
+	// RevisionVersion Example: 4
+	RevisionVersion *int                `json:"revision_version,omitempty"`
+	Settings        *DefectMockSettings `json:"settings,omitempty"`
+
+	// TemplateId Example: 01htemplateid
+	TemplateId *string `json:"template_id,omitempty"`
+}
+
+// DefectStepKind defines model for DefectStep.Kind.
+type DefectStepKind string
+
+// DefectSummary defines model for DefectSummary.
+type DefectSummary struct {
+	CallsTotal int       `json:"calls_total"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// CreatedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	CreatedBy DefectUser   `json:"created_by"`
+	Fields    DefectFields `json:"fields"`
+
+	// Id Example: 01hdefectid
+	Id string `json:"id"`
+
+	// LocalOnly Whether the cloud can start none of its mocks.
+	LocalOnly  bool `json:"local_only"`
+	MocksTotal int  `json:"mocks_total"`
+
+	// Role `editor` changes the defect; `viewer` reads it. The creator is an editor, in a
+	// workspace only while they are a member of it. Owners and editors of the workspace are
+	// editors and its viewers are viewers. Of several roles the higher one counts.
+	Role DefectRole `json:"role"`
+
+	// State Who can open the defect. `draft`: only its creator. `invited`: members of its
+	// workspace and invited people. `password`: also anybody who knows the password.
+	// `public`: anybody; search engines can index it.
+	State     DefectState `json:"state"`
+	UpdatedAt time.Time   `json:"updated_at"`
+
+	// UpdatedBy A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	UpdatedBy DefectUser `json:"updated_by"`
+
+	// Version Example: 7
+	Version   int              `json:"version"`
+	Workspace *DefectWorkspace `json:"workspace,omitempty"`
+}
+
+// DefectSummaryListResponse defines model for DefectSummaryListResponse.
+type DefectSummaryListResponse struct {
+	Items []DefectSummary `json:"items"`
+}
+
+// DefectUnlockError defines model for DefectUnlockError.
+type DefectUnlockError struct {
+	// AttemptsLeft Attempts from this network before it has to wait.
+	//
+	// Example: 4
+	AttemptsLeft int `json:"attempts_left"`
+
+	// Code Example: defect_password_wrong
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+// DefectUnlockRequest defines model for DefectUnlockRequest.
+type DefectUnlockRequest struct {
+	Password string `json:"password"`
+}
+
+// DefectUpdateRequest defines model for DefectUpdateRequest.
+type DefectUpdateRequest struct {
+	// BaseVersion Version that the change was made from. With it a request fails with `409 conflict`
+	// when somebody saved another version. It is not a change by itself.
+	BaseVersion *int `json:"base_version,omitempty"`
+
+	// FixUrl Link to the fix, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/pull/820
+	FixUrl *string `json:"fix_url,omitempty"`
+
+	// FixedIn Version with the fix; empty while there is none.
+	//
+	// Example: 4.2.3
+	FixedIn         *string `json:"fixed_in,omitempty"`
+	IsVulnerability *bool   `json:"is_vulnerability,omitempty"`
+
+	// IssueUrl Link to the issue, `http` or `https`; may be empty.
+	//
+	// Example: https://git.example.com/acme/shop/issues/812
+	IssueUrl *string `json:"issue_url,omitempty"`
+
+	// Labels Example: ["payments","retry"]
+	Labels *[]string `json:"labels,omitempty"`
+
+	// Product Product with the defect; may be empty.
+	//
+	// Example: Acme Shop
+	Product *string `json:"product,omitempty"`
+
+	// ReproducesIn Versions with the defect; may be empty.
+	//
+	// Example: 4.2.0 (image acme/shop:4.2.0)
+	ReproducesIn *string         `json:"reproduces_in,omitempty"`
+	Severity     *DefectSeverity `json:"severity,omitempty"`
+
+	// Title Example: Checkout charges twice when the provider drops the connection
+	Title *string `json:"title,omitempty"`
+}
+
+// DefectUser A person as the caller may see them. Callers without a role in the defect get neither
+// `id` nor `email`.
+type DefectUser struct {
+	// DisplayName Never empty; `Mocklet user` for a person without a name whose address is not shown.
+	//
+	// Example: Ada Lovelace
+	DisplayName string `json:"display_name"`
+
+	// Email Example: teammate@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Id Example: 42
+	Id *int64 `json:"id,omitempty"`
+}
+
+// DefectVersion defines model for DefectVersion.
+type DefectVersion struct {
+	// Author A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	Author    DefectUser `json:"author"`
+	CreatedAt time.Time  `json:"created_at"`
+
+	// Document What a reader needs to reproduce the bug. As JSON it takes at most 1 MiB (`400
+	// bad_request`).
+	Document DefectDocument `json:"document"`
+	Fields   DefectFields   `json:"fields"`
+
+	// Version Example: 7
+	Version int `json:"version"`
+}
+
+// DefectVersionListResponse defines model for DefectVersionListResponse.
+type DefectVersionListResponse struct {
+	Items []DefectVersionSummary `json:"items"`
+}
+
+// DefectVersionSummary defines model for DefectVersionSummary.
+type DefectVersionSummary struct {
+	// Author A person as the caller may see them. Callers without a role in the defect get neither
+	// `id` nor `email`.
+	Author    DefectUser `json:"author"`
+	CreatedAt time.Time  `json:"created_at"`
+
+	// Version Example: 7
+	Version int `json:"version"`
+}
+
+// DefectWarning defines model for DefectWarning.
+type DefectWarning struct {
+	// Code `secrets_not_redacted`: a recording that readers can download was stored without
+	// removing secrets. `not_fixed`: the defect becomes public while `fixed_in` is empty.
+	//
+	//
+	// Example: secrets_not_redacted
+	Code    string `json:"code"`
+	Message string `json:"message"`
+
+	// StepId Example: s_7k2m9q
+	StepId *string `json:"step_id,omitempty"`
+}
+
+// DefectWorkspace defines model for DefectWorkspace.
+type DefectWorkspace struct {
+	// Id Example: 01hworkspaceid
+	Id string `json:"id"`
+
+	// Name Example: Acme QA
+	Name string `json:"name"`
 }
 
 // DomainMockInfo Describes one mock created from one domain in cross-domain mode.
@@ -3735,7 +4919,8 @@ type MatchingParameters struct {
 	// Set Fields of the JSON response of this entry that are computed for every
 	// request. It works only in the CLI (`mocklet mock serve`, `mocklet replay`): a template
 	// with it can be stored, and then has `local_only: true`, but every way to
-	// start it in the cloud answers `400 local_only_rules`. It does not change
+	// start it in the cloud answers `400 local_only_rules`, for a step of a defect `409
+	// defect_mock_local_only`. It does not change
 	// which requests the entry answers, and can be combined with all other rules.
 	//
 	// A name is the path of a field that the recorded response has: names with
@@ -3847,6 +5032,9 @@ type McpTokenExchangeResponse struct {
 //
 // Example: {"email":"user@example.com","is_admin":false,"user_id":42}
 type MeResponse struct {
+	// DisplayName The user's display name, or null when unset.
+	DisplayName *string `json:"display_name"`
+
 	// Email User email address.
 	//
 	// Example: user@example.com
@@ -3866,6 +5054,18 @@ type MeResponse struct {
 	//
 	// Example: 42
 	UserId *int `json:"user_id,omitempty"`
+}
+
+// MeUpdateRequest defines model for MeUpdateRequest.
+type MeUpdateRequest struct {
+	// DisplayName Trimmed to 1–100 characters. Null or blank clears the name. Control characters are invalid. Omission leaves it unchanged.
+	DisplayName *string `json:"display_name"`
+}
+
+// MockAuthor Author visible within the mock scope. Absent when there is no user.
+type MockAuthor struct {
+	DisplayName *string `json:"display_name"`
+	Id          int64   `json:"id"`
 }
 
 // MockFaultRules Fault rules of a mock with their counters.
@@ -3933,6 +5133,13 @@ type MockFaultRules struct {
 
 	// MockId Example: abc123
 	MockId string `json:"mock_id"`
+}
+
+// MockSourceTemplate Present only for an existing template readable by the caller. The revision is the one used at creation.
+type MockSourceTemplate struct {
+	Id              string `json:"id"`
+	Name            string `json:"name"`
+	RevisionVersion int    `json:"revision_version"`
 }
 
 // MockStatsHint One fix suggestion for frequent unmatched requests.
@@ -4040,6 +5247,12 @@ type MockSummary struct {
 	//
 	// Example: 2024-12-31T00:00:00Z
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// CreatedBy Author visible within the mock scope. Absent when there is no user.
+	CreatedBy *MockAuthor `json:"created_by,omitempty"`
+
+	// EndpointsTotal Number of endpoint groups at creation, omitted when unknown.
+	EndpointsTotal *int `json:"endpoints_total,omitempty"`
 
 	// ExpiresAt RFC3339 UTC timestamp when the mock expires.
 	//
@@ -4151,6 +5364,9 @@ type MockSummary struct {
 	// Example: cycle
 	SequenceMode *MockSummarySequenceMode `json:"sequence_mode,omitempty"`
 
+	// SourceTemplate Present only for an existing template readable by the caller. The revision is the one used at creation.
+	SourceTemplate *MockSourceTemplate `json:"source_template,omitempty"`
+
 	// SslEnabled Whether HTTPS is enabled for generated mock URL.
 	//
 	// Example: true
@@ -4179,10 +5395,13 @@ type MockSummarySequenceMode string
 
 // MockUpdateRequest defines model for MockUpdateRequest.
 type MockUpdateRequest struct {
+	// LatencyEmulation Apply recorded response delays to the active mock group.
+	LatencyEmulation *bool `json:"latency_emulation,omitempty"`
+
 	// TtlSeconds New lifetime in seconds, counted from now. Replaces the remaining lifetime.
 	//
 	// Example: 2592000
-	TtlSeconds int `json:"ttl_seconds"`
+	TtlSeconds *int `json:"ttl_seconds,omitempty"`
 }
 
 // OAuthAuthorizationRequest A pending authorization request shown on the consent screen.
@@ -6142,6 +7361,12 @@ type UnmatchedRequest struct {
 //
 // Example: {"har_bytes_total":12455321,"har_over_100mb":0,"har_over_1mb":1,"har_over_500kb":2,"mocks_total":12,"requests_hit":4300,"requests_miss":200,"requests_total":4500}
 type UserTotals struct {
+	// Active Count of active mocks in scope matching q and created_by, independent of status and pagination.
+	Active *int `json:"active,omitempty"`
+
+	// Expired Count of expired mocks in scope matching q and created_by, independent of status and pagination.
+	Expired *int `json:"expired,omitempty"`
+
 	// HarBytesTotal Total HAR bytes stored across mocks.
 	//
 	// Example: 12455321
@@ -6393,6 +7618,33 @@ type ContractVersionPath = int
 // CrossDomainMainDomain Example: api.example.com
 type CrossDomainMainDomain = string
 
+// DefectAccessHeader defines model for DefectAccessHeader.
+type DefectAccessHeader = string
+
+// DefectCommentIdPath Example: 01hcommentid
+type DefectCommentIdPath = string
+
+// DefectIdPath Example: 01hdefectid
+type DefectIdPath = string
+
+// DefectInvitationIdPath Example: 01hinvitationid
+type DefectInvitationIdPath = string
+
+// DefectReportIdPath Example: 12
+type DefectReportIdPath = int64
+
+// DefectStepIdPath Example: s_7k2m9q
+type DefectStepIdPath = string
+
+// DefectThreadIdPath Example: 01hthreadid
+type DefectThreadIdPath = string
+
+// DefectUserIdPath Example: 42
+type DefectUserIdPath = int64
+
+// DefectVersionPath Example: 7
+type DefectVersionPath = int
+
 // LatencyEmulation Example: false
 type LatencyEmulation = bool
 
@@ -6470,6 +7722,11 @@ type Conflict = ErrorResponse
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type ContractMockLimited = ErrorResponse
+
+// DefectUnlockLimited Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type DefectUnlockLimited = ErrorResponse
 
 // Forbidden Standard API error envelope.
 //
@@ -6556,6 +7813,15 @@ type ListAuditEventsParams struct {
 	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
 }
 
+// ListDefectReportsParams defines parameters for ListDefectReports.
+type ListDefectReportsParams struct {
+	// State Which reports to return.
+	State *ListDefectReportsParamsState `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ListDefectReportsParamsState defines parameters for ListDefectReports.
+type ListDefectReportsParamsState string
+
 // AuthGoogleCallbackParams defines parameters for AuthGoogleCallback.
 type AuthGoogleCallbackParams struct {
 	Code  string `form:"code" json:"code"`
@@ -6571,6 +7837,105 @@ type ListContractCommentsParams struct {
 // ListContractCommentsParamsState defines parameters for ListContractComments.
 type ListContractCommentsParamsState string
 
+// ListDefectCatalogParams defines parameters for ListDefectCatalog.
+type ListDefectCatalogParams struct {
+	// Product Only defects of this product; upper and lower case are the same.
+	Product *string `form:"product,omitempty" json:"product,omitempty"`
+
+	// Severity Only defects of this severity.
+	Severity *DefectSeverity `form:"severity,omitempty" json:"severity,omitempty"`
+
+	// Label Only defects with this label.
+	Label *string `form:"label,omitempty" json:"label,omitempty"`
+
+	// Q Text in the title, the product or a label.
+	Q     *string `form:"q,omitempty" json:"q,omitempty"`
+	Limit *int    `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor Opaque cursor returned by a previous `next_cursor` value.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// ListDefectsParams defines parameters for ListDefects.
+type ListDefectsParams struct {
+	// Workspace Public ID of a workspace, or `personal`.
+	Workspace *string `form:"workspace,omitempty" json:"workspace,omitempty"`
+
+	// State Only defects in this state.
+	State *DefectState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Severity Only defects of this severity.
+	Severity *DefectSeverity `form:"severity,omitempty" json:"severity,omitempty"`
+
+	// Label Only defects with this label.
+	Label *string `form:"label,omitempty" json:"label,omitempty"`
+
+	// Q Text in the title, the product or a label.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+}
+
+// GetDefectParams defines parameters for GetDefect.
+type GetDefectParams struct {
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// ListDefectCommentsParams defines parameters for ListDefectComments.
+type ListDefectCommentsParams struct {
+	// State Which threads to return.
+	State *ListDefectCommentsParamsState `form:"state,omitempty" json:"state,omitempty"`
+
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// ListDefectCommentsParamsState defines parameters for ListDefectComments.
+type ListDefectCommentsParamsState string
+
+// ExportDefectParams defines parameters for ExportDefect.
+type ExportDefectParams struct {
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// ListDefectMocksParams defines parameters for ListDefectMocks.
+type ListDefectMocksParams struct {
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// ReportDefectParams defines parameters for ReportDefect.
+type ReportDefectParams struct {
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// GetDefectRunParams defines parameters for GetDefectRun.
+type GetDefectRunParams struct {
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// DownloadDefectRecordingParams defines parameters for DownloadDefectRecording.
+type DownloadDefectRecordingParams struct {
+	// Version Version of the defect from the answer of `run`. Without it the recording that is
+	// pinned now is returned.
+	Version *int `form:"version,omitempty" json:"version,omitempty"`
+
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
+// SpawnDefectMockParams defines parameters for SpawnDefectMock.
+type SpawnDefectMockParams struct {
+	// Version Version of the defect that the caller has seen. Without it the mock is started from
+	// the current version.
+	Version *int `form:"version,omitempty" json:"version,omitempty"`
+
+	// XDefectAccess Token from `POST /api/v1/defects/{defect_id}/unlock`, for a defect with a password.
+	XDefectAccess *DefectAccessHeader `json:"X-Defect-Access,omitempty"`
+}
+
 // ValidateHarFileMultipartBody defines body for ValidateHarFile for multipart/form-data ContentType.
 type ValidateHarFileMultipartBody struct {
 	// File HAR file to validate.
@@ -6580,7 +7945,17 @@ type ValidateHarFileMultipartBody struct {
 // ListMocksParams defines parameters for ListMocks.
 type ListMocksParams struct {
 	// WorkspaceId Workspace scope. Omit to create or list personal resources.
-	WorkspaceId *WorkspaceIdQuery `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+	WorkspaceId *WorkspaceIdQuery      `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+	Status      *ListMocksParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Q Case-insensitive literal substring of the mock URL (including ID and host) or readable source template name.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// CreatedBy User ID or me for the caller.
+	CreatedBy *string `form:"created_by,omitempty" json:"created_by,omitempty"`
+
+	// Sort Creation time descending or ascending, or earliest expiry first. Ties use mock ID in the same direction. Reuse cursors only with the same sort or receive 400.
+	Sort *ListMocksParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Limit Maximum number of mocks to return.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
@@ -6588,6 +7963,12 @@ type ListMocksParams struct {
 	// Cursor Opaque cursor returned by a previous `next_cursor` value.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
+
+// ListMocksParamsStatus defines parameters for ListMocks.
+type ListMocksParamsStatus string
+
+// ListMocksParamsSort defines parameters for ListMocks.
+type ListMocksParamsSort string
 
 // CreateMockRawJSONBody defines body for CreateMockRaw for application/json ContentType.
 type CreateMockRawJSONBody struct {
@@ -6952,6 +8333,9 @@ type ListRunnerTokensParams struct {
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// UnpublishDefectJSONRequestBody defines body for UnpublishDefect for application/json ContentType.
+type UnpublishDefectJSONRequestBody = AdminDefectUnpublishRequest
+
 // UpdateInstanceSettingsJSONRequestBody defines body for UpdateInstanceSettings for application/json ContentType.
 type UpdateInstanceSettingsJSONRequestBody = InstanceSettingsUpdateRequest
 
@@ -6966,6 +8350,9 @@ type AuthCliGoogleExchangeJSONRequestBody = CliGoogleExchangeRequest
 
 // AuthLoginJSONRequestBody defines body for AuthLogin for application/json ContentType.
 type AuthLoginJSONRequestBody = LoginRequest
+
+// UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
+type UpdateMeJSONRequestBody = MeUpdateRequest
 
 // AuthOAuthConsentJSONRequestBody defines body for AuthOAuthConsent for application/json ContentType.
 type AuthOAuthConsentJSONRequestBody = OAuthConsentRequest
@@ -7028,6 +8415,48 @@ type ReviewContractPatchJSONRequestBody = ContractPatchReviewRequest
 
 // ApplyContractPatchJSONRequestBody defines body for ApplyContractPatch for application/json ContentType.
 type ApplyContractPatchJSONRequestBody = ContractPatchApplyRequest
+
+// AcceptDefectInvitationJSONRequestBody defines body for AcceptDefectInvitation for application/json ContentType.
+type AcceptDefectInvitationJSONRequestBody = ContractInvitationTokenRequest
+
+// PreviewDefectInvitationJSONRequestBody defines body for PreviewDefectInvitation for application/json ContentType.
+type PreviewDefectInvitationJSONRequestBody = ContractInvitationTokenRequest
+
+// CreateDefectJSONRequestBody defines body for CreateDefect for application/json ContentType.
+type CreateDefectJSONRequestBody = DefectCreateRequest
+
+// UpdateDefectJSONRequestBody defines body for UpdateDefect for application/json ContentType.
+type UpdateDefectJSONRequestBody = DefectUpdateRequest
+
+// SetDefectAccessJSONRequestBody defines body for SetDefectAccess for application/json ContentType.
+type SetDefectAccessJSONRequestBody = DefectAccessRequest
+
+// CreateDefectCommentThreadJSONRequestBody defines body for CreateDefectCommentThread for application/json ContentType.
+type CreateDefectCommentThreadJSONRequestBody = DefectCommentThreadCreateRequest
+
+// UpdateDefectCommentJSONRequestBody defines body for UpdateDefectComment for application/json ContentType.
+type UpdateDefectCommentJSONRequestBody = DefectCommentCreateRequest
+
+// ReplyToDefectCommentThreadJSONRequestBody defines body for ReplyToDefectCommentThread for application/json ContentType.
+type ReplyToDefectCommentThreadJSONRequestBody = DefectCommentCreateRequest
+
+// ReplaceDefectContentJSONRequestBody defines body for ReplaceDefectContent for application/json ContentType.
+type ReplaceDefectContentJSONRequestBody = DefectContentRequest
+
+// CreateDefectInvitationJSONRequestBody defines body for CreateDefectInvitation for application/json ContentType.
+type CreateDefectInvitationJSONRequestBody = DefectInvitationCreateRequest
+
+// UpdateDefectMemberJSONRequestBody defines body for UpdateDefectMember for application/json ContentType.
+type UpdateDefectMemberJSONRequestBody = DefectMemberUpdateRequest
+
+// ReportDefectJSONRequestBody defines body for ReportDefect for application/json ContentType.
+type ReportDefectJSONRequestBody = DefectReportRequest
+
+// UnlockDefectJSONRequestBody defines body for UnlockDefect for application/json ContentType.
+type UnlockDefectJSONRequestBody = DefectUnlockRequest
+
+// RestoreDefectVersionJSONRequestBody defines body for RestoreDefectVersion for application/json ContentType.
+type RestoreDefectVersionJSONRequestBody = DefectRestoreRequest
 
 // ValidateHarRawJSONRequestBody defines body for ValidateHarRaw for application/json ContentType.
 type ValidateHarRawJSONRequestBody = HarDocument
@@ -7529,6 +8958,63 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
 	ListAuditEvents(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDefectReports List reports about defects
+	//
+	// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
+	// Reports about deleted defects are left out. While a defect is a draft, only its creator
+	// may know what it says, so its `title` is empty here.
+	//
+	// Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
+	ListDefectReports(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveDefectReport Close a report about a defect
+	//
+	// Instance admins only. Marks the report as dealt with; the defect does not change.
+	// Repeating it changes nothing.
+	//
+	// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
+	ResolveDefectReport(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HideDefect Hide a defect from the catalog
+	//
+	// Instance admins only. Takes a defect out of the catalog, the sitemap and search engines
+	// (`noindex`). People with the link can still open it. Its owner cannot undo this. Repeating it
+	// changes nothing.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/hide (the `HideDefect` operationId).
+	HideDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnhideDefect Show a hidden defect in the catalog again
+	//
+	// Instance admins only. Repeating it changes nothing.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unhide (the `UnhideDefect` operationId).
+	UnhideDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnpublishDefectWithBody Close a public defect
+	//
+	// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+	// password, and hides the defect, so that it stays out of the catalog if it is published
+	// again. Its creator gets an email with the reason. In another state the defect is only
+	// hidden.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+	UnpublishDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnpublishDefect Close a public defect
+	//
+	// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+	// password, and hides the defect, so that it stays out of the catalog if it is published
+	// again. Its creator gets an email with the reason. In another state the defect is only
+	// hidden.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+	UnpublishDefect(ctx context.Context, defectId DefectIdPath, body UnpublishDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetInstanceSettings Installation settings
 	//
 	// Self-hosted only; instance admins only (`403 not_instance_admin`
@@ -7788,12 +9274,33 @@ type ClientInterface interface {
 
 	// AuthMe Get current user info
 	//
-	// Returns identity information for the authenticated account.
+	// Returns identity information for the authenticated account. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
 	// This endpoint is useful for token verification and session bootstrapping
 	// in browser extensions, CLIs, and web dashboards.
 	//
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateMeWithBody Update the signed-in user's display name
+	//
+	// Only a signed-in person may change their name. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+	UpdateMeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateMe Update the signed-in user's display name
+	//
+	// Only a signed-in person may change their name. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+	UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AuthOAuthConsentWithBody Approve or deny a pending OAuth authorization request
 	//
@@ -8316,9 +9823,10 @@ type ClientInterface interface {
 	//
 	// Removes the text of a comment for everybody; the comment stays in its thread
 	// with `deleted: true`. Available to its author and to callers with
-	// `access.can_manage`. Repeating it changes nothing. When all comments of a
-	// thread are deleted, the thread is gone: it is not listed, and replying to it,
-	// resolving it or reopening it answers `404`. Deleting a comment of another person is
+	// `access.can_manage`. Repeating it changes nothing while the thread has
+	// a comment that is not deleted. When all comments of a thread are deleted, the thread
+	// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+	// any of its comments again answers `404`. Deleting a comment of another person is
 	// recorded in the audit log (`contract.comment.delete`).
 	//
 	// Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
@@ -8807,6 +10315,615 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
 	GetContractVersion(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDefectCatalog List the public catalog of defects
+	//
+	// Public defects whose owners list them in the catalog and that no administrator has
+	// hidden, most recently changed first. Empty when this installation has no public defects
+	// (`public_enabled` of `GET /api/v1/defect-settings`).
+	//
+	// Corresponds with GET /api/v1/defect-catalog (the `ListDefectCatalog` operationId).
+	ListDefectCatalog(ctx context.Context, params *ListDefectCatalogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptDefectInvitationWithBody Accept an invitation to a defect
+	//
+	// Accepts an invitation to the email address of the caller. A member keeps the higher of
+	// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+	// (409), `invitation_expired` and `invitation_revoked` (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+	AcceptDefectInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptDefectInvitation Accept an invitation to a defect
+	//
+	// Accepts an invitation to the email address of the caller. A member keeps the higher of
+	// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+	// (409), `invitation_expired` and `invitation_revoked` (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+	AcceptDefectInvitation(ctx context.Context, body AcceptDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewDefectInvitationWithBody Preview an invitation to a defect
+	//
+	// Anonymous preview for the page behind an invitation link. The token is the credential,
+	// and it is sent in the body so that it does not get into access logs. The invited address
+	// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+	PreviewDefectInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewDefectInvitation Preview an invitation to a defect
+	//
+	// Anonymous preview for the page behind an invitation link. The token is the credential,
+	// and it is sent in the body so that it does not get into access logs. The invited address
+	// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+	PreviewDefectInvitation(ctx context.Context, body PreviewDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefectSettings Get what this installation allows for defects
+	//
+	// Tells clients whether to show defects at all. It has no secrets and needs no
+	// authentication. While `enabled` is false, every other operation on defects answers
+	// `404`. A server without this operation has no defects.
+	//
+	// Corresponds with GET /api/v1/defect-settings (the `GetDefectSettings` operationId).
+	GetDefectSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefects List defects
+	//
+	// Defects that the caller created, was invited to, or can open through a workspace,
+	// most recently changed first, at most 500. Drafts of other people and public defects
+	// that the caller has no role in are not listed.
+	//
+	// Corresponds with GET /api/v1/defects (the `ListDefects` operationId).
+	ListDefects(ctx context.Context, params *ListDefectsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefectWithBody Create a defect
+	//
+	// Creates a draft, which only its creator can open, and its version 1. Without
+	// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+	// The owner cannot change later.
+	//
+	// For each step of the kind `mock` the caller must be allowed to share its template, as
+	// in `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+	CreateDefectWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefect Create a defect
+	//
+	// Creates a draft, which only its creator can open, and its version 1. Without
+	// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+	// The owner cannot change later.
+	//
+	// For each step of the kind `mock` the caller must be allowed to share its template, as
+	// in `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+	CreateDefect(ctx context.Context, body CreateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDefect Delete a defect
+	//
+	// The defect disappears for everybody. Mocks started from it run until they expire.
+	// Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id} (the `DeleteDefect` operationId).
+	DeleteDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefect Get a defect
+	//
+	// Returns the current version of the defect. Public defects need no authentication.
+	//
+	// A defect that the caller cannot open answers `404`, or `401 unauthorized` to a caller
+	// without credentials, like one that does not exist. A defect with a password answers
+	// `401 defect_password_required` until the request has the token from
+	// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
+	// it. That answer says nothing about the defect.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
+	GetDefect(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefectWithBody Change the fields of a defect
+	//
+	// Changes only the fields in the request and stores the result as a new version, unless
+	// nothing is different. Available to callers with `access.can_edit`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+	UpdateDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefect Change the fields of a defect
+	//
+	// Changes only the fields in the request and stores the result as a new version, unless
+	// nothing is different. Available to callers with `access.can_edit`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+	UpdateDefect(ctx context.Context, defectId DefectIdPath, body UpdateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDefectAccessWithBody Change who can open a defect
+	//
+	// Available to callers with `access.can_manage`.
+	//
+	// A change to `password` sets a new password, which only this response shows. Any other
+	// state removes the password and ends the access that it gave. `draft` closes the defect
+	// for everybody but its creator, also for the owner of the workspace who makes this
+	// change; members and invitations stay and work again after the next change. `warnings`
+	// tell what to check; they never prevent the change.
+	//
+	// `409 defect_public_disabled`: this installation does not allow the states `password` and
+	// `public`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+	SetDefectAccessWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDefectAccess Change who can open a defect
+	//
+	// Available to callers with `access.can_manage`.
+	//
+	// A change to `password` sets a new password, which only this response shows. Any other
+	// state removes the password and ends the access that it gave. `draft` closes the defect
+	// for everybody but its creator, also for the owner of the workspace who makes this
+	// change; members and invitations stay and work again after the next change. `warnings`
+	// tell what to check; they never prevent the change.
+	//
+	// `409 defect_public_disabled`: this installation does not allow the states `password` and
+	// `public`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+	SetDefectAccess(ctx context.Context, defectId DefectIdPath, body SetDefectAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefectComments List comment threads
+	//
+	// Threads with their comments, the oldest thread first, all in one answer; the
+	// limits are described at `createDefectCommentThread`. A thread whose comments are
+	// all deleted is not listed. Everybody who can read the defect can read them: without an
+	// account when it is public, and with the token of its password.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/comments (the `ListDefectComments` operationId).
+	ListDefectComments(ctx context.Context, defectId DefectIdPath, params *ListDefectCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefectCommentThreadWithBody Start a comment thread
+	//
+	// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password. The step has to exist; the thread outlives it.
+	// `409 defect_comments_full` means that the defect already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+	CreateDefectCommentThreadWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefectCommentThread Start a comment thread
+	//
+	// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password. The step has to exist; the thread outlives it.
+	// `409 defect_comments_full` means that the defect already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+	CreateDefectCommentThread(ctx context.Context, defectId DefectIdPath, body CreateDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDefectComment Delete a comment
+	//
+	// Removes the text of a comment for everybody; the comment stays in its thread
+	// with `deleted: true`. Available to its author, as
+	// long as they can read the defect with their account (a password does not count),
+	// and to callers with `access.can_manage`; for others the defect does not exist
+	// or they get `403`. Repeating it changes nothing while the thread has
+	// a comment that is not deleted. When all comments of a thread are deleted, the thread
+	// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+	// any of its comments again answers `404`. Deleting a comment of another person is
+	// recorded in the audit log (`defect.comment.delete`).
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteDefectComment` operationId).
+	DeleteDefectComment(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefectCommentWithBody Edit a comment
+	//
+	// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+	// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+	// thread.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+	UpdateDefectCommentWithBody(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefectComment Edit a comment
+	//
+	// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+	// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+	// thread.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+	UpdateDefectComment(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, body UpdateDefectCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReopenDefectCommentThread Reopen a comment thread
+	//
+	// Opens a resolved thread again. Available to people with a role in the defect. Repeating it changes
+	// nothing.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/reopen (the `ReopenDefectCommentThread` operationId).
+	ReopenDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplyToDefectCommentThreadWithBody Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to people
+	// with a role in the defect. `409 defect_comments_full` as for a new thread.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+	ReplyToDefectCommentThreadWithBody(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplyToDefectCommentThread Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to people
+	// with a role in the defect. `409 defect_comments_full` as for a new thread.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+	ReplyToDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, body ReplyToDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveDefectCommentThread Resolve a comment thread
+	//
+	// Marks a thread as resolved. Available to people with a role in the defect. Repeating it changes
+	// nothing.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/resolve (the `ResolveDefectCommentThread` operationId).
+	ResolveDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceDefectContentWithBody Replace the description and the steps
+	//
+	// Stores a new version, unless nothing is different. Available to callers with
+	// `access.can_edit`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// A step of the kind `mock` pins one revision of a template. When a request adds such a
+	// step or changes its template or revision, the caller must be allowed to share the
+	// template: the creator of a personal one, an owner or editor of its workspace. Every
+	// signed-in reader of the defect can then start a mock from this revision and download its
+	// recording, without access to the template.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+	ReplaceDefectContentWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceDefectContent Replace the description and the steps
+	//
+	// Stores a new version, unless nothing is different. Available to callers with
+	// `access.can_edit`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// A step of the kind `mock` pins one revision of a template. When a request adds such a
+	// step or changes its template or revision, the caller must be allowed to share the
+	// template: the creator of a personal one, an owner or editor of its workspace. Every
+	// signed-in reader of the defect can then start a mock from this revision and download its
+	// recording, without access to the template.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+	ReplaceDefectContent(ctx context.Context, defectId DefectIdPath, body ReplaceDefectContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportDefect Export a defect as Markdown
+	//
+	// One Markdown file for an issue in another tracker, at most 60 000 characters: long bodies
+	// of calls are cut, and the file says so. It has the commands that start the mocks and never
+	// the password. Available to everybody who can read the defect.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/export.md (the `ExportDefect` operationId).
+	ExportDefect(ctx context.Context, defectId DefectIdPath, params *ExportDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefectHead Get the head of the defect page
+	//
+	// HTML elements for the `<head>` of the page: title, description, robots and Open Graph.
+	// Only a public defect that no administrator hid has its own. For every other one, and for one that does not exist,
+	// the answer is the same general text with `noindex`, so it does not say which exist.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/head (the `GetDefectHead` operationId).
+	GetDefectHead(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefectInvitations List open invitations to a defect
+	//
+	// Invitations that were neither accepted nor revoked, expired ones included. Available to
+	// callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/invitations (the `ListDefectInvitations` operationId).
+	ListDefectInvitations(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefectInvitationWithBody Invite a person to a defect
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account. The
+	// response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+	// of invitations to contracts (`429 too_many_requests`).
+	//
+	// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+	// `409 already_member`, `409 invitation_exists`: as for contracts.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+	CreateDefectInvitationWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDefectInvitation Invite a person to a defect
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account. The
+	// response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+	// of invitations to contracts (`429 too_many_requests`).
+	//
+	// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+	// `409 already_member`, `409 invitation_exists`: as for contracts.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+	CreateDefectInvitation(ctx context.Context, defectId DefectIdPath, body CreateDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeDefectInvitation Revoke an invitation to a defect
+	//
+	// The link stops working at once. Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/invitations/{invitation_id} (the `RevokeDefectInvitation` operationId).
+	RevokeDefectInvitation(ctx context.Context, defectId DefectIdPath, invitationId DefectInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefectMembers List the people of a defect
+	//
+	// The creator and the people who were invited to the defect itself. Members of its
+	// workspace are not repeated here. Available to people with a role in the defect.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/members (the `ListDefectMembers` operationId).
+	ListDefectMembers(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveDefectMember Remove a member
+	//
+	// Available to callers with `access.can_manage`; everybody can remove themselves. The
+	// creator cannot be removed (`409 defect_creator`). A member of the workspace keeps the
+	// access that the workspace gives.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/members/{user_id} (the `RemoveDefectMember` operationId).
+	RemoveDefectMember(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefectMemberWithBody Change the role of a member
+	//
+	// Available to callers with `access.can_manage`. The role of the creator cannot change
+	// (`409 defect_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+	UpdateDefectMemberWithBody(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateDefectMember Change the role of a member
+	//
+	// Available to callers with `access.can_manage`. The role of the creator cannot change
+	// (`409 defect_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+	UpdateDefectMember(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, body UpdateDefectMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefectMocks List my running mocks of a defect
+	//
+	// The running mocks that the caller started from this defect. A mock is left out when its
+	// step was removed or has another recording or other settings now. Stop one with
+	// `DELETE /api/v1/mocks/{mock_id}`.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/mocks (the `ListDefectMocks` operationId).
+	ListDefectMocks(ctx context.Context, defectId DefectIdPath, params *ListDefectMocksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceDefectPassword Set a new password
+	//
+	// Returns a new generated password, which cannot be read again. The old password and all
+	// access tokens given for it stop working at once. Available to callers with
+	// `access.can_manage`. `409 defect_not_password`: the state of the defect is not `password`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/password (the `ReplaceDefectPassword` operationId).
+	ReplaceDefectPassword(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportDefectWithBody Report a defect
+	//
+	// Tells the administrators of the installation that a defect should not be public. For
+	// everybody who can read a defect in the state `password` or `public`, also without an
+	// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+	// with `Retry-After`). The people of the defect do not learn who reported it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+	ReportDefectWithBody(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportDefect Report a defect
+	//
+	// Tells the administrators of the installation that a defect should not be public. For
+	// everybody who can read a defect in the state `password` or `public`, also without an
+	// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+	// with `Retry-After`). The people of the defect do not learn who reported it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+	ReportDefect(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, body ReportDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefectRun Get what is needed to start the mocks of a defect
+	//
+	// Everything a client needs to start the mocks, in the cloud or on the machine of the
+	// reader, but the recordings. Needs an account and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`: without credentials the answer is
+	// `401 login_required`, also with an access token for the password.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/run (the `GetDefectRun` operationId).
+	GetDefectRun(ctx context.Context, defectId DefectIdPath, params *GetDefectRunParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadDefectRecording Download the recording of a mock step
+	//
+	// The HAR of the pinned revision, for a mock on the machine of the reader. Its matching
+	// rules are in `GET /api/v1/defects/{defect_id}/run`. Needs an account (`401 login_required`) and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+	//
+	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+	// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+	// Read `run` again, because the matching rules belong to one recording.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
+	DownloadDefectRecording(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *DownloadDefectRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SpawnDefectMock Start the mock of a step
+	//
+	// Starts a mock from the pinned revision with the settings of the step. It belongs to the
+	// caller. A caller has one running mock per step: if there is one, it is returned with
+	// `200`. When the step has changed since that mock was started, the mock is stopped and
+	// a new one is started. Needs an account (`401 login_required`) and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+	//
+	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+	// `409 defect_revision_changed`: the step is not the same as in `version`; nothing was
+	// started or stopped.
+	// `409 defect_mock_local_only`: the cloud cannot start this mock; the reasons are in
+	// `GET /api/v1/defects/{defect_id}/run`.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/steps/{step_id}/spawn (the `SpawnDefectMock` operationId).
+	SpawnDefectMock(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *SpawnDefectMockParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnlockDefectWithBody Exchange the password for an access token
+	//
+	// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+	// for 24 hours, and not after the password or the state changes. It does not replace
+	// signing in: mocks need an account.
+	//
+	// `404` is the answer for a defect that has no password, like for one that does not exist.
+	// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+	// are answered with `429 too_many_requests` and `Retry-After`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+	UnlockDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnlockDefect Exchange the password for an access token
+	//
+	// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+	// for 24 hours, and not after the password or the state changes. It does not replace
+	// signing in: mocks need an account.
+	//
+	// `404` is the answer for a defect that has no password, like for one that does not exist.
+	// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+	// are answered with `429 too_many_requests` and `Retry-After`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+	UnlockDefect(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefectVersions List the versions of a defect
+	//
+	// Newest first, without documents. The last 100 versions are kept. Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/versions (the `ListDefectVersions` operationId).
+	ListDefectVersions(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefectVersion Get a version of a defect
+	//
+	// Available to people with a role in the defect.
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/versions/{version} (the `GetDefectVersion` operationId).
+	GetDefectVersion(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RestoreDefectVersionWithBody Restore a version of a defect
+	//
+	// Stores the fields and the document of an earlier version as a new version; the versions
+	// between them stay. Nothing is stored when they are the same as now. Available to callers
+	// with `access.can_edit`. Pinned revisions follow the rules of
+	// `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+	RestoreDefectVersionWithBody(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RestoreDefectVersion Restore a version of a defect
+	//
+	// Stores the fields and the document of an earlier version as a new version; the versions
+	// between them stay. Nothing is stored when they are the same as now. Available to callers
+	// with `access.can_edit`. Pinned revisions follow the rules of
+	// `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+	RestoreDefectVersion(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, body RestoreDefectVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ValidateHarRawWithBody Validate a HAR payload (raw JSON)
 	//
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -8957,9 +11074,10 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMock(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateMockWithBody Extend or shorten a mock's lifetime
+	// UpdateMockWithBody Change a mock group's lifetime or latency emulation
 	//
-	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+	// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 	// value replaces the remaining lifetime; it is never added to it, so calling
 	// this endpoint repeatedly does not accumulate time. A shorter value than the
 	// remaining lifetime shortens it.
@@ -8970,7 +11088,7 @@ type ClientInterface interface {
 	// is addressed; the response describes the addressed mock.
 	// Workspace mocks can be updated by owners and editors; viewers can update only
 	// the mocks they created.
-	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// Hybrid runners pick up changed settings on their next list reconcile; the
 	// snapshot `content_hash` does not change.
 	//
 	// Takes any type of body and a specified content type.
@@ -8978,9 +11096,10 @@ type ClientInterface interface {
 	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
 	UpdateMockWithBody(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateMock Extend or shorten a mock's lifetime
+	// UpdateMock Change a mock group's lifetime or latency emulation
 	//
-	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+	// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 	// value replaces the remaining lifetime; it is never added to it, so calling
 	// this endpoint repeatedly does not accumulate time. A shorter value than the
 	// remaining lifetime shortens it.
@@ -8991,7 +11110,7 @@ type ClientInterface interface {
 	// is addressed; the response describes the addressed mock.
 	// Workspace mocks can be updated by owners and editors; viewers can update only
 	// the mocks they created.
-	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// Hybrid runners pick up changed settings on their next list reconcile; the
 	// snapshot `content_hash` does not change.
 	//
 	// Takes a body of the `application/json` content type.
@@ -9941,6 +12060,14 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
 	InternalMcpTokenExchange(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDefectSitemap Sitemap of the public defects
+	//
+	// Addresses of the defects that search engines may index: public ones that no administrator
+	// has hidden, the 50 000 most recently changed.
+	//
+	// Corresponds with GET /sitemap-defects.xml (the `GetDefectSitemap` operationId).
+	GetDefectSitemap(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListAuditEvents List audit events
@@ -9970,6 +12097,123 @@ type ClientInterface interface {
 // Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
 func (c *Client) ListAuditEvents(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAuditEventsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectReports List reports about defects
+//
+// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
+// Reports about deleted defects are left out. While a defect is a draft, only its creator
+// may know what it says, so its `title` is empty here.
+//
+// Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
+func (c *Client) ListDefectReports(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectReportsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveDefectReport Close a report about a defect
+//
+// Instance admins only. Marks the report as dealt with; the defect does not change.
+// Repeating it changes nothing.
+//
+// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
+func (c *Client) ResolveDefectReport(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveDefectReportRequest(c.Server, reportId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HideDefect Hide a defect from the catalog
+//
+// Instance admins only. Takes a defect out of the catalog, the sitemap and search engines
+// (`noindex`). People with the link can still open it. Its owner cannot undo this. Repeating it
+// changes nothing.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/hide (the `HideDefect` operationId).
+func (c *Client) HideDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHideDefectRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnhideDefect Show a hidden defect in the catalog again
+//
+// Instance admins only. Repeating it changes nothing.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unhide (the `UnhideDefect` operationId).
+func (c *Client) UnhideDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnhideDefectRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnpublishDefectWithBody Close a public defect
+//
+// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+// password, and hides the defect, so that it stays out of the catalog if it is published
+// again. Its creator gets an email with the reason. In another state the defect is only
+// hidden.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+func (c *Client) UnpublishDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnpublishDefectRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnpublishDefect Close a public defect
+//
+// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+// password, and hides the defect, so that it stays out of the catalog if it is published
+// again. Its creator gets an email with the reason. In another state the defect is only
+// hidden.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+func (c *Client) UnpublishDefect(ctx context.Context, defectId DefectIdPath, body UnpublishDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnpublishDefectRequest(c.Server, defectId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10429,13 +12673,54 @@ func (c *Client) AuthLogin(ctx context.Context, body AuthLoginJSONRequestBody, r
 
 // AuthMe Get current user info
 //
-// Returns identity information for the authenticated account.
+// Returns identity information for the authenticated account. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
 // This endpoint is useful for token verification and session bootstrapping
 // in browser extensions, CLIs, and web dashboards.
 //
 // Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 func (c *Client) AuthMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAuthMeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateMeWithBody Update the signed-in user's display name
+//
+// Only a signed-in person may change their name. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+func (c *Client) UpdateMeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateMe Update the signed-in user's display name
+//
+// Only a signed-in person may change their name. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+func (c *Client) UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -11295,9 +13580,10 @@ func (c *Client) CreateContractCommentThread(ctx context.Context, contractId Con
 //
 // Removes the text of a comment for everybody; the comment stays in its thread
 // with `deleted: true`. Available to its author and to callers with
-// `access.can_manage`. Repeating it changes nothing. When all comments of a
-// thread are deleted, the thread is gone: it is not listed, and replying to it,
-// resolving it or reopening it answers `404`. Deleting a comment of another person is
+// `access.can_manage`. Repeating it changes nothing while the thread has
+// a comment that is not deleted. When all comments of a thread are deleted, the thread
+// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+// any of its comments again answers `404`. Deleting a comment of another person is
 // recorded in the audit log (`contract.comment.delete`).
 //
 // Corresponds with DELETE /api/v1/contracts/{contract_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteContractComment` operationId).
@@ -12066,6 +14352,1115 @@ func (c *Client) GetContractVersion(ctx context.Context, contractId ContractIdPa
 	return c.Client.Do(req)
 }
 
+// ListDefectCatalog List the public catalog of defects
+//
+// Public defects whose owners list them in the catalog and that no administrator has
+// hidden, most recently changed first. Empty when this installation has no public defects
+// (`public_enabled` of `GET /api/v1/defect-settings`).
+//
+// Corresponds with GET /api/v1/defect-catalog (the `ListDefectCatalog` operationId).
+func (c *Client) ListDefectCatalog(ctx context.Context, params *ListDefectCatalogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectCatalogRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptDefectInvitationWithBody Accept an invitation to a defect
+//
+// Accepts an invitation to the email address of the caller. A member keeps the higher of
+// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+// (409), `invitation_expired` and `invitation_revoked` (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+func (c *Client) AcceptDefectInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptDefectInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptDefectInvitation Accept an invitation to a defect
+//
+// Accepts an invitation to the email address of the caller. A member keeps the higher of
+// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+// (409), `invitation_expired` and `invitation_revoked` (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+func (c *Client) AcceptDefectInvitation(ctx context.Context, body AcceptDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptDefectInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewDefectInvitationWithBody Preview an invitation to a defect
+//
+// Anonymous preview for the page behind an invitation link. The token is the credential,
+// and it is sent in the body so that it does not get into access logs. The invited address
+// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+func (c *Client) PreviewDefectInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewDefectInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewDefectInvitation Preview an invitation to a defect
+//
+// Anonymous preview for the page behind an invitation link. The token is the credential,
+// and it is sent in the body so that it does not get into access logs. The invited address
+// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+func (c *Client) PreviewDefectInvitation(ctx context.Context, body PreviewDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewDefectInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDefectSettings Get what this installation allows for defects
+//
+// Tells clients whether to show defects at all. It has no secrets and needs no
+// authentication. While `enabled` is false, every other operation on defects answers
+// `404`. A server without this operation has no defects.
+//
+// Corresponds with GET /api/v1/defect-settings (the `GetDefectSettings` operationId).
+func (c *Client) GetDefectSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectSettingsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefects List defects
+//
+// Defects that the caller created, was invited to, or can open through a workspace,
+// most recently changed first, at most 500. Drafts of other people and public defects
+// that the caller has no role in are not listed.
+//
+// Corresponds with GET /api/v1/defects (the `ListDefects` operationId).
+func (c *Client) ListDefects(ctx context.Context, params *ListDefectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefectWithBody Create a defect
+//
+// Creates a draft, which only its creator can open, and its version 1. Without
+// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+// The owner cannot change later.
+//
+// For each step of the kind `mock` the caller must be allowed to share its template, as
+// in `PUT /api/v1/defects/{defect_id}/content`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+func (c *Client) CreateDefectWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefect Create a defect
+//
+// Creates a draft, which only its creator can open, and its version 1. Without
+// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+// The owner cannot change later.
+//
+// For each step of the kind `mock` the caller must be allowed to share its template, as
+// in `PUT /api/v1/defects/{defect_id}/content`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+func (c *Client) CreateDefect(ctx context.Context, body CreateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDefect Delete a defect
+//
+// The defect disappears for everybody. Mocks started from it run until they expire.
+// Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id} (the `DeleteDefect` operationId).
+func (c *Client) DeleteDefect(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDefectRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDefect Get a defect
+//
+// Returns the current version of the defect. Public defects need no authentication.
+//
+// A defect that the caller cannot open answers `404`, or `401 unauthorized` to a caller
+// without credentials, like one that does not exist. A defect with a password answers
+// `401 defect_password_required` until the request has the token from
+// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
+// it. That answer says nothing about the defect.
+//
+// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
+func (c *Client) GetDefect(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectRequest(c.Server, defectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefectWithBody Change the fields of a defect
+//
+// Changes only the fields in the request and stores the result as a new version, unless
+// nothing is different. Available to callers with `access.can_edit`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+func (c *Client) UpdateDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefect Change the fields of a defect
+//
+// Changes only the fields in the request and stores the result as a new version, unless
+// nothing is different. Available to callers with `access.can_edit`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+func (c *Client) UpdateDefect(ctx context.Context, defectId DefectIdPath, body UpdateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDefectAccessWithBody Change who can open a defect
+//
+// Available to callers with `access.can_manage`.
+//
+// A change to `password` sets a new password, which only this response shows. Any other
+// state removes the password and ends the access that it gave. `draft` closes the defect
+// for everybody but its creator, also for the owner of the workspace who makes this
+// change; members and invitations stay and work again after the next change. `warnings`
+// tell what to check; they never prevent the change.
+//
+// `409 defect_public_disabled`: this installation does not allow the states `password` and
+// `public`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+func (c *Client) SetDefectAccessWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDefectAccessRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDefectAccess Change who can open a defect
+//
+// Available to callers with `access.can_manage`.
+//
+// A change to `password` sets a new password, which only this response shows. Any other
+// state removes the password and ends the access that it gave. `draft` closes the defect
+// for everybody but its creator, also for the owner of the workspace who makes this
+// change; members and invitations stay and work again after the next change. `warnings`
+// tell what to check; they never prevent the change.
+//
+// `409 defect_public_disabled`: this installation does not allow the states `password` and
+// `public`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+func (c *Client) SetDefectAccess(ctx context.Context, defectId DefectIdPath, body SetDefectAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDefectAccessRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectComments List comment threads
+//
+// Threads with their comments, the oldest thread first, all in one answer; the
+// limits are described at `createDefectCommentThread`. A thread whose comments are
+// all deleted is not listed. Everybody who can read the defect can read them: without an
+// account when it is public, and with the token of its password.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/comments (the `ListDefectComments` operationId).
+func (c *Client) ListDefectComments(ctx context.Context, defectId DefectIdPath, params *ListDefectCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectCommentsRequest(c.Server, defectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefectCommentThreadWithBody Start a comment thread
+//
+// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password. The step has to exist; the thread outlives it.
+// `409 defect_comments_full` means that the defect already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+func (c *Client) CreateDefectCommentThreadWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectCommentThreadRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefectCommentThread Start a comment thread
+//
+// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password. The step has to exist; the thread outlives it.
+// `409 defect_comments_full` means that the defect already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+func (c *Client) CreateDefectCommentThread(ctx context.Context, defectId DefectIdPath, body CreateDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectCommentThreadRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDefectComment Delete a comment
+//
+// Removes the text of a comment for everybody; the comment stays in its thread
+// with `deleted: true`. Available to its author, as
+// long as they can read the defect with their account (a password does not count),
+// and to callers with `access.can_manage`; for others the defect does not exist
+// or they get `403`. Repeating it changes nothing while the thread has
+// a comment that is not deleted. When all comments of a thread are deleted, the thread
+// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+// any of its comments again answers `404`. Deleting a comment of another person is
+// recorded in the audit log (`defect.comment.delete`).
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteDefectComment` operationId).
+func (c *Client) DeleteDefectComment(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDefectCommentRequest(c.Server, defectId, threadId, commentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefectCommentWithBody Edit a comment
+//
+// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+// thread.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+func (c *Client) UpdateDefectCommentWithBody(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectCommentRequestWithBody(c.Server, defectId, threadId, commentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefectComment Edit a comment
+//
+// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+// thread.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+func (c *Client) UpdateDefectComment(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, body UpdateDefectCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectCommentRequest(c.Server, defectId, threadId, commentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReopenDefectCommentThread Reopen a comment thread
+//
+// Opens a resolved thread again. Available to people with a role in the defect. Repeating it changes
+// nothing.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/reopen (the `ReopenDefectCommentThread` operationId).
+func (c *Client) ReopenDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReopenDefectCommentThreadRequest(c.Server, defectId, threadId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplyToDefectCommentThreadWithBody Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to people
+// with a role in the defect. `409 defect_comments_full` as for a new thread.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+func (c *Client) ReplyToDefectCommentThreadWithBody(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplyToDefectCommentThreadRequestWithBody(c.Server, defectId, threadId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplyToDefectCommentThread Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to people
+// with a role in the defect. `409 defect_comments_full` as for a new thread.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+func (c *Client) ReplyToDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, body ReplyToDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplyToDefectCommentThreadRequest(c.Server, defectId, threadId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveDefectCommentThread Resolve a comment thread
+//
+// Marks a thread as resolved. Available to people with a role in the defect. Repeating it changes
+// nothing.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/resolve (the `ResolveDefectCommentThread` operationId).
+func (c *Client) ResolveDefectCommentThread(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveDefectCommentThreadRequest(c.Server, defectId, threadId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceDefectContentWithBody Replace the description and the steps
+//
+// Stores a new version, unless nothing is different. Available to callers with
+// `access.can_edit`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// A step of the kind `mock` pins one revision of a template. When a request adds such a
+// step or changes its template or revision, the caller must be allowed to share the
+// template: the creator of a personal one, an owner or editor of its workspace. Every
+// signed-in reader of the defect can then start a mock from this revision and download its
+// recording, without access to the template.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+func (c *Client) ReplaceDefectContentWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceDefectContentRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceDefectContent Replace the description and the steps
+//
+// Stores a new version, unless nothing is different. Available to callers with
+// `access.can_edit`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// A step of the kind `mock` pins one revision of a template. When a request adds such a
+// step or changes its template or revision, the caller must be allowed to share the
+// template: the creator of a personal one, an owner or editor of its workspace. Every
+// signed-in reader of the defect can then start a mock from this revision and download its
+// recording, without access to the template.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+func (c *Client) ReplaceDefectContent(ctx context.Context, defectId DefectIdPath, body ReplaceDefectContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceDefectContentRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportDefect Export a defect as Markdown
+//
+// One Markdown file for an issue in another tracker, at most 60 000 characters: long bodies
+// of calls are cut, and the file says so. It has the commands that start the mocks and never
+// the password. Available to everybody who can read the defect.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/export.md (the `ExportDefect` operationId).
+func (c *Client) ExportDefect(ctx context.Context, defectId DefectIdPath, params *ExportDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportDefectRequest(c.Server, defectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDefectHead Get the head of the defect page
+//
+// HTML elements for the `<head>` of the page: title, description, robots and Open Graph.
+// Only a public defect that no administrator hid has its own. For every other one, and for one that does not exist,
+// the answer is the same general text with `noindex`, so it does not say which exist.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/head (the `GetDefectHead` operationId).
+func (c *Client) GetDefectHead(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectHeadRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectInvitations List open invitations to a defect
+//
+// Invitations that were neither accepted nor revoked, expired ones included. Available to
+// callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/invitations (the `ListDefectInvitations` operationId).
+func (c *Client) ListDefectInvitations(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectInvitationsRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefectInvitationWithBody Invite a person to a defect
+//
+// Emails an invitation link to an address, which does not need a Mocklet account. The
+// response carries the link once, in case the installation sends no email
+// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+// of invitations to contracts (`429 too_many_requests`).
+//
+// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+// `409 already_member`, `409 invitation_exists`: as for contracts.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+func (c *Client) CreateDefectInvitationWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectInvitationRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDefectInvitation Invite a person to a defect
+//
+// Emails an invitation link to an address, which does not need a Mocklet account. The
+// response carries the link once, in case the installation sends no email
+// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+// of invitations to contracts (`429 too_many_requests`).
+//
+// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+// `409 already_member`, `409 invitation_exists`: as for contracts.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+func (c *Client) CreateDefectInvitation(ctx context.Context, defectId DefectIdPath, body CreateDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDefectInvitationRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeDefectInvitation Revoke an invitation to a defect
+//
+// The link stops working at once. Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/invitations/{invitation_id} (the `RevokeDefectInvitation` operationId).
+func (c *Client) RevokeDefectInvitation(ctx context.Context, defectId DefectIdPath, invitationId DefectInvitationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeDefectInvitationRequest(c.Server, defectId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectMembers List the people of a defect
+//
+// The creator and the people who were invited to the defect itself. Members of its
+// workspace are not repeated here. Available to people with a role in the defect.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/members (the `ListDefectMembers` operationId).
+func (c *Client) ListDefectMembers(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectMembersRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveDefectMember Remove a member
+//
+// Available to callers with `access.can_manage`; everybody can remove themselves. The
+// creator cannot be removed (`409 defect_creator`). A member of the workspace keeps the
+// access that the workspace gives.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/members/{user_id} (the `RemoveDefectMember` operationId).
+func (c *Client) RemoveDefectMember(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveDefectMemberRequest(c.Server, defectId, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefectMemberWithBody Change the role of a member
+//
+// Available to callers with `access.can_manage`. The role of the creator cannot change
+// (`409 defect_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+func (c *Client) UpdateDefectMemberWithBody(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectMemberRequestWithBody(c.Server, defectId, userId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateDefectMember Change the role of a member
+//
+// Available to callers with `access.can_manage`. The role of the creator cannot change
+// (`409 defect_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+func (c *Client) UpdateDefectMember(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, body UpdateDefectMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDefectMemberRequest(c.Server, defectId, userId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectMocks List my running mocks of a defect
+//
+// The running mocks that the caller started from this defect. A mock is left out when its
+// step was removed or has another recording or other settings now. Stop one with
+// `DELETE /api/v1/mocks/{mock_id}`.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/mocks (the `ListDefectMocks` operationId).
+func (c *Client) ListDefectMocks(ctx context.Context, defectId DefectIdPath, params *ListDefectMocksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectMocksRequest(c.Server, defectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceDefectPassword Set a new password
+//
+// Returns a new generated password, which cannot be read again. The old password and all
+// access tokens given for it stop working at once. Available to callers with
+// `access.can_manage`. `409 defect_not_password`: the state of the defect is not `password`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/password (the `ReplaceDefectPassword` operationId).
+func (c *Client) ReplaceDefectPassword(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceDefectPasswordRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReportDefectWithBody Report a defect
+//
+// Tells the administrators of the installation that a defect should not be public. For
+// everybody who can read a defect in the state `password` or `public`, also without an
+// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+// with `Retry-After`). The people of the defect do not learn who reported it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+func (c *Client) ReportDefectWithBody(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportDefectRequestWithBody(c.Server, defectId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReportDefect Report a defect
+//
+// Tells the administrators of the installation that a defect should not be public. For
+// everybody who can read a defect in the state `password` or `public`, also without an
+// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+// with `Retry-After`). The people of the defect do not learn who reported it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+func (c *Client) ReportDefect(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, body ReportDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportDefectRequest(c.Server, defectId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDefectRun Get what is needed to start the mocks of a defect
+//
+// Everything a client needs to start the mocks, in the cloud or on the machine of the
+// reader, but the recordings. Needs an account and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`: without credentials the answer is
+// `401 login_required`, also with an access token for the password.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/run (the `GetDefectRun` operationId).
+func (c *Client) GetDefectRun(ctx context.Context, defectId DefectIdPath, params *GetDefectRunParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectRunRequest(c.Server, defectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadDefectRecording Download the recording of a mock step
+//
+// The HAR of the pinned revision, for a mock on the machine of the reader. Its matching
+// rules are in `GET /api/v1/defects/{defect_id}/run`. Needs an account (`401 login_required`) and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+//
+// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+// Read `run` again, because the matching rules belong to one recording.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
+func (c *Client) DownloadDefectRecording(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *DownloadDefectRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadDefectRecordingRequest(c.Server, defectId, stepId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SpawnDefectMock Start the mock of a step
+//
+// Starts a mock from the pinned revision with the settings of the step. It belongs to the
+// caller. A caller has one running mock per step: if there is one, it is returned with
+// `200`. When the step has changed since that mock was started, the mock is stopped and
+// a new one is started. Needs an account (`401 login_required`) and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+//
+// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+// `409 defect_revision_changed`: the step is not the same as in `version`; nothing was
+// started or stopped.
+// `409 defect_mock_local_only`: the cloud cannot start this mock; the reasons are in
+// `GET /api/v1/defects/{defect_id}/run`.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/steps/{step_id}/spawn (the `SpawnDefectMock` operationId).
+func (c *Client) SpawnDefectMock(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *SpawnDefectMockParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSpawnDefectMockRequest(c.Server, defectId, stepId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnlockDefectWithBody Exchange the password for an access token
+//
+// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+// for 24 hours, and not after the password or the state changes. It does not replace
+// signing in: mocks need an account.
+//
+// `404` is the answer for a defect that has no password, like for one that does not exist.
+// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+// are answered with `429 too_many_requests` and `Retry-After`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+func (c *Client) UnlockDefectWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnlockDefectRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnlockDefect Exchange the password for an access token
+//
+// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+// for 24 hours, and not after the password or the state changes. It does not replace
+// signing in: mocks need an account.
+//
+// `404` is the answer for a defect that has no password, like for one that does not exist.
+// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+// are answered with `429 too_many_requests` and `Retry-After`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+func (c *Client) UnlockDefect(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnlockDefectRequest(c.Server, defectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefectVersions List the versions of a defect
+//
+// Newest first, without documents. The last 100 versions are kept. Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/versions (the `ListDefectVersions` operationId).
+func (c *Client) ListDefectVersions(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefectVersionsRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDefectVersion Get a version of a defect
+//
+// Available to people with a role in the defect.
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/versions/{version} (the `GetDefectVersion` operationId).
+func (c *Client) GetDefectVersion(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectVersionRequest(c.Server, defectId, version)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RestoreDefectVersionWithBody Restore a version of a defect
+//
+// Stores the fields and the document of an earlier version as a new version; the versions
+// between them stay. Nothing is stored when they are the same as now. Available to callers
+// with `access.can_edit`. Pinned revisions follow the rules of
+// `PUT /api/v1/defects/{defect_id}/content`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+func (c *Client) RestoreDefectVersionWithBody(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestoreDefectVersionRequestWithBody(c.Server, defectId, version, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RestoreDefectVersion Restore a version of a defect
+//
+// Stores the fields and the document of an earlier version as a new version; the versions
+// between them stay. Nothing is stored when they are the same as now. Available to callers
+// with `access.can_edit`. Pinned revisions follow the rules of
+// `PUT /api/v1/defects/{defect_id}/content`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+func (c *Client) RestoreDefectVersion(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, body RestoreDefectVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestoreDefectVersionRequest(c.Server, defectId, version, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ValidateHarRawWithBody Validate a HAR payload (raw JSON)
 //
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -12336,9 +15731,10 @@ func (c *Client) GetMock(ctx context.Context, mockId MockId, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// UpdateMockWithBody Extend or shorten a mock's lifetime
+// UpdateMockWithBody Change a mock group's lifetime or latency emulation
 //
-// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 // value replaces the remaining lifetime; it is never added to it, so calling
 // this endpoint repeatedly does not accumulate time. A shorter value than the
 // remaining lifetime shortens it.
@@ -12349,7 +15745,7 @@ func (c *Client) GetMock(ctx context.Context, mockId MockId, reqEditors ...Reque
 // is addressed; the response describes the addressed mock.
 // Workspace mocks can be updated by owners and editors; viewers can update only
 // the mocks they created.
-// Hybrid runners pick up the new expiry on their next list reconcile; the
+// Hybrid runners pick up changed settings on their next list reconcile; the
 // snapshot `content_hash` does not change.
 //
 // Takes any type of body and a specified content type.
@@ -12367,9 +15763,10 @@ func (c *Client) UpdateMockWithBody(ctx context.Context, mockId MockId, contentT
 	return c.Client.Do(req)
 }
 
-// UpdateMock Extend or shorten a mock's lifetime
+// UpdateMock Change a mock group's lifetime or latency emulation
 //
-// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 // value replaces the remaining lifetime; it is never added to it, so calling
 // this endpoint repeatedly does not accumulate time. A shorter value than the
 // remaining lifetime shortens it.
@@ -12380,7 +15777,7 @@ func (c *Client) UpdateMockWithBody(ctx context.Context, mockId MockId, contentT
 // is addressed; the response describes the addressed mock.
 // Workspace mocks can be updated by owners and editors; viewers can update only
 // the mocks they created.
-// Hybrid runners pick up the new expiry on their next list reconcile; the
+// Hybrid runners pick up changed settings on their next list reconcile; the
 // snapshot `content_hash` does not change.
 //
 // Takes a body of the `application/json` content type.
@@ -14171,6 +17568,24 @@ func (c *Client) InternalMcpTokenExchange(ctx context.Context, body InternalMcpT
 	return c.Client.Do(req)
 }
 
+// GetDefectSitemap Sitemap of the public defects
+//
+// Addresses of the defects that search engines may index: public ones that no administrator
+// has hidden, the 50 000 most recently changed.
+//
+// Corresponds with GET /sitemap-defects.xml (the `GetDefectSitemap` operationId).
+func (c *Client) GetDefectSitemap(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDefectSitemapRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // NewListAuditEventsRequest constructs an http.Request for the ListAuditEvents method
 func NewListAuditEventsRequest(server string, params *ListAuditEventsParams) (*http.Request, error) {
 	var err error
@@ -14293,6 +17708,209 @@ func NewListAuditEventsRequest(server string, params *ListAuditEventsParams) (*h
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListDefectReportsRequest constructs an http.Request for the ListDefectReports method
+func NewListDefectReportsRequest(server string, params *ListDefectReportsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defect-reports"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResolveDefectReportRequest constructs an http.Request for the ResolveDefectReport method
+func NewResolveDefectReportRequest(server string, reportId DefectReportIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "report_id", reportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defect-reports/" + pathParam0 + "/resolve"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHideDefectRequest constructs an http.Request for the HideDefect method
+func NewHideDefectRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defects/" + pathParam0 + "/hide"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUnhideDefectRequest constructs an http.Request for the UnhideDefect method
+func NewUnhideDefectRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defects/" + pathParam0 + "/unhide"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUnpublishDefectRequest calls the generic UnpublishDefect builder with application/json body
+func NewUnpublishDefectRequest(server string, defectId DefectIdPath, body UnpublishDefectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUnpublishDefectRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewUnpublishDefectRequestWithBody constructs an http.Request for the UnpublishDefect method, with any body, and a specified content type
+func NewUnpublishDefectRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defects/" + pathParam0 + "/unpublish"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -14794,6 +18412,46 @@ func NewAuthMeRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUpdateMeRequest calls the generic UpdateMe builder with application/json body
+func NewUpdateMeRequest(server string, body UpdateMeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateMeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateMeRequestWithBody constructs an http.Request for the UpdateMe method, with any body, and a specified content type
+func NewUpdateMeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/auth/me"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -16509,6 +20167,1831 @@ func NewGetContractVersionRequest(server string, contractId ContractIdPath, vers
 	return req, nil
 }
 
+// NewListDefectCatalogRequest constructs an http.Request for the ListDefectCatalog method
+func NewListDefectCatalogRequest(server string, params *ListDefectCatalogParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defect-catalog"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Product != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product", *params.Product, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Severity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptDefectInvitationRequest calls the generic AcceptDefectInvitation builder with application/json body
+func NewAcceptDefectInvitationRequest(server string, body AcceptDefectInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAcceptDefectInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAcceptDefectInvitationRequestWithBody constructs an http.Request for the AcceptDefectInvitation method, with any body, and a specified content type
+func NewAcceptDefectInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defect-invitations/accept"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewDefectInvitationRequest calls the generic PreviewDefectInvitation builder with application/json body
+func NewPreviewDefectInvitationRequest(server string, body PreviewDefectInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewDefectInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPreviewDefectInvitationRequestWithBody constructs an http.Request for the PreviewDefectInvitation method, with any body, and a specified content type
+func NewPreviewDefectInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defect-invitations/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDefectSettingsRequest constructs an http.Request for the GetDefectSettings method
+func NewGetDefectSettingsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defect-settings"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDefectsRequest constructs an http.Request for the ListDefects method
+func NewListDefectsRequest(server string, params *ListDefectsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Workspace != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace", *params.Workspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Severity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDefectRequest calls the generic CreateDefect builder with application/json body
+func NewCreateDefectRequest(server string, body CreateDefectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDefectRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateDefectRequestWithBody constructs an http.Request for the CreateDefect method, with any body, and a specified content type
+func NewCreateDefectRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDefectRequest constructs an http.Request for the DeleteDefect method
+func NewDeleteDefectRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDefectRequest constructs an http.Request for the GetDefect method
+func NewGetDefectRequest(server string, defectId DefectIdPath, params *GetDefectParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateDefectRequest calls the generic UpdateDefect builder with application/json body
+func NewUpdateDefectRequest(server string, defectId DefectIdPath, body UpdateDefectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateDefectRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewUpdateDefectRequestWithBody constructs an http.Request for the UpdateDefect method, with any body, and a specified content type
+func NewUpdateDefectRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSetDefectAccessRequest calls the generic SetDefectAccess builder with application/json body
+func NewSetDefectAccessRequest(server string, defectId DefectIdPath, body SetDefectAccessJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetDefectAccessRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewSetDefectAccessRequestWithBody constructs an http.Request for the SetDefectAccess method, with any body, and a specified content type
+func NewSetDefectAccessRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/access"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDefectCommentsRequest constructs an http.Request for the ListDefectComments method
+func NewListDefectCommentsRequest(server string, defectId DefectIdPath, params *ListDefectCommentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateDefectCommentThreadRequest calls the generic CreateDefectCommentThread builder with application/json body
+func NewCreateDefectCommentThreadRequest(server string, defectId DefectIdPath, body CreateDefectCommentThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDefectCommentThreadRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewCreateDefectCommentThreadRequestWithBody constructs an http.Request for the CreateDefectCommentThread method, with any body, and a specified content type
+func NewCreateDefectCommentThreadRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDefectCommentRequest constructs an http.Request for the DeleteDefectComment method
+func NewDeleteDefectCommentRequest(server string, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "comment_id", commentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments/" + pathParam1 + "/comments/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateDefectCommentRequest calls the generic UpdateDefectComment builder with application/json body
+func NewUpdateDefectCommentRequest(server string, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, body UpdateDefectCommentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateDefectCommentRequestWithBody(server, defectId, threadId, commentId, "application/json", bodyReader)
+}
+
+// NewUpdateDefectCommentRequestWithBody constructs an http.Request for the UpdateDefectComment method, with any body, and a specified content type
+func NewUpdateDefectCommentRequestWithBody(server string, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "comment_id", commentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments/" + pathParam1 + "/comments/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReopenDefectCommentThreadRequest constructs an http.Request for the ReopenDefectCommentThread method
+func NewReopenDefectCommentThreadRequest(server string, defectId DefectIdPath, threadId DefectThreadIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments/" + pathParam1 + "/reopen"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReplyToDefectCommentThreadRequest calls the generic ReplyToDefectCommentThread builder with application/json body
+func NewReplyToDefectCommentThreadRequest(server string, defectId DefectIdPath, threadId DefectThreadIdPath, body ReplyToDefectCommentThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReplyToDefectCommentThreadRequestWithBody(server, defectId, threadId, "application/json", bodyReader)
+}
+
+// NewReplyToDefectCommentThreadRequestWithBody constructs an http.Request for the ReplyToDefectCommentThread method, with any body, and a specified content type
+func NewReplyToDefectCommentThreadRequestWithBody(server string, defectId DefectIdPath, threadId DefectThreadIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments/" + pathParam1 + "/replies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewResolveDefectCommentThreadRequest constructs an http.Request for the ResolveDefectCommentThread method
+func NewResolveDefectCommentThreadRequest(server string, defectId DefectIdPath, threadId DefectThreadIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "thread_id", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/comments/" + pathParam1 + "/resolve"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReplaceDefectContentRequest calls the generic ReplaceDefectContent builder with application/json body
+func NewReplaceDefectContentRequest(server string, defectId DefectIdPath, body ReplaceDefectContentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReplaceDefectContentRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewReplaceDefectContentRequestWithBody constructs an http.Request for the ReplaceDefectContent method, with any body, and a specified content type
+func NewReplaceDefectContentRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/content"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewExportDefectRequest constructs an http.Request for the ExportDefect method
+func NewExportDefectRequest(server string, defectId DefectIdPath, params *ExportDefectParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/export.md"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetDefectHeadRequest constructs an http.Request for the GetDefectHead method
+func NewGetDefectHeadRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/head"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDefectInvitationsRequest constructs an http.Request for the ListDefectInvitations method
+func NewListDefectInvitationsRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/invitations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDefectInvitationRequest calls the generic CreateDefectInvitation builder with application/json body
+func NewCreateDefectInvitationRequest(server string, defectId DefectIdPath, body CreateDefectInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDefectInvitationRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewCreateDefectInvitationRequestWithBody constructs an http.Request for the CreateDefectInvitation method, with any body, and a specified content type
+func NewCreateDefectInvitationRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/invitations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeDefectInvitationRequest constructs an http.Request for the RevokeDefectInvitation method
+func NewRevokeDefectInvitationRequest(server string, defectId DefectIdPath, invitationId DefectInvitationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/invitations/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDefectMembersRequest constructs an http.Request for the ListDefectMembers method
+func NewListDefectMembersRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRemoveDefectMemberRequest constructs an http.Request for the RemoveDefectMember method
+func NewRemoveDefectMemberRequest(server string, defectId DefectIdPath, userId DefectUserIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateDefectMemberRequest calls the generic UpdateDefectMember builder with application/json body
+func NewUpdateDefectMemberRequest(server string, defectId DefectIdPath, userId DefectUserIdPath, body UpdateDefectMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateDefectMemberRequestWithBody(server, defectId, userId, "application/json", bodyReader)
+}
+
+// NewUpdateDefectMemberRequestWithBody constructs an http.Request for the UpdateDefectMember method, with any body, and a specified content type
+func NewUpdateDefectMemberRequestWithBody(server string, defectId DefectIdPath, userId DefectUserIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDefectMocksRequest constructs an http.Request for the ListDefectMocks method
+func NewListDefectMocksRequest(server string, defectId DefectIdPath, params *ListDefectMocksParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/mocks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewReplaceDefectPasswordRequest constructs an http.Request for the ReplaceDefectPassword method
+func NewReplaceDefectPasswordRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/password"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReportDefectRequest calls the generic ReportDefect builder with application/json body
+func NewReportDefectRequest(server string, defectId DefectIdPath, params *ReportDefectParams, body ReportDefectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReportDefectRequestWithBody(server, defectId, params, "application/json", bodyReader)
+}
+
+// NewReportDefectRequestWithBody constructs an http.Request for the ReportDefect method, with any body, and a specified content type
+func NewReportDefectRequestWithBody(server string, defectId DefectIdPath, params *ReportDefectParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/reports"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetDefectRunRequest constructs an http.Request for the GetDefectRun method
+func NewGetDefectRunRequest(server string, defectId DefectIdPath, params *GetDefectRunParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/run"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadDefectRecordingRequest constructs an http.Request for the DownloadDefectRecording method
+func NewDownloadDefectRecordingRequest(server string, defectId DefectIdPath, stepId DefectStepIdPath, params *DownloadDefectRecordingParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "step_id", stepId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/steps/" + pathParam1 + "/recording"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Version != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", *params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSpawnDefectMockRequest constructs an http.Request for the SpawnDefectMock method
+func NewSpawnDefectMockRequest(server string, defectId DefectIdPath, stepId DefectStepIdPath, params *SpawnDefectMockParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "step_id", stepId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/steps/" + pathParam1 + "/spawn"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Version != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", *params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XDefectAccess != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Defect-Access", *params.XDefectAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Defect-Access", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUnlockDefectRequest calls the generic UnlockDefect builder with application/json body
+func NewUnlockDefectRequest(server string, defectId DefectIdPath, body UnlockDefectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUnlockDefectRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewUnlockDefectRequestWithBody constructs an http.Request for the UnlockDefect method, with any body, and a specified content type
+func NewUnlockDefectRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/unlock"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDefectVersionsRequest constructs an http.Request for the ListDefectVersions method
+func NewListDefectVersionsRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/versions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDefectVersionRequest constructs an http.Request for the GetDefectVersion method
+func NewGetDefectVersionRequest(server string, defectId DefectIdPath, version DefectVersionPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "version", version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/versions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRestoreDefectVersionRequest calls the generic RestoreDefectVersion builder with application/json body
+func NewRestoreDefectVersionRequest(server string, defectId DefectIdPath, version DefectVersionPath, body RestoreDefectVersionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRestoreDefectVersionRequestWithBody(server, defectId, version, "application/json", bodyReader)
+}
+
+// NewRestoreDefectVersionRequestWithBody constructs an http.Request for the RestoreDefectVersion method, with any body, and a specified content type
+func NewRestoreDefectVersionRequestWithBody(server string, defectId DefectIdPath, version DefectVersionPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "version", version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/versions/" + pathParam1 + "/restore"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewValidateHarRawRequest calls the generic ValidateHarRaw builder with application/json body
 func NewValidateHarRawRequest(server string, body ValidateHarRawJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -16704,6 +22187,54 @@ func NewListMocksRequest(server string, params *ListMocksParams) (*http.Request,
 		if params.WorkspaceId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by", *params.CreatedBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -20041,6 +25572,33 @@ func NewInternalMcpTokenExchangeRequestWithBody(server string, contentType strin
 	return req, nil
 }
 
+// NewGetDefectSitemapRequest constructs an http.Request for the GetDefectSitemap method
+func NewGetDefectSitemapRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/sitemap-defects.xml"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -20113,6 +25671,71 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/admin/audit-events (the `ListAuditEvents` operationId).
 	ListAuditEventsWithResponse(ctx context.Context, params *ListAuditEventsParams, reqEditors ...RequestEditorFn) (*ListAuditEventsWrapper, error)
+
+	// ListDefectReportsWithResponse List reports about defects
+	//
+	// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
+	// Reports about deleted defects are left out. While a defect is a draft, only its creator
+	// may know what it says, so its `title` is empty here.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
+	ListDefectReportsWithResponse(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*ListDefectReportsWrapper, error)
+
+	// ResolveDefectReportWithResponse Close a report about a defect
+	//
+	// Instance admins only. Marks the report as dealt with; the defect does not change.
+	// Repeating it changes nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
+	ResolveDefectReportWithResponse(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*ResolveDefectReportWrapper, error)
+
+	// HideDefectWithResponse Hide a defect from the catalog
+	//
+	// Instance admins only. Takes a defect out of the catalog, the sitemap and search engines
+	// (`noindex`). People with the link can still open it. Its owner cannot undo this. Repeating it
+	// changes nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/hide (the `HideDefect` operationId).
+	HideDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*HideDefectWrapper, error)
+
+	// UnhideDefectWithResponse Show a hidden defect in the catalog again
+	//
+	// Instance admins only. Repeating it changes nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unhide (the `UnhideDefect` operationId).
+	UnhideDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*UnhideDefectWrapper, error)
+
+	// UnpublishDefectWithBodyWithResponse Close a public defect
+	//
+	// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+	// password, and hides the defect, so that it stays out of the catalog if it is published
+	// again. Its creator gets an email with the reason. In another state the defect is only
+	// hidden.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+	UnpublishDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnpublishDefectWrapper, error)
+
+	// UnpublishDefectWithResponse Close a public defect
+	//
+	// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+	// password, and hides the defect, so that it stays out of the catalog if it is published
+	// again. Its creator gets an email with the reason. In another state the defect is only
+	// hidden.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+	UnpublishDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UnpublishDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UnpublishDefectWrapper, error)
 
 	// GetInstanceSettingsWithResponse Installation settings
 	//
@@ -20391,7 +26014,8 @@ type ClientWithResponsesInterface interface {
 
 	// AuthMeWithResponse Get current user info
 	//
-	// Returns identity information for the authenticated account.
+	// Returns identity information for the authenticated account. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
 	// This endpoint is useful for token verification and session bootstrapping
 	// in browser extensions, CLIs, and web dashboards.
 	//
@@ -20399,6 +26023,26 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/auth/me (the `AuthMe` operationId).
 	AuthMeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AuthMeWrapper, error)
+
+	// UpdateMeWithBodyWithResponse Update the signed-in user's display name
+	//
+	// Only a signed-in person may change their name. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+	UpdateMeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMeWrapper, error)
+
+	// UpdateMeWithResponse Update the signed-in user's display name
+	//
+	// Only a signed-in person may change their name. Service tokens are refused.
+	// Connected apps receive `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+	UpdateMeWithResponse(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMeWrapper, error)
 
 	// AuthOAuthConsentWithBodyWithResponse Approve or deny a pending OAuth authorization request
 	//
@@ -20937,9 +26581,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// Removes the text of a comment for everybody; the comment stays in its thread
 	// with `deleted: true`. Available to its author and to callers with
-	// `access.can_manage`. Repeating it changes nothing. When all comments of a
-	// thread are deleted, the thread is gone: it is not listed, and replying to it,
-	// resolving it or reopening it answers `404`. Deleting a comment of another person is
+	// `access.can_manage`. Repeating it changes nothing while the thread has
+	// a comment that is not deleted. When all comments of a thread are deleted, the thread
+	// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+	// any of its comments again answers `404`. Deleting a comment of another person is
 	// recorded in the audit log (`contract.comment.delete`).
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -21456,6 +27101,659 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/contracts/{contract_id}/versions/{version} (the `GetContractVersion` operationId).
 	GetContractVersionWithResponse(ctx context.Context, contractId ContractIdPath, version ContractVersionPath, reqEditors ...RequestEditorFn) (*GetContractVersionWrapper, error)
 
+	// ListDefectCatalogWithResponse List the public catalog of defects
+	//
+	// Public defects whose owners list them in the catalog and that no administrator has
+	// hidden, most recently changed first. Empty when this installation has no public defects
+	// (`public_enabled` of `GET /api/v1/defect-settings`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defect-catalog (the `ListDefectCatalog` operationId).
+	ListDefectCatalogWithResponse(ctx context.Context, params *ListDefectCatalogParams, reqEditors ...RequestEditorFn) (*ListDefectCatalogWrapper, error)
+
+	// AcceptDefectInvitationWithBodyWithResponse Accept an invitation to a defect
+	//
+	// Accepts an invitation to the email address of the caller. A member keeps the higher of
+	// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+	// (409), `invitation_expired` and `invitation_revoked` (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+	AcceptDefectInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptDefectInvitationWrapper, error)
+
+	// AcceptDefectInvitationWithResponse Accept an invitation to a defect
+	//
+	// Accepts an invitation to the email address of the caller. A member keeps the higher of
+	// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+	// (409), `invitation_expired` and `invitation_revoked` (410).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+	AcceptDefectInvitationWithResponse(ctx context.Context, body AcceptDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptDefectInvitationWrapper, error)
+
+	// PreviewDefectInvitationWithBodyWithResponse Preview an invitation to a defect
+	//
+	// Anonymous preview for the page behind an invitation link. The token is the credential,
+	// and it is sent in the body so that it does not get into access logs. The invited address
+	// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+	PreviewDefectInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewDefectInvitationWrapper, error)
+
+	// PreviewDefectInvitationWithResponse Preview an invitation to a defect
+	//
+	// Anonymous preview for the page behind an invitation link. The token is the credential,
+	// and it is sent in the body so that it does not get into access logs. The invited address
+	// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+	PreviewDefectInvitationWithResponse(ctx context.Context, body PreviewDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewDefectInvitationWrapper, error)
+
+	// GetDefectSettingsWithResponse Get what this installation allows for defects
+	//
+	// Tells clients whether to show defects at all. It has no secrets and needs no
+	// authentication. While `enabled` is false, every other operation on defects answers
+	// `404`. A server without this operation has no defects.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defect-settings (the `GetDefectSettings` operationId).
+	GetDefectSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDefectSettingsWrapper, error)
+
+	// ListDefectsWithResponse List defects
+	//
+	// Defects that the caller created, was invited to, or can open through a workspace,
+	// most recently changed first, at most 500. Drafts of other people and public defects
+	// that the caller has no role in are not listed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects (the `ListDefects` operationId).
+	ListDefectsWithResponse(ctx context.Context, params *ListDefectsParams, reqEditors ...RequestEditorFn) (*ListDefectsWrapper, error)
+
+	// CreateDefectWithBodyWithResponse Create a defect
+	//
+	// Creates a draft, which only its creator can open, and its version 1. Without
+	// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+	// The owner cannot change later.
+	//
+	// For each step of the kind `mock` the caller must be allowed to share its template, as
+	// in `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+	CreateDefectWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectWrapper, error)
+
+	// CreateDefectWithResponse Create a defect
+	//
+	// Creates a draft, which only its creator can open, and its version 1. Without
+	// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+	// The owner cannot change later.
+	//
+	// For each step of the kind `mock` the caller must be allowed to share its template, as
+	// in `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+	CreateDefectWithResponse(ctx context.Context, body CreateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectWrapper, error)
+
+	// DeleteDefectWithResponse Delete a defect
+	//
+	// The defect disappears for everybody. Mocks started from it run until they expire.
+	// Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id} (the `DeleteDefect` operationId).
+	DeleteDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*DeleteDefectWrapper, error)
+
+	// GetDefectWithResponse Get a defect
+	//
+	// Returns the current version of the defect. Public defects need no authentication.
+	//
+	// A defect that the caller cannot open answers `404`, or `401 unauthorized` to a caller
+	// without credentials, like one that does not exist. A defect with a password answers
+	// `401 defect_password_required` until the request has the token from
+	// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
+	// it. That answer says nothing about the defect.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
+	GetDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*GetDefectWrapper, error)
+
+	// UpdateDefectWithBodyWithResponse Change the fields of a defect
+	//
+	// Changes only the fields in the request and stores the result as a new version, unless
+	// nothing is different. Available to callers with `access.can_edit`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+	UpdateDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectWrapper, error)
+
+	// UpdateDefectWithResponse Change the fields of a defect
+	//
+	// Changes only the fields in the request and stores the result as a new version, unless
+	// nothing is different. Available to callers with `access.can_edit`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+	UpdateDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UpdateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectWrapper, error)
+
+	// SetDefectAccessWithBodyWithResponse Change who can open a defect
+	//
+	// Available to callers with `access.can_manage`.
+	//
+	// A change to `password` sets a new password, which only this response shows. Any other
+	// state removes the password and ends the access that it gave. `draft` closes the defect
+	// for everybody but its creator, also for the owner of the workspace who makes this
+	// change; members and invitations stay and work again after the next change. `warnings`
+	// tell what to check; they never prevent the change.
+	//
+	// `409 defect_public_disabled`: this installation does not allow the states `password` and
+	// `public`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+	SetDefectAccessWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDefectAccessWrapper, error)
+
+	// SetDefectAccessWithResponse Change who can open a defect
+	//
+	// Available to callers with `access.can_manage`.
+	//
+	// A change to `password` sets a new password, which only this response shows. Any other
+	// state removes the password and ends the access that it gave. `draft` closes the defect
+	// for everybody but its creator, also for the owner of the workspace who makes this
+	// change; members and invitations stay and work again after the next change. `warnings`
+	// tell what to check; they never prevent the change.
+	//
+	// `409 defect_public_disabled`: this installation does not allow the states `password` and
+	// `public`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+	SetDefectAccessWithResponse(ctx context.Context, defectId DefectIdPath, body SetDefectAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDefectAccessWrapper, error)
+
+	// ListDefectCommentsWithResponse List comment threads
+	//
+	// Threads with their comments, the oldest thread first, all in one answer; the
+	// limits are described at `createDefectCommentThread`. A thread whose comments are
+	// all deleted is not listed. Everybody who can read the defect can read them: without an
+	// account when it is public, and with the token of its password.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/comments (the `ListDefectComments` operationId).
+	ListDefectCommentsWithResponse(ctx context.Context, defectId DefectIdPath, params *ListDefectCommentsParams, reqEditors ...RequestEditorFn) (*ListDefectCommentsWrapper, error)
+
+	// CreateDefectCommentThreadWithBodyWithResponse Start a comment thread
+	//
+	// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password. The step has to exist; the thread outlives it.
+	// `409 defect_comments_full` means that the defect already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+	CreateDefectCommentThreadWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectCommentThreadWrapper, error)
+
+	// CreateDefectCommentThreadWithResponse Start a comment thread
+	//
+	// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password. The step has to exist; the thread outlives it.
+	// `409 defect_comments_full` means that the defect already has 5000 comments, or
+	// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+	// comment counts, without its text, as long as its thread has a comment that is not
+	// deleted.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+	CreateDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, body CreateDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectCommentThreadWrapper, error)
+
+	// DeleteDefectCommentWithResponse Delete a comment
+	//
+	// Removes the text of a comment for everybody; the comment stays in its thread
+	// with `deleted: true`. Available to its author, as
+	// long as they can read the defect with their account (a password does not count),
+	// and to callers with `access.can_manage`; for others the defect does not exist
+	// or they get `403`. Repeating it changes nothing while the thread has
+	// a comment that is not deleted. When all comments of a thread are deleted, the thread
+	// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+	// any of its comments again answers `404`. Deleting a comment of another person is
+	// recorded in the audit log (`defect.comment.delete`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteDefectComment` operationId).
+	DeleteDefectCommentWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, reqEditors ...RequestEditorFn) (*DeleteDefectCommentWrapper, error)
+
+	// UpdateDefectCommentWithBodyWithResponse Edit a comment
+	//
+	// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+	// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+	// thread.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+	UpdateDefectCommentWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectCommentWrapper, error)
+
+	// UpdateDefectCommentWithResponse Edit a comment
+	//
+	// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+	// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+	// thread.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+	UpdateDefectCommentWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, body UpdateDefectCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectCommentWrapper, error)
+
+	// ReopenDefectCommentThreadWithResponse Reopen a comment thread
+	//
+	// Opens a resolved thread again. Available to people with a role in the defect. Repeating it changes
+	// nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/reopen (the `ReopenDefectCommentThread` operationId).
+	ReopenDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*ReopenDefectCommentThreadWrapper, error)
+
+	// ReplyToDefectCommentThreadWithBodyWithResponse Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to people
+	// with a role in the defect. `409 defect_comments_full` as for a new thread.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+	ReplyToDefectCommentThreadWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplyToDefectCommentThreadWrapper, error)
+
+	// ReplyToDefectCommentThreadWithResponse Reply in a comment thread
+	//
+	// Adds a comment to a thread, resolved ones included. Available to people
+	// with a role in the defect. `409 defect_comments_full` as for a new thread.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+	ReplyToDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, body ReplyToDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplyToDefectCommentThreadWrapper, error)
+
+	// ResolveDefectCommentThreadWithResponse Resolve a comment thread
+	//
+	// Marks a thread as resolved. Available to people with a role in the defect. Repeating it changes
+	// nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/resolve (the `ResolveDefectCommentThread` operationId).
+	ResolveDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*ResolveDefectCommentThreadWrapper, error)
+
+	// ReplaceDefectContentWithBodyWithResponse Replace the description and the steps
+	//
+	// Stores a new version, unless nothing is different. Available to callers with
+	// `access.can_edit`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// A step of the kind `mock` pins one revision of a template. When a request adds such a
+	// step or changes its template or revision, the caller must be allowed to share the
+	// template: the creator of a personal one, an owner or editor of its workspace. Every
+	// signed-in reader of the defect can then start a mock from this revision and download its
+	// recording, without access to the template.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+	ReplaceDefectContentWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceDefectContentWrapper, error)
+
+	// ReplaceDefectContentWithResponse Replace the description and the steps
+	//
+	// Stores a new version, unless nothing is different. Available to callers with
+	// `access.can_edit`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// A step of the kind `mock` pins one revision of a template. When a request adds such a
+	// step or changes its template or revision, the caller must be allowed to share the
+	// template: the creator of a personal one, an owner or editor of its workspace. Every
+	// signed-in reader of the defect can then start a mock from this revision and download its
+	// recording, without access to the template.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+	ReplaceDefectContentWithResponse(ctx context.Context, defectId DefectIdPath, body ReplaceDefectContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceDefectContentWrapper, error)
+
+	// ExportDefectWithResponse Export a defect as Markdown
+	//
+	// One Markdown file for an issue in another tracker, at most 60 000 characters: long bodies
+	// of calls are cut, and the file says so. It has the commands that start the mocks and never
+	// the password. Available to everybody who can read the defect.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/export.md (the `ExportDefect` operationId).
+	ExportDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *ExportDefectParams, reqEditors ...RequestEditorFn) (*ExportDefectWrapper, error)
+
+	// GetDefectHeadWithResponse Get the head of the defect page
+	//
+	// HTML elements for the `<head>` of the page: title, description, robots and Open Graph.
+	// Only a public defect that no administrator hid has its own. For every other one, and for one that does not exist,
+	// the answer is the same general text with `noindex`, so it does not say which exist.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/head (the `GetDefectHead` operationId).
+	GetDefectHeadWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*GetDefectHeadWrapper, error)
+
+	// ListDefectInvitationsWithResponse List open invitations to a defect
+	//
+	// Invitations that were neither accepted nor revoked, expired ones included. Available to
+	// callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/invitations (the `ListDefectInvitations` operationId).
+	ListDefectInvitationsWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectInvitationsWrapper, error)
+
+	// CreateDefectInvitationWithBodyWithResponse Invite a person to a defect
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account. The
+	// response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+	// of invitations to contracts (`429 too_many_requests`).
+	//
+	// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+	// `409 already_member`, `409 invitation_exists`: as for contracts.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+	CreateDefectInvitationWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectInvitationWrapper, error)
+
+	// CreateDefectInvitationWithResponse Invite a person to a defect
+	//
+	// Emails an invitation link to an address, which does not need a Mocklet account. The
+	// response carries the link once, in case the installation sends no email
+	// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+	// of invitations to contracts (`429 too_many_requests`).
+	//
+	// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+	// `409 already_member`, `409 invitation_exists`: as for contracts.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+	CreateDefectInvitationWithResponse(ctx context.Context, defectId DefectIdPath, body CreateDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectInvitationWrapper, error)
+
+	// RevokeDefectInvitationWithResponse Revoke an invitation to a defect
+	//
+	// The link stops working at once. Available to callers with `access.can_manage`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/invitations/{invitation_id} (the `RevokeDefectInvitation` operationId).
+	RevokeDefectInvitationWithResponse(ctx context.Context, defectId DefectIdPath, invitationId DefectInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeDefectInvitationWrapper, error)
+
+	// ListDefectMembersWithResponse List the people of a defect
+	//
+	// The creator and the people who were invited to the defect itself. Members of its
+	// workspace are not repeated here. Available to people with a role in the defect.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/members (the `ListDefectMembers` operationId).
+	ListDefectMembersWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectMembersWrapper, error)
+
+	// RemoveDefectMemberWithResponse Remove a member
+	//
+	// Available to callers with `access.can_manage`; everybody can remove themselves. The
+	// creator cannot be removed (`409 defect_creator`). A member of the workspace keeps the
+	// access that the workspace gives.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/defects/{defect_id}/members/{user_id} (the `RemoveDefectMember` operationId).
+	RemoveDefectMemberWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, reqEditors ...RequestEditorFn) (*RemoveDefectMemberWrapper, error)
+
+	// UpdateDefectMemberWithBodyWithResponse Change the role of a member
+	//
+	// Available to callers with `access.can_manage`. The role of the creator cannot change
+	// (`409 defect_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+	UpdateDefectMemberWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectMemberWrapper, error)
+
+	// UpdateDefectMemberWithResponse Change the role of a member
+	//
+	// Available to callers with `access.can_manage`. The role of the creator cannot change
+	// (`409 defect_creator`).
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+	UpdateDefectMemberWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, body UpdateDefectMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectMemberWrapper, error)
+
+	// ListDefectMocksWithResponse List my running mocks of a defect
+	//
+	// The running mocks that the caller started from this defect. A mock is left out when its
+	// step was removed or has another recording or other settings now. Stop one with
+	// `DELETE /api/v1/mocks/{mock_id}`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/mocks (the `ListDefectMocks` operationId).
+	ListDefectMocksWithResponse(ctx context.Context, defectId DefectIdPath, params *ListDefectMocksParams, reqEditors ...RequestEditorFn) (*ListDefectMocksWrapper, error)
+
+	// ReplaceDefectPasswordWithResponse Set a new password
+	//
+	// Returns a new generated password, which cannot be read again. The old password and all
+	// access tokens given for it stop working at once. Available to callers with
+	// `access.can_manage`. `409 defect_not_password`: the state of the defect is not `password`.
+	//
+	// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/password (the `ReplaceDefectPassword` operationId).
+	ReplaceDefectPasswordWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ReplaceDefectPasswordWrapper, error)
+
+	// ReportDefectWithBodyWithResponse Report a defect
+	//
+	// Tells the administrators of the installation that a defect should not be public. For
+	// everybody who can read a defect in the state `password` or `public`, also without an
+	// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+	// with `Retry-After`). The people of the defect do not learn who reported it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+	ReportDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportDefectWrapper, error)
+
+	// ReportDefectWithResponse Report a defect
+	//
+	// Tells the administrators of the installation that a defect should not be public. For
+	// everybody who can read a defect in the state `password` or `public`, also without an
+	// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+	// with `Retry-After`). The people of the defect do not learn who reported it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+	ReportDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, body ReportDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportDefectWrapper, error)
+
+	// GetDefectRunWithResponse Get what is needed to start the mocks of a defect
+	//
+	// Everything a client needs to start the mocks, in the cloud or on the machine of the
+	// reader, but the recordings. Needs an account and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`: without credentials the answer is
+	// `401 login_required`, also with an access token for the password.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/run (the `GetDefectRun` operationId).
+	GetDefectRunWithResponse(ctx context.Context, defectId DefectIdPath, params *GetDefectRunParams, reqEditors ...RequestEditorFn) (*GetDefectRunWrapper, error)
+
+	// DownloadDefectRecordingWithResponse Download the recording of a mock step
+	//
+	// The HAR of the pinned revision, for a mock on the machine of the reader. Its matching
+	// rules are in `GET /api/v1/defects/{defect_id}/run`. Needs an account (`401 login_required`) and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+	//
+	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+	// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+	// Read `run` again, because the matching rules belong to one recording.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
+	DownloadDefectRecordingWithResponse(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *DownloadDefectRecordingParams, reqEditors ...RequestEditorFn) (*DownloadDefectRecordingWrapper, error)
+
+	// SpawnDefectMockWithResponse Start the mock of a step
+	//
+	// Starts a mock from the pinned revision with the settings of the step. It belongs to the
+	// caller. A caller has one running mock per step: if there is one, it is returned with
+	// `200`. When the step has changed since that mock was started, the mock is stopped and
+	// a new one is started. Needs an account (`401 login_required`) and access to the defect, as for
+	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+	//
+	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+	// `409 defect_revision_changed`: the step is not the same as in `version`; nothing was
+	// started or stopped.
+	// `409 defect_mock_local_only`: the cloud cannot start this mock; the reasons are in
+	// `GET /api/v1/defects/{defect_id}/run`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/steps/{step_id}/spawn (the `SpawnDefectMock` operationId).
+	SpawnDefectMockWithResponse(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *SpawnDefectMockParams, reqEditors ...RequestEditorFn) (*SpawnDefectMockWrapper, error)
+
+	// UnlockDefectWithBodyWithResponse Exchange the password for an access token
+	//
+	// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+	// for 24 hours, and not after the password or the state changes. It does not replace
+	// signing in: mocks need an account.
+	//
+	// `404` is the answer for a defect that has no password, like for one that does not exist.
+	// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+	// are answered with `429 too_many_requests` and `Retry-After`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+	UnlockDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlockDefectWrapper, error)
+
+	// UnlockDefectWithResponse Exchange the password for an access token
+	//
+	// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+	// for 24 hours, and not after the password or the state changes. It does not replace
+	// signing in: mocks need an account.
+	//
+	// `404` is the answer for a defect that has no password, like for one that does not exist.
+	// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+	// are answered with `429 too_many_requests` and `Retry-After`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+	UnlockDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlockDefectWrapper, error)
+
+	// ListDefectVersionsWithResponse List the versions of a defect
+	//
+	// Newest first, without documents. The last 100 versions are kept. Available to people
+	// with a role in the defect, but not to those who can read it only because it is public or
+	// because they know its password.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/versions (the `ListDefectVersions` operationId).
+	ListDefectVersionsWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectVersionsWrapper, error)
+
+	// GetDefectVersionWithResponse Get a version of a defect
+	//
+	// Available to people with a role in the defect.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/defects/{defect_id}/versions/{version} (the `GetDefectVersion` operationId).
+	GetDefectVersionWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, reqEditors ...RequestEditorFn) (*GetDefectVersionWrapper, error)
+
+	// RestoreDefectVersionWithBodyWithResponse Restore a version of a defect
+	//
+	// Stores the fields and the document of an earlier version as a new version; the versions
+	// between them stay. Nothing is stored when they are the same as now. Available to callers
+	// with `access.can_edit`. Pinned revisions follow the rules of
+	// `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+	RestoreDefectVersionWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreDefectVersionWrapper, error)
+
+	// RestoreDefectVersionWithResponse Restore a version of a defect
+	//
+	// Stores the fields and the document of an earlier version as a new version; the versions
+	// between them stay. Nothing is stored when they are the same as now. Available to callers
+	// with `access.can_edit`. Pinned revisions follow the rules of
+	// `PUT /api/v1/defects/{defect_id}/content`.
+	//
+	// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+	RestoreDefectVersionWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, body RestoreDefectVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreDefectVersionWrapper, error)
+
 	// ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
 	//
 	// Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -21618,9 +27916,10 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/mocks/{mock_id} (the `GetMock` operationId).
 	GetMockWithResponse(ctx context.Context, mockId MockId, reqEditors ...RequestEditorFn) (*GetMockWrapper, error)
 
-	// UpdateMockWithBodyWithResponse Extend or shorten a mock's lifetime
+	// UpdateMockWithBodyWithResponse Change a mock group's lifetime or latency emulation
 	//
-	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+	// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 	// value replaces the remaining lifetime; it is never added to it, so calling
 	// this endpoint repeatedly does not accumulate time. A shorter value than the
 	// remaining lifetime shortens it.
@@ -21631,7 +27930,7 @@ type ClientWithResponsesInterface interface {
 	// is addressed; the response describes the addressed mock.
 	// Workspace mocks can be updated by owners and editors; viewers can update only
 	// the mocks they created.
-	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// Hybrid runners pick up changed settings on their next list reconcile; the
 	// snapshot `content_hash` does not change.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -21639,9 +27938,10 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/v1/mocks/{mock_id} (the `UpdateMock` operationId).
 	UpdateMockWithBodyWithResponse(ctx context.Context, mockId MockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMockWrapper, error)
 
-	// UpdateMockWithResponse Extend or shorten a mock's lifetime
+	// UpdateMockWithResponse Change a mock group's lifetime or latency emulation
 	//
-	// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+	// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+	// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 	// value replaces the remaining lifetime; it is never added to it, so calling
 	// this endpoint repeatedly does not accumulate time. A shorter value than the
 	// remaining lifetime shortens it.
@@ -21652,7 +27952,7 @@ type ClientWithResponsesInterface interface {
 	// is addressed; the response describes the addressed mock.
 	// Workspace mocks can be updated by owners and editors; viewers can update only
 	// the mocks they created.
-	// Hybrid runners pick up the new expiry on their next list reconcile; the
+	// Hybrid runners pick up changed settings on their next list reconcile; the
 	// snapshot `content_hash` does not change.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -22694,6 +28994,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /internal/v1/mcp/token-exchange (the `InternalMcpTokenExchange` operationId).
 	InternalMcpTokenExchangeWithResponse(ctx context.Context, body InternalMcpTokenExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*InternalMcpTokenExchangeWrapper, error)
+
+	// GetDefectSitemapWithResponse Sitemap of the public defects
+	//
+	// Addresses of the defects that search engines may index: public ones that no administrator
+	// has hidden, the 50 000 most recently changed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /sitemap-defects.xml (the `GetDefectSitemap` operationId).
+	GetDefectSitemapWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDefectSitemapWrapper, error)
 }
 
 type ListAuditEventsWrapper struct {
@@ -22759,6 +29069,330 @@ func (r ListAuditEventsWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAuditEventsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectReportsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectReportListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectReportsWrapper) GetJSON200() *DefectReportListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDefectReportsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectReportsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDefectReportsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectReportsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectReportsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectReportsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectReportsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectReportsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResolveDefectReportWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResolveDefectReportWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResolveDefectReportWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResolveDefectReportWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResolveDefectReportWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResolveDefectReportWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveDefectReportWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveDefectReportWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResolveDefectReportWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HideDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HideDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HideDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HideDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HideDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HideDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HideDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HideDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HideDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnhideDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UnhideDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UnhideDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UnhideDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UnhideDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UnhideDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnhideDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnhideDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnhideDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnpublishDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UnpublishDefectWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UnpublishDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UnpublishDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UnpublishDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UnpublishDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UnpublishDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnpublishDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnpublishDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnpublishDefectWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -23640,6 +30274,8 @@ type AuthMeWrapper struct {
 	JSON200 *MeResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 }
@@ -23652,6 +30288,11 @@ func (r AuthMeWrapper) GetJSON200() *MeResponse {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r AuthMeWrapper) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AuthMeWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -23682,6 +30323,75 @@ func (r AuthMeWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AuthMeWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateMeWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MeResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateMeWrapper) GetJSON200() *MeResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateMeWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateMeWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateMeWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateMeWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateMeWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateMeWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateMeWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateMeWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26839,6 +33549,2595 @@ func (r GetContractVersionWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetContractVersionWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectCatalogWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCatalogResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectCatalogWrapper) GetJSON200() *DefectCatalogResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDefectCatalogWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectCatalogWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectCatalogWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectCatalogWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectCatalogWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectCatalogWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptDefectInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectMembership
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *InvitationGone
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON200() *DefectMembership {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON410() *InvitationGone {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AcceptDefectInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptDefectInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptDefectInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptDefectInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptDefectInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewDefectInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectInvitationPreview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewDefectInvitationWrapper) GetJSON200() *DefectInvitationPreview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PreviewDefectInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PreviewDefectInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PreviewDefectInvitationWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PreviewDefectInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewDefectInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewDefectInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewDefectInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewDefectInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDefectSettingsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectSettings
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDefectSettingsWrapper) GetJSON200() *DefectSettings {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectSettingsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectSettingsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectSettingsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectSettingsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectSettingsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectSummaryListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectsWrapper) GetJSON200() *DefectSummaryListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDefectsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Defect
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *PayloadTooLarge
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDefectWrapper) GetJSON201() *Defect {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateDefectWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r CreateDefectWrapper) GetJSON413() *PayloadTooLarge {
+	return r.JSON413
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Defect
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDefectWrapper) GetJSON200() *Defect {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Defect
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDefectWrapper) GetJSON200() *Defect {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateDefectWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateDefectWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateDefectWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetDefectAccessWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectAccessResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON200() *DefectAccessResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SetDefectAccessWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SetDefectAccessWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetDefectAccessWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetDefectAccessWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetDefectAccessWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectCommentsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCommentThreadListResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON200() *DefectCommentThreadListResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectCommentsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectCommentsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectCommentsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectCommentsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectCommentsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDefectCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DefectCommentThread
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON201() *DefectCommentThread {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateDefectCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDefectCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDefectCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDefectCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDefectCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDefectCommentWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteDefectCommentWrapper) GetJSON200() *DefectCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteDefectCommentWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteDefectCommentWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteDefectCommentWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteDefectCommentWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDefectCommentWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDefectCommentWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDefectCommentWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDefectCommentWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDefectCommentWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCommentThread
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON200() *DefectCommentThread {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateDefectCommentWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDefectCommentWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDefectCommentWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDefectCommentWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDefectCommentWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReopenDefectCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReopenDefectCommentThreadWrapper) GetJSON200() *DefectCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReopenDefectCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReopenDefectCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReopenDefectCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReopenDefectCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReopenDefectCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReopenDefectCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReopenDefectCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReopenDefectCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplyToDefectCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DefectCommentThread
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON201() *DefectCommentThread {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplyToDefectCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplyToDefectCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplyToDefectCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplyToDefectCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplyToDefectCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResolveDefectCommentThreadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectCommentThread
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResolveDefectCommentThreadWrapper) GetJSON200() *DefectCommentThread {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResolveDefectCommentThreadWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResolveDefectCommentThreadWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResolveDefectCommentThreadWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResolveDefectCommentThreadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResolveDefectCommentThreadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveDefectCommentThreadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveDefectCommentThreadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResolveDefectCommentThreadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplaceDefectContentWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Defect
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *PayloadTooLarge
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON200() *Defect {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON413() *PayloadTooLarge {
+	return r.JSON413
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplaceDefectContentWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplaceDefectContentWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplaceDefectContentWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplaceDefectContentWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplaceDefectContentWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ExportDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ExportDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ExportDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ExportDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDefectHeadWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectHeadWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectHeadWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectHeadWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectHeadWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectHeadWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectInvitationsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectInvitationListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectInvitationsWrapper) GetJSON200() *DefectInvitationListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectInvitationsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDefectInvitationsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefectInvitationsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectInvitationsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectInvitationsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectInvitationsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectInvitationsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectInvitationsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDefectInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DefectInvitation
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON201() *DefectInvitation {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateDefectInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDefectInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDefectInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDefectInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDefectInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeDefectInvitationWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RevokeDefectInvitationWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RevokeDefectInvitationWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RevokeDefectInvitationWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RevokeDefectInvitationWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RevokeDefectInvitationWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeDefectInvitationWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeDefectInvitationWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeDefectInvitationWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeDefectInvitationWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectMembersWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectMemberListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectMembersWrapper) GetJSON200() *DefectMemberListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectMembersWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDefectMembersWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefectMembersWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectMembersWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectMembersWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectMembersWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectMembersWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectMembersWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveDefectMemberWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RemoveDefectMemberWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RemoveDefectMemberWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RemoveDefectMemberWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RemoveDefectMemberWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RemoveDefectMemberWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveDefectMemberWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveDefectMemberWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveDefectMemberWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveDefectMemberWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDefectMemberWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectMember
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON200() *DefectMember {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateDefectMemberWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDefectMemberWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDefectMemberWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDefectMemberWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDefectMemberWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectMocksWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectMockListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectMocksWrapper) GetJSON200() *DefectMockListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectMocksWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefectMocksWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectMocksWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectMocksWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectMocksWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectMocksWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectMocksWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplaceDefectPasswordWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectPassword
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON200() *DefectPassword {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplaceDefectPasswordWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplaceDefectPasswordWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplaceDefectPasswordWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplaceDefectPasswordWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplaceDefectPasswordWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReportDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReportDefectWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReportDefectWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReportDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ReportDefectWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReportDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReportDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReportDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReportDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReportDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDefectRunWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectRun
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDefectRunWrapper) GetJSON200() *DefectRun {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDefectRunWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDefectRunWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectRunWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectRunWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectRunWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectRunWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectRunWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DownloadDefectRecordingWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HarDocument
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DownloadDefectRecordingWrapper) GetJSON200() *HarDocument {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DownloadDefectRecordingWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DownloadDefectRecordingWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DownloadDefectRecordingWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DownloadDefectRecordingWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadDefectRecordingWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadDefectRecordingWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadDefectRecordingWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadDefectRecordingWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SpawnDefectMockWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectMock
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DefectMock
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON200() *DefectMock {
+	return r.JSON200
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON201() *DefectMock {
+	return r.JSON201
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SpawnDefectMockWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SpawnDefectMockWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SpawnDefectMockWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SpawnDefectMockWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SpawnDefectMockWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// UnlockDefectWrapper429Headers the declared response headers of an HTTP 429 response for UnlockDefect
+type UnlockDefectWrapper429Headers struct {
+	RetryAfter int
+}
+
+type UnlockDefectWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectAccessToken
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *DefectUnlockError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *DefectUnlockLimited
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *UnlockDefectWrapper429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnlockDefectWrapper) GetJSON200() *DefectAccessToken {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UnlockDefectWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UnlockDefectWrapper) GetJSON401() *DefectUnlockError {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UnlockDefectWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r UnlockDefectWrapper) GetJSON429() *DefectUnlockLimited {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UnlockDefectWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UnlockDefectWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnlockDefectWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnlockDefectWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnlockDefectWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefectVersionsWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectVersionListResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefectVersionsWrapper) GetJSON200() *DefectVersionListResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefectVersionsWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDefectVersionsWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefectVersionsWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDefectVersionsWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefectVersionsWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefectVersionsWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefectVersionsWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefectVersionsWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDefectVersionWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DefectVersion
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDefectVersionWrapper) GetJSON200() *DefectVersion {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDefectVersionWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetDefectVersionWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDefectVersionWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectVersionWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectVersionWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectVersionWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectVersionWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectVersionWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RestoreDefectVersionWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Defect
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON200() *Defect {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RestoreDefectVersionWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RestoreDefectVersionWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RestoreDefectVersionWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RestoreDefectVersionWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RestoreDefectVersionWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32277,6 +41576,54 @@ func (r InternalMcpTokenExchangeWrapper) ContentType() string {
 	return ""
 }
 
+type GetDefectSitemapWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// XML200 the response for an HTTP 200 `application/xml` response
+	XML200 *string
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetXML200 returns the response for an HTTP 200 `application/xml` response
+func (r GetDefectSitemapWrapper) GetXML200() *string {
+	return r.XML200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDefectSitemapWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDefectSitemapWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDefectSitemapWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDefectSitemapWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDefectSitemapWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ListAuditEventsWithResponse List audit events
 //
 // Self-hosted only; instance admins only (`403 not_instance_admin`
@@ -32310,6 +41657,107 @@ func (c *ClientWithResponses) ListAuditEventsWithResponse(ctx context.Context, p
 		return nil, err
 	}
 	return ParseListAuditEventsWrapper(rsp)
+}
+
+// ListDefectReportsWithResponse List reports about defects
+//
+// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
+// Reports about deleted defects are left out. While a defect is a draft, only its creator
+// may know what it says, so its `title` is empty here.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
+func (c *ClientWithResponses) ListDefectReportsWithResponse(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*ListDefectReportsWrapper, error) {
+	rsp, err := c.ListDefectReports(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectReportsWrapper(rsp)
+}
+
+// ResolveDefectReportWithResponse Close a report about a defect
+//
+// Instance admins only. Marks the report as dealt with; the defect does not change.
+// Repeating it changes nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
+func (c *ClientWithResponses) ResolveDefectReportWithResponse(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*ResolveDefectReportWrapper, error) {
+	rsp, err := c.ResolveDefectReport(ctx, reportId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveDefectReportWrapper(rsp)
+}
+
+// HideDefectWithResponse Hide a defect from the catalog
+//
+// Instance admins only. Takes a defect out of the catalog, the sitemap and search engines
+// (`noindex`). People with the link can still open it. Its owner cannot undo this. Repeating it
+// changes nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/hide (the `HideDefect` operationId).
+func (c *ClientWithResponses) HideDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*HideDefectWrapper, error) {
+	rsp, err := c.HideDefect(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHideDefectWrapper(rsp)
+}
+
+// UnhideDefectWithResponse Show a hidden defect in the catalog again
+//
+// Instance admins only. Repeating it changes nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unhide (the `UnhideDefect` operationId).
+func (c *ClientWithResponses) UnhideDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*UnhideDefectWrapper, error) {
+	rsp, err := c.UnhideDefect(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnhideDefectWrapper(rsp)
+}
+
+// UnpublishDefectWithBodyWithResponse Close a public defect
+//
+// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+// password, and hides the defect, so that it stays out of the catalog if it is published
+// again. Its creator gets an email with the reason. In another state the defect is only
+// hidden.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+func (c *ClientWithResponses) UnpublishDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnpublishDefectWrapper, error) {
+	rsp, err := c.UnpublishDefectWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnpublishDefectWrapper(rsp)
+}
+
+// UnpublishDefectWithResponse Close a public defect
+//
+// Instance admins only. Changes the state `password` or `public` to `invited`, which removes the
+// password, and hides the defect, so that it stays out of the catalog if it is published
+// again. Its creator gets an email with the reason. In another state the defect is only
+// hidden.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/unpublish (the `UnpublishDefect` operationId).
+func (c *ClientWithResponses) UnpublishDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UnpublishDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UnpublishDefectWrapper, error) {
+	rsp, err := c.UnpublishDefect(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnpublishDefectWrapper(rsp)
 }
 
 // GetInstanceSettingsWithResponse Installation settings
@@ -32703,7 +42151,8 @@ func (c *ClientWithResponses) AuthLoginWithResponse(ctx context.Context, body Au
 
 // AuthMeWithResponse Get current user info
 //
-// Returns identity information for the authenticated account.
+// Returns identity information for the authenticated account. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
 // This endpoint is useful for token verification and session bootstrapping
 // in browser extensions, CLIs, and web dashboards.
 //
@@ -32716,6 +42165,38 @@ func (c *ClientWithResponses) AuthMeWithResponse(ctx context.Context, reqEditors
 		return nil, err
 	}
 	return ParseAuthMeWrapper(rsp)
+}
+
+// UpdateMeWithBodyWithResponse Update the signed-in user's display name
+//
+// Only a signed-in person may change their name. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+func (c *ClientWithResponses) UpdateMeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMeWrapper, error) {
+	rsp, err := c.UpdateMeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMeWrapper(rsp)
+}
+
+// UpdateMeWithResponse Update the signed-in user's display name
+//
+// Only a signed-in person may change their name. Service tokens are refused.
+// Connected apps receive `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/auth/me (the `UpdateMe` operationId).
+func (c *ClientWithResponses) UpdateMeWithResponse(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMeWrapper, error) {
+	rsp, err := c.UpdateMe(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMeWrapper(rsp)
 }
 
 // AuthOAuthConsentWithBodyWithResponse Approve or deny a pending OAuth authorization request
@@ -33452,9 +42933,10 @@ func (c *ClientWithResponses) CreateContractCommentThreadWithResponse(ctx contex
 //
 // Removes the text of a comment for everybody; the comment stays in its thread
 // with `deleted: true`. Available to its author and to callers with
-// `access.can_manage`. Repeating it changes nothing. When all comments of a
-// thread are deleted, the thread is gone: it is not listed, and replying to it,
-// resolving it or reopening it answers `404`. Deleting a comment of another person is
+// `access.can_manage`. Repeating it changes nothing while the thread has
+// a comment that is not deleted. When all comments of a thread are deleted, the thread
+// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+// any of its comments again answers `404`. Deleting a comment of another person is
 // recorded in the audit log (`contract.comment.delete`).
 //
 // Returns a wrapper object for the known response body format(s).
@@ -34139,6 +43621,959 @@ func (c *ClientWithResponses) GetContractVersionWithResponse(ctx context.Context
 	return ParseGetContractVersionWrapper(rsp)
 }
 
+// ListDefectCatalogWithResponse List the public catalog of defects
+//
+// Public defects whose owners list them in the catalog and that no administrator has
+// hidden, most recently changed first. Empty when this installation has no public defects
+// (`public_enabled` of `GET /api/v1/defect-settings`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defect-catalog (the `ListDefectCatalog` operationId).
+func (c *ClientWithResponses) ListDefectCatalogWithResponse(ctx context.Context, params *ListDefectCatalogParams, reqEditors ...RequestEditorFn) (*ListDefectCatalogWrapper, error) {
+	rsp, err := c.ListDefectCatalog(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectCatalogWrapper(rsp)
+}
+
+// AcceptDefectInvitationWithBodyWithResponse Accept an invitation to a defect
+//
+// Accepts an invitation to the email address of the caller. A member keeps the higher of
+// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+// (409), `invitation_expired` and `invitation_revoked` (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+func (c *ClientWithResponses) AcceptDefectInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptDefectInvitationWrapper, error) {
+	rsp, err := c.AcceptDefectInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptDefectInvitationWrapper(rsp)
+}
+
+// AcceptDefectInvitationWithResponse Accept an invitation to a defect
+//
+// Accepts an invitation to the email address of the caller. A member keeps the higher of
+// the two roles. Error codes: `invitation_wrong_account` (403), `invitation_already_used`
+// (409), `invitation_expired` and `invitation_revoked` (410).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defect-invitations/accept (the `AcceptDefectInvitation` operationId).
+func (c *ClientWithResponses) AcceptDefectInvitationWithResponse(ctx context.Context, body AcceptDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptDefectInvitationWrapper, error) {
+	rsp, err := c.AcceptDefectInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptDefectInvitationWrapper(rsp)
+}
+
+// PreviewDefectInvitationWithBodyWithResponse Preview an invitation to a defect
+//
+// Anonymous preview for the page behind an invitation link. The token is the credential,
+// and it is sent in the body so that it does not get into access logs. The invited address
+// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+func (c *ClientWithResponses) PreviewDefectInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewDefectInvitationWrapper, error) {
+	rsp, err := c.PreviewDefectInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewDefectInvitationWrapper(rsp)
+}
+
+// PreviewDefectInvitationWithResponse Preview an invitation to a defect
+//
+// Anonymous preview for the page behind an invitation link. The token is the credential,
+// and it is sent in the body so that it does not get into access logs. The invited address
+// is returned masked. Unknown tokens return `404`, and so do invitations to a draft.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defect-invitations/preview (the `PreviewDefectInvitation` operationId).
+func (c *ClientWithResponses) PreviewDefectInvitationWithResponse(ctx context.Context, body PreviewDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewDefectInvitationWrapper, error) {
+	rsp, err := c.PreviewDefectInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewDefectInvitationWrapper(rsp)
+}
+
+// GetDefectSettingsWithResponse Get what this installation allows for defects
+//
+// Tells clients whether to show defects at all. It has no secrets and needs no
+// authentication. While `enabled` is false, every other operation on defects answers
+// `404`. A server without this operation has no defects.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defect-settings (the `GetDefectSettings` operationId).
+func (c *ClientWithResponses) GetDefectSettingsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDefectSettingsWrapper, error) {
+	rsp, err := c.GetDefectSettings(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectSettingsWrapper(rsp)
+}
+
+// ListDefectsWithResponse List defects
+//
+// Defects that the caller created, was invited to, or can open through a workspace,
+// most recently changed first, at most 500. Drafts of other people and public defects
+// that the caller has no role in are not listed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects (the `ListDefects` operationId).
+func (c *ClientWithResponses) ListDefectsWithResponse(ctx context.Context, params *ListDefectsParams, reqEditors ...RequestEditorFn) (*ListDefectsWrapper, error) {
+	rsp, err := c.ListDefects(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectsWrapper(rsp)
+}
+
+// CreateDefectWithBodyWithResponse Create a defect
+//
+// Creates a draft, which only its creator can open, and its version 1. Without
+// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+// The owner cannot change later.
+//
+// For each step of the kind `mock` the caller must be allowed to share its template, as
+// in `PUT /api/v1/defects/{defect_id}/content`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+func (c *ClientWithResponses) CreateDefectWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectWrapper, error) {
+	rsp, err := c.CreateDefectWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectWrapper(rsp)
+}
+
+// CreateDefectWithResponse Create a defect
+//
+// Creates a draft, which only its creator can open, and its version 1. Without
+// `workspace_id` it is personal. In a workspace, owners and editors can create defects.
+// The owner cannot change later.
+//
+// For each step of the kind `mock` the caller must be allowed to share its template, as
+// in `PUT /api/v1/defects/{defect_id}/content`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects (the `CreateDefect` operationId).
+func (c *ClientWithResponses) CreateDefectWithResponse(ctx context.Context, body CreateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectWrapper, error) {
+	rsp, err := c.CreateDefect(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectWrapper(rsp)
+}
+
+// DeleteDefectWithResponse Delete a defect
+//
+// The defect disappears for everybody. Mocks started from it run until they expire.
+// Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id} (the `DeleteDefect` operationId).
+func (c *ClientWithResponses) DeleteDefectWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*DeleteDefectWrapper, error) {
+	rsp, err := c.DeleteDefect(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDefectWrapper(rsp)
+}
+
+// GetDefectWithResponse Get a defect
+//
+// Returns the current version of the defect. Public defects need no authentication.
+//
+// A defect that the caller cannot open answers `404`, or `401 unauthorized` to a caller
+// without credentials, like one that does not exist. A defect with a password answers
+// `401 defect_password_required` until the request has the token from
+// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
+// it. That answer says nothing about the defect.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
+func (c *ClientWithResponses) GetDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*GetDefectWrapper, error) {
+	rsp, err := c.GetDefect(ctx, defectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectWrapper(rsp)
+}
+
+// UpdateDefectWithBodyWithResponse Change the fields of a defect
+//
+// Changes only the fields in the request and stores the result as a new version, unless
+// nothing is different. Available to callers with `access.can_edit`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+func (c *ClientWithResponses) UpdateDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectWrapper, error) {
+	rsp, err := c.UpdateDefectWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectWrapper(rsp)
+}
+
+// UpdateDefectWithResponse Change the fields of a defect
+//
+// Changes only the fields in the request and stores the result as a new version, unless
+// nothing is different. Available to callers with `access.can_edit`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id} (the `UpdateDefect` operationId).
+func (c *ClientWithResponses) UpdateDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UpdateDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectWrapper, error) {
+	rsp, err := c.UpdateDefect(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectWrapper(rsp)
+}
+
+// SetDefectAccessWithBodyWithResponse Change who can open a defect
+//
+// Available to callers with `access.can_manage`.
+//
+// A change to `password` sets a new password, which only this response shows. Any other
+// state removes the password and ends the access that it gave. `draft` closes the defect
+// for everybody but its creator, also for the owner of the workspace who makes this
+// change; members and invitations stay and work again after the next change. `warnings`
+// tell what to check; they never prevent the change.
+//
+// `409 defect_public_disabled`: this installation does not allow the states `password` and
+// `public`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+func (c *ClientWithResponses) SetDefectAccessWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDefectAccessWrapper, error) {
+	rsp, err := c.SetDefectAccessWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDefectAccessWrapper(rsp)
+}
+
+// SetDefectAccessWithResponse Change who can open a defect
+//
+// Available to callers with `access.can_manage`.
+//
+// A change to `password` sets a new password, which only this response shows. Any other
+// state removes the password and ends the access that it gave. `draft` closes the defect
+// for everybody but its creator, also for the owner of the workspace who makes this
+// change; members and invitations stay and work again after the next change. `warnings`
+// tell what to check; they never prevent the change.
+//
+// `409 defect_public_disabled`: this installation does not allow the states `password` and
+// `public`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/access (the `SetDefectAccess` operationId).
+func (c *ClientWithResponses) SetDefectAccessWithResponse(ctx context.Context, defectId DefectIdPath, body SetDefectAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDefectAccessWrapper, error) {
+	rsp, err := c.SetDefectAccess(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDefectAccessWrapper(rsp)
+}
+
+// ListDefectCommentsWithResponse List comment threads
+//
+// Threads with their comments, the oldest thread first, all in one answer; the
+// limits are described at `createDefectCommentThread`. A thread whose comments are
+// all deleted is not listed. Everybody who can read the defect can read them: without an
+// account when it is public, and with the token of its password.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/comments (the `ListDefectComments` operationId).
+func (c *ClientWithResponses) ListDefectCommentsWithResponse(ctx context.Context, defectId DefectIdPath, params *ListDefectCommentsParams, reqEditors ...RequestEditorFn) (*ListDefectCommentsWrapper, error) {
+	rsp, err := c.ListDefectComments(ctx, defectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectCommentsWrapper(rsp)
+}
+
+// CreateDefectCommentThreadWithBodyWithResponse Start a comment thread
+//
+// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password. The step has to exist; the thread outlives it.
+// `409 defect_comments_full` means that the defect already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+func (c *ClientWithResponses) CreateDefectCommentThreadWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectCommentThreadWrapper, error) {
+	rsp, err := c.CreateDefectCommentThreadWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectCommentThreadWrapper(rsp)
+}
+
+// CreateDefectCommentThreadWithResponse Start a comment thread
+//
+// Starts a thread on the whole defect or on one step (`json_pointer`). Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password. The step has to exist; the thread outlives it.
+// `409 defect_comments_full` means that the defect already has 5000 comments, or
+// that the new one would take their text, pointers and labels above 4 MiB. A deleted
+// comment counts, without its text, as long as its thread has a comment that is not
+// deleted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments (the `CreateDefectCommentThread` operationId).
+func (c *ClientWithResponses) CreateDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, body CreateDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectCommentThreadWrapper, error) {
+	rsp, err := c.CreateDefectCommentThread(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectCommentThreadWrapper(rsp)
+}
+
+// DeleteDefectCommentWithResponse Delete a comment
+//
+// Removes the text of a comment for everybody; the comment stays in its thread
+// with `deleted: true`. Available to its author, as
+// long as they can read the defect with their account (a password does not count),
+// and to callers with `access.can_manage`; for others the defect does not exist
+// or they get `403`. Repeating it changes nothing while the thread has
+// a comment that is not deleted. When all comments of a thread are deleted, the thread
+// is gone: it is not listed, and replying to it, resolving it, reopening it or deleting
+// any of its comments again answers `404`. Deleting a comment of another person is
+// recorded in the audit log (`defect.comment.delete`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `DeleteDefectComment` operationId).
+func (c *ClientWithResponses) DeleteDefectCommentWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, reqEditors ...RequestEditorFn) (*DeleteDefectCommentWrapper, error) {
+	rsp, err := c.DeleteDefectComment(ctx, defectId, threadId, commentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDefectCommentWrapper(rsp)
+}
+
+// UpdateDefectCommentWithBodyWithResponse Edit a comment
+//
+// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+// thread.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+func (c *ClientWithResponses) UpdateDefectCommentWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectCommentWrapper, error) {
+	rsp, err := c.UpdateDefectCommentWithBody(ctx, defectId, threadId, commentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectCommentWrapper(rsp)
+}
+
+// UpdateDefectCommentWithResponse Edit a comment
+//
+// Replaces the text and sets `edited_at`. Only for its author, while they have a role in
+// the defect. A deleted comment answers `404`. `409 defect_comments_full` as for a new
+// thread.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/comments/{thread_id}/comments/{comment_id} (the `UpdateDefectComment` operationId).
+func (c *ClientWithResponses) UpdateDefectCommentWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, commentId DefectCommentIdPath, body UpdateDefectCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectCommentWrapper, error) {
+	rsp, err := c.UpdateDefectComment(ctx, defectId, threadId, commentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectCommentWrapper(rsp)
+}
+
+// ReopenDefectCommentThreadWithResponse Reopen a comment thread
+//
+// Opens a resolved thread again. Available to people with a role in the defect. Repeating it changes
+// nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/reopen (the `ReopenDefectCommentThread` operationId).
+func (c *ClientWithResponses) ReopenDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*ReopenDefectCommentThreadWrapper, error) {
+	rsp, err := c.ReopenDefectCommentThread(ctx, defectId, threadId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReopenDefectCommentThreadWrapper(rsp)
+}
+
+// ReplyToDefectCommentThreadWithBodyWithResponse Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to people
+// with a role in the defect. `409 defect_comments_full` as for a new thread.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+func (c *ClientWithResponses) ReplyToDefectCommentThreadWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplyToDefectCommentThreadWrapper, error) {
+	rsp, err := c.ReplyToDefectCommentThreadWithBody(ctx, defectId, threadId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyToDefectCommentThreadWrapper(rsp)
+}
+
+// ReplyToDefectCommentThreadWithResponse Reply in a comment thread
+//
+// Adds a comment to a thread, resolved ones included. Available to people
+// with a role in the defect. `409 defect_comments_full` as for a new thread.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/replies (the `ReplyToDefectCommentThread` operationId).
+func (c *ClientWithResponses) ReplyToDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, body ReplyToDefectCommentThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplyToDefectCommentThreadWrapper, error) {
+	rsp, err := c.ReplyToDefectCommentThread(ctx, defectId, threadId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyToDefectCommentThreadWrapper(rsp)
+}
+
+// ResolveDefectCommentThreadWithResponse Resolve a comment thread
+//
+// Marks a thread as resolved. Available to people with a role in the defect. Repeating it changes
+// nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/comments/{thread_id}/resolve (the `ResolveDefectCommentThread` operationId).
+func (c *ClientWithResponses) ResolveDefectCommentThreadWithResponse(ctx context.Context, defectId DefectIdPath, threadId DefectThreadIdPath, reqEditors ...RequestEditorFn) (*ResolveDefectCommentThreadWrapper, error) {
+	rsp, err := c.ResolveDefectCommentThread(ctx, defectId, threadId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveDefectCommentThreadWrapper(rsp)
+}
+
+// ReplaceDefectContentWithBodyWithResponse Replace the description and the steps
+//
+// Stores a new version, unless nothing is different. Available to callers with
+// `access.can_edit`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// A step of the kind `mock` pins one revision of a template. When a request adds such a
+// step or changes its template or revision, the caller must be allowed to share the
+// template: the creator of a personal one, an owner or editor of its workspace. Every
+// signed-in reader of the defect can then start a mock from this revision and download its
+// recording, without access to the template.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+func (c *ClientWithResponses) ReplaceDefectContentWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceDefectContentWrapper, error) {
+	rsp, err := c.ReplaceDefectContentWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceDefectContentWrapper(rsp)
+}
+
+// ReplaceDefectContentWithResponse Replace the description and the steps
+//
+// Stores a new version, unless nothing is different. Available to callers with
+// `access.can_edit`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// A step of the kind `mock` pins one revision of a template. When a request adds such a
+// step or changes its template or revision, the caller must be allowed to share the
+// template: the creator of a personal one, an owner or editor of its workspace. Every
+// signed-in reader of the defect can then start a mock from this revision and download its
+// recording, without access to the template.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/defects/{defect_id}/content (the `ReplaceDefectContent` operationId).
+func (c *ClientWithResponses) ReplaceDefectContentWithResponse(ctx context.Context, defectId DefectIdPath, body ReplaceDefectContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceDefectContentWrapper, error) {
+	rsp, err := c.ReplaceDefectContent(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceDefectContentWrapper(rsp)
+}
+
+// ExportDefectWithResponse Export a defect as Markdown
+//
+// One Markdown file for an issue in another tracker, at most 60 000 characters: long bodies
+// of calls are cut, and the file says so. It has the commands that start the mocks and never
+// the password. Available to everybody who can read the defect.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/export.md (the `ExportDefect` operationId).
+func (c *ClientWithResponses) ExportDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *ExportDefectParams, reqEditors ...RequestEditorFn) (*ExportDefectWrapper, error) {
+	rsp, err := c.ExportDefect(ctx, defectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportDefectWrapper(rsp)
+}
+
+// GetDefectHeadWithResponse Get the head of the defect page
+//
+// HTML elements for the `<head>` of the page: title, description, robots and Open Graph.
+// Only a public defect that no administrator hid has its own. For every other one, and for one that does not exist,
+// the answer is the same general text with `noindex`, so it does not say which exist.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/head (the `GetDefectHead` operationId).
+func (c *ClientWithResponses) GetDefectHeadWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*GetDefectHeadWrapper, error) {
+	rsp, err := c.GetDefectHead(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectHeadWrapper(rsp)
+}
+
+// ListDefectInvitationsWithResponse List open invitations to a defect
+//
+// Invitations that were neither accepted nor revoked, expired ones included. Available to
+// callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/invitations (the `ListDefectInvitations` operationId).
+func (c *ClientWithResponses) ListDefectInvitationsWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectInvitationsWrapper, error) {
+	rsp, err := c.ListDefectInvitations(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectInvitationsWrapper(rsp)
+}
+
+// CreateDefectInvitationWithBodyWithResponse Invite a person to a defect
+//
+// Emails an invitation link to an address, which does not need a Mocklet account. The
+// response carries the link once, in case the installation sends no email
+// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+// of invitations to contracts (`429 too_many_requests`).
+//
+// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+// `409 already_member`, `409 invitation_exists`: as for contracts.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+func (c *ClientWithResponses) CreateDefectInvitationWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDefectInvitationWrapper, error) {
+	rsp, err := c.CreateDefectInvitationWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectInvitationWrapper(rsp)
+}
+
+// CreateDefectInvitationWithResponse Invite a person to a defect
+//
+// Emails an invitation link to an address, which does not need a Mocklet account. The
+// response carries the link once, in case the installation sends no email
+// (`email_sent: false`). Available to callers with `access.can_manage`. The limits are those
+// of invitations to contracts (`429 too_many_requests`).
+//
+// `409 defect_is_draft`: only its creator can open a draft; change its state first.
+// `409 already_member`, `409 invitation_exists`: as for contracts.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/invitations (the `CreateDefectInvitation` operationId).
+func (c *ClientWithResponses) CreateDefectInvitationWithResponse(ctx context.Context, defectId DefectIdPath, body CreateDefectInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDefectInvitationWrapper, error) {
+	rsp, err := c.CreateDefectInvitation(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDefectInvitationWrapper(rsp)
+}
+
+// RevokeDefectInvitationWithResponse Revoke an invitation to a defect
+//
+// The link stops working at once. Available to callers with `access.can_manage`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/invitations/{invitation_id} (the `RevokeDefectInvitation` operationId).
+func (c *ClientWithResponses) RevokeDefectInvitationWithResponse(ctx context.Context, defectId DefectIdPath, invitationId DefectInvitationIdPath, reqEditors ...RequestEditorFn) (*RevokeDefectInvitationWrapper, error) {
+	rsp, err := c.RevokeDefectInvitation(ctx, defectId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeDefectInvitationWrapper(rsp)
+}
+
+// ListDefectMembersWithResponse List the people of a defect
+//
+// The creator and the people who were invited to the defect itself. Members of its
+// workspace are not repeated here. Available to people with a role in the defect.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/members (the `ListDefectMembers` operationId).
+func (c *ClientWithResponses) ListDefectMembersWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectMembersWrapper, error) {
+	rsp, err := c.ListDefectMembers(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectMembersWrapper(rsp)
+}
+
+// RemoveDefectMemberWithResponse Remove a member
+//
+// Available to callers with `access.can_manage`; everybody can remove themselves. The
+// creator cannot be removed (`409 defect_creator`). A member of the workspace keeps the
+// access that the workspace gives.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/defects/{defect_id}/members/{user_id} (the `RemoveDefectMember` operationId).
+func (c *ClientWithResponses) RemoveDefectMemberWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, reqEditors ...RequestEditorFn) (*RemoveDefectMemberWrapper, error) {
+	rsp, err := c.RemoveDefectMember(ctx, defectId, userId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveDefectMemberWrapper(rsp)
+}
+
+// UpdateDefectMemberWithBodyWithResponse Change the role of a member
+//
+// Available to callers with `access.can_manage`. The role of the creator cannot change
+// (`409 defect_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+func (c *ClientWithResponses) UpdateDefectMemberWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDefectMemberWrapper, error) {
+	rsp, err := c.UpdateDefectMemberWithBody(ctx, defectId, userId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectMemberWrapper(rsp)
+}
+
+// UpdateDefectMemberWithResponse Change the role of a member
+//
+// Available to callers with `access.can_manage`. The role of the creator cannot change
+// (`409 defect_creator`).
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/defects/{defect_id}/members/{user_id} (the `UpdateDefectMember` operationId).
+func (c *ClientWithResponses) UpdateDefectMemberWithResponse(ctx context.Context, defectId DefectIdPath, userId DefectUserIdPath, body UpdateDefectMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDefectMemberWrapper, error) {
+	rsp, err := c.UpdateDefectMember(ctx, defectId, userId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDefectMemberWrapper(rsp)
+}
+
+// ListDefectMocksWithResponse List my running mocks of a defect
+//
+// The running mocks that the caller started from this defect. A mock is left out when its
+// step was removed or has another recording or other settings now. Stop one with
+// `DELETE /api/v1/mocks/{mock_id}`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/mocks (the `ListDefectMocks` operationId).
+func (c *ClientWithResponses) ListDefectMocksWithResponse(ctx context.Context, defectId DefectIdPath, params *ListDefectMocksParams, reqEditors ...RequestEditorFn) (*ListDefectMocksWrapper, error) {
+	rsp, err := c.ListDefectMocks(ctx, defectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectMocksWrapper(rsp)
+}
+
+// ReplaceDefectPasswordWithResponse Set a new password
+//
+// Returns a new generated password, which cannot be read again. The old password and all
+// access tokens given for it stop working at once. Available to callers with
+// `access.can_manage`. `409 defect_not_password`: the state of the defect is not `password`.
+//
+// Connected AI apps (OAuth tokens) get `403 oauth_token_not_allowed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/password (the `ReplaceDefectPassword` operationId).
+func (c *ClientWithResponses) ReplaceDefectPasswordWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ReplaceDefectPasswordWrapper, error) {
+	rsp, err := c.ReplaceDefectPassword(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceDefectPasswordWrapper(rsp)
+}
+
+// ReportDefectWithBodyWithResponse Report a defect
+//
+// Tells the administrators of the installation that a defect should not be public. For
+// everybody who can read a defect in the state `password` or `public`, also without an
+// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+// with `Retry-After`). The people of the defect do not learn who reported it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+func (c *ClientWithResponses) ReportDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportDefectWrapper, error) {
+	rsp, err := c.ReportDefectWithBody(ctx, defectId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReportDefectWrapper(rsp)
+}
+
+// ReportDefectWithResponse Report a defect
+//
+// Tells the administrators of the installation that a defect should not be public. For
+// everybody who can read a defect in the state `password` or `public`, also without an
+// account; for others it does not exist. At most 3 reports an hour from one network (`429`
+// with `Retry-After`). The people of the defect do not learn who reported it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/reports (the `ReportDefect` operationId).
+func (c *ClientWithResponses) ReportDefectWithResponse(ctx context.Context, defectId DefectIdPath, params *ReportDefectParams, body ReportDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportDefectWrapper, error) {
+	rsp, err := c.ReportDefect(ctx, defectId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReportDefectWrapper(rsp)
+}
+
+// GetDefectRunWithResponse Get what is needed to start the mocks of a defect
+//
+// Everything a client needs to start the mocks, in the cloud or on the machine of the
+// reader, but the recordings. Needs an account and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`: without credentials the answer is
+// `401 login_required`, also with an access token for the password.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/run (the `GetDefectRun` operationId).
+func (c *ClientWithResponses) GetDefectRunWithResponse(ctx context.Context, defectId DefectIdPath, params *GetDefectRunParams, reqEditors ...RequestEditorFn) (*GetDefectRunWrapper, error) {
+	rsp, err := c.GetDefectRun(ctx, defectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectRunWrapper(rsp)
+}
+
+// DownloadDefectRecordingWithResponse Download the recording of a mock step
+//
+// The HAR of the pinned revision, for a mock on the machine of the reader. Its matching
+// rules are in `GET /api/v1/defects/{defect_id}/run`. Needs an account (`401 login_required`) and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+//
+// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+// Read `run` again, because the matching rules belong to one recording.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
+func (c *ClientWithResponses) DownloadDefectRecordingWithResponse(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *DownloadDefectRecordingParams, reqEditors ...RequestEditorFn) (*DownloadDefectRecordingWrapper, error) {
+	rsp, err := c.DownloadDefectRecording(ctx, defectId, stepId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadDefectRecordingWrapper(rsp)
+}
+
+// SpawnDefectMockWithResponse Start the mock of a step
+//
+// Starts a mock from the pinned revision with the settings of the step. It belongs to the
+// caller. A caller has one running mock per step: if there is one, it is returned with
+// `200`. When the step has changed since that mock was started, the mock is stopped and
+// a new one is started. Needs an account (`401 login_required`) and access to the defect, as for
+// `GET /api/v1/defects/{defect_id}`, but no access to the template.
+//
+// `409 defect_recording_gone`: the template or the pinned revision was deleted.
+// `409 defect_revision_changed`: the step is not the same as in `version`; nothing was
+// started or stopped.
+// `409 defect_mock_local_only`: the cloud cannot start this mock; the reasons are in
+// `GET /api/v1/defects/{defect_id}/run`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/steps/{step_id}/spawn (the `SpawnDefectMock` operationId).
+func (c *ClientWithResponses) SpawnDefectMockWithResponse(ctx context.Context, defectId DefectIdPath, stepId DefectStepIdPath, params *SpawnDefectMockParams, reqEditors ...RequestEditorFn) (*SpawnDefectMockWrapper, error) {
+	rsp, err := c.SpawnDefectMock(ctx, defectId, stepId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSpawnDefectMockWrapper(rsp)
+}
+
+// UnlockDefectWithBodyWithResponse Exchange the password for an access token
+//
+// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+// for 24 hours, and not after the password or the state changes. It does not replace
+// signing in: mocks need an account.
+//
+// `404` is the answer for a defect that has no password, like for one that does not exist.
+// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+// are answered with `429 too_many_requests` and `Retry-After`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+func (c *ClientWithResponses) UnlockDefectWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlockDefectWrapper, error) {
+	rsp, err := c.UnlockDefectWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnlockDefectWrapper(rsp)
+}
+
+// UnlockDefectWithResponse Exchange the password for an access token
+//
+// Send the token in the header `X-Defect-Access` of the requests to this defect. It works
+// for 24 hours, and not after the password or the state changes. It does not replace
+// signing in: mocks need an account.
+//
+// `404` is the answer for a defect that has no password, like for one that does not exist.
+// Five wrong passwords from one network in 15 minutes, or 100 for the defect in an hour,
+// are answered with `429 too_many_requests` and `Retry-After`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
+func (c *ClientWithResponses) UnlockDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlockDefectWrapper, error) {
+	rsp, err := c.UnlockDefect(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnlockDefectWrapper(rsp)
+}
+
+// ListDefectVersionsWithResponse List the versions of a defect
+//
+// Newest first, without documents. The last 100 versions are kept. Available to people
+// with a role in the defect, but not to those who can read it only because it is public or
+// because they know its password.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/versions (the `ListDefectVersions` operationId).
+func (c *ClientWithResponses) ListDefectVersionsWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*ListDefectVersionsWrapper, error) {
+	rsp, err := c.ListDefectVersions(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefectVersionsWrapper(rsp)
+}
+
+// GetDefectVersionWithResponse Get a version of a defect
+//
+// Available to people with a role in the defect.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/defects/{defect_id}/versions/{version} (the `GetDefectVersion` operationId).
+func (c *ClientWithResponses) GetDefectVersionWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, reqEditors ...RequestEditorFn) (*GetDefectVersionWrapper, error) {
+	rsp, err := c.GetDefectVersion(ctx, defectId, version, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectVersionWrapper(rsp)
+}
+
+// RestoreDefectVersionWithBodyWithResponse Restore a version of a defect
+//
+// Stores the fields and the document of an earlier version as a new version; the versions
+// between them stay. Nothing is stored when they are the same as now. Available to callers
+// with `access.can_edit`. Pinned revisions follow the rules of
+// `PUT /api/v1/defects/{defect_id}/content`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+func (c *ClientWithResponses) RestoreDefectVersionWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreDefectVersionWrapper, error) {
+	rsp, err := c.RestoreDefectVersionWithBody(ctx, defectId, version, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestoreDefectVersionWrapper(rsp)
+}
+
+// RestoreDefectVersionWithResponse Restore a version of a defect
+//
+// Stores the fields and the document of an earlier version as a new version; the versions
+// between them stay. Nothing is stored when they are the same as now. Available to callers
+// with `access.can_edit`. Pinned revisions follow the rules of
+// `PUT /api/v1/defects/{defect_id}/content`.
+//
+// `409 conflict`: `base_version` is not the current version, somebody saved another one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/versions/{version}/restore (the `RestoreDefectVersion` operationId).
+func (c *ClientWithResponses) RestoreDefectVersionWithResponse(ctx context.Context, defectId DefectIdPath, version DefectVersionPath, body RestoreDefectVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreDefectVersionWrapper, error) {
+	rsp, err := c.RestoreDefectVersion(ctx, defectId, version, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestoreDefectVersionWrapper(rsp)
+}
+
 // ValidateHarRawWithBodyWithResponse Validate a HAR payload (raw JSON)
 //
 // Validates an uploaded HAR JSON document and returns parsing diagnostics.
@@ -34373,9 +44808,10 @@ func (c *ClientWithResponses) GetMockWithResponse(ctx context.Context, mockId Mo
 	return ParseGetMockWrapper(rsp)
 }
 
-// UpdateMockWithBodyWithResponse Extend or shorten a mock's lifetime
+// UpdateMockWithBodyWithResponse Change a mock group's lifetime or latency emulation
 //
-// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 // value replaces the remaining lifetime; it is never added to it, so calling
 // this endpoint repeatedly does not accumulate time. A shorter value than the
 // remaining lifetime shortens it.
@@ -34386,7 +44822,7 @@ func (c *ClientWithResponses) GetMockWithResponse(ctx context.Context, mockId Mo
 // is addressed; the response describes the addressed mock.
 // Workspace mocks can be updated by owners and editors; viewers can update only
 // the mocks they created.
-// Hybrid runners pick up the new expiry on their next list reconcile; the
+// Hybrid runners pick up changed settings on their next list reconcile; the
 // snapshot `content_hash` does not change.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -34400,9 +44836,10 @@ func (c *ClientWithResponses) UpdateMockWithBodyWithResponse(ctx context.Context
 	return ParseUpdateMockWrapper(rsp)
 }
 
-// UpdateMockWithResponse Extend or shorten a mock's lifetime
+// UpdateMockWithResponse Change a mock group's lifetime or latency emulation
 //
-// Sets the mock's expiry to the current server time plus `ttl_seconds`. The
+// Supply at least one setting. Omitted settings stay unchanged. Both apply to the whole group.
+// Supplying `ttl_seconds` sets the mock's expiry to the current server time plus `ttl_seconds`. The
 // value replaces the remaining lifetime; it is never added to it, so calling
 // this endpoint repeatedly does not accumulate time. A shorter value than the
 // remaining lifetime shortens it.
@@ -34413,7 +44850,7 @@ func (c *ClientWithResponses) UpdateMockWithBodyWithResponse(ctx context.Context
 // is addressed; the response describes the addressed mock.
 // Workspace mocks can be updated by owners and editors; viewers can update only
 // the mocks they created.
-// Hybrid runners pick up the new expiry on their next list reconcile; the
+// Hybrid runners pick up changed settings on their next list reconcile; the
 // snapshot `content_hash` does not change.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -35960,6 +46397,22 @@ func (c *ClientWithResponses) InternalMcpTokenExchangeWithResponse(ctx context.C
 	return ParseInternalMcpTokenExchangeWrapper(rsp)
 }
 
+// GetDefectSitemapWithResponse Sitemap of the public defects
+//
+// Addresses of the defects that search engines may index: public ones that no administrator
+// has hidden, the 50 000 most recently changed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /sitemap-defects.xml (the `GetDefectSitemap` operationId).
+func (c *ClientWithResponses) GetDefectSitemapWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetDefectSitemapWrapper, error) {
+	rsp, err := c.GetDefectSitemap(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDefectSitemapWrapper(rsp)
+}
+
 // ParseListAuditEventsWrapper parses an HTTP response from a ListAuditEventsWithResponse call
 func ParseListAuditEventsWrapper(rsp *http.Response) (*ListAuditEventsWrapper, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -36001,6 +46454,267 @@ func ParseListAuditEventsWrapper(rsp *http.Response) (*ListAuditEventsWrapper, e
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectReportsWrapper parses an HTTP response from a ListDefectReportsWithResponse call
+func ParseListDefectReportsWrapper(rsp *http.Response) (*ListDefectReportsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectReportsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectReportListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveDefectReportWrapper parses an HTTP response from a ResolveDefectReportWithResponse call
+func ParseResolveDefectReportWrapper(rsp *http.Response) (*ResolveDefectReportWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveDefectReportWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHideDefectWrapper parses an HTTP response from a HideDefectWithResponse call
+func ParseHideDefectWrapper(rsp *http.Response) (*HideDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HideDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnhideDefectWrapper parses an HTTP response from a UnhideDefectWithResponse call
+func ParseUnhideDefectWrapper(rsp *http.Response) (*UnhideDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnhideDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnpublishDefectWrapper parses an HTTP response from a UnpublishDefectWithResponse call
+func ParseUnpublishDefectWrapper(rsp *http.Response) (*UnpublishDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnpublishDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -36711,6 +47425,67 @@ func ParseAuthMeWrapper(rsp *http.Response) (*AuthMeWrapper, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateMeWrapper parses an HTTP response from a UpdateMeWithResponse call
+func ParseUpdateMeWrapper(rsp *http.Response) (*UpdateMeWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateMeWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MeResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -39262,6 +50037,2073 @@ func ParseGetContractVersionWrapper(rsp *http.Response) (*GetContractVersionWrap
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectCatalogWrapper parses an HTTP response from a ListDefectCatalogWithResponse call
+func ParseListDefectCatalogWrapper(rsp *http.Response) (*ListDefectCatalogWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectCatalogWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCatalogResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptDefectInvitationWrapper parses an HTTP response from a AcceptDefectInvitationWithResponse call
+func ParseAcceptDefectInvitationWrapper(rsp *http.Response) (*AcceptDefectInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptDefectInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectMembership
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest InvitationGone
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewDefectInvitationWrapper parses an HTTP response from a PreviewDefectInvitationWithResponse call
+func ParsePreviewDefectInvitationWrapper(rsp *http.Response) (*PreviewDefectInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewDefectInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectInvitationPreview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectSettingsWrapper parses an HTTP response from a GetDefectSettingsWithResponse call
+func ParseGetDefectSettingsWrapper(rsp *http.Response) (*GetDefectSettingsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectSettingsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectSettings
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectsWrapper parses an HTTP response from a ListDefectsWithResponse call
+func ParseListDefectsWrapper(rsp *http.Response) (*ListDefectsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectSummaryListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDefectWrapper parses an HTTP response from a CreateDefectWithResponse call
+func ParseCreateDefectWrapper(rsp *http.Response) (*CreateDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Defect
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest PayloadTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDefectWrapper parses an HTTP response from a DeleteDefectWithResponse call
+func ParseDeleteDefectWrapper(rsp *http.Response) (*DeleteDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectWrapper parses an HTTP response from a GetDefectWithResponse call
+func ParseGetDefectWrapper(rsp *http.Response) (*GetDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Defect
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDefectWrapper parses an HTTP response from a UpdateDefectWithResponse call
+func ParseUpdateDefectWrapper(rsp *http.Response) (*UpdateDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Defect
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetDefectAccessWrapper parses an HTTP response from a SetDefectAccessWithResponse call
+func ParseSetDefectAccessWrapper(rsp *http.Response) (*SetDefectAccessWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetDefectAccessWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectAccessResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectCommentsWrapper parses an HTTP response from a ListDefectCommentsWithResponse call
+func ParseListDefectCommentsWrapper(rsp *http.Response) (*ListDefectCommentsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectCommentsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCommentThreadListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDefectCommentThreadWrapper parses an HTTP response from a CreateDefectCommentThreadWithResponse call
+func ParseCreateDefectCommentThreadWrapper(rsp *http.Response) (*CreateDefectCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDefectCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDefectCommentWrapper parses an HTTP response from a DeleteDefectCommentWithResponse call
+func ParseDeleteDefectCommentWrapper(rsp *http.Response) (*DeleteDefectCommentWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDefectCommentWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDefectCommentWrapper parses an HTTP response from a UpdateDefectCommentWithResponse call
+func ParseUpdateDefectCommentWrapper(rsp *http.Response) (*UpdateDefectCommentWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDefectCommentWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReopenDefectCommentThreadWrapper parses an HTTP response from a ReopenDefectCommentThreadWithResponse call
+func ParseReopenDefectCommentThreadWrapper(rsp *http.Response) (*ReopenDefectCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReopenDefectCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplyToDefectCommentThreadWrapper parses an HTTP response from a ReplyToDefectCommentThreadWithResponse call
+func ParseReplyToDefectCommentThreadWrapper(rsp *http.Response) (*ReplyToDefectCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplyToDefectCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveDefectCommentThreadWrapper parses an HTTP response from a ResolveDefectCommentThreadWithResponse call
+func ParseResolveDefectCommentThreadWrapper(rsp *http.Response) (*ResolveDefectCommentThreadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveDefectCommentThreadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectCommentThread
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplaceDefectContentWrapper parses an HTTP response from a ReplaceDefectContentWithResponse call
+func ParseReplaceDefectContentWrapper(rsp *http.Response) (*ReplaceDefectContentWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplaceDefectContentWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Defect
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest PayloadTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseExportDefectWrapper parses an HTTP response from a ExportDefectWithResponse call
+func ParseExportDefectWrapper(rsp *http.Response) (*ExportDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectHeadWrapper parses an HTTP response from a GetDefectHeadWithResponse call
+func ParseGetDefectHeadWrapper(rsp *http.Response) (*GetDefectHeadWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectHeadWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectInvitationsWrapper parses an HTTP response from a ListDefectInvitationsWithResponse call
+func ParseListDefectInvitationsWrapper(rsp *http.Response) (*ListDefectInvitationsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectInvitationsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectInvitationListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDefectInvitationWrapper parses an HTTP response from a CreateDefectInvitationWithResponse call
+func ParseCreateDefectInvitationWrapper(rsp *http.Response) (*CreateDefectInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDefectInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DefectInvitation
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeDefectInvitationWrapper parses an HTTP response from a RevokeDefectInvitationWithResponse call
+func ParseRevokeDefectInvitationWrapper(rsp *http.Response) (*RevokeDefectInvitationWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeDefectInvitationWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectMembersWrapper parses an HTTP response from a ListDefectMembersWithResponse call
+func ParseListDefectMembersWrapper(rsp *http.Response) (*ListDefectMembersWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectMembersWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectMemberListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveDefectMemberWrapper parses an HTTP response from a RemoveDefectMemberWithResponse call
+func ParseRemoveDefectMemberWrapper(rsp *http.Response) (*RemoveDefectMemberWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveDefectMemberWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDefectMemberWrapper parses an HTTP response from a UpdateDefectMemberWithResponse call
+func ParseUpdateDefectMemberWrapper(rsp *http.Response) (*UpdateDefectMemberWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDefectMemberWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectMember
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefectMocksWrapper parses an HTTP response from a ListDefectMocksWithResponse call
+func ParseListDefectMocksWrapper(rsp *http.Response) (*ListDefectMocksWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectMocksWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectMockListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplaceDefectPasswordWrapper parses an HTTP response from a ReplaceDefectPasswordWithResponse call
+func ParseReplaceDefectPasswordWrapper(rsp *http.Response) (*ReplaceDefectPasswordWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplaceDefectPasswordWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectPassword
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReportDefectWrapper parses an HTTP response from a ReportDefectWithResponse call
+func ParseReportDefectWrapper(rsp *http.Response) (*ReportDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReportDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectRunWrapper parses an HTTP response from a GetDefectRunWithResponse call
+func ParseGetDefectRunWrapper(rsp *http.Response) (*GetDefectRunWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectRunWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectRun
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadDefectRecordingWrapper parses an HTTP response from a DownloadDefectRecordingWithResponse call
+func ParseDownloadDefectRecordingWrapper(rsp *http.Response) (*DownloadDefectRecordingWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadDefectRecordingWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HarDocument
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSpawnDefectMockWrapper parses an HTTP response from a SpawnDefectMockWithResponse call
+func ParseSpawnDefectMockWrapper(rsp *http.Response) (*SpawnDefectMockWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SpawnDefectMockWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectMock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DefectMock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnlockDefectWrapper parses an HTTP response from a UnlockDefectWithResponse call
+func ParseUnlockDefectWrapper(rsp *http.Response) (*UnlockDefectWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnlockDefectWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectAccessToken
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest DefectUnlockError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest DefectUnlockLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UnlockDefectWrapper429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListDefectVersionsWrapper parses an HTTP response from a ListDefectVersionsWithResponse call
+func ParseListDefectVersionsWrapper(rsp *http.Response) (*ListDefectVersionsWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefectVersionsWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectVersionListResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectVersionWrapper parses an HTTP response from a GetDefectVersionWithResponse call
+func ParseGetDefectVersionWrapper(rsp *http.Response) (*GetDefectVersionWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectVersionWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DefectVersion
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRestoreDefectVersionWrapper parses an HTTP response from a RestoreDefectVersionWithResponse call
+func ParseRestoreDefectVersionWrapper(rsp *http.Response) (*RestoreDefectVersionWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RestoreDefectVersionWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Defect
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -43628,6 +56470,39 @@ func ParseInternalMcpTokenExchangeWrapper(rsp *http.Response) (*InternalMcpToken
 
 	case rsp.StatusCode == 404:
 		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDefectSitemapWrapper parses an HTTP response from a GetDefectSitemapWithResponse call
+func ParseGetDefectSitemapWrapper(rsp *http.Response) (*GetDefectSitemapWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDefectSitemapWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "xml") && rsp.StatusCode == 200:
+		var dest string
+		if err := xml.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.XML200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
