@@ -28,6 +28,9 @@ const defectDocumentNote = "description is GitHub-style Markdown: what happens a
 	"call has method, path (with the query, without the address of the service), headers ([{name, value}]), body, expected and actual. " +
 	"Values of headers and fields that look like secrets are replaced when the defect is saved."
 
+const defectFixNote = "fix_status says whether the defect is fixed: fixed, in_review, open, closed (without a known fix) or unknown. " +
+	"fixed_in and fix_url in fields are from people and count first; upstream is what the server found on GitHub about the linked issue, as of upstream.checked_at. "
+
 // defectFields are the arguments that the API takes as they are.
 var defectFields = []string{"title", "severity", "is_vulnerability", "product", "reproduces_in", "fixed_in", "issue_url", "fix_url", "labels"}
 
@@ -64,10 +67,11 @@ func defectDocumentOption(note string) mcp.ToolOption {
 func registerDefectTools() {
 	mcpServer.AddTool(tool("mocklet_list_defects", "List defects", readOnly, true,
 		mcp.WithDescription("List defects: pages that describe a bug and how to reproduce it, with the mocks and calls that it takes. "+
-			"Shows the ones you created, were invited to or can open through a workspace, most recently changed first, without their documents. total says how many there are. "+defectTextNote),
+			"Shows the ones you created, were invited to or can open through a workspace, most recently changed first, without their documents. total says how many there are. "+defectFixNote+defectTextNote),
 		mcp.WithString("workspace", mcp.Description("Only defects of this workspace ID, or personal")),
 		mcp.WithString("state", mcp.Enum("draft", "invited", "password", "public"), mcp.Description("Only defects that these people can open: draft (only the creator), invited, password, public")),
 		mcp.WithString("severity", mcp.Enum("critical", "high", "medium", "low"), mcp.Description("Only defects of this severity")),
+		mcp.WithString("fix_status", mcp.Enum("fixed", "in_review", "open", "closed", "unknown"), mcp.Description("Only defects with this fix_status")),
 		mcp.WithString("label", mcp.Description("Only defects with this label")),
 		mcp.WithString("query", mcp.Description("Text in the title, the product or a label")),
 		limitOption(),
@@ -76,7 +80,7 @@ func registerDefectTools() {
 	), listDefectsHandler)
 
 	mcpServer.AddTool(tool("mocklet_get_defect", "Get defect", readOnly, true,
-		mcp.WithDescription("Read a defect: its fields, version, who can open it (state) and the document with the description and the steps. mocks says for each mock step whether the cloud can start it. "+defectTextNote),
+		mcp.WithDescription("Read a defect: its fields, version, who can open it (state) and the document with the description and the steps. mocks says for each mock step whether the cloud can start it. "+defectFixNote+defectTextNote),
 		defectIDOption(),
 		mcp.WithRawOutputSchema(objectOutputSchema),
 	), getDefectHandler)
@@ -147,12 +151,37 @@ func listDefectsHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.
 		value := client.DefectSeverity(*severity)
 		params.Severity = &value
 	}
+	if fixStatus := textArg(request, "fix_status"); fixStatus != nil {
+		value := client.DefectFixStatus(*fixStatus)
+		params.FixStatus = &value
+	}
 	resp, err := apiClient.ListDefectsWithResponse(ctx, params)
 	if err != nil {
 		return requestError(err), nil
 	}
+	if params.FixStatus != nil && resp.StatusCode() == http.StatusOK && !hasFixStatus(resp.Body) {
+		return mcp.NewToolResultError("This server is too old for fix_status and would return every defect. List them without fix_status."), nil
+	}
 	limit := limitArg(request)
 	return contractResult(resp.StatusCode(), resp.Body, func(out map[string]any) { pageItems(out, &limit, offset) })
+}
+
+// hasFixStatus tells a filtered list from the whole one of a server that ignores the unknown filter.
+func hasFixStatus(body []byte) bool {
+	var list struct {
+		Items []struct {
+			FixStatus string `json:"fix_status"`
+		} `json:"items"`
+	}
+	if json.Unmarshal(body, &list) != nil {
+		return true
+	}
+	for _, item := range list.Items {
+		if item.FixStatus == "" {
+			return false
+		}
+	}
+	return true
 }
 
 func getDefectHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
