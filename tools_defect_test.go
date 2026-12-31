@@ -10,21 +10,29 @@ import (
 )
 
 const testDefect = `{"id":"d1","state":"draft","version":4,"fields":{"title":"Charges twice"},"document":{"description":"the whole text","steps":[]},
+	"fix_status":"fixed","upstream":{"status":"fixed_released","fix_url":"https://github.com/acme/shop/pull/2","fixed_in":"v1.3.0","error":false},
 	"created_by":{"display_name":"Ada","email":"ada@example.com"}}`
 
 func TestReadDefects(t *testing.T) {
 	query := ""
 	contractAPI(t, "GET /api/v1/defects", http.StatusOK, `{"items":[`+strings.Repeat(testDefect+",", 24)+testDefect+`]}`, func(r *http.Request) { query = r.URL.RawQuery })
-	text := callTool(t, listDefectsHandler, map[string]any{"workspace": "personal", "state": "draft", "severity": "high", "label": "pay", "query": "twice"})
-	if strings.Count(text, "Charges twice") != 20 || !strings.Contains(text, `"total": 25`) || strings.Contains(text, "@example.com") {
+	text := callTool(t, listDefectsHandler, map[string]any{"workspace": "personal", "state": "draft", "severity": "high", "fix_status": "fixed", "label": "pay", "query": "twice"})
+	if strings.Count(text, "Charges twice") != 20 || strings.Count(text, `"fixed_in": "v1.3.0"`) != 20 || !strings.Contains(text, `"total": 25`) || strings.Contains(text, "@example.com") {
 		t.Errorf("list: %s", text)
 	}
-	if query != "workspace=personal&state=draft&severity=high&label=pay&q=twice" {
+	if query != "workspace=personal&state=draft&severity=high&fix_status=fixed&label=pay&q=twice" {
 		t.Errorf("filters: %s", query)
+	}
+	contractAPI(t, "GET /api/v1/defects", http.StatusOK, `{"items":[{"id":"d1"}]}`, nil)
+	if text, isError := callToolResult(t, listDefectsHandler, map[string]any{"fix_status": "fixed"}); !isError || !strings.Contains(text, "too old for fix_status") {
+		t.Errorf("a server without the filter: %s", text)
+	}
+	if text := callTool(t, listDefectsHandler, nil); !strings.Contains(text, `"total": 1`) {
+		t.Errorf("a server without the filter, not asked for it: %s", text)
 	}
 	contractAPI(t, "GET /api/v1/defects/d1", http.StatusOK, testDefect, nil)
 	for _, id := range []string{"d1", "https://app.mocklet.io/defects/d1#c=t1", "https://app.mocklet.io/defects/d1/edit"} {
-		if text := callTool(t, getDefectHandler, map[string]any{"defect_id": id}); !strings.Contains(text, "the whole text") || strings.Contains(text, "@example.com") {
+		if text := callTool(t, getDefectHandler, map[string]any{"defect_id": id}); !strings.Contains(text, "the whole text") || !strings.Contains(text, `"fix_status": "fixed"`) || !strings.Contains(text, `"status": "fixed_released"`) || strings.Contains(text, "@example.com") {
 			t.Errorf("get %s: %s", id, text)
 		}
 	}

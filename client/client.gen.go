@@ -396,6 +396,33 @@ func (e CreateMockResponseSequenceMode) Valid() bool {
 	}
 }
 
+// Defines values for DefectFixStatus.
+const (
+	DefectFixStatusClosed   DefectFixStatus = "closed"
+	DefectFixStatusFixed    DefectFixStatus = "fixed"
+	DefectFixStatusInReview DefectFixStatus = "in_review"
+	DefectFixStatusOpen     DefectFixStatus = "open"
+	DefectFixStatusUnknown  DefectFixStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the DefectFixStatus enum.
+func (e DefectFixStatus) Valid() bool {
+	switch e {
+	case DefectFixStatusClosed:
+		return true
+	case DefectFixStatusFixed:
+		return true
+	case DefectFixStatusInReview:
+		return true
+	case DefectFixStatusOpen:
+		return true
+	case DefectFixStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DefectInvitationStatus.
 const (
 	DefectInvitationStatusExpired DefectInvitationStatus = "expired"
@@ -564,6 +591,45 @@ func (e DefectStepKind) Valid() bool {
 	case Mock:
 		return true
 	case Text:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DefectUpstreamStatus.
+const (
+	DefectUpstreamStatusClosedUnlinked  DefectUpstreamStatus = "closed_unlinked"
+	DefectUpstreamStatusFixInReview     DefectUpstreamStatus = "fix_in_review"
+	DefectUpstreamStatusFixedNoVersions DefectUpstreamStatus = "fixed_no_versions"
+	DefectUpstreamStatusFixedReleased   DefectUpstreamStatus = "fixed_released"
+	DefectUpstreamStatusFixedUnreleased DefectUpstreamStatus = "fixed_unreleased"
+	DefectUpstreamStatusRejected        DefectUpstreamStatus = "rejected"
+	DefectUpstreamStatusReported        DefectUpstreamStatus = "reported"
+	DefectUpstreamStatusUnavailable     DefectUpstreamStatus = "unavailable"
+	DefectUpstreamStatusUntracked       DefectUpstreamStatus = "untracked"
+)
+
+// Valid indicates whether the value is a known member of the DefectUpstreamStatus enum.
+func (e DefectUpstreamStatus) Valid() bool {
+	switch e {
+	case DefectUpstreamStatusClosedUnlinked:
+		return true
+	case DefectUpstreamStatusFixInReview:
+		return true
+	case DefectUpstreamStatusFixedNoVersions:
+		return true
+	case DefectUpstreamStatusFixedReleased:
+		return true
+	case DefectUpstreamStatusFixedUnreleased:
+		return true
+	case DefectUpstreamStatusRejected:
+		return true
+	case DefectUpstreamStatusReported:
+		return true
+	case DefectUpstreamStatusUnavailable:
+		return true
+	case DefectUpstreamStatusUntracked:
 		return true
 	default:
 		return false
@@ -1489,6 +1555,14 @@ func (e GetRunStatsParamsEndpoints) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// AdminDefectDeleteRequest defines model for AdminDefectDeleteRequest.
+type AdminDefectDeleteRequest struct {
+	// Reason Shown to the creator in the email.
+	//
+	// Example: The page shows customer addresses.
+	Reason string `json:"reason"`
 }
 
 // AdminDefectUnpublishRequest defines model for AdminDefectUnpublishRequest.
@@ -2782,6 +2856,17 @@ type Defect struct {
 	Document DefectDocument `json:"document"`
 	Fields   DefectFields   `json:"fields"`
 
+	// FixStatus Whether the defect is fixed, for badges and filters. The first line that is true counts:
+	//
+	// - `fixed`: `fields.fixed_in` is not empty, or `upstream.status` is `fixed_released`,
+	//   `fixed_unreleased` or `fixed_no_versions`.
+	// - `in_review`: `upstream.status` is `fix_in_review`.
+	// - `open`: `upstream.status` is `reported`.
+	// - `closed`: closed without a known fix; `upstream.status` is `rejected`, `closed_unlinked`
+	//   or `unavailable`.
+	// - `unknown`: `upstream.status` is `untracked`.
+	FixStatus DefectFixStatus `json:"fix_status"`
+
 	// HiddenByAdmin Whether an administrator hid it from the catalog and from search engines. Left out for
 	// callers without `access.can_manage`.
 	HiddenByAdmin *bool `json:"hidden_by_admin,omitempty"`
@@ -2808,6 +2893,26 @@ type Defect struct {
 	// `id` nor `email`.
 	UpdatedBy DefectUser `json:"updated_by"`
 
+	// Upstream What the server found on GitHub about `fields.issue_url` or, when that one is empty or does not
+	// have the right form, about `fields.fix_url`. The form is
+	// `https://github.com/{owner}/{repo}/issues/{number}` or
+	// `https://github.com/{owner}/{repo}/pull/{number}`, optionally with a slash at the end; a link
+	// with a query or a fragment is not tracked, and neither are private repositories. `owner` and `repo`
+	// have at most 100 characters of `A-Za-z0-9._-`, `number` at most 9 digits.
+	//
+	// `reported`, `fix_in_review` and `fixed_unreleased` are checked daily and later weekly,
+	// `closed_unlinked`, `rejected` and `unavailable` about every 30 days, `fixed_released` and
+	// `fixed_no_versions` no more. The checks of `fixed_unreleased` stop about 180 days after the
+	// merge, those of `closed_unlinked`, `rejected` and `unavailable` after 180 days without a change. Then only
+	// `POST /api/v1/defects/{defect_id}/upstream/check` starts one. `checked_at` tells how fresh this is.
+	//
+	// A check changes nothing else: `version`, `updated_at` and `updated_by` of the defect stay.
+	// The server never changes `fields`; where people filled in `fields.fix_url` or
+	// `fields.fixed_in`, those count. A change of `fields.issue_url` or `fields.fix_url` starts from the
+	// beginning, also on an installation that does not track: `status` is `untracked`, `fix_url` and
+	// `fixed_in` are empty, `error` is false, and `checked_at` and `changed_at` are left out.
+	Upstream DefectUpstream `json:"upstream"`
+
 	// Version Example: 7
 	Version int `json:"version"`
 
@@ -2819,6 +2924,11 @@ type Defect struct {
 type DefectAccess struct {
 	CanComment bool `json:"can_comment"`
 	CanEdit    bool `json:"can_edit"`
+
+	// CanLeave Whether the caller can give up their access with `DELETE /api/v1/defects/{defect_id}/members/{user_id}`:
+	// people who were invited to the defect itself. Not for members of its workspace, who would keep
+	// their access, and not for those with `can_manage`.
+	CanLeave bool `json:"can_leave"`
 
 	// CanManage Whether the caller can change who opens the defect, its password and people, and
 	// delete it: its creator, in a workspace only while they are a member of it, and the
@@ -2886,6 +2996,17 @@ type DefectCatalogEntry struct {
 	CallsTotal int          `json:"calls_total"`
 	Fields     DefectFields `json:"fields"`
 
+	// FixStatus Whether the defect is fixed, for badges and filters. The first line that is true counts:
+	//
+	// - `fixed`: `fields.fixed_in` is not empty, or `upstream.status` is `fixed_released`,
+	//   `fixed_unreleased` or `fixed_no_versions`.
+	// - `in_review`: `upstream.status` is `fix_in_review`.
+	// - `open`: `upstream.status` is `reported`.
+	// - `closed`: closed without a known fix; `upstream.status` is `rejected`, `closed_unlinked`
+	//   or `unavailable`.
+	// - `unknown`: `upstream.status` is `untracked`.
+	FixStatus DefectFixStatus `json:"fix_status"`
+
 	// Id Example: 01hdefectid
 	Id string `json:"id"`
 
@@ -2893,6 +3014,26 @@ type DefectCatalogEntry struct {
 	LocalOnly  bool      `json:"local_only"`
 	MocksTotal int       `json:"mocks_total"`
 	UpdatedAt  time.Time `json:"updated_at"`
+
+	// Upstream What the server found on GitHub about `fields.issue_url` or, when that one is empty or does not
+	// have the right form, about `fields.fix_url`. The form is
+	// `https://github.com/{owner}/{repo}/issues/{number}` or
+	// `https://github.com/{owner}/{repo}/pull/{number}`, optionally with a slash at the end; a link
+	// with a query or a fragment is not tracked, and neither are private repositories. `owner` and `repo`
+	// have at most 100 characters of `A-Za-z0-9._-`, `number` at most 9 digits.
+	//
+	// `reported`, `fix_in_review` and `fixed_unreleased` are checked daily and later weekly,
+	// `closed_unlinked`, `rejected` and `unavailable` about every 30 days, `fixed_released` and
+	// `fixed_no_versions` no more. The checks of `fixed_unreleased` stop about 180 days after the
+	// merge, those of `closed_unlinked`, `rejected` and `unavailable` after 180 days without a change. Then only
+	// `POST /api/v1/defects/{defect_id}/upstream/check` starts one. `checked_at` tells how fresh this is.
+	//
+	// A check changes nothing else: `version`, `updated_at` and `updated_by` of the defect stay.
+	// The server never changes `fields`; where people filled in `fields.fix_url` or
+	// `fields.fixed_in`, those count. A change of `fields.issue_url` or `fields.fix_url` starts from the
+	// beginning, also on an installation that does not track: `status` is `untracked`, `fix_url` and
+	// `fixed_in` are empty, `error` is false, and `checked_at` and `changed_at` are left out.
+	Upstream DefectUpstream `json:"upstream"`
 }
 
 // DefectCatalogResponse defines model for DefectCatalogResponse.
@@ -3092,6 +3233,17 @@ type DefectFields struct {
 	// Title Example: Checkout charges twice when the provider drops the connection
 	Title string `json:"title"`
 }
+
+// DefectFixStatus Whether the defect is fixed, for badges and filters. The first line that is true counts:
+//
+//   - `fixed`: `fields.fixed_in` is not empty, or `upstream.status` is `fixed_released`,
+//     `fixed_unreleased` or `fixed_no_versions`.
+//   - `in_review`: `upstream.status` is `fix_in_review`.
+//   - `open`: `upstream.status` is `reported`.
+//   - `closed`: closed without a known fix; `upstream.status` is `rejected`, `closed_unlinked`
+//     or `unavailable`.
+//   - `unknown`: `upstream.status` is `untracked`.
+type DefectFixStatus string
 
 // DefectInvitation defines model for DefectInvitation.
 type DefectInvitation struct {
@@ -3310,9 +3462,7 @@ type DefectReport struct {
 		// `public`: anybody; search engines can index it.
 		State DefectState `json:"state"`
 
-		// Title Empty while the defect is a draft.
-		//
-		// Example: Checkout charges twice when the provider drops the connection
+		// Title Example: Checkout charges twice when the provider drops the connection
 		Title string `json:"title"`
 	} `json:"defect"`
 	Details string `json:"details"`
@@ -3435,6 +3585,10 @@ type DefectSettings struct {
 
 	// PublicEnabled Whether a defect can be opened without an account (states `password` and `public`).
 	PublicEnabled bool `json:"public_enabled"`
+
+	// UpstreamTrackingEnabled Whether this installation asks GitHub what became of the linked issues. While false, no
+	// defect is checked; what earlier checks found stays until the link changes.
+	UpstreamTrackingEnabled bool `json:"upstream_tracking_enabled"`
 }
 
 // DefectSeverity defines model for DefectSeverity.
@@ -3510,6 +3664,17 @@ type DefectSummary struct {
 	CreatedBy DefectUser   `json:"created_by"`
 	Fields    DefectFields `json:"fields"`
 
+	// FixStatus Whether the defect is fixed, for badges and filters. The first line that is true counts:
+	//
+	// - `fixed`: `fields.fixed_in` is not empty, or `upstream.status` is `fixed_released`,
+	//   `fixed_unreleased` or `fixed_no_versions`.
+	// - `in_review`: `upstream.status` is `fix_in_review`.
+	// - `open`: `upstream.status` is `reported`.
+	// - `closed`: closed without a known fix; `upstream.status` is `rejected`, `closed_unlinked`
+	//   or `unavailable`.
+	// - `unknown`: `upstream.status` is `untracked`.
+	FixStatus DefectFixStatus `json:"fix_status"`
+
 	// Id Example: 01hdefectid
 	Id string `json:"id"`
 
@@ -3531,6 +3696,26 @@ type DefectSummary struct {
 	// UpdatedBy A person as the caller may see them. Callers without a role in the defect get neither
 	// `id` nor `email`.
 	UpdatedBy DefectUser `json:"updated_by"`
+
+	// Upstream What the server found on GitHub about `fields.issue_url` or, when that one is empty or does not
+	// have the right form, about `fields.fix_url`. The form is
+	// `https://github.com/{owner}/{repo}/issues/{number}` or
+	// `https://github.com/{owner}/{repo}/pull/{number}`, optionally with a slash at the end; a link
+	// with a query or a fragment is not tracked, and neither are private repositories. `owner` and `repo`
+	// have at most 100 characters of `A-Za-z0-9._-`, `number` at most 9 digits.
+	//
+	// `reported`, `fix_in_review` and `fixed_unreleased` are checked daily and later weekly,
+	// `closed_unlinked`, `rejected` and `unavailable` about every 30 days, `fixed_released` and
+	// `fixed_no_versions` no more. The checks of `fixed_unreleased` stop about 180 days after the
+	// merge, those of `closed_unlinked`, `rejected` and `unavailable` after 180 days without a change. Then only
+	// `POST /api/v1/defects/{defect_id}/upstream/check` starts one. `checked_at` tells how fresh this is.
+	//
+	// A check changes nothing else: `version`, `updated_at` and `updated_by` of the defect stay.
+	// The server never changes `fields`; where people filled in `fields.fix_url` or
+	// `fields.fixed_in`, those count. A change of `fields.issue_url` or `fields.fix_url` starts from the
+	// beginning, also on an installation that does not track: `status` is `untracked`, `fix_url` and
+	// `fixed_in` are empty, `error` is false, and `checked_at` and `changed_at` are left out.
+	Upstream DefectUpstream `json:"upstream"`
 
 	// Version Example: 7
 	Version   int              `json:"version"`
@@ -3599,6 +3784,93 @@ type DefectUpdateRequest struct {
 	Title *string `json:"title,omitempty"`
 }
 
+// DefectUpstream What the server found on GitHub about `fields.issue_url` or, when that one is empty or does not
+// have the right form, about `fields.fix_url`. The form is
+// `https://github.com/{owner}/{repo}/issues/{number}` or
+// `https://github.com/{owner}/{repo}/pull/{number}`, optionally with a slash at the end; a link
+// with a query or a fragment is not tracked, and neither are private repositories. `owner` and `repo`
+// have at most 100 characters of `A-Za-z0-9._-`, `number` at most 9 digits.
+//
+// `reported`, `fix_in_review` and `fixed_unreleased` are checked daily and later weekly,
+// `closed_unlinked`, `rejected` and `unavailable` about every 30 days, `fixed_released` and
+// `fixed_no_versions` no more. The checks of `fixed_unreleased` stop about 180 days after the
+// merge, those of `closed_unlinked`, `rejected` and `unavailable` after 180 days without a change. Then only
+// `POST /api/v1/defects/{defect_id}/upstream/check` starts one. `checked_at` tells how fresh this is.
+//
+// A check changes nothing else: `version`, `updated_at` and `updated_by` of the defect stay.
+// The server never changes `fields`; where people filled in `fields.fix_url` or
+// `fields.fixed_in`, those count. A change of `fields.issue_url` or `fields.fix_url` starts from the
+// beginning, also on an installation that does not track: `status` is `untracked`, `fix_url` and
+// `fixed_in` are empty, `error` is false, and `checked_at` and `changed_at` are left out.
+type DefectUpstream struct {
+	// ChangedAt When `status` last changed. Left out while it never has.
+	ChangedAt *time.Time `json:"changed_at,omitempty"`
+
+	// CheckedAt When the last check ended, also one that failed. Left out before the first one.
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
+	// Error Whether the last check failed. `status`, `fix_url`, `fixed_in` and `changed_at` are then from
+	// the last check that succeeded, and `checked_at` is the time of the failed one.
+	Error bool `json:"error"`
+
+	// FixUrl Pull request with the fix, or the one in review; empty while none is known.
+	//
+	// Example: https://github.com/acme/shop/pull/820
+	FixUrl string `json:"fix_url"`
+
+	// FixedIn For `fixed_released` the tag of the oldest version with the fix, by the date of the release
+	// or, for tags without releases, of the commit; for `fixed_unreleased` and
+	// `fixed_no_versions` the branch that has it; otherwise empty.
+	//
+	//
+	// Example: v4.2.3
+	FixedIn string `json:"fixed_in"`
+
+	// Status What became of the issue on GitHub. A merged pull request that closes the issue decides first,
+	// whatever the state of the issue; then, while the issue is open, an open one; then the state of the
+	// issue. Of several merged ones the earliest that went to the default branch counts, or else the
+	// earliest; of several open ones the newest.
+	//
+	// - `untracked`: no link that can be tracked, or no check of it has succeeded yet.
+	// - `reported`: the issue is open, and no linked pull request is open or merged. Pull requests that
+	//   were closed without a merge do not count.
+	// - `fix_in_review`: the issue is open, and a linked pull request is open but none is merged; or
+	//   the link is to an open pull request.
+	// - `fixed_unreleased`: a pull request is merged, the repository has tags, and no version is known to
+	//   have it.
+	// - `fixed_released`: a version has it. Versions are the releases of the repository without drafts
+	//   and prereleases or, in a repository without releases, its tags. Only those that are not older than
+	//   the merged commit count.
+	// - `fixed_no_versions`: a pull request is merged, and the repository has no tags.
+	// - `closed_unlinked`: the issue is closed as completed, and GitHub names no merged pull request.
+	// - `rejected`: the issue is closed as not planned or as a duplicate without a merged pull request; or
+	//   the link is to a pull request that was closed without a merge.
+	// - `unavailable`: GitHub does not find the repository or the issue.
+	Status DefectUpstreamStatus `json:"status"`
+}
+
+// DefectUpstreamStatus What became of the issue on GitHub. A merged pull request that closes the issue decides first,
+// whatever the state of the issue; then, while the issue is open, an open one; then the state of the
+// issue. Of several merged ones the earliest that went to the default branch counts, or else the
+// earliest; of several open ones the newest.
+//
+//   - `untracked`: no link that can be tracked, or no check of it has succeeded yet.
+//   - `reported`: the issue is open, and no linked pull request is open or merged. Pull requests that
+//     were closed without a merge do not count.
+//   - `fix_in_review`: the issue is open, and a linked pull request is open but none is merged; or
+//     the link is to an open pull request.
+//   - `fixed_unreleased`: a pull request is merged, the repository has tags, and no version is known to
+//     have it.
+//   - `fixed_released`: a version has it. Versions are the releases of the repository without drafts
+//     and prereleases or, in a repository without releases, its tags. Only those that are not older than
+//     the merged commit count.
+//   - `fixed_no_versions`: a pull request is merged, and the repository has no tags.
+//   - `closed_unlinked`: the issue is closed as completed, and GitHub names no merged pull request.
+//   - `rejected`: the issue is closed as not planned or as a duplicate without a merged pull request; or
+//     the link is to a pull request that was closed without a merge.
+//   - `unavailable`: GitHub does not find the repository or the issue.
+type DefectUpstreamStatus string
+
 // DefectUser A person as the caller may see them. Callers without a role in the defect get neither
 // `id` nor `email`.
 type DefectUser struct {
@@ -3649,7 +3921,7 @@ type DefectVersionSummary struct {
 // DefectWarning defines model for DefectWarning.
 type DefectWarning struct {
 	// Code `secrets_not_redacted`: a recording that readers can download was stored without
-	// removing secrets. `not_fixed`: the defect becomes public while `fixed_in` is empty.
+	// removing secrets. `not_fixed`: the defect becomes public while `fix_status` is not `fixed`.
 	//
 	//
 	// Example: secrets_not_redacted
@@ -6570,6 +6842,15 @@ type Template struct {
 	// DefaultTtlSeconds Example: 3600
 	DefaultTtlSeconds *int `json:"default_ttl_seconds,omitempty"`
 
+	// DefectsCount How many defects have a step with a mock of this template, drafts of
+	// other people included. When the template is deleted, their mocks cannot
+	// be started any more. Only `GET /api/v1/templates/{template_id}` has it,
+	// and only on a server with defects.
+	//
+	//
+	// Example: 2
+	DefectsCount *int `json:"defects_count,omitempty"`
+
 	// Description Example:
 	Description *string `json:"description,omitempty"`
 
@@ -7723,6 +8004,11 @@ type Conflict = ErrorResponse
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
 type ContractMockLimited = ErrorResponse
 
+// DefectCheckLimited Standard API error envelope.
+//
+// Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
+type DefectCheckLimited = ErrorResponse
+
 // DefectUnlockLimited Standard API error envelope.
 //
 // Example: {"code":"VALIDATION_ERROR","details":[{"issue":"missing response","path":"log.entries[0]"}],"message":"Invalid HAR format"}
@@ -7845,6 +8131,9 @@ type ListDefectCatalogParams struct {
 	// Severity Only defects of this severity.
 	Severity *DefectSeverity `form:"severity,omitempty" json:"severity,omitempty"`
 
+	// FixStatus Only defects with this `fix_status`.
+	FixStatus *DefectFixStatus `form:"fix_status,omitempty" json:"fix_status,omitempty"`
+
 	// Label Only defects with this label.
 	Label *string `form:"label,omitempty" json:"label,omitempty"`
 
@@ -7866,6 +8155,9 @@ type ListDefectsParams struct {
 
 	// Severity Only defects of this severity.
 	Severity *DefectSeverity `form:"severity,omitempty" json:"severity,omitempty"`
+
+	// FixStatus Only defects with this `fix_status`.
+	FixStatus *DefectFixStatus `form:"fix_status,omitempty" json:"fix_status,omitempty"`
 
 	// Label Only defects with this label.
 	Label *string `form:"label,omitempty" json:"label,omitempty"`
@@ -8332,6 +8624,9 @@ type ListRunnerTokensParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
+
+// DeleteDefectByAdminJSONRequestBody defines body for DeleteDefectByAdmin for application/json ContentType.
+type DeleteDefectByAdminJSONRequestBody = AdminDefectDeleteRequest
 
 // UnpublishDefectJSONRequestBody defines body for UnpublishDefect for application/json ContentType.
 type UnpublishDefectJSONRequestBody = AdminDefectUnpublishRequest
@@ -8961,8 +9256,8 @@ type ClientInterface interface {
 	// ListDefectReports List reports about defects
 	//
 	// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
-	// Reports about deleted defects are left out. While a defect is a draft, only its creator
-	// may know what it says, so its `title` is empty here.
+	// Reports about deleted defects are left out. A report lets instance admins read its defect
+	// with `GET /api/v1/defects/{defect_id}` whatever state it has now, also a draft.
 	//
 	// Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
 	ListDefectReports(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8974,6 +9269,28 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
 	ResolveDefectReport(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDefectByAdminWithBody Delete a public defect
+	//
+	// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+	// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+	// defect in another state, which its own people alone decide about.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+	DeleteDefectByAdminWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDefectByAdmin Delete a public defect
+	//
+	// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+	// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+	// defect in another state, which its own people alone decide about.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+	DeleteDefectByAdmin(ctx context.Context, defectId DefectIdPath, body DeleteDefectByAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HideDefect Hide a defect from the catalog
 	//
@@ -10438,6 +10755,9 @@ type ClientInterface interface {
 	// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
 	// it. That answer says nothing about the defect.
 	//
+	// Instance admins can read a defect that somebody has reported, in every state and without
+	// its password. They get no `role`, so they cannot change it or write comments.
+	//
 	// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
 	GetDefect(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -10827,7 +11147,8 @@ type ClientInterface interface {
 	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
 	//
 	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
-	// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+	// `409 defect_revision_changed`: the step pins another recording now than in `version`, or
+	// that version is not kept any more.
 	// Read `run` again, because the matching rules belong to one recording.
 	//
 	// Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
@@ -10880,9 +11201,26 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
 	UnlockDefect(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CheckDefectUpstream Check the upstream issue now
+	//
+	// Asks for a check of the linked GitHub issue or pull request before its scheduled time. The
+	// check runs in the background with the next pass over the defects, later when many are waiting or
+	// GitHub limits the requests; `upstream.checked_at` of the defect changes when it is done. A
+	// request while a check is already due changes nothing.
+	// Available to callers with `access.can_edit`.
+	//
+	// `409 defect_not_tracked` when the defect has no link that can be tracked, or when this
+	// installation does not track issues (`upstream_tracking_enabled` of
+	// `GET /api/v1/defect-settings`). `429` with `Retry-After` within 10 minutes of the last check.
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/upstream/check (the `CheckDefectUpstream` operationId).
+	CheckDefectUpstream(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListDefectVersions List the versions of a defect
 	//
-	// Newest first, without documents. The last 100 versions are kept. Available to people
+	// Newest first, without documents. The last 100 versions are kept. While a defect is a
+	// draft that was never published, the saves within ten minutes make one version, so the
+	// numbers can have gaps. Available to people
 	// with a role in the defect, but not to those who can read it only because it is public or
 	// because they know its password.
 	//
@@ -12110,8 +12448,8 @@ func (c *Client) ListAuditEvents(ctx context.Context, params *ListAuditEventsPar
 // ListDefectReports List reports about defects
 //
 // Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
-// Reports about deleted defects are left out. While a defect is a draft, only its creator
-// may know what it says, so its `title` is empty here.
+// Reports about deleted defects are left out. A report lets instance admins read its defect
+// with `GET /api/v1/defects/{defect_id}` whatever state it has now, also a draft.
 //
 // Corresponds with GET /api/v1/admin/defect-reports (the `ListDefectReports` operationId).
 func (c *Client) ListDefectReports(ctx context.Context, params *ListDefectReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12134,6 +12472,48 @@ func (c *Client) ListDefectReports(ctx context.Context, params *ListDefectReport
 // Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
 func (c *Client) ResolveDefectReport(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewResolveDefectReportRequest(c.Server, reportId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDefectByAdminWithBody Delete a public defect
+//
+// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+// defect in another state, which its own people alone decide about.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+func (c *Client) DeleteDefectByAdminWithBody(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDefectByAdminRequestWithBody(c.Server, defectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDefectByAdmin Delete a public defect
+//
+// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+// defect in another state, which its own people alone decide about.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+func (c *Client) DeleteDefectByAdmin(ctx context.Context, defectId DefectIdPath, body DeleteDefectByAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDefectByAdminRequest(c.Server, defectId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -14575,6 +14955,9 @@ func (c *Client) DeleteDefect(ctx context.Context, defectId DefectIdPath, reqEdi
 // `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
 // it. That answer says nothing about the defect.
 //
+// Instance admins can read a defect that somebody has reported, in every state and without
+// its password. They get no `role`, so they cannot change it or write comments.
+//
 // Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
 func (c *Client) GetDefect(ctx context.Context, defectId DefectIdPath, params *GetDefectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDefectRequest(c.Server, defectId, params)
@@ -15284,7 +15667,8 @@ func (c *Client) GetDefectRun(ctx context.Context, defectId DefectIdPath, params
 // `GET /api/v1/defects/{defect_id}`, but no access to the template.
 //
 // `409 defect_recording_gone`: the template or the pinned revision was deleted.
-// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+// `409 defect_revision_changed`: the step pins another recording now than in `version`, or
+// that version is not kept any more.
 // Read `run` again, because the matching rules belong to one recording.
 //
 // Corresponds with GET /api/v1/defects/{defect_id}/steps/{step_id}/recording (the `DownloadDefectRecording` operationId).
@@ -15377,9 +15761,36 @@ func (c *Client) UnlockDefect(ctx context.Context, defectId DefectIdPath, body U
 	return c.Client.Do(req)
 }
 
+// CheckDefectUpstream Check the upstream issue now
+//
+// Asks for a check of the linked GitHub issue or pull request before its scheduled time. The
+// check runs in the background with the next pass over the defects, later when many are waiting or
+// GitHub limits the requests; `upstream.checked_at` of the defect changes when it is done. A
+// request while a check is already due changes nothing.
+// Available to callers with `access.can_edit`.
+//
+// `409 defect_not_tracked` when the defect has no link that can be tracked, or when this
+// installation does not track issues (`upstream_tracking_enabled` of
+// `GET /api/v1/defect-settings`). `429` with `Retry-After` within 10 minutes of the last check.
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/upstream/check (the `CheckDefectUpstream` operationId).
+func (c *Client) CheckDefectUpstream(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckDefectUpstreamRequest(c.Server, defectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListDefectVersions List the versions of a defect
 //
-// Newest first, without documents. The last 100 versions are kept. Available to people
+// Newest first, without documents. The last 100 versions are kept. While a defect is a
+// draft that was never published, the saves within ten minutes make one version, so the
+// numbers can have gaps. Available to people
 // with a role in the defect, but not to those who can read it only because it is public or
 // because they know its password.
 //
@@ -17796,6 +18207,53 @@ func NewResolveDefectReportRequest(server string, reportId DefectReportIdPath) (
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewDeleteDefectByAdminRequest calls the generic DeleteDefectByAdmin builder with application/json body
+func NewDeleteDefectByAdminRequest(server string, defectId DefectIdPath, body DeleteDefectByAdminJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteDefectByAdminRequestWithBody(server, defectId, "application/json", bodyReader)
+}
+
+// NewDeleteDefectByAdminRequestWithBody constructs an http.Request for the DeleteDefectByAdmin method, with any body, and a specified content type
+func NewDeleteDefectByAdminRequestWithBody(server string, defectId DefectIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/admin/defects/" + pathParam0 + "/delete"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -20219,6 +20677,18 @@ func NewListDefectCatalogRequest(server string, params *ListDefectCatalogParams)
 
 		}
 
+		if params.FixStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fix_status", *params.FixStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Label != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -20443,6 +20913,18 @@ func NewListDefectsRequest(server string, params *ListDefectsParams) (*http.Requ
 		if params.Severity != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FixStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fix_status", *params.FixStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -21859,6 +22341,40 @@ func NewUnlockDefectRequestWithBody(server string, defectId DefectIdPath, conten
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCheckDefectUpstreamRequest constructs an http.Request for the CheckDefectUpstream method
+func NewCheckDefectUpstreamRequest(server string, defectId DefectIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "defect_id", defectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/defects/" + pathParam0 + "/upstream/check"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -25675,8 +26191,8 @@ type ClientWithResponsesInterface interface {
 	// ListDefectReportsWithResponse List reports about defects
 	//
 	// Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
-	// Reports about deleted defects are left out. While a defect is a draft, only its creator
-	// may know what it says, so its `title` is empty here.
+	// Reports about deleted defects are left out. A report lets instance admins read its defect
+	// with `GET /api/v1/defects/{defect_id}` whatever state it has now, also a draft.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25692,6 +26208,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/v1/admin/defect-reports/{report_id}/resolve (the `ResolveDefectReport` operationId).
 	ResolveDefectReportWithResponse(ctx context.Context, reportId DefectReportIdPath, reqEditors ...RequestEditorFn) (*ResolveDefectReportWrapper, error)
+
+	// DeleteDefectByAdminWithBodyWithResponse Delete a public defect
+	//
+	// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+	// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+	// defect in another state, which its own people alone decide about.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+	DeleteDefectByAdminWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteDefectByAdminWrapper, error)
+
+	// DeleteDefectByAdminWithResponse Delete a public defect
+	//
+	// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+	// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+	// defect in another state, which its own people alone decide about.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+	DeleteDefectByAdminWithResponse(ctx context.Context, defectId DefectIdPath, body DeleteDefectByAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteDefectByAdminWrapper, error)
 
 	// HideDefectWithResponse Hide a defect from the catalog
 	//
@@ -27232,6 +27770,9 @@ type ClientWithResponsesInterface interface {
 	// `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
 	// it. That answer says nothing about the defect.
 	//
+	// Instance admins can read a defect that somebody has reported, in every state and without
+	// its password. They get no `role`, so they cannot change it or write comments.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
@@ -27649,7 +28190,8 @@ type ClientWithResponsesInterface interface {
 	// `GET /api/v1/defects/{defect_id}`, but no access to the template.
 	//
 	// `409 defect_recording_gone`: the template or the pinned revision was deleted.
-	// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+	// `409 defect_revision_changed`: the step pins another recording now than in `version`, or
+	// that version is not kept any more.
 	// Read `run` again, because the matching rules belong to one recording.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -27706,9 +28248,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/defects/{defect_id}/unlock (the `UnlockDefect` operationId).
 	UnlockDefectWithResponse(ctx context.Context, defectId DefectIdPath, body UnlockDefectJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlockDefectWrapper, error)
 
+	// CheckDefectUpstreamWithResponse Check the upstream issue now
+	//
+	// Asks for a check of the linked GitHub issue or pull request before its scheduled time. The
+	// check runs in the background with the next pass over the defects, later when many are waiting or
+	// GitHub limits the requests; `upstream.checked_at` of the defect changes when it is done. A
+	// request while a check is already due changes nothing.
+	// Available to callers with `access.can_edit`.
+	//
+	// `409 defect_not_tracked` when the defect has no link that can be tracked, or when this
+	// installation does not track issues (`upstream_tracking_enabled` of
+	// `GET /api/v1/defect-settings`). `429` with `Retry-After` within 10 minutes of the last check.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/defects/{defect_id}/upstream/check (the `CheckDefectUpstream` operationId).
+	CheckDefectUpstreamWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*CheckDefectUpstreamWrapper, error)
+
 	// ListDefectVersionsWithResponse List the versions of a defect
 	//
-	// Newest first, without documents. The last 100 versions are kept. Available to people
+	// Newest first, without documents. The last 100 versions are kept. While a defect is a
+	// draft that was never published, the saves within ten minutes make one version, so the
+	// numbers can have gaps. Available to people
 	// with a role in the defect, but not to those who can read it only because it is public or
 	// because they know its password.
 	//
@@ -29200,6 +29761,75 @@ func (r ResolveDefectReportWrapper) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ResolveDefectReportWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDefectByAdminWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteDefectByAdminWrapper) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteDefectByAdminWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteDefectByAdminWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteDefectByAdminWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteDefectByAdminWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDefectByAdminWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDefectByAdminWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDefectByAdminWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDefectByAdminWrapper) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -35923,6 +36553,89 @@ func (r UnlockDefectWrapper) ContentType() string {
 	return ""
 }
 
+// CheckDefectUpstreamWrapper429Headers the declared response headers of an HTTP 429 response for CheckDefectUpstream
+type CheckDefectUpstreamWrapper429Headers struct {
+	RetryAfter int
+}
+
+type CheckDefectUpstreamWrapper struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *DefectCheckLimited
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *CheckDefectUpstreamWrapper429Headers
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON429() *DefectCheckLimited {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CheckDefectUpstreamWrapper) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CheckDefectUpstreamWrapper) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CheckDefectUpstreamWrapper) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CheckDefectUpstreamWrapper) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CheckDefectUpstreamWrapper) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListDefectVersionsWrapper struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -41662,8 +42375,8 @@ func (c *ClientWithResponses) ListAuditEventsWithResponse(ctx context.Context, p
 // ListDefectReportsWithResponse List reports about defects
 //
 // Instance admins only (`403 not_instance_admin` otherwise). Newest first, at most 200.
-// Reports about deleted defects are left out. While a defect is a draft, only its creator
-// may know what it says, so its `title` is empty here.
+// Reports about deleted defects are left out. A report lets instance admins read its defect
+// with `GET /api/v1/defects/{defect_id}` whatever state it has now, also a draft.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -41690,6 +42403,40 @@ func (c *ClientWithResponses) ResolveDefectReportWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseResolveDefectReportWrapper(rsp)
+}
+
+// DeleteDefectByAdminWithBodyWithResponse Delete a public defect
+//
+// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+// defect in another state, which its own people alone decide about.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+func (c *ClientWithResponses) DeleteDefectByAdminWithBodyWithResponse(ctx context.Context, defectId DefectIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteDefectByAdminWrapper, error) {
+	rsp, err := c.DeleteDefectByAdminWithBody(ctx, defectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDefectByAdminWrapper(rsp)
+}
+
+// DeleteDefectByAdminWithResponse Delete a public defect
+//
+// Instance admins only. Deletes a defect in the state `password` or `public` with its versions
+// and comments; nobody can restore it. Its creator gets an email with the reason. `404` for a
+// defect in another state, which its own people alone decide about.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/admin/defects/{defect_id}/delete (the `DeleteDefectByAdmin` operationId).
+func (c *ClientWithResponses) DeleteDefectByAdminWithResponse(ctx context.Context, defectId DefectIdPath, body DeleteDefectByAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteDefectByAdminWrapper, error) {
+	rsp, err := c.DeleteDefectByAdmin(ctx, defectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDefectByAdminWrapper(rsp)
 }
 
 // HideDefectWithResponse Hide a defect from the catalog
@@ -43812,6 +44559,9 @@ func (c *ClientWithResponses) DeleteDefectWithResponse(ctx context.Context, defe
 // `POST /api/v1/defects/{defect_id}/unlock`, also to signed-in callers who have no role in
 // it. That answer says nothing about the defect.
 //
+// Instance admins can read a defect that somebody has reported, in every state and without
+// its password. They get no `role`, so they cannot change it or write comments.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/v1/defects/{defect_id} (the `GetDefect` operationId).
@@ -44421,7 +45171,8 @@ func (c *ClientWithResponses) GetDefectRunWithResponse(ctx context.Context, defe
 // `GET /api/v1/defects/{defect_id}`, but no access to the template.
 //
 // `409 defect_recording_gone`: the template or the pinned revision was deleted.
-// `409 defect_revision_changed`: the step pins another recording now than in `version`.
+// `409 defect_revision_changed`: the step pins another recording now than in `version`, or
+// that version is not kept any more.
 // Read `run` again, because the matching rules belong to one recording.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -44502,9 +45253,34 @@ func (c *ClientWithResponses) UnlockDefectWithResponse(ctx context.Context, defe
 	return ParseUnlockDefectWrapper(rsp)
 }
 
+// CheckDefectUpstreamWithResponse Check the upstream issue now
+//
+// Asks for a check of the linked GitHub issue or pull request before its scheduled time. The
+// check runs in the background with the next pass over the defects, later when many are waiting or
+// GitHub limits the requests; `upstream.checked_at` of the defect changes when it is done. A
+// request while a check is already due changes nothing.
+// Available to callers with `access.can_edit`.
+//
+// `409 defect_not_tracked` when the defect has no link that can be tracked, or when this
+// installation does not track issues (`upstream_tracking_enabled` of
+// `GET /api/v1/defect-settings`). `429` with `Retry-After` within 10 minutes of the last check.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/defects/{defect_id}/upstream/check (the `CheckDefectUpstream` operationId).
+func (c *ClientWithResponses) CheckDefectUpstreamWithResponse(ctx context.Context, defectId DefectIdPath, reqEditors ...RequestEditorFn) (*CheckDefectUpstreamWrapper, error) {
+	rsp, err := c.CheckDefectUpstream(ctx, defectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckDefectUpstreamWrapper(rsp)
+}
+
 // ListDefectVersionsWithResponse List the versions of a defect
 //
-// Newest first, without documents. The last 100 versions are kept. Available to people
+// Newest first, without documents. The last 100 versions are kept. While a defect is a
+// draft that was never published, the saves within ten minutes make one version, so the
+// numbers can have gaps. Available to people
 // with a role in the defect, but not to those who can read it only because it is public or
 // because they know its password.
 //
@@ -46537,6 +47313,63 @@ func ParseResolveDefectReportWrapper(rsp *http.Response) (*ResolveDefectReportWr
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDefectByAdminWrapper parses an HTTP response from a DeleteDefectByAdminWithResponse call
+func ParseDeleteDefectByAdminWrapper(rsp *http.Response) (*DeleteDefectByAdminWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDefectByAdminWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
@@ -51928,6 +52761,83 @@ func ParseUnlockDefectWrapper(rsp *http.Response) (*UnlockDefectWrapper, error) 
 	switch {
 	case rsp.StatusCode == 429:
 		var headers UnlockDefectWrapper429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCheckDefectUpstreamWrapper parses an HTTP response from a CheckDefectUpstreamWithResponse call
+func ParseCheckDefectUpstreamWrapper(rsp *http.Response) (*CheckDefectUpstreamWrapper, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CheckDefectUpstreamWrapper{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 202:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest DefectCheckLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers CheckDefectUpstreamWrapper429Headers
 		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {

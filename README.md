@@ -287,8 +287,8 @@ Read-only:
 - `mocklet_list_contracts` — Lists the API contracts that you created, were invited to or can open through a workspace.
 - `mocklet_get_contract` — Reads a contract with its OpenAPI document (`version` for an earlier version, `patch_id` for a proposal, `include_document=false` without the document).
 - `mocklet_list_contract_comments` — Lists the comment threads of a contract (`state`: `open` by default, `resolved` or `all`; `limit` default 50, `offset`).
-- `mocklet_list_defects` — Lists the defects that you created, were invited to or can open through a workspace (`workspace`, `state`, `severity`, `label`, `query`; `limit` default 20, `offset`).
-- `mocklet_get_defect` — Reads a defect with its description, steps and mocks; `defect_id` can be the address of its page.
+- `mocklet_list_defects` — Lists the defects that you created, were invited to or can open through a workspace (`workspace`, `state`, `severity`, `fix_status`, `label`, `query`; `limit` default 20, `offset`).
+- `mocklet_get_defect` — Reads a defect with its description, steps, mocks and what became of its GitHub issue (`upstream`); `defect_id` can be the address of its page.
 - `mocklet_export_defect` — Gets a defect as Markdown for an issue.
 
 Creating data:
